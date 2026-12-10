@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية صيانة الهاتف الذكي v2.0 | المنصة الهندسية الشاملة (أندرويد وأبل - هاردوير وسوفتوير)</title>
+
+    <!-- وسوم تحسين محركات البحث الأساسية (SEO Meta Tags) -->
+    <meta name="description" content="منصة تعليمية تفاعلية متكاملة لتعلم صيانة وإصلاح الهواتف الذكية هاردوير وسوفتوير لأجهزة أندرويد وأبل iPhone عبر 9 وحدات تدريبية، 4 أدوات هندسية، و5 مختبرات محاكاة تفاعلية.">
+    <meta name="keywords" content="صيانة جوال, صيانة هاتف ذكي, صيانة ايفون, صيانة اندرويد, VBUS, VBAT, PMIC, Baseband, NAND, UFS, EDL 9008, DFU, Panic Full, 4013, FRP, هيثم زيدان">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="هيثم زيدان - أكاديمية صيانة الهاتف الذكي">
+    <meta name="theme-color" content="#0284c7">
+
+    <!-- Bootstrap Icons & Bootstrap 5 RTL CSS & Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- بيانات منظمة لمحركات البحث (JSON-LD Schema.org Course) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "أكاديمية صيانة الهاتف الذكي v2.0 | المنصة الهندسية الشاملة (أندرويد وأبل - هاردوير وسوفتوير)",
+      "description": "المنهاج الهندسي الشامل لصيانة وتشخيص أعطال الهواتف الذكية هاردوير وسوفتوير لأجهزة أندرويد وأبل iPhone عبر 9 وحدات تدريبية، 4 أدوات هندسية، و5 مختبرات تفاعلية.",
+      "inLanguage": "ar",
+      "provider": {
+        "@type": "Organization",
+        "name": "أكاديمية المعرفة - صيانة الهاتف الذكي"
+      },
+      "educationalLevel": "Beginner to Professional"
+    }
+    </script>
+
+    <!-- ربط ملف Manifest ديناميكي و Service Worker لدعم التثبيت كتطبيق ويب تقدمي (PWA) -->
+    <link id="pwa-manifest" rel="manifest" href="">
+    <script>
+        (function() {
+            const manifestObj = {
+                name: "أكاديمية صيانة الهاتف الذكي v2.0",
+                short_name: "صيانة الجوال v2",
+                description: "المنصة الهندسية الشاملة لصيانة الهواتف الذكية هاردوير وسوفتوير لأندرويد وأبل",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#020617",
+                theme_color: "#0284c7",
+                dir: "rtl",
+                lang: "ar",
+                icons: [
+                    { src: "https://placehold.co/192x192/0284c7/ffffff?text=GSM+v2", sizes: "192x192", type: "image/png" },
+                    { src: "https://placehold.co/512x512/0284c7/ffffff?text=GSM+v2", sizes: "512x512", type: "image/png" }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+            document.getElementById('pwa-manifest').setAttribute('href', URL.createObjectURL(blob));
+
+            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+                const swCode = `
+                    const CACHE_NAME = 'smartphone-repair-academy-v2';
+                    self.addEventListener('install', e => { self.skipWaiting(); });
+                    self.addEventListener('activate', e => { e.waitUntil(clients.claim()); });
+                    self.addEventListener('fetch', e => {
+                        if (e.request.method !== 'GET') return;
+                        e.respondWith(
+                            caches.open(CACHE_NAME).then(cache =>
+                                fetch(e.request).then(res => {
+                                    if (res && res.status === 200) cache.put(e.request, res.clone());
+                                    return res;
+                                }).catch(() => cache.match(e.request))
+                            )
+                        );
+                    });
+                `;
+                try {
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+                } catch (err) {}
+            }
+        })();
+    </script>
+
+    <!-- تحميل خط Tajawal العربي العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'] },
+                    colors: {
+                        brand: { 50: '#f0f9ff', 100: '#e0f2fe', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1' },
+                        tech: { 800: '#1e293b', 900: '#0f172a', 950: '#020617' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        .dark ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #334155; }
+        ::-webkit-scrollbar-thumb:hover { background: #0ea5e9; }
+
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(14, 165, 233, 0.45); }
+            50% { border-color: rgba(14, 165, 233, 1); }
+        }
+        .active-stage { animation: pulse-border 2s infinite; }
+
+        .support-section {
+            background: linear-gradient(to left, #eff6ff, #eef2ff, #f8fafc);
+            border-top: 1px solid #e2e8f0;
+        }
+        .dark .support-section {
+            background: linear-gradient(to left, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.8));
+            border-top: 1px solid #1e293b;
+        }
+        .support-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(191, 219, 254, 0.8);
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.05);
+        }
+        .dark .support-card {
+            background-color: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+        }
+        .support-heart-icon {
+            width: 48px; height: 48px; border-radius: 1rem;
+            background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+            color: #ffffff; display: flex; align-items: center; justify-content: center;
+            font-size: 1.25rem; flex-shrink: 0; box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+        }
+        .btn-patreon {
+            background: linear-gradient(to left, #ff424d, #e63946);
+            color: #ffffff !important; border: none; border-radius: 1rem;
+            padding: 0.85rem 1.5rem; font-weight: 700; display: inline-flex;
+            align-items: center; gap: 0.75rem; text-decoration: none;
+            box-shadow: 0 8px 20px -4px rgba(225, 29, 72, 0.3); transition: all 0.2s ease; flex-shrink: 0;
+        }
+        .btn-patreon:hover {
+            background: linear-gradient(to left, #e63946, #d62839);
+            transform: translateY(-2px); box-shadow: 0 12px 24px -4px rgba(225, 29, 72, 0.4);
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-printable, #certificate-printable * { visibility: visible; }
+            #certificate-printable {
+                position: fixed; left: 0; top: 0; width: 100%; height: 100%;
+                background: #ffffff !important; color: #0f172a !important;
+                padding: 2rem; border: 8px double #0284c7 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-tech-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-500 selection:text-white transition-colors duration-300">
+
+    <!-- حاوية الإشعارات المخصصة (بدون alert أو confirm) -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+    <!-- نافذة تعليمات التثبيت -->
+    <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-lg shadow-md">📲</span>
+                    <div>
+                        <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">تثبيت التطبيق على جهازك</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">يعمل دون إنترنت داخل الورشة كبرنامج مستقل</p>
+                    </div>
+                </div>
+                <button onclick="closeInstallModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white">✕</button>
+            </div>
+            <div class="py-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <p class="font-bold text-slate-900 dark:text-white mb-1">🤖 أندرويد (Chrome / Edge):</p>
+                    <p class="text-xs">اضغط على القائمة <strong>(⋮)</strong> بالأعلى ثم اختر <strong>"تثبيت التطبيق"</strong> أو <strong>"إضافة إلى الشاشة الرئيسية"</strong>.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <p class="font-bold text-slate-900 dark:text-white mb-1">🍎 آيفون وآيباد (Safari):</p>
+                    <p class="text-xs">اضغط على زر المشاركة <strong>(Share)</strong> ثم <strong>"إضافة إلى الصفحة الرئيسية"</strong>.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <p class="font-bold text-slate-900 dark:text-white mb-1">💻 الحاسوب (Chrome / Edge):</p>
+                    <p class="text-xs">انقر على أيقونة التثبيت في شريط العنوان لتشغيله كبرنامج سطح مكتب.</p>
+                </div>
+            </div>
+            <button onclick="closeInstallModal()" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition">فهمت، إغلاق</button>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي الموحد -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-tech-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-600 hover:text-white transition shrink-0" aria-label="فتح القائمة">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-bold shadow-md shrink-0">📱</span>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">   أكاديميةالمعرفة</h1>
+<span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 text-[10px] font-bold">Android & iPhone • HW/SW</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">صيانة وتشخيص  أعطال الهاتف الذكي (أندرويد وأبل — هاردوير وسوفتوير)</p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="shareApp()" class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm font-bold transition">
+                    <i class="fa-solid fa-share-nodes text-sky-600 dark:text-sky-400"></i>
+                    <span class="hidden sm:inline">مشاركة</span>
+                </button>
+                <button onclick="installApp()" class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-l from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold transition shadow-md">
+                    <i class="fa-solid fa-download"></i>
+                    <span class="hidden md:inline">تثبيت</span>
+                </button>
+                <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:bg-sky-600 hover:text-white border border-slate-200/80 dark:border-slate-700 transition" title="تبديل المظهر">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mt-2">
+        <a href="https://electronics.haythamzeidan.workers.dev/" class="btn btn-sm btn-outline-info back-home-link d-inline-flex align-items-center gap-2 fw-semibold">
+            <i class="bi bi-arrow-right-circle-fill fs-6"></i>
+            <span>العودة إلى الصفحة الرئيسية</span>
+        </a>
+    </div>
+
+    <div class="flex min-h-screen">
+        <!-- الغطاء الخلفي للقائمة الجانبية على الهواتف -->
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden lg:hidden" onclick="closeMobileMenu()"></div>
+
+        <!-- الشريط الجانبي للتنقل وتتبع التقدم -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 lg:top-[65px] right-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-65px)] w-80 bg-white dark:bg-tech-900 border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between transform translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-xl lg:shadow-none">
+            <div class="p-4 overflow-y-auto flex-1 space-y-5">
+                <div class="flex lg:hidden items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                    <span class="font-extrabold text-base">القائمة الرئيسية</span>
+                    <button onclick="closeMobileMenu()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>
+                </div>
+
+                <!-- بطاقة نسبة الإنجاز -->
+                <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/80">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400">نسبة إنجاز المنهاج الشامل</span>
+                        <span id="progress-percentage" class="text-sm font-extrabold text-sky-600 dark:text-sky-400">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-sky-500 to-indigo-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <p id="progress-text" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2">أكمل الوحدات الـ 9 والحالات والاختبار للحصول على الشهادة.</p>
+                </div>
+
+                <!-- 1. الوحدات التدريبية (9 وحدات) -->
+                <div>
+                    <p class="px-3 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">📚 الوحدات التدريبية (9 وحدات)</p>
+                    <nav id="nav-units-list" class="space-y-1"></nav>
+                </div>
+
+                <!-- 2. الأدوات والحاسبات الهندسية -->
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <p class="px-3 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">🧰 الأدوات والحاسبات الهندسية</p>
+                    <nav id="nav-tools-list" class="space-y-1"></nav>
+                </div>
+
+                <!-- 3. المختبرات التفاعلية (5 مختبرات) -->
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <p class="px-3 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">🔬 المختبرات التفاعلية (5 مختبرات)</p>
+                    <nav id="nav-labs-list" class="space-y-1"></nav>
+                </div>
+
+                <!-- 4. التقييم والشهادة -->
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+                    <button onclick="navigateTo('quiz')" id="nav-btn-quiz" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 transition">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-500 text-white flex items-center justify-center text-xs">✓</span>
+                        <span>الاختبار الشامل (12 سؤالاً)</span>
+                    </button>
+                    <button onclick="navigateTo('certificate')" id="nav-btn-certificate" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-indigo-700 dark:text-indigo-400 bg-indigo-50/70 dark:bg-indigo-500/10 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition">
+                        <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs">🎓</span>
+                        <span>شهادة الإتمام وملخص الإنجاز</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-3 border-t border-slate-100 dark:border-slate-800 text-center">
+                <button onclick="resetProgress()" class="text-xs text-slate-400 hover:text-rose-500 transition">إعادة تعيين سجل التقدم بالكامل</button>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-10 max-w-6xl mx-auto">
+
+            <!-- حاوية عرض الوحدات التدريبية -->
+            <div id="dynamic-unit-container"></div>
+
+            <!-- ================= قسم الأدوات والحاسبات الهندسية ================= -->
+            <!-- الأداة 01: حاسبة استهلاك التيار وتشخيص مراحل الإقلاع -->
+            <section id="section-tool-current" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 text-xs font-bold">أداة هندسية 01</span>
+                    <h2 class="text-2xl font-extrabold mt-2">حاسبة استهلاك التيار وتشخيص مراحل الإقلاع (USB Ammeter & DC PSU Analyzer)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">حلّل سلوك التيار بالمللي أمبير/الأمبير على الباور سبلاي المعملي (DC Power Supply) أو عداد USB لتحديد مرحلة توقف الإقلاع في أندرويد وأبل.</p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="space-y-4 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <div>
+                                <label class="text-xs font-bold block mb-1.5">1. اختر منصة الهاتف:</label>
+                                <select id="curr-platform-select" onchange="analyzeBootCurrent()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 font-bold text-sm">
+                                    <option value="both">أندرويد وأبل (Android & iPhone — عام)</option>
+                                    <option value="iphone">أبل iPhone (iOS Boot / Tristar / PMIC / NAND)</option>
+                                    <option value="android">أندرويد Android (Qualcomm / MediaTek / Exynos / UFS)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold block mb-1.5">2. اختر نمط سحب التيار عند الضغط على زر الباور أو توصيل الشاحن:</label>
+                                <select id="curr-pattern-select" onchange="analyzeBootCurrent()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 font-bold text-xs sm:text-sm">
+                                    <option value="0.00A">0.00 A — صفر أمبير ثابت (لا استجابة إطلاقاً)</option>
+                                    <option value="0.03A-0.08A">0.03 A – 0.08 A — ثبات منخفض قبل الإقلاع (Pre-Boot Hang)</option>
+                                    <option value="0.25A-0.60A">0.25 A – 0.60 A — إقلاع جزئي / توقف على الشعار (Logo / Storage)</option>
+                                    <option value="bootloop">تذبذب دوري 0.10 A ↔ 0.85 A — إعادة تشغيل مستمرة (Bootloop)</option>
+                                    <option value="high_heat">سحب تيار مرتفع ومباشر (> 1.2 A) مع سخونة مكون (Leakage / Short)</option>
+                                    <option value="normal_boot">سحب متدرج سليم (0.05A → 0.35A → 0.90A+) وإقلاع كامل للنظام</option>
+                                </select>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1">
+                                    <span>⚡ جهد التغذية المعملي (DC PSU Voltage)</span>
+                                    <span id="curr-volt-label" class="text-sky-600 dark:text-sky-400 font-mono">4.20 V</span>
+                                </div>
+                                <input type="range" id="curr-volt-slider" min="3.7" max="4.4" step="0.1" value="4.2" oninput="analyzeBootCurrent()" class="w-full accent-sky-600 cursor-pointer">
+                            </div>
+                        </div>
+
+                        <div id="current-analyzer-output" class="bg-slate-900 text-white p-6 rounded-2xl flex flex-col justify-between space-y-4 border border-slate-800"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الأداة 02: مرجع خطوط الجهد والممانعات القياسية -->
+            <section id="section-tool-rails" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400 text-xs font-bold">أداة هندسية 02</span>
+                    <h2 class="text-2xl font-extrabold mt-2">مرجع خطوط الجهد والممانعات القياسية للهاتف الذكي (Power Rails & Cold Diode/Ohm)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">المرجع الهندسي لفحص خطوط VBUS و VBAT و PP_VDD_MAIN و Buck Rails وخطوط ذاكرة UFS / NAND في وضع الدايود والممانعة.</p>
+                    <div id="rails-reference-table" class="overflow-x-auto"></div>
+                </div>
+            </section>
+
+            <!-- الأداة 03: قاموس أكواد الأعطال وأوضاع البرمجة -->
+            <section id="section-tool-codes" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400 text-xs font-bold">أداة هندسية 03</span>
+                    <h2 class="text-2xl font-extrabold mt-2">قاموس أكواد الأعطال والرموز ومخطط أطراف ISP / UART / SWD</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">ابحث في أكواد أخطاء iOS/iTunes/3uTools وسجلات Panic Full وأوضاع التفليش مع مخططات أطراف الفحص والاتصال.</p>
+                </div>
+                <input type="text" id="code-search-input" oninput="renderPhoneCodes()" placeholder="ابحث: 4013 أو Panic أو EDL أو 9008 أو ISP أو UART أو SWD..." class="w-full sm:w-72 px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+            </div>
+            <div id="phone-codes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8"></div>
+
+            <!-- مخطط أطراف ISP للذاكرة UFS/eMMC ومنافذ UART / SWD للتشخيص -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-6 border-t border-slate-100 dark:border-slate-800">
+                <div class="p-5 rounded-2xl bg-slate-900 text-white">
+                    <h3 class="font-bold text-sky-400 mb-3">💾 أطراف توصيل ISP للذاكرة (eMMC / UFS Pinout)</h3>
+                    <div class="space-y-2 text-xs font-mono">
+                        <div class="flex justify-between p-2 rounded bg-slate-800"><span class="text-amber-400 font-bold">VCC / VCCQ (1.8V / 2.8V)</span><span>تغذية النواة والواجهة المنطقية للذاكرة</span></div>
+                        <div class="flex justify-between p-2 rounded bg-slate-800"><span class="text-emerald-400 font-bold">CLK & CMD / TX-RX</span><span>نبضة الساعة وخط الأوامر / الإشارات التفاضلية</span></div>
+                        <div class="flex justify-between p-2 rounded bg-slate-800"><span class="text-sky-400 font-bold">DAT0 (أو Lane 0)</span><span>خط نقل البيانات الأساسي في وضع ISP</span></div>
+                        <div class="flex justify-between p-2 rounded bg-slate-800"><span class="text-rose-400 font-bold">GND (الأرضي المشترك)</span><span>مرجع الجهد والاتصال المشترك مع المبرمجة</span></div>
+                    </div>
+                </div>
+                <div class="p-5 rounded-2xl bg-slate-900 text-white">
+                    <h3 class="font-bold text-emerald-400 mb-3">🔌 واجهات التشخيص التسلسلي والبرمجي (UART & SWD)</h3>
+                    <div class="space-y-2 text-xs font-mono">
+                        <div class="flex justify-between p-2 rounded bg-slate-800"><span class="text-sky-400 font-bold">UART (TX / RX / GND)</span><span>قراءة رسائل الإقلاع واللوغ التسلسلي (Boot Log)</span></div>
+                        <div class="flex justify-between p-2 rounded bg-slate-800"><span class="text-amber-400 font-bold">SWD (SWDIO / SWCLK)</span><span>تصحيح الأخطاء والبرمجة منخفضة المستوى للمتحكمات</span></div>
+                        <div class="flex justify-between p-2 rounded bg-slate-800"><span class="text-purple-400 font-bold">DFU / Recovery / EDL 9008</span><span>أوضاع الاتصال بالمعالج أو التفليش في أبل وأندرويد</span></div>
+                        <div class="flex justify-between p-2 rounded bg-slate-800"><span class="text-emerald-400 font-bold">تنبيه الفولتية</span><span>تأكد من توافق مستوى الجهد (1.8V غالباً) قبل التوصيل</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+            <!-- الأداة 04: مفكرة قياسات الورشة وتوليد تقرير صيانة للعميل -->
+            <section id="section-tool-benchlog" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold">أداة هندسية 04</span>
+                    <h2 class="text-2xl font-extrabold mt-2">مفكرة قياسات الورشة وتوليد تقرير صيانة للعميل (Hardware & Software Bench Log)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">سجّل بيانات الهاتف (أندرويد أو أبل) وحالة الهاردوير والسوفتوير وقياسات الفولتية والتيار، وانسخ التقرير للعميل أو احفظه في المتصفح.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-5">
+                        <select id="log-os" class="px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
+                            <option value="أبل (iPhone / iOS)">🍎 أبل (iPhone / iOS)</option>
+                            <option value="أندرويد (Android)">🤖 أندرويد (Android)</option>
+                        </select>
+                        <input type="text" id="log-model" placeholder="موديل الجهاز (مثل: iPhone 13 Pro / Galaxy S23)" class="px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        <input type="text" id="log-symptom" placeholder="العطل الوارد (مثل: لا يشحن / Bootloop / فقدان شبكة)" class="px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        <input type="text" id="log-sw-state" placeholder="حالة السوفتوير (مثل: iOS 18.1 / Bootloader Locked)" class="px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <span class="text-[11px] text-slate-400 block mb-1">خط الشحن (VBUS / USB)</span>
+                            <input type="text" id="log-v-vbus" value="5.10 V / 1.85 A" class="w-full bg-transparent font-mono font-bold text-sm focus:outline-none">
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <span class="text-[11px] text-slate-400 block mb-1">جهد البطارية (VBAT)</span>
+                            <input type="text" id="log-v-vbat" value="3.92 V (صحة 94%)" class="w-full bg-transparent font-mono font-bold text-sm focus:outline-none">
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <span class="text-[11px] text-slate-400 block mb-1">تيار الإقلاع (Boot Current)</span>
+                            <input type="text" id="log-v-boot" value="0.06A → 0.88A (سليم)" class="w-full bg-transparent font-mono font-bold text-sm focus:outline-none">
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <span class="text-[11px] text-slate-400 block mb-1">حالة الشبكة / IMEI / البيسباند</span>
+                            <input type="text" id="log-v-rf" value="IMEI سليم / 4G-5G يعمل" class="w-full bg-transparent font-mono font-bold text-sm focus:outline-none">
+                        </div>
+                    </div>
+
+                    <textarea id="log-actions" rows="3" placeholder="إجراءات الصيانة المنفذة هاردوير وسوفتوير (مثل: استبدال مكثف مقصر على VBUS بحقن 1.2V و IPA، وإعادة تفليش الفلاشة الرسمية دون مسح البيانات)..." class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm mb-4"></textarea>
+
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="generateBenchReport()" class="px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition">توليد ونسخ التقرير الفني 📋</button>
+                        <button onclick="saveBenchLogEntry()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">حفظ في سجل الورشة 💾</button>
+                    </div>
+
+                    <div id="saved-logs-container" class="mt-6 space-y-2"></div>
+                </div>
+            </section>
+
+            <!-- ================= قسم المختبرات التفاعلية (5 مختبرات) ================= -->
+            <!-- المختبر 01: محاكي فحص مسار الشحن والبطارية وخطوط الإقلاع -->
+            <section id="section-lab-charging" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 text-xs font-bold">مختبر 01</span>
+                    <h2 class="text-2xl font-extrabold mt-2">محاكي فحص مسار الشحن والبطارية وخطوط الإقلاع (VBUS / Charger IC / VBAT Lab)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">تحكم في جهد الشاحن (5V–20V USB-PD) وحالة مسار الشحن والبطارية لمراقبة تدفق التيار وسلوك خطوط VBUS و VBAT و VDD_MAIN.</p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="space-y-4 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1">
+                                    <span>🔌 جهد مدخل الشاحن (VBUS / USB-PD)</span>
+                                    <span id="chg-vbus-val" class="text-sky-600 dark:text-sky-400 font-mono">5.0 V</span>
+                                </div>
+                                <input type="range" id="chg-vbus-slider" min="5" max="20" step="4" value="5" oninput="updateChargingSimulation()" class="w-full accent-sky-600 cursor-pointer">
+                                <div class="flex justify-between text-[10px] text-slate-400 font-mono mt-1"><span>5V (Default)</span><span>9V (Fast)</span><span>15V</span><span>20V (PD)</span></div>
+                            </div>
+
+                            <div>
+                                <label class="text-xs font-bold block mb-1.5">حالة دائرة الشحن والبطارية:</label>
+                                <select id="chg-fault-select" onchange="updateChargingSimulation()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                                    <option value="normal">سليم: شحن سريع مستقر وتغذية VBAT و VDD_MAIN</option>
+                                    <option value="slow_charge">شحن بطيء (عالق عند 5V / 0.45A — تلف CC أو مسار الشحن السريع)</option>
+                                    <option value="no_charge">عدم الشحن (VBUS واصل لكن تيار الشحن 0.00A — تلف IC الشحن)</option>
+                                    <option value="vbat_short">قصر على خط VBAT / VDD_MAIN (سحب عالٍ وانهيار الجهد)</option>
+                                    <option value="batt_disconnect">فصل أو تلف خط بيانات البطارية / NTC (إعادة تشغيل كل 3 دقائق)</option>
+                                </select>
+                            </div>
+
+                            <div id="chg-sim-note" class="p-3.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></div>
+                        </div>
+
+                        <div class="lg:col-span-2 bg-slate-900 rounded-2xl p-4 flex flex-col justify-between border border-slate-800">
+                            <div class="flex items-center justify-between mb-2 px-2">
+                                <span class="text-xs font-bold text-sky-400">مخطط مسار الشحن والبطارية والإقلاع (VBUS → Charger IC → VBAT → PMIC)</span>
+                                <span class="text-[11px] text-slate-400">Live Power Path Monitor</span>
+                            </div>
+                            <div class="relative w-full h-72 sm:h-80"><canvas id="chargingCanvas" class="w-full h-full rounded-xl"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- المختبر 02: المخطط الصندوقي التفاعلي للهاتف الذكي -->
+            <section id="section-lab-diagram" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400 text-xs font-bold">مختبر 02</span>
+                    <h2 class="text-2xl font-extrabold mt-2">المخطط الصندوقي التفاعلي للهاتف الذكي (Smartphone Block Architecture)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">انقر على أي كتلة وظيفية على اللوحة الأم لاستعراض الجهود، البروتوكولات، وأشهر الأعطال في أندرويد وأبل.</p>
+
+                    <div class="bg-slate-900 rounded-3xl p-6 mb-6 overflow-x-auto">
+                        <div class="min-w-[740px] flex flex-col gap-6">
+                            <div class="grid grid-cols-7 gap-2 items-center text-center">
+                                <button onclick="selectStage('chg_batt')" id="stage-btn-chg_batt" class="stage-card p-3.5 rounded-2xl bg-slate-800 border-2 border-sky-500/50 text-white transition"><div class="text-2xl mb-1">🔋</div><div class="font-bold text-xs">1. الشحن والبطارية</div><div class="text-[10px] text-amber-400">VBUS / USB-PD / VBAT</div></button>
+                                <div class="text-amber-400 font-bold text-lg">←</div>
+                                <button onclick="selectStage('pmic_rails')" id="stage-btn-pmic_rails" class="stage-card p-3.5 rounded-2xl bg-slate-800 border-2 border-slate-700 text-white transition"><div class="text-2xl mb-1">⚡</div><div class="font-bold text-xs">2. PMIC ومنظمات الجهد</div><div class="text-[10px] text-emerald-400">VDD_MAIN / Buck 1.8V</div></button>
+                                <div class="text-emerald-400 font-bold text-lg">←</div>
+                                <button onclick="selectStage('soc_ufs')" id="stage-btn-soc_ufs" class="stage-card p-3.5 rounded-2xl bg-slate-800 border-2 border-slate-700 text-white transition"><div class="text-2xl mb-1">🧠</div><div class="font-bold text-xs">3. المعالج والذاكرة</div><div class="text-[10px] text-purple-400">SoC / RAM / UFS & NAND</div></button>
+                                <div class="text-purple-400 font-bold text-lg">←</div>
+                                <button onclick="selectStage('disp_biometric')" id="stage-btn-disp_biometric" class="stage-card p-3.5 rounded-2xl bg-slate-800 border-2 border-slate-700 text-white transition"><div class="text-2xl mb-1">📱</div><div class="font-bold text-xs">4. الشاشة واللمس والـ ID</div><div class="text-[10px] text-sky-400">MIPI / I2C / FaceID</div></button>
+                            </div>
+                            <div class="grid grid-cols-7 gap-2 items-center text-center pt-2 border-t border-slate-800">
+                                <div class="col-span-2"></div>
+                                <button onclick="selectStage('rf_baseband')" id="stage-btn-rf_baseband" class="stage-card p-3.5 rounded-2xl bg-slate-800 border-2 border-slate-700 text-white transition"><div class="text-2xl mb-1">📡</div><div class="font-bold text-xs">5. الشبكة والبيسباند</div><div class="text-[10px] text-rose-400">Modem / RF / WiFi / GPS</div></button>
+                                <div class="text-teal-400 font-bold text-lg">←</div>
+                                <button onclick="selectStage('audio_cam')" id="stage-btn-audio_cam" class="stage-card p-3.5 rounded-2xl bg-slate-800 border-2 border-slate-700 text-white transition"><div class="text-2xl mb-1">📷</div><div class="font-bold text-xs">6. الصوت والكاميرات</div><div class="text-[10px] text-amber-400">Audio Codec / MIPI CSI</div></button>
+                                <div class="col-span-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="stage-details-panel" class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"></div>
+                </div>
+            </section>
+
+            <!-- المختبر 03: مختبر تتبع مسارات الجهد بالملتيميتر -->
+            <section id="section-lab-powerseq" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold">مختبر 03</span>
+                            <h2 class="text-2xl font-extrabold mt-2">مختبر تتبع مسارات الجهد بالملتيميتر (Power & Boot Rails Probe Lab)</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">اختر أحد السيناريوهات الخمسة ثم افحص نقاط الاختبار (TP1 – TP6) على الملتيميتر لتحديد موقع العطل بدقة.</p>
+                        </div>
+                        <select id="power-scenario-select" onchange="resetPowerProbe()" class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                            <option value="healthy">الحالة 0: هاتف سليم بالكامل (Normal Power & Boot)</option>
+                            <option value="dead_vbat_short">الحالة 1: هاتف ميت / قصر على VBAT أو VDD_MAIN</option>
+                            <option value="charge_0a">الحالة 2: شحن 0.00A (تلف IC الشحن / USB-PD)</option>
+                            <option value="hang_005a">الحالة 3: توقف عند 0.05A (خلل PMIC / Buck أو Boot)</option>
+                            <option value="reboot_batt_rf">الحالة 4: إعادة تشغيل بسبب البطارية/NTC أو فقدان شبكة/IMEI</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="bg-slate-900 rounded-3xl p-6 text-white flex flex-col justify-between border-2 border-slate-700">
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                                    <span>BENCH DIGITAL MULTIMETER</span>
+                                    <span id="probe-gnd-ref" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">المرجع: GND</span>
+                                </div>
+                                <div class="bg-emerald-950/80 border border-emerald-500/40 rounded-2xl p-5 text-center mb-4">
+                                    <span id="multimeter-display" class="font-mono text-3xl sm:text-4xl font-extrabold text-emerald-400 tracking-wider">--- V</span>
+                                    <span id="multimeter-point-name" class="block text-xs text-emerald-200/80 mt-2">اختر نقطة فحص من القائمة</span>
+                                </div>
+                            </div>
+                            <div id="power-probe-hint" class="p-4 rounded-2xl bg-slate-800 text-xs text-slate-300 leading-relaxed">
+                                انقر على أي نقطة قياس (TP1 – TP6) لمراقبة الفولتية أو الممانعة وملاحظات التشخيص.
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3" id="power-test-points"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- المختبر 04: مختبر عزل خطوط الشاشة واللمس/المسارات وتشخيص الإقلاع -->
+            <section id="section-lab-software" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400 text-xs font-bold">مختبر 04</span>
+                    <h2 class="text-2xl font-extrabold mt-2">مختبر عزل خطوط الشاشة واللمس / المسارات وتشخيص السوفتوير والإقلاع</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">اعزل أعطال الشاشة (OLED/LCD) واللمس و True Tone ومسارات البيانات عن أعطال البوردة والسوفتوير في أندرويد وأبل.</p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="space-y-4 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <div>
+                                <label class="text-xs font-bold block mb-1.5">1. اختر النظام / الجهاز:</label>
+                                <select id="sw-os-select" onchange="updateSwCasesDropdown()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                                    <option value="iphone">🍎 أبل (iPhone / iOS)</option>
+                                    <option value="android">🤖 أندرويد (Android)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold block mb-1.5">2. اختر حالة عزل الشاشة/اللمس أو الحالة البرمجية:</label>
+                                <select id="sw-case-select" onchange="renderSwDiagnostic()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs font-bold"></select>
+                            </div>
+                        </div>
+
+                        <div id="sw-diagnostic-output" class="lg:col-span-2 bg-slate-900 text-white p-6 rounded-2xl space-y-4 border border-slate-800"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- المختبر 05: محاكي الحالات العملية من الورشة + دليل البحث السريع -->
+            <section id="section-lab-cases" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 text-xs font-bold">مختبر 05 — حالات الورشة التفاعلية</span>
+                    <h2 class="text-2xl font-extrabold mt-2">محاكي الحالات العملية من الورشة (Android & iPhone Case Studies)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">تدرب على اتخاذ قرارات التشخيص والاختبار في 5 حالات واقعية تشمل الهاردوير والسوفتوير لأندرويد وأبل.</p>
+                    <div id="workshop-cases-container" class="space-y-5"></div>
+                </div>
+
+                <!-- دليل البحث السريع في الأعطال الشائعة -->
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl font-extrabold">دليل البحث السريع في أعطال الهواتف الذكية</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">ابحث بالعرض أو الكود أو النظام للوصول الفوري لخطوات الفحص</p>
+                        </div>
+                        <input type="text" id="fault-search" oninput="filterFaults()" placeholder="ابحث مثل: 4013 أو Panic أو VBAT أو EDL أو شبكة أو شحن..." class="w-full md:w-72 px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    </div>
+                    <div id="faults-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </section>
+
+            <!-- ================= الاختبار التقييمي الشامل (12 سؤالاً) ================= -->
+            <section id="section-quiz" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold">التقييم النهائي الشامل</span>
+                            <h2 class="text-2xl font-extrabold mt-2">اختبار الكفاءة الهندسية في صيانة الهاتف الذكي (12 سؤالاً)</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">يتطلب اجتياز الاختبار تحقيق نسبة 75% فأكثر لتفعيل شهادة الإتمام الرسمية.</p>
+                        </div>
+                        <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 transition self-start">إعادة الاختبار</button>
+                    </div>
+                    <div id="quiz-container" class="space-y-5"></div>
+                    <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div id="quiz-result-box" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-sm"></div>
+                        <button onclick="submitQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-lg transition mr-auto">تصحيح الاختبار وعرض النتيجة</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= صفحة شهادة الإتمام وملخص الإنجاز ================= -->
+            <section id="section-certificate" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-400 text-xs font-bold">التوثيق والشهادة</span>
+                    <h2 class="text-2xl font-extrabold mt-2">شهادة إتمام المنهاج الهندسي لصيانة الهاتف الذكي (أندرويد وأبل — هاردوير وسوفتوير)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">أدخل اسمك الكامل كما ترغب أن يظهر في الشهادة، واطلع على ملخص إنجازك، ثم اطبع الشهادة أو احفظها بصيغة PDF.</p>
+
+                    <div id="cert-summary-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6"></div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 mb-6">
+                        <input type="text" id="cert-student-name" placeholder="اكتب اسمك الكامل هنا..." oninput="updateCertificatePreview()" class="flex-1 px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
+                        <button onclick="window.print()" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-print"></i>
+                            <span>طباعة الشهادة / حفظ PDF</span>
+                        </button>
+                    </div>
+
+                    <div id="certificate-printable" class="rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-slate-50 via-white to-sky-50 dark:from-slate-900 dark:via-tech-900 dark:to-slate-900 border-4 border-double border-sky-600/60 text-center space-y-5">
+                        <div class="text-4xl">🎓</div>
+                        <p class="text-xs font-extrabold uppercase tracking-widest text-sky-600 dark:text-sky-400">أكاديمية صيانة الهاتف الذكي v2.0 | المنصة الهندسية الشاملة (أندرويد وأبل)</p>
+                        <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">شهادة إتمام وتأهيل مهني</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">تشهد الأكاديمية بأن المتدرب / المهندس:</p>
+                        <p id="cert-name-display" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-sky-400 border-b-2 border-slate-300 dark:border-slate-700 inline-block px-8 pb-2">المتدرب المتميز</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                            قد أتم بنجاح متطلبات المنهاج الهندسي التفاعلي الشامل في <strong>صيانة وبرمجة الهواتف الذكية لأجهزة أندرويد وأبل (Android & iPhone — Hardware & Software)</strong>، بما في ذلك مسارات الطاقة VBUS/VBAT و PMIC، تتبع الإقلاع بالتيار والملتيميتر، صيانة BGA وحقن الجهد، برمجة DFU/EDL/Fastboot و UFS/NAND، وقراءة المخططات الهندسية.
+                        </p>
+                        <div class="pt-4 flex flex-wrap items-center justify-around gap-4 text-xs text-slate-500 dark:text-slate-400">
+                            <div>حالة الإنجاز: <strong id="cert-status-badge" class="text-amber-600">قيد الاستكمال</strong></div>
+                            <div>التاريخ: <strong id="cert-date-display"></strong></div>
+                            <div>المشرف الأكاديمي: <strong>هيثم زيدان</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم الدعم / Patreon -->
+            <section class="support-section py-4 mt-10 rounded-3xl px-4">
+                <div class="max-w-5xl mx-auto">
+                    <div class="support-card p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-right gap-3.5">
+                            <div class="support-heart-icon"><i class="fa-solid fa-heart"></i></div>
+                            <div>
+                                <p class="font-bold text-slate-800 dark:text-slate-100 mb-0 leading-relaxed text-sm sm:text-base">
+                                    إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد من المحتوى المجاني:
+                                </p>
+                            </div>
+                        </div>
+                        <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                            <i class="fa-brands fa-patreon text-lg"></i>
+                            <span>ادعم المحتوى على Patreon</span>
+                            <i class="fa-solid fa-arrow-up-left-from-square text-xs opacity-75"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- تذييل التطبيق -->
+            <footer class="mt-8 pt-6 pb-6 border-t border-slate-200 dark:border-slate-800">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-5">
+                    <div class="flex items-center gap-3.5 text-center md:text-right">
+                        <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 items-center justify-center text-xl shrink-0">📱</div>
+                        <div>
+                            <p class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">© 2026 — تصميم وتطوير هيثم زيدان</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                أكاديمية صيانة الهاتف الذكي v2.0 — المنهاج الهندسي التفاعلي المفتوح (أندرويد وأبل).
+                            </p>
+                        </div>
+                    </div>
+                    <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-sky-600 text-white font-bold text-sm transition shadow-md shrink-0">
+                        <i class="fa-brands fa-github text-lg"></i>
+                        <span>تابعني على GitHub</span>
+                    </a>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. قاعدة البيانات المركزية الكاملة (APP_DATA — Smartphone v2.0)
+        // =========================================================================
+        const APP_DATA = {
+            units: [
+                {
+                    id: 'unit1', num: '01', shortTitle: 'السلامة و ESD وفصل البطاريات',
+                    badge: 'الوحدة التدريبية الأولى',
+                    title: 'السلامة المهنية وحماية البوردة والشاشة وفصل البطاريات وتأريض ESD',
+                    subtitle: 'التأريض ضد التفريغ الكهروستاتيكي (ESD)، القواعد الآمنة لفصل بطاريات الليثيوم، وحماية شاشات OLED/LCD وفلاتاتها في أجهزة أندرويد وأبل.',
+                    gradient: 'from-sky-600 to-indigo-700',
+                    blocks: [
+                        {
+                            heading: '1.1 قواعد السلامة في ورشة الهواتف الذكية',
+                            cards: [
+                                { title: '⚡ تأريض ESD وحماية البوردة', color: 'rose', text: 'اعمل على مفرش ESD مؤرض وارتدِ سوار التأريض لحماية المكونات الدقيقة مثل PMIC و Modem و Transceivers من التفريغ الكهروستاتيكي.' },
+                                { title: '🔋 فصل البطاريات وسلامة الليثيوم', color: 'amber', text: 'افصل موصل البطارية أولاً قبل فك أو تركيب الشاشة أو الفلاتات، وتجنب ثقب أو ثني البطارية أو تعريضها لحرارة زائدة.' },
+                                { title: '📱 حماية الشاشة وفلاتاتها (OLED / LCD)', color: 'sky', text: 'تعامل بحذر مع فلاتات الشاشة واللمس والمستشعرات، وتجنب الضغط المباشر على طبقة OLED/LCD أثناء الفك أو الكبس.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 01 والانتقال للثانية', nextId: 'unit2', labLabel: 'محاكي مسار الشحن والبطارية ←', labId: 'lab-charging' }
+                },
+                {
+                    id: 'unit2', num: '02', shortTitle: 'VBUS / VPH_PWR والباور PMIC',
+                    badge: 'الوحدة التدريبية الثانية',
+                    title: 'مسارات التغذية (VBUS / VPH_PWR / VDD_MAIN) ووحدة الباور (PMIC)',
+                    subtitle: 'تتبع مسارات الطاقة الرئيسية من مدخل VBUS إلى خط النظام (VPH_PWR / PP_VDD_MAIN) وتوليد جهود Buck و LDO عبر شرائح إدارة الطاقة PMIC.',
+                    gradient: 'from-amber-500 to-orange-600',
+                    blocks: [
+                        {
+                            heading: '2.1 بنية مسارات التغذية وتوليد الجهود عبر PMIC',
+                            cards: [
+                                { title: '🔌 مسار VBUS والخط الرئيسي VPH_PWR / VDD_MAIN', color: 'sky', text: 'يغذي مدخل VBUS دائرة الشحن التي تدعم خط النظام الرئيسي (VPH_PWR / PP_VDD_MAIN) لتغذية منظمات PMIC ودوائر الهاتف.' },
+                                { title: '⚡ وحدة الباور PMIC وخطوط Buck / LDO', color: 'emerald', text: 'تولّد شرائح PMIC جهود التغذية المتتابعة للمعالج والذاكرة والخطوط المنطقية (مثل 1.8V، 1.2V، 3.0V) عند التشغيل.' },
+                                { title: '🔍 ربط الفولتية بتسلسل الإقلاع', color: 'purple', text: 'غياب أو هبوط أي خط تغذية رئيسي أو فرعي يوقف الإقلاع في مرحلة محددة يمكن تتبعها بالملتيميتر والباور سبلاي.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 02 والانتقال للثالثة', nextId: 'unit3', labLabel: 'مختبر تتبع المسارات بالملتيميتر ←', labId: 'lab-powerseq' }
+                },
+                {
+                    id: 'unit3', num: '03', shortTitle: 'الشحن والبطارية والموسفت / Tristar',
+                    badge: 'الوحدة التدريبية الثالثة',
+                    title: 'دائرة الشحن والبطارية والموسفت وواجهة USB / Tristar',
+                    subtitle: 'تشخيص أعطال الشحن العادي والسريع، البطارية ومقاومة/خط بياناتها، موسفتات/مسارات الحماية، وشريحة USB/الشحن (مثل Tristar / Hydra / Tigris و IC الشحن).',
+                    gradient: 'from-emerald-600 to-teal-700',
+                    blocks: [
+                        {
+                            heading: '3.1 تشخيص دائرة الشحن والبطارية وواجهة USB',
+                            cards: [
+                                { title: '🔌 واجهة USB / Tristar و USB-PD', color: 'sky', text: 'تتحكم في تفاوض الشحن والبيانات؛ عطلها قد يسبب عدم الشحن، الشحن البطيء، أو عدم التعرف على الحاسوب.' },
+                                { title: '🛡️ موسفتات الحماية ومسار الشحن', color: 'amber', text: 'تحمي الدائرة من ارتفاع الجهد أو القصر؛ قِس الجهد قبل وبعد عناصر الحماية للتحقق من وصول VBUS إلى IC الشحن.' },
+                                { title: '🔋 البطارية وخط الاستشعار والبيانات', color: 'rose', text: 'تلف البطارية أو انقطاع خط بيانات/حرارة البطارية قد يسبب هبوطاً سريعاً للنسبة أو إعادة تشغيل دورية.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 03 والانتقال للرابعة', nextId: 'unit4', labLabel: 'مختبر عزل الشاشة واللمس والسوفتوير ←', labId: 'lab-software' }
+                },
+                {
+                    id: 'unit4', num: '04', shortTitle: 'الشاشات OLED/LCD واللمس و True Tone',
+                    badge: 'الوحدة التدريبية الرابعة',
+                    title: 'الشاشات (OLED / LCD) واللمس وخطوط البيانات و True Tone',
+                    subtitle: 'فهم الفروق بين OLED و LCD، تشخيص أعطال الإضاءة والبيانات واللمس، وعزل أعطال الشاشة عن أعطال البوردة، بالإضافة إلى اعتبارات True Tone والمستشعرات.',
+                    gradient: 'from-purple-600 to-violet-700',
+                    blocks: [
+                        {
+                            heading: '4.1 صيانة العرض واللمس وميزة True Tone',
+                            cards: [
+                                { title: '🖥️ شاشات OLED و LCD ومسارات الإشارة', color: 'sky', text: 'تختلف متطلبات الجهد والإضاءة بين LCD و OLED؛ افحص تغذية الشاشة وخطوط البيانات وعزل الأعطال بتجربة شاشة موثوقة.' },
+                                { title: '👆 اللمس ومتحكم اللمس (Touch)', color: 'emerald', text: 'تعطل اللمس قد ينتج عن تلف طبقة اللمس، الموصل/الفلاتة، خطوط الاتصال، أو تغذية دائرة اللمس على البوردة.' },
+                                { title: '🎨 ميزة True Tone وبيانات المعايرة', color: 'amber', text: 'تعتمد ميزة True Tone في أجهزة أبل المدعومة على بيانات المعايرة المرتبطة بالشاشة الأصلية؛ راعِ ذلك عند استبدال الشاشة.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 04 والانتقال للخامسة', nextId: 'unit5', labLabel: 'مرجع خطوط الجهد والممانعات ←', labId: 'tool-rails' }
+                },
+                {
+                    id: 'unit5', num: '05', shortTitle: 'المعالجات والرام والذاكرة UFS / NAND',
+                    badge: 'الوحدة التدريبية الخامسة',
+                    title: 'المعالجات (SoC) والذاكرة العشوائية (RAM) وذاكرة التخزين (UFS / NAND)',
+                    subtitle: 'دور المعالج والرام وذاكرة التخزين UFS / eMMC / NAND في الإقلاع والاستقرار، وأعراض تدهور الذاكرة أو تلف لحام BGA.',
+                    gradient: 'from-slate-800 to-slate-900',
+                    blocks: [
+                        {
+                            heading: '5.1 المعالج والذاكرة العشوائية والتخزين الداخلي',
+                            cards: [
+                                { title: '🧠 المعالج (SoC) والذاكرة العشوائية (RAM)', color: 'sky', text: 'ينفذ المعالج تعليمات الإقلاع والنظام ويعتمد على الرام وتغذياتها؛ أي خلل في التغذية أو اللحام قد يوقف الإقلاع أو يسبب إعادة التشغيل.' },
+                                { title: '💾 ذاكرة التخزين UFS و NAND', color: 'purple', text: 'تخزن نظام التشغيل وبيانات المستخدم؛ تدهور خلاياها أو ضعف اتصالها يسبب تعليق الشعار، Bootloop، أو فشل التحديث والاستعادة.' },
+                                { title: '🔥 حرارة التشغيل وحماية BGA', color: 'rose', text: 'تعرض الجهاز لصدمات أو حرارة مفرطة قد يؤثر على لحام شرائح BGA أو البوردات المزدوجة الطبقات.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 05 والانتقال للسادسة', nextId: 'unit6', labLabel: 'حاسبة استهلاك التيار ←', labId: 'tool-current' }
+                },
+                {
+                    id: 'unit6', num: '06', shortTitle: 'الشبكات والواي فاي والبيسباند Baseband',
+                    badge: 'الوحدة التدريبية السادسة',
+                    title: 'الشبكات والواي فاي والبلوتوث و GPS و NFC والبيسباند (Baseband)',
+                    subtitle: 'تشخيص فقدان الشبكة الخلوية، غياب IMEI أو Modem Firmware، وأعطال Wi-Fi و Bluetooth و GPS و NFC بين الهاردوير والسوفتوير.',
+                    gradient: 'from-cyan-600 to-blue-800',
+                    blocks: [
+                        {
+                            heading: '6.1 أعطال الاتصال اللاسلكي والبيسباند',
+                            cards: [
+                                { title: '📡 البيسباند (Baseband) ومضخمات RF', color: 'rose', text: 'تحقق من ظهور IMEI و Modem Firmware؛ غيابهما يرتبط بقسم البيسباند أو مساراته أو ملفات الشبكة، بينما يرتبط ضعف الإشارة غالباً بـ RF/PA أو الهوائي.' },
+                                { title: '📶 الواي فاي والبلوتوث (Wi-Fi / BT)', color: 'sky', text: 'افحص التغذية، الهوائيات، وخطوط الاتصال؛ عدم تفعيل Wi-Fi أو رمادية الزر قد يكون هاردوير أو مرتبطاً ببيانات النظام.' },
+                                { title: '📍 GPS و NFC والهوائيات', color: 'emerald', text: 'تعتمد على مسارات هوائي وتغذية سليمة؛ انتبه لسلامة الهوائيات والبراغي واللاصق بعد أي صيانة سابقة.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 06 والانتقال للسابعة', nextId: 'unit7', labLabel: 'قاموس الأكواد والأوضاع ←', labId: 'tool-codes' }
+                },
+                {
+                    id: 'unit7', num: '07', shortTitle: 'السوفتوير والفلاش و Bootloader و DFU',
+                    badge: 'الوحدة التدريبية السابعة',
+                    title: 'السوفتوير والفلاش والـ Bootloader و DFU / Recovery والاعتبارات الأمنية',
+                    subtitle: 'أوضاع التفليش والاستعادة في أندرويد (Fastboot / Download Mode / EDL 9008) وأبل (Recovery / DFU)، والفلاشات الرسمية، والضوابط المفاهيمية لـ Bootloader و FRP و iCloud.',
+                    gradient: 'from-fuchsia-600 to-purple-800',
+                    blocks: [
+                        {
+                            heading: '7.1 أوضاع البرمجة والتفليش والاعتبارات النظامية',
+                            cards: [
+                                { title: '🍎 أوضاع Recovery و DFU في أبل', color: 'sky', text: 'يُستخدم Recovery للتحديث أو الاستعادة المعتادة، و DFU للاتصال المباشر بالمعالج عند تعطل الإقلاع أو فشل الاستعادة وظهور رموز مثل 4013/9/4014.' },
+                                { title: '🤖 أوضاع Fastboot و Download Mode و EDL 9008 في أندرويد', color: 'emerald', text: 'تُستخدم لتفليش الفلاشات الرسمية المتوافقة مع الموديل والحماية أو التعامل مع النظام منخفض المستوى عند الحاجة.' },
+                                { title: '🔐 Bootloader و FRP و iCloud (إطار مفاهيمي ونظامي)', color: 'amber', text: 'توجد آليات حماية مثل Bootloader و FRP و Activation Lock/iCloud لحماية الأجهزة والبيانات؛ التزم بالإجراءات الرسمية والتحقق من الملكية والضوابط القانونية.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 07 والانتقال للثامنة', nextId: 'unit8', labLabel: 'مختبر تشخيص السوفتوير والإقلاع ←', labId: 'lab-software' }
+                },
+                {
+                    id: 'unit8', num: '08', shortTitle: 'الفحص البارد والحار وحقن الجهد والمجهر',
+                    badge: 'الوحدة التدريبية الثامنة',
+                    title: 'الفحص البارد والحار وحقن الجهد والكاميرا / الفحص المجهري والمخططات',
+                    subtitle: 'الجمع بين الفحص البارد (الدايود والممانعة) والفحص الحار (الباور سبلاي، حقن الجهد الآمن، كحول IPA، والكاميرا الحرارية) والفحص المجهري وقراءة المخططات.',
+                    gradient: 'from-indigo-600 to-slate-800',
+                    blocks: [
+                        {
+                            heading: '8.1 منهجية التشخيص الدقيق تحت المجهر وعلى المسارات',
+                            cards: [
+                                { title: '🔬 الفحص المجهري وقراءة المخططات', color: 'sky', text: 'يساعد المجهر في كشف الترسبات أو آثار السوائل أو تلف اللحام، وتوضح المخططات وملفات BoardView أسماء المسارات ونقاط القياس.' },
+                                { title: '❄️ الفحص البارد والحار وحقن الجهد', color: 'rose', text: 'قِس الممانعة/الدايود أولاً، وعند وجود قصر احقن جهداً منخفضاً آمناً مع كحول IPA أو كاميرا حرارية لتحديد القطعة الساخنة.' },
+                                { title: '🔗 ربط الهاردوير بالسوفتوير', color: 'emerald', text: 'تأكد من سلامة التغذيات والممانعات قبل الحكم على العطل بأنه برمجي، والعكس عند ثبات التغذيات مع خلل في النظام أو الذاكرة.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 08 والانتقال للتاسعة', nextId: 'unit9', labLabel: 'مفكرة وتقرير الورشة ←', labId: 'tool-benchlog' }
+                },
+                {
+                    id: 'unit9', num: '09', shortTitle: 'إدارة الورشة والبيانات والضمان',
+                    badge: 'الوحدة التدريبية التاسعة',
+                    title: 'إدارة الورشة، حماية البيانات، التسعير الفني، والضمان وفحص الجودة',
+                    subtitle: 'توثيق استلام الجهاز، أولوية النسخ الاحتياطي للبيانات، التسعير العادل، شروط الضمان الواضحة، وقائمة فحص الجودة النهائي قبل التسليم.',
+                    gradient: 'from-teal-600 to-emerald-800',
+                    blocks: [
+                        {
+                            heading: '9.1 إدارة الورشة وحماية بيانات العميل والضمان',
+                            cards: [
+                                { title: '💾 حماية البيانات والنسخ الاحتياطي', color: 'rose', text: 'نبّه العميل لأهمية النسخ الاحتياطي وتجنب أي إجراء قد يمسح البيانات إلا بعد موافقته الصريحة وعند الضرورة الفنية.' },
+                                { title: '📜 شروط الضمان والتسعير الواضح', color: 'amber', text: 'حدد بدقة ما يشمله الضمان (مثل القطعة المستبدلة أو الصيانة المنفذة) وما يخرجه (مثل الكسر أو السوائل أو سوء الاستخدام).' },
+                                { title: '✅ فحص الجودة النهائي قبل التسليم', color: 'emerald', text: 'اختبر الشحن، البطارية، الشاشة واللمس، الصوت والكاميرات، الشبكة والواي فاي والبلوتوث، والمستشعرات/البصمة/Face ID قبل تسليم الهاتف.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 09 والانتقال للاختبار الشامل', nextId: 'quiz', labLabel: 'مختبر حالات الورشة التفاعلي ←', labId: 'lab-cases' }
+                }
+            ],
+
+            toolsMeta: [
+                { id: 'tool-current', icon: '⚡', color: 'amber', title: 'حاسبة استهلاك التيار' },
+                { id: 'tool-rails', icon: '📊', color: 'sky', title: 'مرجع خطوط الجهد والممانعات' },
+                { id: 'tool-codes', icon: '📟', color: 'purple', title: 'قاموس الأكواد والأوضاع' },
+                { id: 'tool-benchlog', icon: '📝', color: 'emerald', title: 'مفكرة وتقرير الورشة' }
+            ],
+
+            labsMeta: [
+                { id: 'lab-charging', icon: '🔋', color: 'amber', title: '01. محاكي الشحن والبطارية' },
+                { id: 'lab-diagram', icon: '📱', color: 'sky', title: '02. المخطط الصندوقي للهاتف' },
+                { id: 'lab-powerseq', icon: '🔍', color: 'emerald', title: '03. تتبع المسارات بالملتيميتر' },
+                { id: 'lab-software', icon: '💻', color: 'purple', title: '04. تشخيص السوفتوير والإقلاع' },
+                { id: 'lab-cases', icon: '🛠️', color: 'rose', title: '05. حالات الورشة والمشخّص' }
+            ],
+
+            railsReference: [
+                { rail: 'VBUS / USB-PD (5V–20V)', target: 'منفذ الشحن، حماية OVP، شريحة الشحن / USB-PD', coldOhm: 'ممانعة طبيعية مستقرة (بدون قصر على GND)', symptom: 'عدم الشحن أو توقف الشحن السريع أو سخونة المنفذ' },
+                { rail: 'VBAT / Battery Rail (3.7V–4.2V)', target: 'موصل البطارية، دائرة الشحن، خطوط النظام الأولية', coldOhm: 'غالباً > 250–500 (وضع الدايود) بدون قصر صفرّي', symptom: 'الجهاز ميت، تفريغ سريع للبطارية، أو إعادة تشغيل' },
+                { rail: 'PP_VDD_MAIN / VPH_PWR (~3.7V–4.2V)', target: 'المسار الرئيسي المغذي لمعظم منظمات PMIC والدوائر', coldOhm: 'قراءة متوسطة مستقرة (تختلف حسب البوردة، لا تقصر)', symptom: 'انطفاء الجهاز كلياً أو سحب تيار عالٍ عند وجود قصر' },
+                { rail: 'PP1V8 / 1.8V Logic Rail', target: 'خطوط الإشارات المنطقية، الحساسات، اللمس، والواجهة', coldOhm: 'قراءة مستقرة طبيعية (تتجنب القصر أو OL المفاجئ)', symptom: 'تعطل اللمس، الحساسات، أو بعض دوائر الإشارات' },
+                { rail: 'PP1V2 / Memory & High-Speed Rails', target: 'ذاكرة الوصول العشوائي وخطوط البيانات عالية السرعة', coldOhm: 'قراءة منخفضة نسبياً طبيعية مقارنة بخطوط 1.8V', symptom: 'تعليق على الشعار، Bootloop، أو فشل الإقلاع' },
+                { rail: 'UFS / NAND Storage Rails', target: 'شريحة التخزين الرئيسية UFS أو NAND Flash', coldOhm: 'قراءة طبيعية على مسارات التغذية والبيانات', symptom: 'تعذر التحديث/الاستعادة، Bootloop، أو عدم حفظ الإعدادات' }
+            ],
+
+            phoneCodes: [
+                { brand: 'iOS / iTunes / 3uTools', code: 'Error 4013', meaning: 'انقطاع اتصال البيانات أثناء تحديث أو استعادة iPhone؛ افحص الكابل والمنفذ أولاً ثم شريحة NAND أو خطوط USB/البيانات.' },
+                { brand: 'iOS / iTunes / 3uTools', code: 'Error 9', meaning: 'انقطاع الاستجابة أثناء عملية الاستعادة؛ قد يرتبط بخلل في ذاكرة NAND أو انقطاع مسار اتصال أثناء الكتابة.' },
+                { brand: 'iOS / iTunes / 3uTools', code: 'Error 4014', meaning: 'فشل استمرار الاتصال بالمعالج أو الذاكرة أثناء الاستعادة؛ راجع الكابل/المنفذ ومسارات الطاقة والبيانات.' },
+                { brand: 'iOS Panic Full Log', code: 'Panic Full (Sensor / Thermal / Baseband)', meaning: 'انهيار نظام iOS بسبب فشل استجابة حساس أو ارتفاع حرارة أو مشكلة في قسم البيسباند/الاتصال.' },
+                { brand: 'Android — Qualcomm', code: 'EDL Mode (Qualcomm HS-USB QDLoader 9008)', meaning: 'وضع الطوارئ للتفليش وتخطي الحماية منخفضة المستوى عبر أدوات وملفات التفليش المتوافقة.' },
+                { brand: 'Android — Bootloader / ODIN', code: 'Fastboot / Download Mode', meaning: 'أوضاع تفليش الأقسام والفلاشات الرسمية وفحص حالة قفل Bootloader أو تفليش حزم النظام.' }
+            ],
+
+            powerScenarios: {
+                healthy: {
+                    hint: 'هاتف سليم: فولتية VBUS والبطارية وخط النظام الرئيسي مستقرة، والجهود الفرعية حاضرة مع إقلاع سليم.',
+                    points: [
+                        { id: 'TP1', name: 'مدخل الشحن (VBUS)', ref: 'GND', val: '+5.10 V DC', status: 'ok', note: 'جهد الشحن واصل وسليم قبل دائرة الشحن.' },
+                        { id: 'TP2', name: 'موصل البطارية (VBAT)', ref: 'GND', val: '+3.95 V DC', status: 'ok', note: 'البطارية مشحونة ومستقرة.' },
+                        { id: 'TP3', name: 'خط النظام الرئيسي (PP_VDD_MAIN / VPH_PWR)', ref: 'GND', val: '+3.94 V DC', status: 'ok', note: 'يغذي PMIC والدوائر الرئيسية دون هبوط.' },
+                        { id: 'TP4', name: 'خط المنطق الأساسي (PP1V8 / 1.8V)', ref: 'GND', val: '+1.80 V DC', status: 'ok', note: 'حاضر ومستقر بعد تفعيل PMIC.' },
+                        { id: 'TP5', name: 'تغذية الذاكرة / UFS-NAND', ref: 'GND', val: 'سليم (OK)', status: 'ok', note: 'تغذية الذاكرة مستقرة وتسمح بتحميل النظام.' },
+                        { id: 'TP6', name: 'قسم الشبكة والبيسباند (RF / Modem)', ref: 'GND', val: 'IMEI / RF OK', status: 'ok', note: 'المودم والشبكة يعملان بشكل طبيعي.' }
+                    ]
+                },
+                dead_vbat_short: {
+                    hint: 'التشخيص (هاتف ميت / قصر على VBAT أو VDD_MAIN): وجود قصر صريح يخفض الجهد أو يرفع التيار فوراً؛ استخدم حقن الجهد الآمن مع كحول IPA أو الكاميرا الحرارية.',
+                    points: [
+                        { id: 'TP1', name: 'مدخل الشحن (VBUS)', ref: 'GND', val: '+5.00 V DC', status: 'ok', note: 'المدخل سليم لكن دائرة الشحن تحمي نفسها أو تتأثر بالقصر.' },
+                        { id: 'TP2', name: 'موصل البطارية (VBAT)', ref: 'GND', val: '0.12 V (قصر!)', status: 'fault', note: 'عطل! ممانعة منخفضة جداً / قصر على VBAT يسبب إطفاء الجهاز أو عدم إقلاعه.' },
+                        { id: 'TP3', name: 'خط النظام الرئيسي (PP_VDD_MAIN / VPH_PWR)', ref: 'GND', val: '0.08 V (قصر!)', status: 'fault', note: 'عطل! مكثف مقصر أو IC متضرر يسحب التيار؛ يلزم حقن جهد آمن وكشف الحرارة.' },
+                        { id: 'TP4', name: 'خط المنطق الأساسي (PP1V8 / 1.8V)', ref: 'GND', val: '0.00 V DC', status: 'fault', note: 'متوقف بسبب انهيار خط التغذية الرئيسي.' },
+                        { id: 'TP5', name: 'تغذية الذاكرة / UFS-NAND', ref: 'GND', val: '0.00 V DC', status: 'fault', note: 'غير مغذاة.' },
+                        { id: 'TP6', name: 'قسم الشبكة والبيسباند (RF / Modem)', ref: 'GND', val: 'غير نشط', status: 'fault', note: 'الجهاز لا يقلع بسبب القصر.' }
+                    ]
+                },
+                charge_0a: {
+                    hint: 'التشخيص (شحن 0.00A): جهد VBUS موجود عند المدخل لكن تيار الشحن صفر؛ افحص IC الشحن / USB-PD ومسارات التحويل إلى VBAT.',
+                    points: [
+                        { id: 'TP1', name: 'مدخل الشحن (VBUS)', ref: 'GND', val: '+5.05 V DC', status: 'ok', note: 'سليم: الفولتية تصل إلى مدخل البوردة.' },
+                        { id: 'TP2', name: 'موصل البطارية (VBAT)', ref: 'GND', val: '+3.55 V (لا يشحن)', status: 'fault', note: 'عطل! لا يرتفع جهد البطارية ولا يوجد تيار شحن (0.00A).' },
+                        { id: 'TP3', name: 'خط النظام الرئيسي (PP_VDD_MAIN / VPH_PWR)', ref: 'GND', val: '+3.55 V DC', status: 'ok', note: 'يعتمد حالياً على البطارية فقط.' },
+                        { id: 'TP4', name: 'خط المنطق الأساسي (PP1V8 / 1.8V)', ref: 'GND', val: '+1.80 V DC', status: 'ok', note: 'الجهاز يعمل على البطارية لكنه لا يشحن.' },
+                        { id: 'TP5', name: 'تغذية الذاكرة / UFS-NAND', ref: 'GND', val: 'سليم (OK)', status: 'ok', note: 'لا علاقة لها بعطل الشحن المباشر.' },
+                        { id: 'TP6', name: 'قسم الشبكة والبيسباند (RF / Modem)', ref: 'GND', val: 'سليم (OK)', status: 'ok', note: 'الشبكة تعمل.' }
+                    ]
+                },
+                hang_005a: {
+                    hint: 'التشخيص (توقف عند 0.05A): الطاقة الأولية موجودة لكن الإقلاع يتوقف مبكراً؛ افحص منظمات PMIC، خطوط الإقلاع، أو الذاكرة UFS/NAND.',
+                    points: [
+                        { id: 'TP1', name: 'مدخل الشحن (VBUS)', ref: 'GND', val: '+5.00 V DC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP2', name: 'موصل البطارية (VBAT)', ref: 'GND', val: '+3.90 V DC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP3', name: 'خط النظام الرئيسي (PP_VDD_MAIN / VPH_PWR)', ref: 'GND', val: '+3.90 V DC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP4', name: 'خط المنطق الأساسي (PP1V8 / 1.8V)', ref: 'GND', val: '0.40 V (غير مستقر!)', status: 'fault', note: 'عطل! عدم استقرار خط Buck / 1.8V يوقف الإقلاع عند 0.05A.' },
+                        { id: 'TP5', name: 'تغذية الذاكرة / UFS-NAND', ref: 'GND', val: 'فشل التهيئة', status: 'fault', note: 'قد يكون السبب خلل PMIC أو مشكلة في ذاكرة UFS/NAND أو السوفتوير.' },
+                        { id: 'TP6', name: 'قسم الشبكة والبيسباند (RF / Modem)', ref: 'GND', val: 'لم يبدأ', status: 'fault', note: 'لم يصل الإقلاع إلى مرحلة تشغيل الشبكة.' }
+                    ]
+                },
+                reboot_batt_rf: {
+                    hint: 'التشخيص (إعادة تشغيل بسبب البطارية/NTC أو فقدان شبكة/IMEI): افحص خط استشعار حرارة/بيانات البطارية أو تحقق من البيسباند و IMEI.',
+                    points: [
+                        { id: 'TP1', name: 'مدخل الشحن (VBUS)', ref: 'GND', val: '+5.00 V DC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP2', name: 'موصل البطارية (VBAT)', ref: 'GND', val: '+3.88 V DC', status: 'ok', note: 'الفولتية تبدو سليمة لكن خط بيانات/حرارة البطارية (NTC/SWI) قد يسبب إعادة التشغيل.' },
+                        { id: 'TP3', name: 'خط النظام الرئيسي (PP_VDD_MAIN / VPH_PWR)', ref: 'GND', val: '+3.88 V DC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP4', name: 'خط المنطق الأساسي (PP1V8 / 1.8V)', ref: 'GND', val: '+1.80 V DC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP5', name: 'تغذية الذاكرة / UFS-NAND', ref: 'GND', val: 'سليم (OK)', status: 'ok', note: 'الجهاز يقلع لكنه يعيد التشغيل أو يفقد الشبكة.' },
+                        { id: 'TP6', name: 'قسم الشبكة والبيسباند (RF / Modem)', ref: 'GND', val: 'IMEI مفقود / لا خدمة', status: 'fault', note: 'عطل! فقدان IMEI أو البيسباند يسبب فقدان الشبكة أو إعادة التشغيل في iPhone.' }
+                    ]
+                }
+            },
+
+            softwareCases: {
+                iphone: [
+                    {
+                        id: 'ip_panic',
+                        label: 'Panic Full وإعادة تشغيل متكررة (Bootloop)',
+                        mode: 'تحليل Panic Full Log ثم Recovery / DFU عند الحاجة',
+                        steps: [
+                            'افتح إعدادات الخصوصية والتحليلات واقرأ سجل Panic Full لتحديد اسم المكون أو الحساس المذكور.',
+                            'افصل المكونات القابلة للفصل (مثل سماعة الأذن/الحساسات أو الشاشة) لاختبار ما إذا كان يوقف الـ Panic.',
+                            'إذا استمر الخلل البرمجي بعد عزل الهاردوير، استخدم Recovery أو DFU عبر iTunes / Finder / 3uTools مع مراعاة النسخ الاحتياطي.'
+                        ],
+                        note: 'في iPhone، بعض الحساسات أو فلاتات الوجه/البصمة تسبب Panic Full صريحاً عند تلفها أو فصلها.'
+                    },
+                    {
+                        id: 'ip_4013',
+                        label: 'فشل الاستعادة وظهور الخطأ 4013 أو 9 أو 4014',
+                        mode: 'DFU Mode + فحص الكابل/المنفذ والهاردوير',
+                        steps: [
+                            'استبدل كابل Lightning / USB-C بأصلي موثوق وجرب منفذ USB مباشراً في اللوحة الأم للحاسوب.',
+                            'أدخل الجهاز إلى وضع DFU Mode وحاول التحديث أولاً لحفظ البيانات إن أمكن ثم الاستعادة الكاملة.',
+                            'إذا تكرر الخطأ 4013/9/4014 فغالباً يوجد عطل هاردوير في ذاكرة NAND أو مسارات الاتصال/الطاقة.'
+                        ],
+                        note: 'الخطأ 4013/9/4014 يتكرر غالباً بسبب ضعف الكابل أو خلل اتصال NAND أثناء الكتابة.'
+                    },
+                    {
+                        id: 'ip_baseband',
+                        label: 'فقدان الشبكة أو ظهور "No Service" / غياب البيسباند',
+                        mode: 'فحص IMEI & Modem Firmware ثم تشخيص الهاردوير/السوفتوير',
+                        steps: [
+                            'تحقق من ظهور IMEI و "Modem Firmware" في حول الجهاز.',
+                            'إذا كان IMEI و Modem Firmware مفقودين تماماً، فالمشكلة غالباً في قسم البيسباند/المودم أو لحام البوردة أو ملفات النظام.',
+                            'تجنب الاستعادة العشوائية قبل تقييم حالة البيسباند لتفادي توقف التفعيل بعد الفورمات.'
+                        ],
+                        note: 'فقدان البيسباند في iPhone قد يؤدي إلى توقف الجهاز عند شاشة التنشيط بعد المسح الكامل.'
+                    }
+                ],
+                android: [
+                    {
+                        id: 'and_bootloop_ufs',
+                        label: 'تعليق على الشعار أو Bootloop (احتمال UFS/eMMC أو سوفتوير)',
+                        mode: 'Recovery / Fastboot / Download Mode / EDL 9008',
+                        steps: [
+                            'افحص سلوك التيار على الباور سبلاي: هل يقلع للنظام ثم يعيد التشغيل أم يتوقف عند تحميل الذاكرة؟',
+                            'أدخل الجهاز إلى Recovery أو Fastboot أو Download Mode وتأكد من سلامة الأقسام.',
+                            'إذا فشلت الكتابة أو أعادت الذاكرة قراءة/كتابة متعثرة، فالمشكلة قد تكون في ذاكرة UFS / eMMC نفسها.'
+                        ],
+                        note: 'في أندرويد، تلف خلايا ذاكرة UFS أو eMMC يسبب أخطاء كتابة وفشل الترقية أو Bootloop.'
+                    },
+                    {
+                        id: 'and_edl_fastboot',
+                        label: 'تفليش فلاشة رسمية أو الدخول إلى EDL 9008 / Fastboot',
+                        mode: 'EDL 9008 (Qualcomm) / Fastboot / Download Mode',
+                        steps: [
+                            'طابق رقم الموديل والنسخة/الحماية بدقة قبل تحميل الفلاشة الرسمية.',
+                            'اختر الوضع المناسب: Download Mode لسامسونج، أو Fastboot، أو EDL 9008 لمعالجات كوالكوم عند الحاجة.',
+                            'تحقق من استقرار كابل USB وتعريفات التشغيل قبل بدء عملية التفليش.'
+                        ],
+                        note: 'تفليش فلاشة غير مطابقة للإصدار أو الحماية قد يسبب توقف الإقلاع أو مشاكل في الشبكة.'
+                    },
+                    {
+                        id: 'and_frp_bootloader',
+                        label: 'فحص حالة Bootloader وقفل FRP والروت / Custom ROM',
+                        mode: 'فحص حالة النظام والأمان رسمياً',
+                        steps: [
+                            'تحقق من ملكية الجهاز والبيانات الرسمية المرتبطة بالحساب قبل أي إجراء يخص FRP.',
+                            'انتبه إلى أن فتح Bootloader غالباً يمسح بيانات الجهاز بالكامل ويؤثر على حالة الأمان.',
+                            'عند تركيب روت أو Custom ROM، راعِ التوافق الكامل مع نواة الجهاز وأمان النظام.'
+                        ],
+                        note: 'الالتزام بالإجراءات النظامية وحماية بيانات العميل أساس العمل المهني في الورشة.'
+                    }
+                ]
+            },
+
+            workshopCases: [
+                {
+                    id: 'case1',
+                    title: 'الحالة 01: هاتف ميت تماماً وعند قياس VBAT أو VDD_MAIN نجد قصرًا مع GND',
+                    scenario: 'الهاتف لا يستجيب لزر الباور ولا يسحب تياراً طبيعياً، وبفحص الممانعة على خط VDD_MAIN وجدنا قصرًا شبه صفري.',
+                    question: 'ما هي الخطوة الهندسية الصحيحة لتحديد المكون المقصر بأمان؟',
+                    options: [
+                        'توصيل بطارية عالية الجهد مباشرة لرفع حرارة العطل بالقوة',
+                        'حقن جهد منخفض وآمن (مثل 1.0V–1.5V) على الخط المقصر مع مراقبة التيار واستخدام كحول IPA 99% أو الكاميرا الحرارية لتحديد المكون الساخن',
+                        'استبدال المعالج والذاكرة فوراً دون فحص المسارات'
+                    ],
+                    correct: 1,
+                    explanation: 'ممتاز! حقن جهد منخفض ومضبوط مع كحول IPA أو الكاميرا الحرارية يحدد المكثف أو المكون المقصر بدقة وأمان.'
+                },
+                {
+                    id: 'case2',
+                    title: 'الحالة 02: الشاحن متصل ويعطي 5V لكن تيار الشحن 0.00A ولا ترتفع نسبة البطارية',
+                    scenario: 'عند توصيل الكابل يظهر جهد VBUS عند المنفذ، لكن البطارية لا تشحن إطلاقاً ولا يوجد تيار شحن فعلي.',
+                    question: 'أين يتركز الفحص الأولي؟',
+                    options: [
+                        'في دائرة الشحن / USB-PD ومسارات التحويل إلى VBAT والبطارية نفسها',
+                        'في سماعة المكالمات العلوية فقط',
+                        'في كاميرا السيلفي'
+                    ],
+                    correct: 0,
+                    explanation: 'صحيح! وجود VBUS دون تيار شحن يوجّه الفحص مباشرة إلى IC الشحن، مسار VBAT، وحالة البطارية.'
+                },
+                {
+                    id: 'case3',
+                    title: 'الحالة 03: iPhone يعيد التشغيل كل بضع دقائق ويظهر سجل Panic Full يشير إلى حساس/فلاتة',
+                    scenario: 'الجهاز يقلع إلى النظام ثم ينطفئ ويعيد التشغيل دورياً مع سجل Panic Full واضح.',
+                    question: 'ما هو المسار التشخيصي الأفضل؟',
+                    options: [
+                        'قراءة سجل Panic Full وعزل المكون أو الفلاتة المشتبه بها لاختبار استقرار الإقلاع قبل أي استبدال مكلف',
+                        'تغيير شاشة العرض بدون فحص السجل',
+                        'ترك الجهاز في الثلاجة'
+                    ],
+                    correct: 0,
+                    explanation: 'أحسنت! قراءة Panic Full واختبار عزل المكون المشتبه به يختصر وقت التشخيص ويمنع تبديل قطع سليمة.'
+                },
+                {
+                    id: 'case4',
+                    title: 'الحالة 04: هاتف أندرويد متوقف على الشعار ويعيد التشغيل مع فشل التحديث',
+                    scenario: 'الجهاز يعلق على شعار الشركة أو يدخل في Bootloop ويفشل في إتمام التحديث البرمجي.',
+                    question: 'ما الذي يجب فحصه من ناحية السوفتوير والهاردوير؟',
+                    options: [
+                        'فحص وضع التفليش المناسب (Fastboot / Download Mode / EDL 9008) وسلامة ذاكرة UFS / eMMC وتوافق الفلاشة الرسمية',
+                        'فصل الهوائي اللاسلكي فقط',
+                        'تغيير منفذ سماعة الرأس'
+                    ],
+                    correct: 0,
+                    explanation: 'ممتاز! تعليق الشعار وفشل التحديث في أندرويد قد ينتج عن خلل سوفتوير أو تدهور في ذاكرة التخزين UFS / eMMC.'
+                },
+                {
+                    id: 'case5',
+                    title: 'الحالة 05: هاتف شاشة OLED تعمل لكن اللمس متوقف تماماً في كامل الشاشة',
+                    scenario: 'الصورة واضحة وألوانها سليمة، لكن اللمس لا يستجيب لأي لمسة.',
+                    question: 'ما هي نقاط الفحص الأساسية لعطل اللمس؟',
+                    options: [
+                        'فحص موصل وفلاتة اللمس، خطوط الاتصال I2C / SPI، وجهود تغذية Touch IC، وتجربة شاشة/لمس موثوقة',
+                        'فحص محرك الاهتزاز (Vibration Motor)',
+                        'إعادة ضبط اللغة فقط'
+                    ],
+                    correct: 0,
+                    explanation: 'رائع! أعطال اللمس ترتبط بالموصل/الفلاتة، خطوط I2C/SPI، تغذية Touch IC، أو تلف طبقة اللمس نفسها.'
+                }
+            ],
+
+            faults: [
+                { code: 'Dead / VBAT Short', name: 'الهاتف ميت تماماً مع قصر على VBAT أو VDD_MAIN', category: 'power', severity: 'حرج', causes: 'مكثف مقصر أو عطل في دائرة الشحن / PMIC / مكون متصل بالخط الرئيسي.', steps: ['قِس الممانعة / الدايود مقابل GND.', 'احقن جهداً آمناً منخفضاً مع كحول IPA أو كاميرا حرارية لكشف المكون الساخن.'] },
+                { code: 'No Charge / 0.00A', name: 'لا يشحن رغم وصول جهد الشاحن إلى المنفذ', category: 'charging', severity: 'عالي', causes: 'تلف IC الشحن / USB-PD، انقطاع مسار VBUS/VBAT، أو تلف البطارية.', steps: ['تحقق من وجود VBUS عند المدخل وقياس جهد البطارية.', 'افحص دائرة الشحن والبطارية واختبر ببطارية سليمة.'] },
+                { code: 'Error 4013 / 9 / 4014', name: 'فشل استعادة أو تحديث iPhone بأكواد 4013 أو 9 أو 4014', category: 'iphone', severity: 'عالي', causes: 'كابل أو منفذ غير مستقر، خلل اتصال NAND، أو تعثر في مسارات البيانات/الطاقة.', steps: ['استخدم كابلاً ومنفذاً موثوقاً وجرب وضع DFU.', 'إذا استمر الخطأ فافحص ذاكرة NAND ومسارات الاتصال.'] },
+                { code: 'Panic Full Bootloop', name: 'إعادة تشغيل متكررة مع سجل Panic Full في iPhone', category: 'iphone', severity: 'متوسط', causes: 'خلل في حساس أو فلاتة متصلة أو قسم من البوردة أو ملفات النظام.', steps: ['اقرأ سجل Panic Full بدقة.', 'اختبر عزل المكونات المشتبه بها ثم قيّم الحاجة للاستعادة.'] },
+                { code: 'EDL 9008 / Bootloop', name: 'تعليق أندرويد على الشعار أو الحاجة لوضع EDL / Fastboot', category: 'android', severity: 'متوسط', causes: 'تلف برمجي في النظام أو تدهور في ذاكرة UFS / eMMC.', steps: ['تحقق من الوضع المناسب (EDL 9008 / Fastboot / Download Mode).', 'راجع سلامة ذاكرة UFS/eMMC وتطابق الفلاشة الرسمية.'] },
+                { code: 'No Service / No IMEI', name: 'فقدان الشبكة أو غياب IMEI / البيسباند', category: 'rf', severity: 'عالي', causes: 'خلل في البيسباند/المودم، RF/PA، الهوائي، أو ملفات/بيانات الشبكة.', steps: ['تحقق من ظهور IMEI و Modem Firmware.', 'افحص قسم RF/PA والهوائيات أو حالة السوفتوير حسب النتيجة.'] }
+            ],
+
+            quiz: [
+                { q: '1. ما الخطوة الأولى الآمنة عند فتح هاتف ذكي لفحص الشاشة أو البوردة؟', options: ['فصل موصل البطارية أولاً لتجنب القصر أو التماس أثناء العمل', 'توصيل الشاحن السريع أثناء الفك', 'ثني البطارية لفصل اللاصق بسرعة', 'لمس مكونات البوردة دون تأريض'], answer: 0, explanation: 'فصل البطارية أولاً يحمي البوردة والشاشة من حدوث قصر كهربائي أثناء فك أو تركيب المكونات.' },
+                { q: '2. ما وظيفة خط النظام الرئيسي (مثل PP_VDD_MAIN أو VPH_PWR)؟', options: ['تغذية شاشة اللمس فقط', 'توفير الجهد الرئيسي المغذي لمنظمات PMIC والدوائر الأساسية في الهاتف', 'تخزين ملفات النظام', 'تشغيل الفلاش الضوئي فقط'], answer: 1, explanation: 'خط النظام الرئيسي يغذي منظمات الطاقة PMIC والعديد من الدوائر الأساسية لبدء توليد الجهود الفرعية.' },
+                { q: '3. ماذا يعني سحب تيار 0.00A عند الضغط على زر الباور مع بطارية مشحونة سليمة؟', options: ['الجهاز يعمل بكفاءة 100%', 'انعدام الاستجابة الأولية بسبب انقطاع التغذية أو عطل زر الباور/مسار التشغيل أو قصر يمنع الإقلاع', 'امتلاء ذاكرة التخزين', 'انتهاء فترة الضمان'], answer: 1, explanation: 'السحب الصفري عند محاولة التشغيل يدل على عدم وصول أو استقرار مسار التشغيل/الطاقة الأولي.' },
+                { q: '4. ما هي الفائدة الأساسية لحقن الجهد المنخفض مع كحول IPA أو الكاميرا الحرارية؟', options: ['شحن البطارية بسرعة مضاعفة', 'تسخين المكون المقصر (مثل مكثف MLCC) وتبخير الكحول لتحديد موقعه بدقة دون رفع الجهد لحد خطير', 'فك قفل الشاشة برمجياً', 'تنظيف سماعة الأذن'], answer: 1, explanation: 'حقن جهد منخفض ومضبوط يسبب حرارة موضعية في نقطة القصر فتتبخر طبقة الكحول IPA فوقها مباشرة.' },
+                { q: '5. أي خطوط تُستخدم عادة لنقل بيانات العرض عالية السرعة إلى الشاشة؟', options: ['خطوط MIPI DSI', 'خطوط الهوائي فقط', 'خطوط شحن البطارية', 'خطوط الصوت التناظرية فقط'], answer: 0, explanation: 'تُعد خطوط MIPI DSI من المسارات الأساسية لنقل بيانات الصورة عالية السرعة إلى لوحة العرض.' },
+                { q: '6. عبر أي بروتوكولات تتواصل غالباً متحكمات اللمس والمستشعرات مع المعالج؟', options: ['I2C و SPI', 'HDMI و VGA', 'SATA و IDE', 'RS-232 فقط'], answer: 0, explanation: 'تعتمد متحكمات اللمس والعديد من المستشعرات على ناقلي I2C و SPI للتحكم وتبادل البيانات.' },
+                { q: '7. ما الذي يفيد فحصه أولاً عند فقدان الشبكة أو ظهور "No Service"؟', options: ['التحقق من ظهور IMEI و Modem Firmware وفحص قسم RF/PA والهوائيات', 'تغيير لون خلفية الشاشة', 'حذف الصور فقط', 'فصل الميكروفون السفلي'], answer: 0, explanation: 'التحقق من IMEI و Modem Firmware يساعد على التمييز بين أعطال الشبكة/RF وقضايا البيسباند أو السوفتوير.' },
+                { q: '8. ما الذي يوضحه سجل Panic Full في أجهزة iPhone؟', options: ['مستوى سطوع الشاشة', 'تفاصيل انهيار النواة والمكون أو الحساس أو المسار المرتبط بإعادة التشغيل', 'سعة بطاقة SD الخارجية', 'عدد الرسائل النصية'], answer: 1, explanation: 'يساعد تقرير Panic Full في تحديد السبب أو المكون المرتبط بانهيار النظام وإعادة التشغيل.' },
+                { q: '9. متى يُلجأ غالباً إلى وضع DFU في أجهزة iPhone؟', options: ['عند الحاجة لاتصال منخفض المستوى بالمعالج أثناء تعطل الإقلاع أو فشل الاستعادة الاعتيادية', 'لتغيير نغمة الرنين', 'لإخراج شريحة SIM', 'لشحن الهاتف لاسلكياً'], answer: 0, explanation: 'يوفر وضع DFU اتصالاً مباشراً بالمعالج عند تعطل الإقلاع أو فشل الاستعادة عبر الوضع العادي.' },
+                { q: '10. ما هو وضع EDL 9008 في أجهزة أندرويد ذات معالجات كوالكوم؟', options: ['وضع طوارئ منخفض المستوى للتفليش والتعامل مع النظام عند تعذر الوضع العادي', 'وضع توفير البطارية الليلي', 'وضع الكاميرا الاحترافية', 'وضع نقل الملفات عبر البلوتوث فقط'], answer: 0, explanation: 'وضع EDL 9008 هو وضع الطوارئ في معالجات كوالكوم للتفليش والتعامل البرمجي منخفض المستوى.' },
+                { q: '11. ما خطر تفليش فلاشة غير مطابقة للإصدار أو الموديل في أجهزة أندرويد؟', options: ['قد يسبب توقف الإقلاع أو مشاكل في الشبكة أو فشل عملية التفليش', 'يزيد من سعة البطارية', 'يجعل الشاشة مقاومة للكسر', 'يحذف الإعلانات تلقائياً'], answer: 0, explanation: 'عدم تطابق الفلاشة مع الموديل أو رقم البناء والحماية قد يؤدي إلى تعطل الإقلاع أو فقدان وظائف.' },
+                { q: '12. ما الإجراء المهني الواجب مراعاته قبل إجراء أي عملية سوفتوير قد تمسح البيانات؟', options: ['تنبيه العميل وأخذ نسخة احتياطية للبيانات قدر الإمكان والحصول على موافقته', 'مسح البيانات فوراً دون إبلاغ العميل', 'فصل البطارية أثناء التفليش', 'عدم اختبار الجهاز بعد الانتهاء'], answer: 0, explanation: 'حماية بيانات العميل وتنبيهه قبل أي إجراء يمسح البيانات من أهم أخلاقيات ومعايير إدارة الورشة.' }
+            ]
+        };
+
+        // =========================================================================
+        // 2. إدارة الحالة والتنقل (State & Navigation)
+        // =========================================================================
+        let state = {
+            currentSection: 'unit1',
+            completedUnits: JSON.parse(localStorage.getItem('gsm_v2_units') || '[]'),
+            completedCases: JSON.parse(localStorage.getItem('gsm_v2_cases') || '[]'),
+            quizPassed: JSON.parse(localStorage.getItem('gsm_v2_quiz') || 'false'),
+            darkMode: localStorage.getItem('gsm_v2_dark') === 'true',
+            benchLogs: JSON.parse(localStorage.getItem('gsm_v2_logs') || '[]')
+        };
+
+        function initApp() {
+            if (state.darkMode) document.documentElement.classList.add('dark');
+            renderNavigation();
+            updateProgressUI();
+            navigateTo(state.currentSection);
+
+            analyzeBootCurrent();
+            renderRailsTable();
+            renderPhoneCodes();
+            renderSavedLogs();
+            updateChargingSimulation();
+            selectStage('chg_batt');
+            resetPowerProbe();
+            updateSwCasesDropdown();
+            renderWorkshopCases();
+            renderFaults(APP_DATA.faults);
+            renderQuiz();
+            updateCertificatePreview();
+        }
+
+        function toggleTheme() {
+            state.darkMode = !state.darkMode;
+            localStorage.setItem('gsm_v2_dark', state.darkMode);
+            document.documentElement.classList.toggle('dark', state.darkMode);
+            if (state.currentSection === 'lab-charging') updateChargingSimulation();
+        }
+
+        function renderNavigation() {
+            document.getElementById('nav-units-list').innerHTML = APP_DATA.units.map(u => {
+                const done = state.completedUnits.includes(u.id);
+                const active = state.currentSection === u.id;
+                return `
+                    <button onclick="navigateTo('${u.id}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-right text-xs sm:text-sm transition ${
+                        active ? 'bg-sky-600 text-white font-bold shadow-md' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium'
+                    }">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-extrabold shrink-0 ${
+                                active ? 'bg-white/20 text-white' : done ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
+                            }">${done ? '✓' : u.num}</span>
+                            <span class="truncate">${u.shortTitle}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('nav-tools-list').innerHTML = APP_DATA.toolsMeta.map(t => {
+                const active = state.currentSection === t.id;
+                return `
+                    <button onclick="navigateTo('${t.id}')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-right text-xs font-bold transition ${
+                        active ? 'bg-sky-600 text-white shadow' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }">
+                        <span>${t.icon}</span><span class="truncate">${t.title}</span>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('nav-labs-list').innerHTML = APP_DATA.labsMeta.map(l => {
+                const active = state.currentSection === l.id;
+                return `
+                    <button onclick="navigateTo('${l.id}')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-right text-xs font-bold transition ${
+                        active ? 'bg-indigo-600 text-white shadow' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }">
+                        <span>${l.icon}</span><span class="truncate">${l.title}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function navigateTo(sectionId) {
+            state.currentSection = sectionId;
+            document.querySelectorAll('.course-section').forEach(sec => sec.classList.add('hidden'));
+            const unitContainer = document.getElementById('dynamic-unit-container');
+
+            const unitObj = APP_DATA.units.find(u => u.id === sectionId);
+            if (unitObj) {
+                unitContainer.classList.remove('hidden');
+                renderUnitContent(unitObj);
+            } else {
+                unitContainer.classList.add('hidden');
+                const target = document.getElementById('section-' + sectionId);
+                if (target) target.classList.remove('hidden');
+            }
+
+            renderNavigation();
+            closeMobileMenu();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (sectionId === 'lab-charging') setTimeout(updateChargingSimulation, 50);
+            if (sectionId === 'certificate') updateCertificatePreview();
+        }
+
+        function renderUnitContent(u) {
+            const colorMap = {
+                rose: 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200/70 dark:border-rose-800/50 text-rose-700 dark:text-rose-400',
+                amber: 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-200/70 dark:border-amber-800/50 text-amber-700 dark:text-amber-400',
+                sky: 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-200/70 dark:border-sky-800/50 text-sky-700 dark:text-sky-400',
+                emerald: 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200/70 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-400',
+                purple: 'bg-purple-50/70 dark:bg-purple-950/30 border-purple-200/70 dark:border-purple-800/50 text-purple-700 dark:text-purple-400',
+                slate: 'bg-slate-100/70 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200'
+            };
+
+            const isDone = state.completedUnits.includes(u.id);
+            document.getElementById('dynamic-unit-container').innerHTML = `
+                <div class="space-y-7">
+                    <div class="bg-gradient-to-l ${u.gradient} rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold">${u.badge}</span>
+                                ${isDone ? '<span class="px-3 py-1 rounded-full bg-emerald-400/30 text-white text-xs font-bold">✓ مكتملة</span>' : ''}
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">${u.title}</h2>
+                            <p class="text-white/90 text-sm sm:text-base max-w-3xl leading-relaxed">${u.subtitle}</p>
+                        </div>
+                    </div>
+
+                    ${u.blocks.map(b => `
+                        <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                            <h3 class="text-lg sm:text-xl font-bold mb-4 text-slate-900 dark:text-white">${b.heading}</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-${Math.min(b.cards.length, 3)} gap-4">
+                                ${b.cards.map(c => {
+                                    const style = colorMap[c.color] || colorMap.sky;
+                                    const titleColor = style.split(' ').slice(-2).join(' ');
+                                    const boxStyle = style.split(' ').slice(0, -2).join(' ');
+                                    return `
+                                        <div class="p-4 rounded-2xl border ${boxStyle}">
+                                            <h4 class="font-bold text-sm sm:text-base mb-2 ${titleColor}">${c.title}</h4>
+                                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${c.text}</p>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+
+                    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                        <button onclick="navigateTo('${u.nextAction.labId}')" class="px-5 py-3 rounded-2xl bg-slate-200/80 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-sm hover:bg-sky-100 dark:hover:bg-slate-700 transition">
+                            ${u.nextAction.labLabel}
+                        </button>
+                        <button onclick="completeUnit('${u.id}', '${u.nextAction.nextId}')" class="px-6 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm shadow-lg transition flex items-center gap-2">
+                            <span>${u.nextAction.label}</span>
+                            <span>←</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function completeUnit(unitId, nextId) {
+            if (!state.completedUnits.includes(unitId)) {
+                state.completedUnits.push(unitId);
+                localStorage.setItem('gsm_v2_units', JSON.stringify(state.completedUnits));
+                showToast('أحسنت! تم تسجيل إتمام الوحدة بنجاح 🎉', 'success');
+            }
+            updateProgressUI();
+            updateCertificatePreview();
+            if (nextId) navigateTo(nextId);
+        }
+
+        function updateProgressUI() {
+            const total = APP_DATA.units.length + 2;
+            const casesDone = state.completedCases.length >= 3 ? 1 : 0;
+            const done = state.completedUnits.length + casesDone + (state.quizPassed ? 1 : 0);
+            const pct = Math.min(100, Math.round((done / total) * 100));
+
+            document.getElementById('progress-percentage').textContent = pct + '%';
+            document.getElementById('progress-bar').style.width = pct + '%';
+            document.getElementById('progress-text').textContent = `أنجزت ${state.completedUnits.length}/9 وحدات | ${state.completedCases.length}/5 حالات | الاختبار: ${state.quizPassed ? 'ناجح ✓' : 'قيد الإنجاز'}`;
+        }
+
+        function resetProgress() {
+            state.completedUnits = [];
+            state.completedCases = [];
+            state.quizPassed = false;
+            localStorage.removeItem('gsm_v2_units');
+            localStorage.removeItem('gsm_v2_cases');
+            localStorage.removeItem('gsm_v2_quiz');
+            updateProgressUI();
+            updateCertificatePreview();
+            navigateTo('unit1');
+            renderWorkshopCases();
+            resetQuiz();
+            showToast('تمت إعادة تعيين سجل التقدم بالكامل.', 'info');
+        }
+
+        // =========================================================================
+        // 3. منطق الأدوات الهندسية الأربع
+        // =========================================================================
+        function analyzeBootCurrent() {
+            const platform = document.getElementById('curr-platform-select').value;
+            const pattern = document.getElementById('curr-pattern-select').value;
+            const volt = parseFloat(document.getElementById('curr-volt-slider').value);
+            document.getElementById('curr-volt-label').textContent = `${volt.toFixed(2)} V`;
+
+            const map = {
+                '0.00A': {
+                    badge: '0.00 A — لا استجابة',
+                    color: 'text-rose-400',
+                    stage: 'انقطاع مسار التشغيل أو غياب التغذية الأولية / خلل زر الباور أو مساره',
+                    hw: 'افحص زر الباور ومساره، دائرة الشحن/البطارية، وخط النظام الرئيسي (PP_VDD_MAIN / VPH_PWR) وقراءة الممانعة/الدايود.',
+                    sw: 'إذا كانت الطاقة سليمة فافحص حالة البطارية وخطوط التشغيل قبل التوجه لأي إجراء برمجي.'
+                },
+                '0.03A-0.08A': {
+                    badge: '0.03 A – 0.08 A — توقف مبكر',
+                    color: 'text-amber-400',
+                    stage: 'توقف في مرحلة ما قبل الإقلاع الكامل أو تهيئة PMIC / Buck Rails / الذاكرة',
+                    hw: 'افحص جهود Buck و 1.8V، سلامة PMIC، أو وجود خلل في ذاكرة التخزين UFS / NAND أو لحام الشرائح.',
+                    sw: platform === 'iphone' ? 'راجع سجلات Panic Full واختبر DFU/Recovery إذا تأكدت سلامة الفولتيات.' : 'تحقق من استجابة Fastboot / Download Mode / EDL 9008 وسلامة ذاكرة التخزين.'
+                },
+                '0.25A-0.60A': {
+                    badge: '0.25 A – 0.60 A — إقلاع جزئي / توقف على الشعار',
+                    color: 'text-sky-400',
+                    stage: 'بدء تشغيل المعالج والذاكرة مع تعثر تحميل النظام أو ظهور الشاشة',
+                    hw: 'قد يرتبط بدائرة العرض/اللمس، أو الذاكرة UFS/NAND، أو مكون يسبب تعليق الإقلاع.',
+                    sw: 'افحص حالة النظام، سجلات الأخطاء أو أكواد التحديث، وتأكد من توافق الفلاشة/الاستعادة.'
+                },
+                'bootloop': {
+                    badge: 'تذبذب دوري — إعادة تشغيل (Bootloop)',
+                    color: 'text-purple-400',
+                    stage: 'إقلاع يتكرر ثم ينقطع دورياً',
+                    hw: 'قد يكون بسبب خط بيانات/حرارة البطارية (NTC)، أو حساس/فلاتة مسببة لـ Panic Full، أو تدهور ذاكرة التخزين.',
+                    sw: platform === 'iphone' ? 'افحص سجل Panic Full فوراً لتحديد المكون أو السبب البرمجي.' : 'تحقق من سلامة أقسام النظام وذاكرة UFS/eMMC وتجنب فقدان البيانات دون نسخ احتياطي.'
+                },
+                'high_heat': {
+                    badge: 'سحب مرتفع (> 1.2 A) وسخونة — قصر أو تسريب',
+                    color: 'text-rose-400',
+                    stage: 'قصر صريح أو تسريب تيار عالٍ على أحد المسارات',
+                    hw: 'افصل التغذية فوراً لتجنب الاحتراق؛ استخدم حقن الجهد المنخفض الآمن مع كحول IPA أو الكاميرا الحرارية لتحديد المكون الساخن.',
+                    sw: 'عطل هاردوير بحت؛ لا يُعالج بالسوفتوير ويجب إزالة القصر أولاً.'
+                },
+                'normal_boot': {
+                    badge: 'سحب متدرج سليم — إقلاع كامل',
+                    color: 'text-emerald-400',
+                    stage: 'تسلسل إقلاع طبيعي حتى اكتمال تشغيل النظام',
+                    hw: 'مسارات الطاقة والإقلاع الرئيسية تعمل بشكل سليم عند جهد التغذية المختار.',
+                    sw: 'إذا ظهرت مشكلة فرعية (مثل شبكة أو كاميرا أو بصمة أو نظام) فالفحص يتركز على تلك الوحدة تحديداً.'
+                }
+            };
+
+            const info = map[pattern];
+            const estPower = (volt * (pattern === 'high_heat' ? 1.5 : pattern === '0.00A' ? 0.0 : 0.35)).toFixed(2);
+            document.getElementById('current-analyzer-output').innerHTML = `
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <span class="text-xs text-slate-400">نتيجة تحليل التيار (${platform.toUpperCase()})</span>
+                    <span class="font-mono font-extrabold text-sm ${info.color}">${info.badge}</span>
+                </div>
+                <div class="space-y-3 text-xs sm:text-sm leading-relaxed">
+                    <div><strong class="text-sky-400 block mb-0.5">📍 المرحلة المحتملة:</strong>${info.stage}</div>
+                    <div><strong class="text-amber-400 block mb-0.5">🔧 التوجيه المادي (Hardware):</strong>${info.hw}</div>
+                    <div><strong class="text-emerald-400 block mb-0.5">💻 التوجيه البرمجي (Software):</strong>${info.sw}</div>
+                </div>
+                <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400 font-mono">
+                    <span>جهد الاختبار: ${volt.toFixed(2)} V</span>
+                    <span>القدرة التقديرية: ~${estPower} W</span>
+                </div>
+            `;
+        }
+
+        function renderRailsTable() {
+            document.getElementById('rails-reference-table').innerHTML = `
+                <table class="w-full text-sm text-right border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                            <th class="p-3.5 rounded-r-xl font-bold">خط الجهد (Power Rail)</th>
+                            <th class="p-3.5 font-bold">الدوائر المغذاة</th>
+                            <th class="p-3.5 font-bold">الفحص البارد (الدايود / الممانعة)</th>
+                            <th class="p-3.5 rounded-l-xl font-bold">أثر العطل أو القصر</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                        ${APP_DATA.railsReference.map(r => `
+                            <tr>
+                                <td class="p-3.5 font-mono font-bold text-sky-600 dark:text-sky-400">${r.rail}</td>
+                                <td class="p-3.5 text-slate-600 dark:text-slate-300">${r.target}</td>
+                                <td class="p-3.5 font-mono font-bold text-emerald-600 dark:text-emerald-400">${r.coldOhm}</td>
+                                <td class="p-3.5 text-rose-500 text-xs font-bold">${r.symptom}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function renderPhoneCodes() {
+            const q = (document.getElementById('code-search-input')?.value || '').trim().toLowerCase();
+            const list = APP_DATA.phoneCodes.filter(c =>
+                c.brand.toLowerCase().includes(q) || c.code.toLowerCase().includes(q) || c.meaning.toLowerCase().includes(q)
+            );
+            document.getElementById('phone-codes-grid').innerHTML = list.map(c => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-extrabold text-sm text-slate-900 dark:text-white">${c.brand}</span>
+                        <span class="px-2.5 py-0.5 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-bold font-mono">${c.code}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${c.meaning}</p>
+                </div>
+            `).join('');
+        }
+
+        function buildBenchReportText() {
+            const os = document.getElementById('log-os').value;
+            const model = document.getElementById('log-model').value || 'غير محدد';
+            const symptom = document.getElementById('log-symptom').value || 'غير محدد';
+            const sw = document.getElementById('log-sw-state').value || 'غير محدد';
+            const vbus = document.getElementById('log-v-vbus').value;
+            const vbat = document.getElementById('log-v-vbat').value;
+            const boot = document.getElementById('log-v-boot').value;
+            const rf = document.getElementById('log-v-rf').value;
+            const actions = document.getElementById('log-actions').value || 'تم الفحص المادي والبرمجي واختبار الوظائف الأساسية للعميل.';
+
+            return `📋 تقرير صيانة هاتف ذكي (Smartphone Bench Log v2.0)
+• النظام: ${os} | الموديل: ${model}
+• العطل الوارد: ${symptom}
+• حالة السوفتوير: ${sw}
+• القياسات: VBUS=${vbus} | VBAT=${vbat} | Boot=${boot} | الشبكة/IMEI=${rf}
+• الإجراءات المنفذة: ${actions}
+• فحص الجودة النهائي: تم اختبار الشحن، الشاشة واللمس، الصوت والكاميرات، والشبكة بنجاح.`;
+        }
+
+        function generateBenchReport() {
+            copyLinkFallback(buildBenchReportText());
+            showToast('تم توليد التقرير الفني ونسخه إلى الحافظة 📋', 'success');
+        }
+
+        function saveBenchLogEntry() {
+            const entry = {
+                date: new Date().toLocaleDateString('ar-EG'),
+                model: document.getElementById('log-model').value || 'هاتف ذكي',
+                text: buildBenchReportText()
+            };
+            state.benchLogs.unshift(entry);
+            localStorage.setItem('gsm_v2_logs', JSON.stringify(state.benchLogs));
+            renderSavedLogs();
+            showToast('تم حفظ سجل الجهاز في مفكرة الورشة 💾', 'success');
+        }
+
+        function renderSavedLogs() {
+            const box = document.getElementById('saved-logs-container');
+            if (!state.benchLogs.length) { box.innerHTML = ''; return; }
+            box.innerHTML = `<h4 class="text-xs font-bold text-slate-400 pt-3">السجلات المحفوظة (${state.benchLogs.length}):</h4>` +
+                state.benchLogs.slice(0, 5).map((l, idx) => `
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+                        <div class="text-xs"><strong class="text-sky-600 dark:text-sky-400">${l.model}</strong> <span class="text-slate-400">(${l.date})</span></div>
+                        <button onclick="copySavedLog(${idx})" class="px-3 py-1 rounded-xl bg-sky-600 text-white text-xs font-bold">نسخ التقرير</button>
+                    </div>
+                `).join('');
+        }
+
+        function copySavedLog(idx) {
+            if (state.benchLogs[idx]) {
+                copyLinkFallback(state.benchLogs[idx].text);
+                showToast('تم نسخ السجل المحفوظ', 'info');
+            }
+        }
+
+        // =========================================================================
+        // 4. منطق المختبرات التفاعلية الخمسة
+        // =========================================================================
+        // المختبر 01: محاكي فحص مسار الشحن والبطارية وخطوط الإقلاع
+        function updateChargingSimulation() {
+            const canvas = document.getElementById('chargingCanvas');
+            if (!canvas) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width * window.devicePixelRatio;
+            canvas.height = rect.height * window.devicePixelRatio;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            const w = rect.width, h = rect.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const vbus = parseFloat(document.getElementById('chg-vbus-slider').value);
+            document.getElementById('chg-vbus-val').textContent = `${vbus.toFixed(1)} V`;
+            const fault = document.getElementById('chg-fault-select').value;
+
+            let vbusDisp = `${vbus.toFixed(1)} V`;
+            let chgCurrent = vbus >= 9 ? '2.40 A (Fast PD)' : '1.45 A (5V)';
+            let vbatDisp = '3.95 V (يشحن)';
+            let mainDisp = '3.95 V (سليم)';
+            let statusText = '', ok = false;
+
+            if (fault === 'slow_charge') {
+                vbusDisp = '5.0 V (عالق)'; chgCurrent = '0.45 A (بطيء!)';
+                statusText = '⚠️ شحن بطيء: التفاوض توقف عند 5.0V / 0.45A — افحص خطوط CC و USB-PD ومسار الشحن السريع';
+                document.getElementById('chg-sim-note').textContent = 'توقف الشحن عند 5V وتيار منخفض غالباً يرتبط بمسارات CC1/CC2 أو شريحة USB-PD أو كابل/منفذ الشحن.';
+            } else if (fault === 'no_charge') {
+                chgCurrent = '0.00 A (لا شحن!)'; vbatDisp = '3.62 V (ثابت)';
+                statusText = '🚨 عدم الشحن: جهد VBUS موجود لكن تيار الشحن 0.00A — افحص IC الشحن والبطارية';
+                document.getElementById('chg-sim-note').textContent = 'بما أن VBUS يصل إلى البوردة ولا يوجد تيار شحن، افحص دائرة الشحن ومسار التحويل نحو VBAT والبطارية.';
+            } else if (fault === 'vbat_short') {
+                chgCurrent = '1.80 A (قصر/تسريب!)'; vbatDisp = '0.15 V (قصر!)'; mainDisp = '0.12 V (منهار)';
+                statusText = '🚨 قصر على VBAT / VDD_MAIN: هبوط حاد في الجهد — استخدم حقن الجهد وكحول IPA';
+                document.getElementById('chg-sim-note').textContent = 'القصر على VBAT أو VDD_MAIN يسبب انهيار الجهد أو سخونة عالية؛ احقن جهداً منخفضاً آمناً لتحديد القطعة المقصورة.';
+            } else if (fault === 'batt_disconnect') {
+                chgCurrent = '0.15 A (تذبذب)'; vbatDisp = '3.88 V (NTC/ID?)';
+                statusText = '⚠️ خلل خط البطارية / NTC: قد يسبب إعادة تشغيل دورية أو توقف الشحن';
+                document.getElementById('chg-sim-note').textContent = 'انقطاع أو خلل في خطوط بيانات/حرارة البطارية قد يسبب إعادة تشغيل الجهاز أو منع الشحن الطبيعي.';
+            } else {
+                ok = true;
+                statusText = `✓ مسار الشحن والبطارية سليم: VBUS=${vbusDisp}، تيار الشحن=${chgCurrent}، وخطوط VBAT/MAIN مستقرة`;
+                document.getElementById('chg-sim-note').textContent = 'مسار الطاقة من مدخل VBUS عبر IC الشحن إلى البطارية وخط النظام الرئيسي يعمل بكفاءة.';
+            }
+
+            ctx.fillStyle = '#020617'; ctx.fillRect(0, 0, w, h);
+            ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
+            for (let x = 0; x < w; x += 35) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+            for (let y = 0; y < h; y += 35) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+            ctx.fillStyle = '#0f172a'; ctx.fillRect(15, 12, w - 30, 38);
+            ctx.fillStyle = ok ? '#34d399' : '#fbbf24';
+            ctx.font = 'bold 12px Tajawal';
+            ctx.fillText(statusText, 24, 35);
+
+            const nodes = [
+                { title: '1. مدخل VBUS', val: vbusDisp, color: '#38bdf8' },
+                { title: '2. IC الشحن / PD', val: chgCurrent, color: chgCurrent.includes('0.00') || chgCurrent.includes('قصر') ? '#f43f5e' : '#34d399' },
+                { title: '3. البطارية VBAT', val: vbatDisp, color: vbatDisp.includes('قصر') ? '#f43f5e' : '#fbbf24' },
+                { title: '4. VDD_MAIN / PMIC', val: mainDisp, color: mainDisp.includes('منهار') ? '#f43f5e' : '#c084fc' }
+            ];
+
+            const nw = (w - 80) / 4;
+            nodes.forEach((n, i) => {
+                const nx = 18 + i * (nw + 14);
+                const ny = 95;
+                ctx.fillStyle = '#0f172a'; ctx.fillRect(nx, ny, nw, 105);
+                ctx.strokeStyle = n.color; ctx.lineWidth = 2; ctx.strokeRect(nx, ny, nw, 105);
+                ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px Tajawal'; ctx.fillText(n.title, nx + 10, ny + 30);
+                ctx.fillStyle = n.color; ctx.font = 'bold 13px monospace'; ctx.fillText(n.val, nx + 10, ny + 68);
+                if (i < 3) {
+                    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 16px sans-serif';
+                    ctx.fillText('←', nx + nw + 2, ny + 56);
+                }
+            });
+        }
+
+        // المختبر 02: المخطط الصندوقي التفاعلي للهاتف الذكي
+        const phoneStages = {
+            chg_batt: { title: '1. دائرة الشحن والبطارية (VBUS / USB-PD / VBAT)', voltage: '5V–20V Input | 3.7V–4.2V VBAT', components: 'منفذ الشحن، خطوط CC، شريحة الشحن / USB-PD، والبطارية.', faults: 'عدم الشحن، الشحن البطيء، قصر VBAT، أو إعادة التشغيل بسبب خط البطارية.', tip: 'قِس جهد VBUS عند المدخل وراقب تيار الشحن لمعرفة هل الخلل في المدخل أم IC الشحن أم البطارية.' },
+            pmic_rails: { title: '2. وحدة إدارة الطاقة PMIC ومنظمات الجهد (Buck & LDO)', voltage: 'PP_VDD_MAIN / 1.8V / 1.2V', components: 'شرائح PMIC الرئيسية والثانوية، ملفات Buck، ومكثفات التنعيم.', faults: 'توقف الإقلاع عند تيار منخفض، غياب جهود فرعية، أو سخونة غير طبيعية.', tip: 'تأكد من سلامة الخط الرئيسي قبل تتبع خطوط Buck و 1.8V.' },
+            soc_ufs: { title: '3. المعالج المركزي والذاكرة (SoC / RAM / UFS & NAND)', voltage: 'جهود معالج وذاكرة متعددة', components: 'المعالج (SoC)، الذاكرة العشوائية، وذاكرة التخزين UFS أو NAND.', faults: 'تعليق على الشعار، Bootloop، فشل التحديث/الاستعادة، أو أخطاء قراءة/كتابة.', tip: 'اربط قراءة التيار وسلوك الإقلاع بحالة السوفتوير وذاكرة التخزين.' },
+            disp_biometric: { title: '4. الشاشة واللمس والمستشعرات والـ Face ID / Touch ID', voltage: 'MIPI / I2C / SPI / جهود OLED', components: 'شاشة OLED/LCD، متحكم اللمس، مستشعرات القرب/الإضاءة، ووحدة Face ID / Touch ID.', faults: 'غياب الصورة، تعطل اللمس، أو أعطال المصادقة البيومترية/الحساسات.', tip: 'افصل البطارية دائماً عند فحص أو تبديل الشاشات والفلاتات الحساسة.' },
+            rf_baseband: { title: '5. الشبكة والاتصال والبيسباند (Baseband / Modem / RF)', voltage: 'تغذيات RF / PA / Modem', components: 'معالج البيسباند/المودم، مضخمات PA، فلاتر RF، الهوائيات، و Wi-Fi/BT/GPS/NFC.', faults: 'فقدان الشبكة، غياب IMEI/البيسباند، أو تعطل الواي فاي/البلوتوث.', tip: 'تحقق من ظهور IMEI و Modem Firmware كخطوة أولى في تشخيص أعطال الشبكة.' },
+            audio_cam: { title: '6. الصوت والكاميرات (Audio Codec / MIPI CSI)', voltage: 'تغذيات الصوت والكاميرات', components: 'ميكروفونات، سماعات، Audio Codec، الكاميرات، وخطوط MIPI CSI.', faults: 'انقطاع الصوت أو الميكروفون، أو فشل فتح الكاميرا أو اهتزاز الصورة.', tip: 'اختبر كل كاميرا وميكروفون بشكل مستقل لتحديد المكون المتأثر بدقة.' }
+        };
+
+        function selectStage(stageKey) {
+            document.querySelectorAll('.stage-card').forEach(btn => btn.classList.remove('border-sky-400', 'bg-slate-700', 'active-stage'));
+            const activeBtn = document.getElementById('stage-btn-' + stageKey);
+            if (activeBtn) activeBtn.classList.add('border-sky-400', 'bg-slate-700', 'active-stage');
+            const d = phoneStages[stageKey];
+            document.getElementById('stage-details-panel').innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-700">
+                        <h3 class="text-lg font-extrabold">${d.title}</h3>
+                        <span class="px-3 py-1 rounded-xl bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 text-xs font-bold font-mono">${d.voltage}</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div class="p-4 rounded-2xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700"><strong class="text-sky-500 block mb-1">🔧 المكونات:</strong>${d.components}</div>
+                        <div class="p-4 rounded-2xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700"><strong class="text-rose-500 block mb-1">⚠️ الأعطال الشائعة:</strong>${d.faults}</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs"><strong>💡 نصيحة الورشة:</strong> ${d.tip}</div>
+                </div>
+            `;
+        }
+
+        // المختبر 03: مختبر تتبع مسارات الجهد بالملتيميتر
+        function resetPowerProbe() {
+            const scKey = document.getElementById('power-scenario-select').value;
+            const sc = APP_DATA.powerScenarios[scKey];
+            document.getElementById('multimeter-display').textContent = '--- V';
+            document.getElementById('multimeter-point-name').textContent = 'اختر نقطة فحص من القائمة';
+            document.getElementById('probe-gnd-ref').textContent = 'المرجع: GND';
+            document.getElementById('power-probe-hint').innerHTML = `<strong>دليل السيناريو:</strong> ${sc.hint}`;
+
+            document.getElementById('power-test-points').innerHTML = sc.points.map((p, idx) => `
+                <button onclick="measurePowerPoint(${idx})" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-right transition flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-extrabold text-sky-600 dark:text-sky-400 font-mono">${p.id}</span>
+                        <h4 class="font-bold text-sm text-slate-900 dark:text-white">${p.name}</h4>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${p.note}</p>
+                    </div>
+                    <span class="text-lg">🔍</span>
+                </button>
+            `).join('');
+        }
+
+        function measurePowerPoint(idx) {
+            const scKey = document.getElementById('power-scenario-select').value;
+            const p = APP_DATA.powerScenarios[scKey].points[idx];
+            const disp = document.getElementById('multimeter-display');
+            disp.textContent = p.val;
+            disp.className = `font-mono text-2xl sm:text-3xl font-extrabold tracking-wider ${p.status === 'ok' ? 'text-emerald-400' : 'text-rose-400'}`;
+            document.getElementById('multimeter-point-name').textContent = `${p.id}: ${p.name}`;
+            document.getElementById('probe-gnd-ref').textContent = `المرجع: ${p.ref}`;
+            document.getElementById('power-probe-hint').innerHTML = `<strong class="${p.status === 'ok' ? 'text-emerald-400' : 'text-rose-400'}">${p.id} (${p.val}):</strong> ${p.note}`;
+        }
+
+        // المختبر 04: مختبر تشخيص أعطال السوفتوير والإقلاع لأندرويد وأبل
+        function updateSwCasesDropdown() {
+            const os = document.getElementById('sw-os-select').value;
+            const cases = APP_DATA.softwareCases[os] || [];
+            document.getElementById('sw-case-select').innerHTML = cases.map((c, i) => `<option value="${i}">${c.label}</option>`).join('');
+            renderSwDiagnostic();
+        }
+
+        function renderSwDiagnostic() {
+            const os = document.getElementById('sw-os-select').value;
+            const idx = parseInt(document.getElementById('sw-case-select').value, 10) || 0;
+            const item = (APP_DATA.softwareCases[os] || [])[idx];
+            if (!item) return;
+
+            document.getElementById('sw-diagnostic-output').innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                    <h3 class="font-extrabold text-base text-white">${item.label}</h3>
+                    <span class="px-3 py-1 rounded-xl bg-sky-500/20 text-sky-300 text-xs font-bold font-mono">${item.mode}</span>
+                </div>
+                <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    ${item.steps.map(s => `<li>${s}</li>`).join('')}
+                </ol>
+                <div class="p-3.5 rounded-xl bg-slate-800 text-xs text-amber-300">
+                    <strong>💡 ملاحظة فنية:</strong> ${item.note}
+                </div>
+            `;
+        }
+
+        // المختبر 05: حالات الورشة والمشخص
+        function renderWorkshopCases() {
+            document.getElementById('workshop-cases-container').innerHTML = APP_DATA.workshopCases.map((c, idx) => {
+                const solved = state.completedCases.includes(c.id);
+                return `
+                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="font-extrabold text-base text-slate-900 dark:text-white">${c.title}</h3>
+                            ${solved ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold">✓ محلولة</span>' : ''}
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${c.scenario}</p>
+                        <p class="text-xs font-bold text-sky-600 dark:text-sky-400">${c.question}</p>
+                        <div class="grid grid-cols-1 gap-2">
+                            ${c.options.map((opt, oIdx) => `
+                                <button onclick="checkWorkshopCase(${idx}, ${oIdx})" class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-right text-xs sm:text-sm transition">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div id="case-fb-${idx}" class="hidden p-3.5 rounded-xl text-xs leading-relaxed"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function checkWorkshopCase(caseIdx, optIdx) {
+            const c = APP_DATA.workshopCases[caseIdx];
+            const fb = document.getElementById(`case-fb-${caseIdx}`);
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-300', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+            if (optIdx === c.correct) {
+                fb.classList.add('bg-emerald-100', 'text-emerald-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-300');
+                fb.innerHTML = `<strong>✓ قرار هندسي صائب!</strong> ${c.explanation}`;
+                if (!state.completedCases.includes(c.id)) {
+                    state.completedCases.push(c.id);
+                    localStorage.setItem('gsm_v2_cases', JSON.stringify(state.completedCases));
+                    updateProgressUI();
+                    updateCertificatePreview();
+                }
+            } else {
+                fb.classList.add('bg-rose-100', 'text-rose-800', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+                fb.innerHTML = `<strong>✗ خطوة غير دقيقة.</strong> راجع قواعد الفحص الآمن والقياس قبل الاستبدال.`;
+            }
+        }
+
+        function filterFaults() {
+            const q = (document.getElementById('fault-search')?.value || '').trim().toLowerCase();
+            renderFaults(APP_DATA.faults.filter(f => f.code.toLowerCase().includes(q) || f.name.toLowerCase().includes(q) || f.causes.toLowerCase().includes(q)));
+        }
+
+        function renderFaults(list) {
+            document.getElementById('faults-grid').innerHTML = list.map(f => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-rose-500 text-white font-mono font-bold text-xs">${f.code}</span>
+                        <span class="text-xs text-slate-400">الأولوية: ${f.severity}</span>
+                    </div>
+                    <h4 class="font-bold text-sm mb-1">${f.name}</h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 mb-2"><strong>الأسباب:</strong> ${f.causes}</p>
+                    <ul class="text-xs text-slate-500 dark:text-slate-400 list-disc list-inside space-y-1">${f.steps.map(s => `<li>${s}</li>`).join('')}</ul>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 5. الاختبار التقييمي (12 سؤالاً) والشهادة
+        // =========================================================================
+        function renderQuiz() {
+            document.getElementById('quiz-container').innerHTML = APP_DATA.quiz.map((item, qIdx) => `
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                    <h4 class="font-bold text-sm sm:text-base mb-3">${item.q}</h4>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-sky-500 transition">
+                                <input type="radio" name="quiz-q-${qIdx}" value="${oIdx}" class="w-4 h-4 accent-sky-600">
+                                <span class="text-xs sm:text-sm">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="q-feedback-${qIdx}" class="hidden mt-3 p-3 rounded-xl text-xs"></div>
+                </div>
+            `).join('');
+        }
+
+        function submitQuiz() {
+            let score = 0, answered = 0;
+            APP_DATA.quiz.forEach((item, qIdx) => {
+                const sel = document.querySelector(`input[name="quiz-q-${qIdx}"]:checked`);
+                const fb = document.getElementById(`q-feedback-${qIdx}`);
+                fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-300', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+                if (sel) {
+                    answered++;
+                    if (parseInt(sel.value, 10) === item.answer) {
+                        score++;
+                        fb.classList.add('bg-emerald-100', 'text-emerald-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-300');
+                        fb.innerHTML = `<strong>✓ إجابة صحيحة!</strong> ${item.explanation}`;
+                    } else {
+                        fb.classList.add('bg-rose-100', 'text-rose-800', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+                        fb.innerHTML = `<strong>✗ خطأ.</strong> الصحيح: <em>${item.options[item.answer]}</em> — ${item.explanation}`;
+                    }
+                }
+            });
+
+            if (answered < APP_DATA.quiz.length) {
+                showToast('يرجى الإجابة على جميع الأسئلة الـ 12 أولاً.', 'warning');
+                return;
+            }
+            const pct = Math.round((score / APP_DATA.quiz.length) * 100);
+            const res = document.getElementById('quiz-result-box');
+            res.classList.remove('hidden');
+            res.innerHTML = `النتيجة: ${score} من ${APP_DATA.quiz.length} (${pct}%) — ${pct >= 75 ? 'ممتاز! اجتزت الاختبار بنجاح 🏆' : 'راجع الوحدات وأعد المحاولة (المطلوب 75% فأكثر).'}`;
+            if (pct >= 75) {
+                state.quizPassed = true;
+                localStorage.setItem('gsm_v2_quiz', 'true');
+                updateProgressUI();
+                updateCertificatePreview();
+                showToast('مبارك! تم اعتماد اجتياز الاختبار وتفعيل الشهادة 🎓', 'success');
+            }
+        }
+
+        function resetQuiz() {
+            renderQuiz();
+            document.getElementById('quiz-result-box').classList.add('hidden');
+        }
+
+        function updateCertificatePreview() {
+            const nameInput = document.getElementById('cert-student-name')?.value.trim();
+            document.getElementById('cert-name-display').textContent = nameInput || 'المتدرب المتميز';
+            document.getElementById('cert-date-display').textContent = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+
+            const summaryEl = document.getElementById('cert-summary-cards');
+            if (summaryEl) {
+                summaryEl.innerHTML = `
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><span class="text-xs text-slate-400 block">الوحدات التدريبية</span><strong class="text-base font-extrabold text-sky-600 dark:text-sky-400">${state.completedUnits.length} / 9 مكتملة</strong></div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><span class="text-xs text-slate-400 block">حالات الورشة</span><strong class="text-base font-extrabold text-indigo-600 dark:text-indigo-400">${state.completedCases.length} / 5 محلولة</strong></div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><span class="text-xs text-slate-400 block">الاختبار الشامل (75%+)</span><strong class="text-base font-extrabold ${state.quizPassed ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">${state.quizPassed ? 'مجتاز ✓' : 'غير مكتمل'}</strong></div>
+                `;
+            }
+
+            const badge = document.getElementById('cert-status-badge');
+            if (state.quizPassed && state.completedUnits.length >= 9) {
+                badge.textContent = 'معتمد ومكتمل 100% ✓';
+                badge.className = 'text-emerald-600 font-extrabold';
+            } else {
+                badge.textContent = `مكتمل جزئياً (${state.completedUnits.length}/9 وحدات | الاختبار: ${state.quizPassed ? 'ناجح' : 'مطلوب 75%+'})`;
+                badge.className = 'text-amber-600 font-bold';
+            }
+        }
+
+        // =========================================================================
+        // 6. المشاركة والتثبيت والإشعارات والقائمة الجانبية
+        // =========================================================================
+        let deferredInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+
+        async function shareApp() {
+            const data = { title: 'أكاديمية صيانة الهاتف الذكي v2.0', text: 'منصة هندسية تفاعلية شاملة لصيانة الهواتف الذكية هاردوير وسوفتوير لأندرويد وأبل (9 وحدات + 4 أدوات + 5 مختبرات).', url: window.location.href };
+            if (navigator.share) { try { await navigator.share(data); } catch (e) {} }
+            else { copyLinkFallback(data.url); showToast('تم نسخ رابط المنصة إلى الحافظة 📋', 'success'); }
+        }
+
+        function copyLinkFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        async function installApp() {
+            if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; }
+            else { document.getElementById('install-modal').classList.remove('hidden'); document.getElementById('install-modal').classList.add('flex'); }
+        }
+        function closeInstallModal() { document.getElementById('install-modal').classList.add('hidden'); document.getElementById('install-modal').classList.remove('flex'); }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.remove('translate-x-full');
+            document.getElementById('sidebar-backdrop').classList.remove('hidden');
+        });
+        function closeMobileMenu() {
+            document.getElementById('sidebar').classList.add('translate-x-full');
+            document.getElementById('sidebar-backdrop').classList.add('hidden');
+        }
+
+        function showToast(msg, type = 'info') {
+            const c = document.getElementById('toast-container');
+            const t = document.createElement('div');
+            const colors = { success: 'bg-emerald-600 text-white', warning: 'bg-amber-500 text-white', info: 'bg-slate-800 text-white' };
+            t.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-bold transition-all duration-300`;
+            t.textContent = msg; c.appendChild(t);
+            setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 3200);
+        }
+
+        window.addEventListener('resize', () => { if (state.currentSection === 'lab-charging') updateChargingSimulation(); });
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>

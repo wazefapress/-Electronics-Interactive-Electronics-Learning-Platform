@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة تجميع الكمبيوتر المكتبي الشاملة | PC Builder Pro</title>
+    <meta name="theme-color" content="#090d16">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="حاسبة PC Builder">
+
+    <!-- Google Fonts: Cairo & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3 RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: rgba(17, 24, 39, 0.8);
+            --card-border: rgba(56, 189, 248, 0.18);
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --accent-purple: #8b5cf6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(6, 182, 212, 0.1) 0%, transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(139, 92, 246, 0.1) 0%, transparent 42%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .mono-num {
+            font-family: 'JetBrains Mono', monospace;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.65);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.36);
+        }
+
+        .section-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 0.85rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 1.12rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        /* Form Controls */
+        .form-label {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #e2e8f0;
+            margin-bottom: 0.35rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .form-control, .form-select {
+            background-color: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #f8fafc;
+            border-radius: 10px;
+            padding: 0.55rem 0.85rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: rgba(15, 23, 42, 0.98);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 0.2rem rgba(6, 182, 212, 0.22);
+            color: #fff;
+        }
+
+        /* Preset Chips */
+        .preset-btn {
+            background: rgba(30, 41, 59, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            color: #e2e8f0;
+            border-radius: 10px;
+            padding: 0.42rem 0.78rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            transition: all 0.16s ease;
+        }
+
+        .preset-btn:hover, .preset-btn.active {
+            background: rgba(6, 182, 212, 0.24);
+            border-color: var(--accent-cyan);
+            color: #fff;
+            box-shadow: 0 0 12px rgba(6, 182, 212, 0.2);
+        }
+
+        /* Stat Boxes */
+        .stat-box {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 1rem;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--stat-color, var(--accent-cyan));
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-value {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .stat-sub {
+            font-size: 0.77rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+        }
+
+        /* Part Meta Tag */
+        .part-meta {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 0.3rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .part-tag {
+            background: rgba(30, 41, 59, 0.85);
+            padding: 0.12rem 0.48rem;
+            border-radius: 6px;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+        }
+
+        /* Top Navbar & PWA Buttons */
+        .top-navbar {
+            background: rgba(9, 13, 22, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        .btn-install-pwa {
+            background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+            border: none;
+            color: #ffffff;
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .btn-install-pwa:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.45);
+            color: #ffffff;
+        }
+
+        .btn-share-app {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #38bdf8;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .btn-share-app:hover {
+            background: rgba(56, 189, 248, 0.18);
+            border-color: #38bdf8;
+            color: #fff;
+        }
+
+        /* Bottleneck Gauge Bar */
+        .bottleneck-bar-wrap {
+            height: 14px;
+            background: rgba(15, 23, 42, 0.95);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .bottleneck-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.4s ease, background-color 0.4s ease;
+        }
+
+        /* Power Breakdown Stacked Bar */
+        .power-stack {
+            height: 18px;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .power-seg {
+            height: 100%;
+            transition: width 0.35s ease;
+        }
+
+        /* Interactive PC Schematic */
+        .pc-diagram-wrap {
+            background: radial-gradient(circle at center, rgba(15, 23, 42, 0.95) 0%, rgba(7, 11, 20, 0.98) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 14px;
+            padding: 0.75rem;
+            overflow-x: auto;
+        }
+
+        .svg-node {
+            cursor: pointer;
+            transition: filter 0.2s ease;
+        }
+
+        .svg-node:hover {
+            filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.7));
+        }
+
+        /* Toast Notification */
+        .toast-custom {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 9999;
+            background: #0f172a;
+            border: 1px solid var(--accent-emerald);
+            color: #fff;
+            padding: 0.85rem 1.25rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            max-width: 360px;
+            transform: translateY(130%);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .toast-custom.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Professional Footer */
+        .app-footer {
+            background: rgba(9, 13, 22, 0.95);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(56, 189, 248, 0.16);
+            margin-top: auto;
+        }
+
+        .github-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.5rem 1.15rem;
+            border-radius: 12px;
+            background: rgba(30, 41, 59, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #f1f5f9;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .github-link-btn:hover {
+            background: #f8fafc;
+            color: #0f172a;
+            border-color: #f8fafc;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(248, 250, 252, 0.18);
+        }
+        /* تنسيق قسم الدعم وزر Patreon */
+.support-section {
+    background: linear-gradient(to left, #eff6ff, #eef2ff, #f8fafc);
+    border-top: 1px solid #e2e8f0;
+}
+.support-card {
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(191, 219, 254, 0.8);
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.05);
+}
+.support-heart-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
+}
+.btn-patreon {
+    background: linear-gradient(to left, #ff424d, #e63946);
+    color: #ffffff !important;
+    border: none;
+    border-radius: 1rem;
+    padding: 0.85rem 1.5rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    box-shadow: 0 8px 20px -4px rgba(225, 29, 72, 0.3);
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+.btn-patreon:hover {
+    background: linear-gradient(to left, #e63946, #d62839);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -4px rgba(225, 29, 72, 0.4);
+}
+.btn-patreon i {
+    transition: transform 0.2s ease;
+}
+.btn-patreon:hover .fa-patreon {
+    transform: scale(1.15);
+}
+.btn-patreon:hover .fa-arrow-up-left-from-square {
+    transform: translate(-2px, -2px);
+}
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Top Sticky Navbar -->
+    <nav class="navbar navbar-expand-lg top-navbar py-3 mb-4">
+        <div class="container">
+            <div class="d-flex align-items-center gap-3">
+                <div class="icon-box bg-info bg-opacity-25 text-info border border-info border-opacity-50">
+                    <i class="bi bi-pc-display fs-4"></i>
+                </div>
+                <div>
+                    <h1 class="h5 mb-0 fw-bold text-white">حاسبة تجميع الكمبيوتر المكتبي الشاملة <span class="badge bg-info text-dark fs-6 align-middle me-1">Pro</span></h1>
+                    <small class="text-secondary d-none d-sm-inline">فحص التوافق الذكي، عنق الزجاجة (Bottleneck)، مزود الطاقة PSU، والأداء المتوقع</small>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex flex-wrap align-items-center gap-2 mt-3 mt-lg-0">
+                <button type="button" class="btn btn-share-app btn-sm rounded-3 px-3 py-2" id="btnShareApp" title="مشاركة رابط التطبيق">
+                    <i class="bi bi-share-fill ms-1"></i> مشاركة التطبيق
+                </button>
+                <button type="button" class="btn btn-install-pwa btn-sm rounded-3 px-3 py-2" id="btnInstallApp" title="تثبيت التطبيق على جهازك">
+                    <i class="bi bi-download ms-1"></i> تثبيت التطبيق
+                </button>
+                <div class="vr bg-secondary opacity-25 d-none d-sm-block mx-1" style="height: 24px;"></div>
+                <button type="button" class="btn btn-info btn-sm rounded-3 px-3 py-2 fw-bold text-dark" id="btnCopyReport">
+                    <i class="bi bi-clipboard-check ms-1"></i> نسخ التقرير
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-3 px-2 py-2" id="btnReset" title="إعادة ضبط التجميعة الافتراضية">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </button>
+            </div>
+        </div>
+        <div class="container">
+<a href="https://electronics.haythamzeidan.workers.dev/" class="btn btn-sm btn-outline-info back-home-link d-inline-flex align-items-center gap-2 fw-semibold">
+<i class="bi bi-arrow-right-circle-fill fs-6"></i>
+<span>العودة إلى الصفحة الرئيسية</span>
+</a>
+</div>
+
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container pb-5">
+
+        <!-- 1. Purpose & Quick Build Presets Banner -->
+        <div class="glass-card p-3 p-md-4 mb-4">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-5">
+                    <label for="buildPurpose" class="form-label text-info mb-1">
+                        <span><i class="bi bi-bullseye ms-1"></i> 1. الغرض الأساسي من التجميعة ودقة الشاشة:</span>
+                    </label>
+                    <select class="form-select" id="buildPurpose">
+                        <option value="gaming_1080p">ألعاب تنافسية و AAA بدقة 1080p (FHD)</option>
+                        <option value="gaming_1440p" selected>ألعاب عالية الإعدادات بدقة 2K (1440p QHD)</option>
+                        <option value="gaming_4k">ألعاب فائقة بدقة 4K (2160p UHD)</option>
+                        <option value="editing_3d">مونتاج فيديو وتصميم ثلاثي الأبعاد (3D / Rendering)</option>
+                        <option value="ai_dev">برمجة وتطوير نماذج الذكاء الاصطناعي (AI / ML)</option>
+                        <option value="office">أعمال مكتبية وتصفح واستخدام يومي</option>
+                    </select>
+                </div>
+                <div class="col-lg-7">
+                    <div class="form-label text-secondary mb-1">قوالب تجميع جاهزة ومجربة (تعبئة تلقائية بضغطة واحدة):</div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="preset-btn build-preset" data-preset="budget_office">
+                            <i class="bi bi-briefcase ms-1 text-secondary"></i> اقتصادية / مكتبية ($520)
+                        </button>
+                        <button type="button" class="preset-btn build-preset" data-preset="gaming_1080">
+                            <i class="bi bi-controller ms-1 text-success"></i> ألعاب 1080p ممتازة ($950)
+                        </button>
+                        <button type="button" class="preset-btn build-preset active" data-preset="gaming_2k">
+                            <i class="bi bi-lightning-charge-fill ms-1 text-info"></i> ألعاب 2K مثالية ($1,550)
+                        </button>
+                        <button type="button" class="preset-btn build-preset" data-preset="workstation_4k">
+                            <i class="bi bi-cpu-fill ms-1 text-warning"></i> وحش 4K ومونتاج ($2,850)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- RIGHT COLUMN: HARDWARE COMPONENTS SELECTION -->
+            <div class="col-lg-6">
+                <div class="glass-card p-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-info">
+                            <span class="icon-box bg-info bg-opacity-10 text-info"><i class="bi bi-motherboard"></i></span>
+                            2. اختيار مكونات الكمبيوتر المكتبي
+                        </h2>
+                        <span class="badge bg-dark border border-secondary text-light mono-num" id="selectedCountBadge">8 قطع أساسية</span>
+                    </div>
+
+                    <div class="row g-3">
+                        <!-- CPU -->
+                        <div class="col-12">
+                            <label for="cpuSelect" class="form-label">
+                                <span><i class="bi bi-cpu text-info ms-1"></i> المعالج (CPU)</span>
+                                <span class="text-success mono-num" id="cpuPriceTag">$290</span>
+                            </label>
+                            <select class="form-select" id="cpuSelect"></select>
+                            <div class="part-meta" id="cpuMeta"></div>
+                        </div>
+
+                        <!-- Motherboard -->
+                        <div class="col-12">
+                            <label for="moboSelect" class="form-label">
+                                <span><i class="bi bi-motherboard-fill text-purple ms-1" style="color:#a855f7;"></i> اللوحة الأم (Motherboard)</span>
+                                <span class="text-success mono-num" id="moboPriceTag">$190</span>
+                            </label>
+                            <select class="form-select" id="moboSelect"></select>
+                            <div class="part-meta" id="moboMeta"></div>
+                        </div>
+
+                        <!-- RAM -->
+                        <div class="col-12">
+                            <label for="ramSelect" class="form-label">
+                                <span><i class="bi bi-memory text-warning ms-1"></i> الذاكرة العشوائية (RAM)</span>
+                                <span class="text-success mono-num" id="ramPriceTag">$110</span>
+                            </label>
+                            <select class="form-select" id="ramSelect"></select>
+                            <div class="part-meta" id="ramMeta"></div>
+                        </div>
+
+                        <!-- GPU -->
+                        <div class="col-12">
+                            <label for="gpuSelect" class="form-label">
+                                <span><i class="bi bi-gpu-card text-danger ms-1"></i> كرت الشاشة (GPU)</span>
+                                <span class="text-success mono-num" id="gpuPriceTag">$550</span>
+                            </label>
+                            <select class="form-select" id="gpuSelect"></select>
+                            <div class="part-meta" id="gpuMeta"></div>
+                        </div>
+
+                        <!-- Storage Primary -->
+                        <div class="col-md-6">
+                            <label for="storageSelect" class="form-label">
+                                <span><i class="bi bi-device-ssd text-info ms-1"></i> التخزين الأساسي (NVMe/SSD)</span>
+                                <span class="text-success mono-num" id="storagePriceTag">$85</span>
+                            </label>
+                            <select class="form-select" id="storageSelect"></select>
+                            <div class="part-meta" id="storageMeta"></div>
+                        </div>
+
+                        <!-- Storage Secondary -->
+                        <div class="col-md-6">
+                            <label for="storage2Select" class="form-label">
+                                <span><i class="bi bi-hdd text-secondary ms-1"></i> تخزين إضافي (اختياري)</span>
+                                <span class="text-success mono-num" id="storage2PriceTag">$0</span>
+                            </label>
+                            <select class="form-select" id="storage2Select"></select>
+                            <div class="part-meta" id="storage2Meta"></div>
+                        </div>
+
+                        <!-- Cooler -->
+                        <div class="col-md-6">
+                            <label for="coolerSelect" class="form-label">
+                                <span><i class="bi bi-fan text-cyan ms-1" style="color:#38bdf8;"></i> تبريد المعالج (Cooler)</span>
+                                <span class="text-success mono-num" id="coolerPriceTag">$45</span>
+                            </label>
+                            <select class="form-select" id="coolerSelect"></select>
+                            <div class="part-meta" id="coolerMeta"></div>
+                        </div>
+
+                        <!-- PSU -->
+                        <div class="col-md-6">
+                            <label for="psuSelect" class="form-label">
+                                <span><i class="bi bi-plug-fill text-warning ms-1"></i> مزود الطاقة (PSU)</span>
+                                <span class="text-success mono-num" id="psuPriceTag">$115</span>
+                            </label>
+                            <select class="form-select" id="psuSelect"></select>
+                            <div class="part-meta" id="psuMeta"></div>
+                        </div>
+
+                        <!-- Case -->
+                        <div class="col-12">
+                            <label for="caseSelect" class="form-label">
+                                <span><i class="bi bi-pc text-success ms-1"></i> صندوق الجهاز (PC Case)</span>
+                                <span class="text-success mono-num" id="casePriceTag">$95</span>
+                            </label>
+                            <select class="form-select" id="caseSelect"></select>
+                            <div class="part-meta" id="caseMeta"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LEFT COLUMN: COMPATIBILITY, BOTTLENECK, POWER & VISUAL DIAGRAM -->
+            <div class="col-lg-6">
+
+                <!-- 3. Smart Compatibility Engine -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-white">
+                            <span class="icon-box bg-success bg-opacity-10 text-success"><i class="bi bi-shield-check"></i></span>
+                            3. محرك فحص التوافق الذكي
+                        </h2>
+                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 fs-6" id="compatOverallBadge">
+                            توافق مثالي 100%
+                        </span>
+                    </div>
+
+                    <div id="compatibilityAlertsList" class="d-flex flex-column gap-2">
+                        <!-- Dynamically populated compatibility checks -->
+                    </div>
+                </div>
+
+                <!-- 4. Bottleneck, FPS, Render & Cost Dashboard -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-warning">
+                            <span class="icon-box bg-warning bg-opacity-10 text-warning"><i class="bi bi-speedometer2"></i></span>
+                            4. تحليل الأداء وعنق الزجاجة والتكلفة
+                        </h2>
+                        <span class="badge bg-info text-dark fs-6 mono-num" id="totalCostBadge">$1,480</span>
+                    </div>
+
+                    <!-- Bottleneck Meter -->
+                    <div class="p-3 rounded-3 mb-3" style="background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(56, 189, 248, 0.2);">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-bold small text-light"><i class="bi bi-sliders2 text-info ms-1"></i> نسبة عنق الزجاجة (Bottleneck) عند <span id="bnResLabel" class="text-info">2K (1440p)</span>:</span>
+                            <span class="fw-bold mono-num fs-5 text-success" id="bnPercentValue">3.2%</span>
+                        </div>
+                        <div class="bottleneck-bar-wrap mb-2">
+                            <div class="bottleneck-bar-fill bg-success" id="bnBarFill" style="width: 3.2%;"></div>
+                        </div>
+                        <div class="small text-secondary" id="bnVerdictText">
+                            توازن مثالي بين المعالج وكرت الشاشة! يعمل كرت الشاشة بكامل طاقته دون اختناق.
+                        </div>
+                    </div>
+
+                    <!-- Performance & Cost KPI Grid -->
+                    <div class="row g-3 mb-3">
+                        <!-- Estimated FPS -->
+                        <div class="col-6">
+                            <div class="stat-box" style="--stat-color: #10b981;">
+                                <div class="stat-label">متوسط الإطارات المتوقع (AAA Ultra)</div>
+                                <div class="stat-value text-success mono-num" id="resAvgFps">118 FPS</div>
+                                <div class="stat-sub">ألعاب تنافسية (Esports): <strong class="text-white mono-num" id="resEsportsFps">285 FPS</strong></div>
+                            </div>
+                        </div>
+
+                        <!-- Render & Productivity Score -->
+                        <div class="col-6">
+                            <div class="stat-box" style="--stat-color: #8b5cf6;">
+                                <div class="stat-label">تقييم المونتاج والـ 3D والـ AI</div>
+                                <div class="stat-value mono-num" style="color:#c084fc;" id="resWorkScore">92 / 100</div>
+                                <div class="stat-sub">زمن رندر مشهد قياسي: <strong class="text-white mono-num" id="resRenderTime">1.4 دقيقة</strong></div>
+                            </div>
+                        </div>
+
+                        <!-- Total Power Consumption -->
+                        <div class="col-6">
+                            <div class="stat-box" style="--stat-color: #f59e0b;">
+                                <div class="stat-label">الاستهلاك الكلي تحت الضغط</div>
+                                <div class="stat-value text-warning mono-num" id="resTotalWatts">445 W</div>
+                                <div class="stat-sub">مزود الطاقة الموصى به: <strong class="text-white mono-num" id="resRecPsuWatts">650W+</strong></div>
+                            </div>
+                        </div>
+
+                        <!-- Total Cost -->
+                        <div class="col-6">
+                            <div class="stat-box" style="--stat-color: #06b6d4;">
+                                <div class="stat-label">التكلفة الإجمالية التقديرية</div>
+                                <div class="stat-value text-info mono-num" id="resTotalCost">$1,480</div>
+                                <div class="stat-sub">السعر مقابل الأداء: <strong class="text-white" id="resValueRating">ممتاز جداً</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Power Distribution Bar -->
+                    <div class="p-3 rounded-3" style="background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255,255,255,0.06);">
+                        <div class="d-flex justify-content-between small mb-2">
+                            <span class="fw-bold text-light"><i class="bi bi-lightning-charge-fill text-warning ms-1"></i> توزيع استهلاك الطاقة بالواط (Power Breakdown):</span>
+                            <span class="mono-num text-secondary" id="psuHeadroomLabel">هامش أمان الباور: +405W</span>
+                        </div>
+                        <div class="power-stack mb-2" id="powerStackBar"></div>
+                        <div class="d-flex flex-wrap gap-3 small text-secondary" id="powerLegend"></div>
+                    </div>
+                </div>
+
+                <!-- 5. Interactive Architecture & Component Diagram -->
+                <div class="glass-card p-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-info">
+                            <span class="icon-box bg-info bg-opacity-10 text-info"><i class="bi bi-diagram-3-fill"></i></span>
+                            المخطط البصري لمعمارية التجميعة
+                        </h2>
+                        <span class="small text-secondary">انقر على أي قطعة لعرض مواصفاتها</span>
+                    </div>
+
+                    <div class="alert alert-dark border-info border-opacity-25 py-2 px-3 mb-3 small">
+                        <i class="bi bi-info-circle-fill text-info ms-1"></i>
+                        <strong class="text-white" id="diagTitle">ملخص المعمارية:</strong>
+                        <span class="text-light opacity-75" id="diagDesc">انقر على أي مكون داخل المخطط أدناه لعرض تفاصيل الربط والواط والسعر.</span>
+                    </div>
+
+                    <div class="pc-diagram-wrap">
+                        <svg viewBox="0 0 780 360" width="100%" style="min-width: 600px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="780" height="360" rx="12" fill="#070b14"/>
+
+                            <!-- Connecting Buses -->
+                            <!-- PSU to Motherboard & GPU -->
+                            <path d="M 155 180 L 245 180" stroke="#f59e0b" stroke-width="3.5" fill="none"/>
+                            <path d="M 155 155 L 210 155 L 210 75 L 545 75" stroke="#f43f5e" stroke-width="3" stroke-dasharray="5,3" fill="none"/>
+                            <text x="360" y="66" fill="#fb7185" font-size="10" font-family="JetBrains Mono" text-anchor="middle">12VHPWR / PCIe 8-Pin Power</text>
+
+                            <!-- Motherboard Hub Connections -->
+                            <!-- Mobo to CPU -->
+                            <path d="M 380 130 L 380 100" stroke="#06b6d4" stroke-width="3" fill="none"/>
+                            <!-- CPU to Cooler -->
+                            <path d="M 465 75 L 545 155" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4,3" fill="none"/>
+                            <!-- Mobo to RAM -->
+                            <path d="M 380 230 L 380 265" stroke="#10b981" stroke-width="3" fill="none"/>
+                            <!-- Mobo to GPU -->
+                            <path d="M 515 160 L 545 95" stroke="#a855f7" stroke-width="3" fill="none"/>
+                            <text x="515" y="122" fill="#c084fc" font-size="9.5" font-family="JetBrains Mono">PCIe x16</text>
+                            <!-- Mobo to Storage -->
+                            <path d="M 515 205 L 545 255" stroke="#34d399" stroke-width="2.5" fill="none"/>
+                            <text x="512" y="242" fill="#34d399" font-size="9.5" font-family="JetBrains Mono">NVMe M.2</text>
+
+                            <!-- 1. PSU Node -->
+                            <g class="svg-node" data-part="psu">
+                                <rect x="20" y="125" width="135" height="110" rx="12" fill="#1c1917" stroke="#f59e0b" stroke-width="2.5"/>
+                                <text x="87" y="155" fill="#fbbf24" font-size="13" font-weight="bold" font-family="Cairo" text-anchor="middle">مزود الطاقة PSU</text>
+                                <text x="87" y="180" fill="#ffffff" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle" id="svgPsuW">850W 80+ Gold</text>
+                                <text x="87" y="202" fill="#94a3b8" font-size="10.5" font-family="JetBrains Mono" text-anchor="middle" id="svgPsuLoad">Load: 52%</text>
+                                <text x="87" y="222" fill="#fcd34d" font-size="9.5" font-family="Cairo" text-anchor="middle">انقر للتفاصيل</text>
+                            </g>
+
+                            <!-- 2. Motherboard Node (Center) -->
+                            <g class="svg-node" data-part="mobo">
+                                <rect x="245" y="130" width="270" height="100" rx="14" fill="#111c33" stroke="#8b5cf6" stroke-width="3"/>
+                                <text x="380" y="160" fill="#c084fc" font-size="14" font-weight="bold" font-family="Cairo" text-anchor="middle">اللوحة الأم (Motherboard)</text>
+                                <text x="380" y="184" fill="#ffffff" font-size="11.5" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle" id="svgMoboName">B650 ATX</text>
+                                <text x="380" y="208" fill="#94a3b8" font-size="10.5" font-family="JetBrains Mono" text-anchor="middle" id="svgMoboSpec">Socket AM5 | DDR5</text>
+                            </g>
+
+                            <!-- 3. CPU Node -->
+                            <g class="svg-node" data-part="cpu">
+                                <rect x="295" y="25" width="170" height="75" rx="11" fill="#0f172a" stroke="#06b6d4" stroke-width="2.5"/>
+                                <text x="380" y="50" fill="#38bdf8" font-size="12.5" font-weight="bold" font-family="Cairo" text-anchor="middle">المعالج (CPU)</text>
+                                <text x="380" y="70" fill="#ffffff" font-size="11" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle" id="svgCpuName">Ryzen 7 7800X3D</text>
+                                <text x="380" y="88" fill="#94a3b8" font-size="10" font-family="JetBrains Mono" text-anchor="middle" id="svgCpuTdp">120W TDP</text>
+                            </g>
+
+                            <!-- 4. RAM Node -->
+                            <g class="svg-node" data-part="ram">
+                                <rect x="285" y="265" width="190" height="70" rx="11" fill="#0f172a" stroke="#10b981" stroke-width="2.5"/>
+                                <text x="380" y="290" fill="#34d399" font-size="12.5" font-weight="bold" font-family="Cairo" text-anchor="middle">الذاكرة العشوائية (RAM)</text>
+                                <text x="380" y="312" fill="#ffffff" font-size="11" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle" id="svgRamName">32GB DDR5 6000MHz</text>
+                            </g>
+
+                            <!-- 5. GPU Node -->
+                            <g class="svg-node" data-part="gpu">
+                                <rect x="545" y="25" width="215" height="85" rx="12" fill="#1e1b2e" stroke="#f43f5e" stroke-width="2.5"/>
+                                <text x="652" y="52" fill="#fb7185" font-size="13" font-weight="bold" font-family="Cairo" text-anchor="middle">كرت الشاشة (GPU)</text>
+                                <text x="652" y="74" fill="#ffffff" font-size="11.5" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle" id="svgGpuName">RTX 4070 Super 12GB</text>
+                                <text x="652" y="94" fill="#94a3b8" font-size="10" font-family="JetBrains Mono" text-anchor="middle" id="svgGpuTdp">220W TGP</text>
+                            </g>
+
+                            <!-- 6. Cooler Node -->
+                            <g class="svg-node" data-part="cooler">
+                                <rect x="545" y="130" width="215" height="75" rx="11" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                                <text x="652" y="156" fill="#38bdf8" font-size="12.5" font-weight="bold" font-family="Cairo" text-anchor="middle">تبريد المعالج (Cooler)</text>
+                                <text x="652" y="178" fill="#ffffff" font-size="11" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle" id="svgCoolerName">Air Dual Tower</text>
+                                <text x="652" y="195" fill="#94a3b8" font-size="9.5" font-family="JetBrains Mono" text-anchor="middle" id="svgCoolerTdp">Up to 250W TDP</text>
+                            </g>
+
+                            <!-- 7. Storage & Case Node -->
+                            <g class="svg-node" data-part="storage">
+                                <rect x="545" y="225" width="215" height="110" rx="11" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+                                <text x="652" y="250" fill="#34d399" font-size="12.5" font-weight="bold" font-family="Cairo" text-anchor="middle">التخزين والصندوق</text>
+                                <text x="652" y="272" fill="#ffffff" font-size="10.5" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle" id="svgStorageName">1TB NVMe Gen4</text>
+                                <text x="652" y="294" fill="#cbd5e1" font-size="10.5" font-family="JetBrains Mono" text-anchor="middle" id="svgCaseName">Mid-Tower ATX</text>
+                                <text x="652" y="318" fill="#94a3b8" font-size="9.5" font-family="Cairo" text-anchor="middle">انقر للتفاصيل</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+<!-- قسم الدعم / Patreon -->
+    <section class="support-section py-4">
+        <div class="container">
+            <div class="support-card p-4 p-md-5 d-flex flex-column flex-md-row align-items-center justify-content-between gap-4">
+                
+                <!-- النص والأيقونة -->
+                <div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start text-center text-sm-end gap-3">
+                    <div class="support-heart-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div>
+                        <p class="fw-bold text-dark mb-0 lh-base" style="font-size: 0.95rem;">
+                            إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد من الدروس المجانية بجودة أعلى:
+                        </p>
+                    </div>
+                </div>
+
+                <!-- زر Patreon الاحترافي -->
+                <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                    <i class="fa-brands fa-patreon fs-5"></i>
+                    <span>ادعم المحتوى على Patreon</span>
+                    <i class="fa-solid fa-arrow-up-left-from-square small opacity-75"></i>
+                </a>
+
+            </div>
+        </div>
+    </section>
+    <!-- Professional Footer -->
+    <footer class="app-footer py-4 mt-5">
+        <div class="container">
+            <div class="row align-items-center gy-3">
+                <div class="col-md-7 text-center text-md-end">
+                    <div class="d-flex flex-column flex-sm-row align-items-center justify-content-center justify-content-md-start gap-2">
+                        <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 px-2 py-1">
+                            <i class="bi bi-pc-display ms-1"></i> PC Builder Pro
+                        </span>
+                        <span class="text-light small fw-semibold">
+                            جميع الحقوق محفوظة &copy; <span class="mono-num">2026</span> | تصميم وتطوير:
+                            <strong class="text-info"> هيثم زيدان (Haytham Zeidan)</strong>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-5 text-center text-md-start">
+                    <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="github-link-btn" aria-label="حساب GitHub للمهندس هيثم زيدان">
+                        <i class="bi bi-github"></i>
+                        <span>GitHub / wazefapress</span>
+                        <i class="bi bi-box-arrow-up-left small opacity-75"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Toast Notification -->
+    <div class="toast-custom" id="appToast">
+        <i class="bi bi-check-circle-fill text-success fs-5" id="toastIcon"></i>
+        <div>
+            <div class="fw-bold small" id="toastTitle">تم بنجاح!</div>
+            <div class="text-secondary" id="toastSubtitle" style="font-size: 0.76rem;">تمت العملية بنجاح.</div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /**
+         * PC Builder & Compatibility Calculator Pro
+         * Comprehensive hardware database, smart compatibility validator,
+         * resolution-aware bottleneck calculator, FPS/Render estimator, and PWA support.
+         */
+
+        // ==========================================
+        // 1. HARDWARE DATABASE
+        // ==========================================
+        const HARDWARE_DB = {
+            cpus: [
+                { id: 'i3_13100f', name: 'Intel Core i3-13100F (4C/8T)', short: 'Core i3-13100F', socket: 'LGA1700', ramSupport: ['DDR4', 'DDR5'], tdp: 65, peakW: 85, gameScore: 52, workScore: 42, price: 110, stockCooler: true },
+                { id: 'r5_5600', name: 'AMD Ryzen 5 5600 (6C/12T)', short: 'Ryzen 5 5600', socket: 'AM4', ramSupport: ['DDR4'], tdp: 65, peakW: 88, gameScore: 60, workScore: 52, price: 125, stockCooler: true },
+                { id: 'i5_13400f', name: 'Intel Core i5-13400F (10C/16T)', short: 'Core i5-13400F', socket: 'LGA1700', ramSupport: ['DDR4', 'DDR5'], tdp: 65, peakW: 118, gameScore: 68, workScore: 65, price: 175, stockCooler: true },
+                { id: 'r5_7600', name: 'AMD Ryzen 5 7600 (6C/12T)', short: 'Ryzen 5 7600', socket: 'AM5', ramSupport: ['DDR5'], tdp: 65, peakW: 90, gameScore: 76, workScore: 66, price: 195, stockCooler: true },
+                { id: 'i5_14600k', name: 'Intel Core i5-14600K (14C/20T)', short: 'Core i5-14600K', socket: 'LGA1700', ramSupport: ['DDR4', 'DDR5'], tdp: 125, peakW: 185, gameScore: 84, workScore: 82, price: 270, stockCooler: false },
+                { id: 'r7_7800x3d', name: 'AMD Ryzen 7 7800X3D (8C/16T 3D V-Cache)', short: 'Ryzen 7 7800X3D', socket: 'AM5', ramSupport: ['DDR5'], tdp: 120, peakW: 125, gameScore: 96, workScore: 78, price: 360, stockCooler: false },
+                { id: 'r7_9700x', name: 'AMD Ryzen 7 9700X (8C/16T Zen 5)', short: 'Ryzen 7 9700X', socket: 'AM5', ramSupport: ['DDR5'], tdp: 65, peakW: 105, gameScore: 88, workScore: 83, price: 320, stockCooler: false },
+                { id: 'u7_265k', name: 'Intel Core Ultra 7 265K (20C/20T)', short: 'Core Ultra 7 265K', socket: 'LGA1851', ramSupport: ['DDR5'], tdp: 125, peakW: 210, gameScore: 87, workScore: 91, price: 375, stockCooler: false },
+                { id: 'r9_7950x', name: 'AMD Ryzen 9 7950X (16C/32T)', short: 'Ryzen 9 7950X', socket: 'AM5', ramSupport: ['DDR5'], tdp: 170, peakW: 230, gameScore: 89, workScore: 97, price: 480, stockCooler: false },
+                { id: 'i9_14900k', name: 'Intel Core i9-14900K (24C/32T)', short: 'Core i9-14900K', socket: 'LGA1700', ramSupport: ['DDR4', 'DDR5'], tdp: 125, peakW: 265, gameScore: 94, workScore: 99, price: 520, stockCooler: false }
+            ],
+            mobos: [
+                { id: 'b550_matx', name: 'MSI B550M PRO-VDH WiFi (AM4 / DDR4 / mATX)', short: 'B550M mATX', socket: 'AM4', ramType: 'DDR4', formFactor: 'mATX', m2Slots: 2, vrmMaxW: 140, watts: 35, price: 105 },
+                { id: 'b760_d4_matx', name: 'ASUS PRIME B760M-A D4 (LGA1700 / DDR4 / mATX)', short: 'B760M D4 mATX', socket: 'LGA1700', ramType: 'DDR4', formFactor: 'mATX', m2Slots: 2, vrmMaxW: 150, watts: 35, price: 125 },
+                { id: 'b760_d5_atx', name: 'MSI PRO B760-P WiFi DDR5 (LGA1700 / DDR5 / ATX)', short: 'B760 ATX D5', socket: 'LGA1700', ramType: 'DDR5', formFactor: 'ATX', m2Slots: 2, vrmMaxW: 190, watts: 40, price: 155 },
+                { id: 'z790_atx', name: 'ASUS TUF GAMING Z790-PLUS WiFi (LGA1700 / DDR5 / ATX)', short: 'Z790 TUF ATX', socket: 'LGA1700', ramType: 'DDR5', formFactor: 'ATX', m2Slots: 4, vrmMaxW: 300, watts: 50, price: 220 },
+                { id: 'b650_matx', name: 'ASRock B650M Pro RS WiFi (AM5 / DDR5 / mATX)', short: 'B650M mATX', socket: 'AM5', ramType: 'DDR5', formFactor: 'mATX', m2Slots: 3, vrmMaxW: 180, watts: 40, price: 145 },
+                { id: 'b650_atx', name: 'MSI MAG B650 TOMAHAWK WiFi (AM5 / DDR5 / ATX)', short: 'B650 Tomahawk', socket: 'AM5', ramType: 'DDR5', formFactor: 'ATX', m2Slots: 3, vrmMaxW: 250, watts: 45, price: 195 },
+                { id: 'x670e_atx', name: 'ASUS ROG STRIX X670E-F WiFi (AM5 / DDR5 / ATX)', short: 'X670E Strix ATX', socket: 'AM5', ramType: 'DDR5', formFactor: 'ATX', m2Slots: 4, vrmMaxW: 320, watts: 55, price: 320 },
+                { id: 'z890_atx', name: 'MSI MAG Z890 TOMAHAWK WiFi (LGA1851 / DDR5 / ATX)', short: 'Z890 Tomahawk', socket: 'LGA1851', ramType: 'DDR5', formFactor: 'ATX', m2Slots: 4, vrmMaxW: 300, watts: 50, price: 265 },
+                { id: 'b650i_itx', name: 'ASUS ROG STRIX B650E-I Mini-ITX (AM5 / DDR5 / ITX)', short: 'B650E-I ITX', socket: 'AM5', ramType: 'DDR5', formFactor: 'ITX', m2Slots: 2, vrmMaxW: 200, watts: 40, price: 255 }
+            ],
+            rams: [
+                { id: 'd4_16_3200', name: '16GB (2x8GB) DDR4 3200MHz CL16', short: '16GB DDR4 3200', type: 'DDR4', gb: 16, speed: 3200, watts: 6, price: 40 },
+                { id: 'd4_32_3600', name: '32GB (2x16GB) DDR4 3600MHz CL18', short: '32GB DDR4 3600', type: 'DDR4', gb: 32, speed: 3600, watts: 8, price: 68 },
+                { id: 'd5_16_5600', name: '16GB (2x8GB) DDR5 5600MHz CL36', short: '16GB DDR5 5600', type: 'DDR5', gb: 16, speed: 5600, watts: 7, price: 62 },
+                { id: 'd5_32_6000', name: '32GB (2x16GB) DDR5 6000MHz CL30 (المثالي)', short: '32GB DDR5 6000', type: 'DDR5', gb: 32, speed: 6000, watts: 10, price: 108 },
+                { id: 'd5_64_6000', name: '64GB (2x32GB) DDR5 6000MHz CL30 (للمونتاج/AI)', short: '64GB DDR5 6000', type: 'DDR5', gb: 64, speed: 6000, watts: 14, price: 205 }
+            ],
+            gpus: [
+                { id: 'igpu', name: 'بدون كرت منفصل (كرت مدمج بالمعالج iGPU)', short: 'Integrated GPU', vram: 0, tgp: 0, gameScore: 14, workScore: 15, lengthMm: 0, price: 0 },
+                { id: 'rx6600', name: 'AMD Radeon RX 6600 8GB GDDR6', short: 'RX 6600 8GB', vram: 8, tgp: 132, gameScore: 46, workScore: 38, lengthMm: 240, price: 200 },
+                { id: 'rtx4060', name: 'NVIDIA GeForce RTX 4060 8GB GDDR6', short: 'RTX 4060 8GB', vram: 8, tgp: 115, gameScore: 54, workScore: 58, lengthMm: 245, price: 295 },
+                { id: 'rx7700xt', name: 'AMD Radeon RX 7700 XT 12GB GDDR6', short: 'RX 7700 XT 12GB', vram: 12, tgp: 245, gameScore: 68, workScore: 60, lengthMm: 280, price: 395 },
+                { id: 'rtx4070s', name: 'NVIDIA GeForce RTX 4070 Super 12GB GDDR6X', short: 'RTX 4070 Super', vram: 12, tgp: 220, gameScore: 78, workScore: 82, lengthMm: 267, price: 580 },
+                { id: 'rx7900xt', name: 'AMD Radeon RX 7900 XT 20GB GDDR6', short: 'RX 7900 XT 20GB', vram: 20, tgp: 315, gameScore: 86, workScore: 76, lengthMm: 313, price: 680 },
+                { id: 'rtx4070tis', name: 'NVIDIA GeForce RTX 4070 Ti Super 16GB GDDR6X', short: 'RTX 4070 Ti Super', vram: 16, tgp: 285, gameScore: 87, workScore: 90, lengthMm: 300, price: 790 },
+                { id: 'rtx4080s', name: 'NVIDIA GeForce RTX 4080 Super 16GB GDDR6X', short: 'RTX 4080 Super', vram: 16, tgp: 320, gameScore: 93, workScore: 95, lengthMm: 310, price: 990 },
+                { id: 'rtx4090', name: 'NVIDIA GeForce RTX 4090 24GB GDDR6X', short: 'RTX 4090 24GB', vram: 24, tgp: 450, gameScore: 100, workScore: 100, lengthMm: 336, price: 1690 }
+            ],
+            storages: [
+                { id: 'nvme_500_g4', name: '500GB NVMe M.2 PCIe Gen4 (3500 MB/s)', short: '500GB NVMe Gen4', type: 'M2', gb: 500, watts: 5, price: 45 },
+                { id: 'nvme_1tb_g4', name: '1TB NVMe M.2 PCIe Gen4 (5000 MB/s)', short: '1TB NVMe Gen4', type: 'M2', gb: 1000, watts: 6, price: 75 },
+                { id: 'nvme_2tb_pro', name: '2TB NVMe M.2 Gen4 Pro (7300 MB/s)', short: '2TB NVMe Pro', type: 'M2', gb: 2000, watts: 8, price: 145 },
+                { id: 'sata_1tb', name: '1TB SATA 2.5" SSD (550 MB/s)', short: '1TB SATA SSD', type: 'SATA', gb: 1000, watts: 4, price: 65 }
+            ],
+            storages2: [
+                { id: 'none', name: 'لا يوجد تخزين إضافي', short: 'بدون', type: 'NONE', gb: 0, watts: 0, price: 0 },
+                { id: 'nvme_1tb_2', name: '1TB NVMe M.2 PCIe Gen4 إضافي', short: '+1TB NVMe', type: 'M2', gb: 1000, watts: 6, price: 75 },
+                { id: 'hdd_2tb', name: '2TB HDD 7200RPM للأرشفة والملفات', short: '+2TB HDD', type: 'SATA', gb: 2000, watts: 9, price: 60 },
+                { id: 'hdd_4tb', name: '4TB HDD 7200RPM للأرشفة الضخمة', short: '+4TB HDD', type: 'SATA', gb: 4000, watts: 10, price: 95 }
+            ],
+            coolers: [
+                { id: 'stock', name: 'المبرد المرفق مع المعالج (Stock Cooler)', short: 'Stock Cooler', maxTdp: 85, aioMm: 0, watts: 4, price: 0 },
+                { id: 'air_single', name: 'مبرد هوائي ببرج واحد (Single Tower 120mm)', short: 'Air 120mm Single', maxTdp: 150, aioMm: 0, watts: 6, price: 28 },
+                { id: 'air_dual', name: 'مبرد هوائي مزدوج (Dual Tower 2x120mm)', short: 'Air Dual Tower', maxTdp: 240, aioMm: 0, watts: 10, price: 45 },
+                { id: 'aio_240', name: 'تبريد مائي مغلق AIO 240mm ARGB', short: 'AIO 240mm Liquid', maxTdp: 260, aioMm: 240, watts: 16, price: 85 },
+                { id: 'aio_360', name: 'تبريد مائي احترافي AIO 360mm ARGB', short: 'AIO 360mm Liquid', maxTdp: 330, aioMm: 360, watts: 22, price: 125 }
+            ],
+            psus: [
+                { id: 'psu_500', name: '500W 80+ Bronze (للتجميعات الاقتصادية)', short: '500W Bronze', watts: 500, rating: '80+ Bronze', price: 50 },
+                { id: 'psu_650', name: '650W 80+ Bronze / Gold', short: '650W 80+ Gold', watts: 650, rating: '80+ Gold', price: 75 },
+                { id: 'psu_750', name: '750W 80+ Gold Full Modular (ATX 3.0)', short: '750W Gold ATX3', watts: 750, rating: '80+ Gold', price: 105 },
+                { id: 'psu_850', name: '850W 80+ Gold Full Modular (ATX 3.0)', short: '850W Gold ATX3', watts: 850, rating: '80+ Gold', price: 125 },
+                { id: 'psu_1000', name: '1000W 80+ Gold / Platinum (ATX 3.1)', short: '1000W Platinum', watts: 1000, rating: '80+ Platinum', price: 175 }
+            ],
+            cases: [
+                { id: 'case_itx', name: 'صندوق صغير Mini-ITX Compact (يدعم ITX فقط)', short: 'Mini-ITX Case', supports: ['ITX'], maxGpuMm: 305, maxAioMm: 240, fansW: 10, price: 95 },
+                { id: 'case_matx', name: 'صندوق متوسط Micro-ATX Airflow (يدعم mATX / ITX)', short: 'mATX Airflow', supports: ['mATX', 'ITX'], maxGpuMm: 330, maxAioMm: 240, fansW: 14, price: 70 },
+                { id: 'case_atx_mid', name: 'صندوق قياسي Mid-Tower ATX Mesh (يدعم ATX/mATX/ITX)', short: 'Mid-Tower ATX', supports: ['ATX', 'mATX', 'ITX'], maxGpuMm: 360, maxAioMm: 360, fansW: 18, price: 95 },
+                { id: 'case_full', name: 'صندوق احترافي Full-Tower Airflow (مساحة واسعة)', short: 'Full-Tower Pro', supports: ['ATX', 'mATX', 'ITX'], maxGpuMm: 410, maxAioMm: 360, fansW: 24, price: 145 }
+            ]
+        };
+
+        // Quick Build Presets
+        const BUILD_PRESETS = {
+            budget_office: {
+                purpose: 'office',
+                cpu: 'i3_13100f', mobo: 'b760_d4_matx', ram: 'd4_16_3200',
+                gpu: 'rx6600', storage: 'nvme_500_g4', storage2: 'none',
+                cooler: 'stock', psu: 'psu_500', pcCase: 'case_matx'
+            },
+            gaming_1080: {
+                purpose: 'gaming_1080p',
+                cpu: 'r5_7600', mobo: 'b650_matx', ram: 'd5_32_6000',
+                gpu: 'rtx4060', storage: 'nvme_1tb_g4', storage2: 'none',
+                cooler: 'air_single', psu: 'psu_650', pcCase: 'case_matx'
+            },
+            gaming_2k: {
+                purpose: 'gaming_1440p',
+                cpu: 'r7_7800x3d', mobo: 'b650_atx', ram: 'd5_32_6000',
+                gpu: 'rtx4070s', storage: 'nvme_1tb_g4', storage2: 'none',
+                cooler: 'air_dual', psu: 'psu_750', pcCase: 'case_atx_mid'
+            },
+            workstation_4k: {
+                purpose: 'gaming_4k',
+                cpu: 'r9_7950x', mobo: 'x670e_atx', ram: 'd5_64_6000',
+                gpu: 'rtx4090', storage: 'nvme_2tb_pro', storage2: 'nvme_1tb_2',
+                cooler: 'aio_360', psu: 'psu_1000', pcCase: 'case_full'
+            }
+        };
+
+        // DOM Elements Cache
+        const els = {
+            buildPurpose: document.getElementById('buildPurpose'),
+            cpuSelect: document.getElementById('cpuSelect'),
+            moboSelect: document.getElementById('moboSelect'),
+            ramSelect: document.getElementById('ramSelect'),
+            gpuSelect: document.getElementById('gpuSelect'),
+            storageSelect: document.getElementById('storageSelect'),
+            storage2Select: document.getElementById('storage2Select'),
+            coolerSelect: document.getElementById('coolerSelect'),
+            psuSelect: document.getElementById('psuSelect'),
+            caseSelect: document.getElementById('caseSelect'),
+
+            cpuPriceTag: document.getElementById('cpuPriceTag'),
+            moboPriceTag: document.getElementById('moboPriceTag'),
+            ramPriceTag: document.getElementById('ramPriceTag'),
+            gpuPriceTag: document.getElementById('gpuPriceTag'),
+            storagePriceTag: document.getElementById('storagePriceTag'),
+            storage2PriceTag: document.getElementById('storage2PriceTag'),
+            coolerPriceTag: document.getElementById('coolerPriceTag'),
+            psuPriceTag: document.getElementById('psuPriceTag'),
+            casePriceTag: document.getElementById('casePriceTag'),
+
+            cpuMeta: document.getElementById('cpuMeta'),
+            moboMeta: document.getElementById('moboMeta'),
+            ramMeta: document.getElementById('ramMeta'),
+            gpuMeta: document.getElementById('gpuMeta'),
+            storageMeta: document.getElementById('storageMeta'),
+            storage2Meta: document.getElementById('storage2Meta'),
+            coolerMeta: document.getElementById('coolerMeta'),
+            psuMeta: document.getElementById('psuMeta'),
+            caseMeta: document.getElementById('caseMeta'),
+
+            compatOverallBadge: document.getElementById('compatOverallBadge'),
+            compatibilityAlertsList: document.getElementById('compatibilityAlertsList'),
+
+            totalCostBadge: document.getElementById('totalCostBadge'),
+            bnResLabel: document.getElementById('bnResLabel'),
+            bnPercentValue: document.getElementById('bnPercentValue'),
+            bnBarFill: document.getElementById('bnBarFill'),
+            bnVerdictText: document.getElementById('bnVerdictText'),
+
+            resAvgFps: document.getElementById('resAvgFps'),
+            resEsportsFps: document.getElementById('resEsportsFps'),
+            resWorkScore: document.getElementById('resWorkScore'),
+            resRenderTime: document.getElementById('resRenderTime'),
+            resTotalWatts: document.getElementById('resTotalWatts'),
+            resRecPsuWatts: document.getElementById('resRecPsuWatts'),
+            resTotalCost: document.getElementById('resTotalCost'),
+            resValueRating: document.getElementById('resValueRating'),
+
+            psuHeadroomLabel: document.getElementById('psuHeadroomLabel'),
+            powerStackBar: document.getElementById('powerStackBar'),
+            powerLegend: document.getElementById('powerLegend'),
+
+            // SVG Diagram Elements
+            svgPsuW: document.getElementById('svgPsuW'),
+            svgPsuLoad: document.getElementById('svgPsuLoad'),
+            svgMoboName: document.getElementById('svgMoboName'),
+            svgMoboSpec: document.getElementById('svgMoboSpec'),
+            svgCpuName: document.getElementById('svgCpuName'),
+            svgCpuTdp: document.getElementById('svgCpuTdp'),
+            svgRamName: document.getElementById('svgRamName'),
+            svgGpuName: document.getElementById('svgGpuName'),
+            svgGpuTdp: document.getElementById('svgGpuTdp'),
+            svgCoolerName: document.getElementById('svgCoolerName'),
+            svgCoolerTdp: document.getElementById('svgCoolerTdp'),
+            svgStorageName: document.getElementById('svgStorageName'),
+            svgCaseName: document.getElementById('svgCaseName'),
+            diagTitle: document.getElementById('diagTitle'),
+            diagDesc: document.getElementById('diagDesc'),
+
+            // Buttons & Toast
+            btnShareApp: document.getElementById('btnShareApp'),
+            btnInstallApp: document.getElementById('btnInstallApp'),
+            btnCopyReport: document.getElementById('btnCopyReport'),
+            btnReset: document.getElementById('btnReset'),
+            appToast: document.getElementById('appToast'),
+            toastIcon: document.getElementById('toastIcon'),
+            toastTitle: document.getElementById('toastTitle'),
+            toastSubtitle: document.getElementById('toastSubtitle')
+        };
+
+        let currentReport = {};
+        let currentPartDetails = {};
+
+        // Populate Select Dropdowns
+        function populateDropdowns() {
+            const fill = (selectEl, items) => {
+                selectEl.innerHTML = items.map(item =>
+                    `<option value="${item.id}">${item.name} — ($${item.price})</option>`
+                ).join('');
+            };
+
+            fill(els.cpuSelect, HARDWARE_DB.cpus);
+            fill(els.moboSelect, HARDWARE_DB.mobos);
+            fill(els.ramSelect, HARDWARE_DB.rams);
+            fill(els.gpuSelect, HARDWARE_DB.gpus);
+            fill(els.storageSelect, HARDWARE_DB.storages);
+            fill(els.storage2Select, HARDWARE_DB.storages2);
+            fill(els.coolerSelect, HARDWARE_DB.coolers);
+            fill(els.psuSelect, HARDWARE_DB.psus);
+            fill(els.caseSelect, HARDWARE_DB.cases);
+        }
+
+        // Apply Preset Build
+        function applyPreset(presetKey) {
+            const p = BUILD_PRESETS[presetKey];
+            if (!p) return;
+            els.buildPurpose.value = p.purpose;
+            els.cpuSelect.value = p.cpu;
+            els.moboSelect.value = p.mobo;
+            els.ramSelect.value = p.ram;
+            els.gpuSelect.value = p.gpu;
+            els.storageSelect.value = p.storage;
+            els.storage2Select.value = p.storage2;
+            els.coolerSelect.value = p.cooler;
+            els.psuSelect.value = p.psu;
+            els.caseSelect.value = p.pcCase;
+
+            document.querySelectorAll('.build-preset').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.preset === presetKey);
+            });
+
+            evaluateBuild();
+        }
+
+        // Helper: Find item by ID
+        const findPart = (list, id) => list.find(x => x.id === id) || list[0];
+
+        /**
+         * Main Build Evaluation, Compatibility Validator & Performance Engine
+         */
+        function evaluateBuild() {
+            const purpose = els.buildPurpose.value;
+            const cpu = findPart(HARDWARE_DB.cpus, els.cpuSelect.value);
+            const mobo = findPart(HARDWARE_DB.mobos, els.moboSelect.value);
+            const ram = findPart(HARDWARE_DB.rams, els.ramSelect.value);
+            const gpu = findPart(HARDWARE_DB.gpus, els.gpuSelect.value);
+            const storage = findPart(HARDWARE_DB.storages, els.storageSelect.value);
+            const storage2 = findPart(HARDWARE_DB.storages2, els.storage2Select.value);
+            const cooler = findPart(HARDWARE_DB.coolers, els.coolerSelect.value);
+            const psu = findPart(HARDWARE_DB.psus, els.psuSelect.value);
+            const pcCase = findPart(HARDWARE_DB.cases, els.caseSelect.value);
+
+            // Update Price Tags & Meta Badges
+            els.cpuPriceTag.textContent = `$${cpu.price}`;
+            els.cpuMeta.innerHTML = `<span class="part-tag">المقبس: <strong class="text-info mono-num">${cpu.socket}</strong></span><span class="part-tag">الاستهلاك الأقصى: <strong class="mono-num">${cpu.peakW}W</strong></span><span class="part-tag">الرام المدعوم: <strong class="mono-num">${cpu.ramSupport.join('/')}</strong></span>`;
+
+            els.moboPriceTag.textContent = `$${mobo.price}`;
+            els.moboMeta.innerHTML = `<span class="part-tag">المقبس: <strong class="text-info mono-num">${mobo.socket}</strong></span><span class="part-tag">الرام: <strong class="text-warning mono-num">${mobo.ramType}</strong></span><span class="part-tag">الحجم: <strong class="mono-num">${mobo.formFactor}</strong></span><span class="part-tag">منافذ M.2: <strong class="mono-num">${mobo.m2Slots}</strong></span>`;
+
+            els.ramPriceTag.textContent = `$${ram.price}`;
+            els.ramMeta.innerHTML = `<span class="part-tag">النوع: <strong class="text-warning mono-num">${ram.type}</strong></span><span class="part-tag">السعة: <strong class="mono-num">${ram.gb}GB</strong></span><span class="part-tag">التردد: <strong class="mono-num">${ram.speed}MHz</strong></span>`;
+
+            els.gpuPriceTag.textContent = `$${gpu.price}`;
+            els.gpuMeta.innerHTML = `<span class="part-tag">الذاكرة: <strong class="mono-num">${gpu.vram}GB VRAM</strong></span><span class="part-tag">الطاقة: <strong class="text-danger mono-num">${gpu.tgp}W</strong></span><span class="part-tag">الطول: <strong class="mono-num">${gpu.lengthMm}mm</strong></span>`;
+
+            els.storagePriceTag.textContent = `$${storage.price}`;
+            els.storageMeta.innerHTML = `<span class="part-tag">النوع: <strong class="mono-num">${storage.type}</strong></span><span class="part-tag">${storage.gb}GB</span>`;
+
+            els.storage2PriceTag.textContent = `$${storage2.price}`;
+            els.storage2Meta.innerHTML = storage2.id !== 'none' ? `<span class="part-tag">${storage2.type}</span><span class="part-tag">${storage2.gb}GB</span>` : `<span class="part-tag">اختياري</span>`;
+
+            els.coolerPriceTag.textContent = `$${cooler.price}`;
+            els.coolerMeta.innerHTML = `<span class="part-tag">قدرة التبريد: <strong class="text-info mono-num">حتى ${cooler.maxTdp}W</strong></span>`;
+
+            els.psuPriceTag.textContent = `$${psu.price}`;
+            els.psuMeta.innerHTML = `<span class="part-tag">القدرة: <strong class="text-warning mono-num">${psu.watts}W</strong></span><span class="part-tag">${psu.rating}</span>`;
+
+            els.casePriceTag.textContent = `$${pcCase.price}`;
+            els.caseMeta.innerHTML = `<span class="part-tag">يدعم: <strong class="mono-num">${pcCase.supports.join(' / ')}</strong></span><span class="part-tag">أقصى كرت: <strong class="mono-num">${pcCase.maxGpuMm}mm</strong></span><span class="part-tag">أقصى رادياتير: <strong class="mono-num">${pcCase.maxAioMm}mm</strong></span>`;
+
+            // ==========================================
+            // 2. POWER & COST CALCULATIONS
+            // ==========================================
+            const otherWatts = mobo.watts + ram.watts + storage.watts + storage2.watts + cooler.watts + pcCase.fansW;
+            const totalSystemWatts = cpu.peakW + gpu.tgp + otherWatts;
+            const recommendedPsuW = Math.ceil((totalSystemWatts * 1.35) / 50) * 50;
+            const psuLoadPercent = Math.round((totalSystemWatts / psu.watts) * 100);
+            const psuHeadroom = psu.watts - totalSystemWatts;
+
+            const totalCost = cpu.price + mobo.price + ram.price + gpu.price + storage.price + storage2.price + cooler.price + psu.price + pcCase.price;
+
+            // ==========================================
+            // 3. SMART COMPATIBILITY CHECKS
+            // ==========================================
+            const checks = [];
+            let errorCount = 0;
+            let warnCount = 0;
+
+            // Check 1: CPU Socket vs Motherboard Socket
+            if (cpu.socket === mobo.socket) {
+                checks.push({ status: 'ok', text: `تطابق مقبس المعالج (${cpu.socket}) مع اللوحة الأم (${mobo.short}).` });
+            } else {
+                errorCount++;
+                checks.push({ status: 'err', text: `عدم توافق قاتل: مقبس المعالج (${cpu.socket}) لا يركب على اللوحة الأم (${mobo.socket})!` });
+            }
+
+            // Check 2: RAM Type vs Motherboard & CPU
+            if (mobo.ramType === ram.type && cpu.ramSupport.includes(ram.type)) {
+                checks.push({ status: 'ok', text: `تطابق نوع الذاكرة العشوائية (${ram.type}) مع اللوحة الأم والمعالج.` });
+            } else {
+                errorCount++;
+                checks.push({ status: 'err', text: `عدم توافق الذاكرة: اخترت رام (${ram.type}) بينما اللوحة الأم تتطلب (${mobo.ramType})!` });
+            }
+
+            // Check 3: Motherboard Form Factor vs Case Support
+            if (pcCase.supports.includes(mobo.formFactor)) {
+                checks.push({ status: 'ok', text: `حجم اللوحة الأم (${mobo.formFactor}) متوافق تماماً مع صندوق الجهاز (${pcCase.short}).` });
+            } else {
+                errorCount++;
+                checks.push({ status: 'err', text: `حجم اللوحة الأم (${mobo.formFactor}) كبير جداً ولا يدخل في الصندوق (${pcCase.short})!` });
+            }
+
+            // Check 4: GPU Length & AIO Radiator vs Case
+            if (gpu.lengthMm > pcCase.maxGpuMm) {
+                errorCount++;
+                checks.push({ status: 'err', text: `طول كرت الشاشة (${gpu.lengthMm}mm) يتجاوز المساحة القصوى للصندوق (${pcCase.maxGpuMm}mm)!` });
+            }
+            if (cooler.aioMm > pcCase.maxAioMm) {
+                errorCount++;
+                checks.push({ status: 'err', text: `رادياتير التبريد المائي (${cooler.aioMm}mm) لا يتسع داخل الصندوق (${pcCase.maxAioMm}mm كحد أقصى)!` });
+            }
+
+            // Check 5: M.2 Slots Count
+            const usedM2 = (storage.type === 'M2' ? 1 : 0) + (storage2.type === 'M2' ? 1 : 0);
+            if (usedM2 > mobo.m2Slots) {
+                errorCount++;
+                checks.push({ status: 'err', text: `عدد وحدات M.2 المختارة (${usedM2}) أكبر من منافذ اللوحة الأم (${mobo.m2Slots})!` });
+            }
+
+            // Check 6: Cooler TDP vs CPU Peak Power
+            if (cooler.id === 'stock' && !cpu.stockCooler) {
+                errorCount++;
+                checks.push({ status: 'err', text: `معالج (${cpu.short}) لا يأتي بمبرد مرفق ويحتاج مبرداً احترافياً بقدرة ${cpu.peakW}W+!` });
+            } else if (cooler.maxTdp < cpu.peakW) {
+                warnCount++;
+                checks.push({ status: 'warn', text: `تنبيه حرارة: قدرة المبرد (${cooler.maxTdp}W) أقل من استهلاك المعالج الأقصى (${cpu.peakW}W) وقد ترتفع الحرارة تحت الضغط.` });
+            } else {
+                checks.push({ status: 'ok', text: `تبريد المعالج (${cooler.short}) كافٍ لتبديد حرارة المعالج (${cpu.peakW}W).` });
+            }
+
+            // Check 7: PSU Wattage vs Total System Load
+            if (psu.watts < totalSystemWatts * 1.05) {
+                errorCount++;
+                checks.push({ status: 'err', text: `مزود الطاقة (${psu.watts}W) غير كافٍ لاستهلاك الجهاز (${totalSystemWatts}W)! اختر مزود طاقة ${recommendedPsuW}W على الأقل.` });
+            } else if (psu.watts < totalSystemWatts * 1.25) {
+                warnCount++;
+                checks.push({ status: 'warn', text: `هامش أمان مزود الطاقة ضيق (${psuHeadroom}W فقط). يُنصح بـ ${recommendedPsuW}W للترقية المستقبلية وكفاءة أعلى.` });
+            } else {
+                checks.push({ status: 'ok', text: `مزود الطاقة (${psu.watts}W) ممتاز ويوفر هامش أمان مريح (+${psuHeadroom}W).` });
+            }
+
+            // Check 8: VRM Warning for High-End CPU on Budget Motherboard
+            if (cpu.peakW > mobo.vrmMaxW) {
+                warnCount++;
+                checks.push({ status: 'warn', text: `دوائر الطاقة (VRM) في اللوحة (${mobo.short}) قد تسخن مع معالج (${cpu.short}) عند الرندر الطويل.` });
+            }
+
+            // Render Compatibility Badge & List
+            if (errorCount > 0) {
+                els.compatOverallBadge.className = 'badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-50 fs-6';
+                els.compatOverallBadge.textContent = `يوجد ${errorCount} تعارض يجب حله!`;
+            } else if (warnCount > 0) {
+                els.compatOverallBadge.className = 'badge bg-warning bg-opacity-25 text-warning border border-warning border-opacity-50 fs-6';
+                els.compatOverallBadge.textContent = `متوافق مع ${warnCount} ملاحظة`;
+            } else {
+                els.compatOverallBadge.className = 'badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 fs-6';
+                els.compatOverallBadge.textContent = 'توافق مثالي 100%';
+            }
+
+            els.compatibilityAlertsList.innerHTML = checks.map(c => {
+                if (c.status === 'err') {
+                    return `<div class="alert alert-danger py-2 px-3 mb-0 small fw-semibold d-flex align-items-center gap-2"><i class="bi bi-x-octagon-fill fs-5 flex-shrink-0"></i><span>${c.text}</span></div>`;
+                } else if (c.status === 'warn') {
+                    return `<div class="alert alert-warning py-2 px-3 mb-0 small fw-semibold d-flex align-items-center gap-2"><i class="bi bi-exclamation-triangle-fill fs-5 flex-shrink-0"></i><span>${c.text}</span></div>`;
+                }
+                return `<div class="px-3 py-2 rounded-3 small d-flex align-items-center gap-2" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.22);"><i class="bi bi-check-circle-fill text-success flex-shrink-0"></i><span class="text-light">${c.text}</span></div>`;
+            }).join('');
+
+            // ==========================================
+            // 4. BOTTLENECK, FPS & WORKSTATION SCORING
+            // ==========================================
+            // Resolution shifts load between CPU and GPU
+            let resLabel = '2K (1440p)';
+            let cpuWeight = 0.42;
+            let gpuWeight = 0.58;
+            let resFpsMult = 0.72;
+
+            if (purpose === 'gaming_1080p') {
+                resLabel = '1080p (FHD)';
+                cpuWeight = 0.52;
+                gpuWeight = 0.48;
+                resFpsMult = 1.0;
+            } else if (purpose === 'gaming_4k') {
+                resLabel = '4K (2160p)';
+                cpuWeight = 0.28;
+                gpuWeight = 0.72;
+                resFpsMult = 0.44;
+            } else if (purpose === 'editing_3d' || purpose === 'ai_dev') {
+                resLabel = 'إنتاجية / 3D';
+                cpuWeight = 0.48;
+                gpuWeight = 0.52;
+                resFpsMult = 0.72;
+            } else if (purpose === 'office') {
+                resLabel = '1080p مكتبي';
+                cpuWeight = 0.65;
+                gpuWeight = 0.35;
+                resFpsMult = 1.0;
+            }
+
+            const effCpu = cpu.gameScore * (cpuWeight / 0.45);
+            const effGpu = gpu.gameScore * (gpuWeight / 0.55);
+            let bnPercent = 0;
+            let bnVerdict = '';
+
+            if (gpu.id === 'igpu') {
+                bnPercent = Math.min(45, Math.max(15, (cpu.gameScore - 35) * 0.6));
+                bnVerdict = 'تعتمد التجميعة على الكرت المدمج بالمعالج (مناسب للأعمال المكتبية والألعاب الخفيفة جداً).';
+            } else {
+                const diff = effCpu - effGpu;
+                bnPercent = Math.min(42, Math.abs(diff) * 0.42);
+                if (bnPercent <= 6.5) {
+                    bnVerdict = `توازن مثالي بين (${cpu.short}) و (${gpu.short}) على دقة ${resLabel}! يعمل كرت الشاشة بكامل كفاءته.`;
+                } else if (diff < 0) {
+                    bnVerdict = `عنق زجاجة من المعالج بنسبة ${bnPercent.toFixed(1)}%: كرت الشاشة (${gpu.short}) أقوى من المعالج على دقة ${resLabel}. رفع الدقة أو ترقية المعالج سيحسن الأداء.`;
+                } else {
+                    bnVerdict = `عنق زجاجة من كرت الشاشة بنسبة ${bnPercent.toFixed(1)}%: المعالج (${cpu.short}) قادر على تشغيل كرت شاشة أقوى بكثير مستقبلاً.`;
+                }
+            }
+
+            els.bnResLabel.textContent = resLabel;
+            els.bnPercentValue.textContent = `${bnPercent.toFixed(1)}%`;
+            els.bnBarFill.style.width = `${Math.min(100, bnPercent * 2.2)}%`;
+            els.bnVerdictText.textContent = bnVerdict;
+
+            if (bnPercent <= 7) {
+                els.bnPercentValue.className = 'fw-bold mono-num fs-5 text-success';
+                els.bnBarFill.className = 'bottleneck-bar-fill bg-success';
+            } else if (bnPercent <= 15) {
+                els.bnPercentValue.className = 'fw-bold mono-num fs-5 text-warning';
+                els.bnBarFill.className = 'bottleneck-bar-fill bg-warning';
+            } else {
+                els.bnPercentValue.className = 'fw-bold mono-num fs-5 text-danger';
+                els.bnBarFill.className = 'bottleneck-bar-fill bg-danger';
+            }
+
+            // FPS Estimation
+            const limitingFactor = Math.min(gpu.gameScore, cpu.gameScore * (purpose === 'gaming_1080p' ? 1.05 : 1.25));
+            const avgAaaFps = Math.max(22, Math.round(limitingFactor * 1.58 * resFpsMult));
+            const esportsFps = Math.max(55, Math.round((cpu.gameScore * 1.8 + gpu.gameScore * 1.6) * (purpose === 'gaming_4k' ? 0.65 : 1.0)));
+
+            // Workstation & Render Score
+            const ramBonus = ram.gb >= 64 ? 8 : (ram.gb >= 32 ? 4 : -4);
+            const workScore = Math.min(100, Math.max(18, Math.round((cpu.workScore * 0.45) + (gpu.workScore * 0.45) + ramBonus + 6)));
+            const renderMinutes = Math.max(0.5, (115 - workScore) * 0.085).toFixed(1);
+
+            // Value for Money Rating
+            const perfCombined = (avgAaaFps * 0.5) + (workScore * 0.8);
+            const perfPerDollar = (perfCombined / Math.max(200, totalCost)) * 100;
+            let valueText = 'جيد';
+            if (perfPerDollar >= 9.5) valueText = 'صفقة ممتازة جداً';
+            else if (perfPerDollar >= 7.2) valueText = 'توازن سعر ممتاز';
+            else if (perfPerDollar < 5.5) valueText = 'فئة عليا (Flagship)';
+
+            // Update Dashboard UI
+            els.totalCostBadge.textContent = `$${totalCost.toLocaleString('en-US')}`;
+            els.resTotalCost.textContent = `$${totalCost.toLocaleString('en-US')}`;
+            els.resValueRating.textContent = valueText;
+
+            els.resAvgFps.textContent = `${avgAaaFps} FPS`;
+            els.resEsportsFps.textContent = `${esportsFps} FPS`;
+            els.resWorkScore.textContent = `${workScore} / 100`;
+            els.resRenderTime.textContent = `${renderMinutes} دقيقة`;
+
+            els.resTotalWatts.textContent = `${totalSystemWatts} W`;
+            els.resRecPsuWatts.textContent = `${recommendedPsuW}W+`;
+            els.psuHeadroomLabel.textContent = psuHeadroom >= 0 ? `هامش أمان الباور: +${psuHeadroom}W (${psuLoadPercent}%)` : `عجز في الطاقة: ${psuHeadroom}W!`;
+
+            // Power Breakdown Stacked Bar
+            const cpuPct = (cpu.peakW / totalSystemWatts) * 100;
+            const gpuPct = (gpu.tgp / totalSystemWatts) * 100;
+            const otherPct = (otherWatts / totalSystemWatts) * 100;
+
+            els.powerStackBar.innerHTML = `
+                <div class="power-seg bg-info" style="width: ${cpuPct}%" title="المعالج: ${cpu.peakW}W"></div>
+                <div class="power-seg bg-danger" style="width: ${gpuPct}%" title="كرت الشاشة: ${gpu.tgp}W"></div>
+                <div class="power-seg bg-warning" style="width: ${otherPct}%" title="باقي القطع: ${otherWatts}W"></div>
+            `;
+
+            els.powerLegend.innerHTML = `
+                <span><i class="bi bi-square-fill text-info ms-1"></i>المعالج: <strong class="text-white mono-num">${cpu.peakW}W</strong></span>
+                <span><i class="bi bi-square-fill text-danger ms-1"></i>كرت الشاشة: <strong class="text-white mono-num">${gpu.tgp}W</strong></span>
+                <span><i class="bi bi-square-fill text-warning ms-1"></i>اللوحة والرام والتبريد: <strong class="text-white mono-num">${otherWatts}W</strong></span>
+            `;
+
+            // ==========================================
+            // 5. UPDATE INTERACTIVE SVG DIAGRAM
+            // ==========================================
+            els.svgPsuW.textContent = `${psu.watts}W ${psu.rating.replace('80+ ', '')}`;
+            els.svgPsuLoad.textContent = `Load: ${psuLoadPercent}% (${totalSystemWatts}W)`;
+            els.svgMoboName.textContent = mobo.short;
+            els.svgMoboSpec.textContent = `${mobo.socket} | ${mobo.ramType} | ${mobo.formFactor}`;
+            els.svgCpuName.textContent = cpu.short;
+            els.svgCpuTdp.textContent = `${cpu.peakW}W Peak | $${cpu.price}`;
+            els.svgRamName.textContent = ram.short;
+            els.svgGpuName.textContent = gpu.short;
+            els.svgGpuTdp.textContent = `${gpu.tgp}W TGP | $${gpu.price}`;
+            els.svgCoolerName.textContent = cooler.short;
+            els.svgCoolerTdp.textContent = `Up to ${cooler.maxTdp}W TDP`;
+            els.svgStorageName.textContent = storage2.id !== 'none' ? `${storage.short} ${storage2.short}` : storage.short;
+            els.svgCaseName.textContent = `${pcCase.short} ($${pcCase.price})`;
+
+            currentPartDetails = {
+                cpu: { title: `المعالج (${cpu.name})`, desc: `المقبس ${cpu.socket}، استهلاك الطاقة الأقصى ${cpu.peakW}W، السعر $${cpu.price}.` },
+                mobo: { title: `اللوحة الأم (${mobo.name})`, desc: `تدعم مقبس ${mobo.socket} ورامات ${mobo.ramType} بحجم ${mobo.formFactor} وتحتوي على ${mobo.m2Slots} منافذ M.2.` },
+                ram: { title: `الذاكرة العشوائية (${ram.name})`, desc: `السعة ${ram.gb}GB بتردد ${ram.speed}MHz ونوع ${ram.type}، السعر $${ram.price}.` },
+                gpu: { title: `كرت الشاشة (${gpu.name})`, desc: `ذاكرة ${gpu.vram}GB، استهلاك الطاقة ${gpu.tgp}W، طول الكرت ${gpu.lengthMm}mm، السعر $${gpu.price}.` },
+                cooler: { title: `تبريد المعالج (${cooler.name})`, desc: `قدرة تبديد حراري تصل إلى ${cooler.maxTdp}W، السعر $${cooler.price}.` },
+                psu: { title: `مزود الطاقة (${psu.name})`, desc: `القدرة ${psu.watts}W بكفاءة ${psu.rating}، نسبة التحميل الحالية ${psuLoadPercent}% (${totalSystemWatts}W من أصل ${psu.watts}W).` },
+                storage: { title: `التخزين والصندوق`, desc: `التخزين: ${storage.name}${storage2.id !== 'none' ? ' + ' + storage2.name : ''} | الصندوق: ${pcCase.name}.` }
+            };
+
+            // Save Report Data
+            currentReport = {
+                purpose: els.buildPurpose.options[els.buildPurpose.selectedIndex].text,
+                cpu: cpu.name,
+                mobo: mobo.name,
+                ram: ram.name,
+                gpu: gpu.name,
+                storage: storage2.id !== 'none' ? `${storage.name} + ${storage2.name}` : storage.name,
+                cooler: cooler.name,
+                psu: psu.name,
+                pcCase: pcCase.name,
+                compat: errorCount === 0 ? 'متوافق 100% بدون تعارضات' : `يوجد ${errorCount} تعارض يحتاج مراجعة`,
+                bottleneck: `${bnPercent.toFixed(1)}% على دقة ${resLabel}`,
+                fps: `متوسط ألعاب AAA: ${avgAaaFps} FPS | ألعاب تنافسية: ${esportsFps} FPS`,
+                workScore: `${workScore}/100 (زمن الرندر القياسي ~${renderMinutes} دقيقة)`,
+                power: `${totalSystemWatts}W تحت الضغط (يوصى بـ ${recommendedPsuW}W+)`,
+                cost: `$${totalCost.toLocaleString('en-US')}`
+            };
+        }
+
+        // Event Listeners
+        [
+            els.buildPurpose, els.cpuSelect, els.moboSelect, els.ramSelect,
+            els.gpuSelect, els.storageSelect, els.storage2Select,
+            els.coolerSelect, els.psuSelect, els.caseSelect
+        ].forEach(el => el.addEventListener('change', evaluateBuild));
+
+        document.querySelectorAll('.build-preset').forEach(btn => {
+            btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+        });
+
+        document.querySelectorAll('.svg-node').forEach(node => {
+            node.addEventListener('click', () => {
+                const info = currentPartDetails[node.dataset.part];
+                if (info) {
+                    els.diagTitle.textContent = info.title + ':';
+                    els.diagDesc.textContent = info.desc;
+                }
+            });
+        });
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(title, subtitle, iconClass = 'bi-check-circle-fill text-success') {
+            els.toastTitle.textContent = title;
+            els.toastSubtitle.textContent = subtitle;
+            els.toastIcon.className = `bi ${iconClass} fs-5`;
+            els.appToast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => els.appToast.classList.remove('show'), 3800);
+        }
+
+        // Safe Clipboard Helper
+        function copyTextToClipboard(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+        }
+
+        // Copy Report
+        els.btnCopyReport.addEventListener('click', () => {
+            const r = currentReport;
+            const text = `🖥️ تقرير تجميعة الكمبيوتر المكتبي الشاملة (PC Builder Pro)
+=======================================================
+🎯 الغرض: ${r.purpose}
+💰 التكلفة الإجمالية التقديرية: ${r.cost}
+🛡️ حالة التوافق: ${r.compat}
+
+🧩 قائمة القطع المختارة:
+• المعالج (CPU): ${r.cpu}
+• اللوحة الأم (Motherboard): ${r.mobo}
+• الذاكرة (RAM): ${r.ram}
+• كرت الشاشة (GPU): ${r.gpu}
+• التخزين (Storage): ${r.storage}
+• التبريد (Cooler): ${r.cooler}
+• مزود الطاقة (PSU): ${r.psu}
+• الصندوق (Case): ${r.pcCase}
+
+📊 الأداء والطاقة:
+• عنق الزجاجة (Bottleneck): ${r.bottleneck}
+• الأداء في الألعاب: ${r.fps}
+• أداء المونتاج والـ 3D: ${r.workScore}
+• استهلاك الطاقة: ${r.power}
+=======================================================`;
+            copyTextToClipboard(text);
+            showToast('تم نسخ مواصفات التجميعة!', 'يمكنك الآن لصق التقرير ومشاركته مع متاجر الكمبيوتر.');
+        });
+
+        // Reset Button
+        els.btnReset.addEventListener('click', () => {
+            applyPreset('gaming_2k');
+            showToast('تمت إعادة الضبط', 'تم استرجاع تجميعة ألعاب 2K المثالية.');
+        });
+
+        // Share Button
+        els.btnShareApp.addEventListener('click', async () => {
+            const shareData = {
+                title: 'حاسبة تجميع الكمبيوتر المكتبي الشاملة | PC Builder Pro',
+                text: 'أداة احترافية لتجميع الكمبيوتر المكتبي وفحص التوافق الذكي وحساب عنق الزجاجة والـ FPS ومزود الطاقة.',
+                url: window.location.href
+            };
+            if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+                try {
+                    await navigator.share(shareData);
+                    showToast('شكراً لمشاركة التطبيق!', 'تم فتح نافذة المشاركة بنجاح.', 'bi-share-fill text-info');
+                } catch (err) {
+                    if (err.name !== 'AbortError') {
+                        copyTextToClipboard(window.location.href);
+                        showToast('تم نسخ رابط التطبيق!', 'انسخ الرابط وشاركه مع أصدقائك.', 'bi-link-45deg text-info');
+                    }
+                }
+            } else {
+                copyTextToClipboard(window.location.href);
+                showToast('تم نسخ رابط التطبيق للحافظة!', 'يمكنك الآن مشاركة الرابط في أي مكان.', 'bi-link-45deg text-info');
+            }
+        });
+
+        // PWA Dynamic Manifest & Service Worker
+        let deferredInstallPrompt = null;
+        (function setupDynamicPWA() {
+            try {
+                const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                    <rect width="512" height="512" rx="110" fill="#090d16"/>
+                    <rect x="96" y="110" width="320" height="220" rx="26" fill="none" stroke="#06b6d4" stroke-width="24"/>
+                    <path d="M196 330 L176 395 L336 395 L316 330" fill="none" stroke="#8b5cf6" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="145" y="155" width="95" height="95" rx="14" fill="#10b981"/>
+                    <path d="M275 175 L365 175 M275 215 L365 215 M275 255 L335 255" stroke="#f8fafc" stroke-width="20" stroke-linecap="round"/>
+                </svg>`;
+                const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+                const manifestObj = {
+                    name: 'حاسبة تجميع الكمبيوتر المكتبي الشاملة',
+                    short_name: 'PC Builder Pro',
+                    description: 'حاسبة تجميع الكمبيوتر وفحص التوافق وعنق الزجاجة واستهلاك الطاقة',
+                    start_url: window.location.href,
+                    display: 'standalone',
+                    background_color: '#090d16',
+                    theme_color: '#090d16',
+                    dir: 'rtl',
+                    lang: 'ar',
+                    icons: [
+                        { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                        { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                    ]
+                };
+
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const linkEl = document.createElement('link');
+                linkEl.rel = 'manifest';
+                linkEl.href = URL.createObjectURL(manifestBlob);
+                document.head.appendChild(linkEl);
+
+                if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                    const swCode = `
+                        const CACHE_NAME = 'pc-builder-pro-v1';
+                        self.addEventListener('install', () => self.skipWaiting());
+                        self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
+                        self.addEventListener('fetch', (e) => {
+                            if (e.request.method !== 'GET') return;
+                            e.respondWith(
+                                fetch(e.request)
+                                    .then((res) => {
+                                        const clone = res.clone();
+                                        caches.open(CACHE_NAME).then((c) => c.put(e.request, clone));
+                                        return res;
+                                    })
+                                    .catch(() => caches.match(e.request))
+                            );
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+                }
+            } catch (err) {
+                console.warn('PWA init info:', err);
+            }
+        })();
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            els.btnInstallApp.innerHTML = '<i class="bi bi-download ms-1"></i> تثبيت التطبيق الآن';
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            showToast('تم تثبيت التطبيق بنجاح!', 'يمكنك الآن تشغيل حاسبة تجميع الكمبيوتر من شاشتك الرئيسية بدون إنترنت.', 'bi-patch-check-fill text-success');
+        });
+
+        els.btnInstallApp.addEventListener('click', async () => {
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+            if (isStandalone) {
+                showToast('التطبيق مثبت ويعمل بالفعل!', 'أنت تستخدم التطبيق حالياً بوضع التطبيق المستقل.', 'bi-check-circle-fill text-info');
+                return;
+            }
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') deferredInstallPrompt = null;
+            } else if (isIOS) {
+                showToast('التثبيت على iPhone / iPad', 'اضغط على زر المشاركة (Share) في Safari ثم اختر "إضافة إلى الشاشة الرئيسية".', 'bi-apple text-info');
+            } else {
+                showToast('تثبيت التطبيق على جهازك', 'افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".', 'bi-info-circle-fill text-warning');
+            }
+        });
+
+        // Initialize App
+        window.addEventListener('DOMContentLoaded', () => {
+            populateDropdowns();
+            applyPreset('gaming_2k');
+        });
+    </script>
+</body>
+</html>

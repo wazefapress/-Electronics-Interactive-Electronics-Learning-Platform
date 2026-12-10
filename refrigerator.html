@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية صيانة الثلاجات المنزلية والذكية | المنهاج التفاعلي الشامل</title>
+
+    <!-- وسوم تحسين محركات البحث الأساسية (SEO Meta Tags) -->
+    <meta name="description" content="منصة تعليمية تفاعلية متكاملة لتعلم صيانة وإصلاح الثلاجات المنزلية والذكية (العادية، النوفروست No-Frost، والإنفرتر Inverter) من الصفر حتى الاحتراف، تشمل دورة التبريد، فحص الضواغط، نظام إذابة الصقيع، الكارتة الإلكترونية، وشحن الفريون.">
+    <meta name="keywords" content="صيانة الثلاجات, صيانة ثلاجات نوفروست, ثلاجات انفرتر, فحص الضاغط, شحن فريون R600a, شحن R134a, حساس NTC, سخان إذابة الصقيع, ثيرموديسك, كارتة الثلاجة">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="أكاديمية هندسة صيانة الثلاجات المنزلية والذكية">
+    <meta name="theme-color" content="#0284c7">
+    <link rel="canonical" href="https://fridge-academy.example.com/maintenance-course">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<!-- Bootstrap 5 CSS -->
+
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- وسوم مشاركة وسائل التواصل الاجتماعي (Open Graph) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:site_name" content="أكاديمية صيانة الثلاجات المنزلية والذكية">
+    <meta property="og:title" content="أكاديمية صيانة الثلاجات المنزلية والذكية | المنهاج التفاعلي الشامل">
+    <meta property="og:description" content="أتقن فحص وتشخيص وإصلاح الثلاجات المنزلية والنوفروست والإنفرتر عبر 5 وحدات تدريبية تفاعلية، محاكي فحص الضواغط وغازات التبريد، مشخّص الأعطال الذكي، واختبار الكفاءة الشامل.">
+    <meta property="og:image" content="https://placehold.co/1200x630/0f172a/38bdf8?text=Refrigerator+Maintenance+Academy">
+    <meta property="og:image:alt" content="منهاج دورة صيانة الثلاجات المنزلية والذكية">
+
+    <!-- وسوم تويتر (Twitter Cards) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="أكاديمية صيانة الثلاجات المنزلية والذكية | المنهاج التفاعلي الشامل">
+    <meta name="twitter:description" content="دليلك التفاعلي الشامل لصيانة الثلاجات المنزلية والنوفروست والإنفرتر مع أدوات تشخيص ومختبر محاكاة.">
+    <meta name="twitter:image" content="https://placehold.co/1200x630/0f172a/38bdf8?text=Refrigerator+Maintenance+Academy">
+
+    <!-- بيانات منظمة لمحركات البحث (JSON-LD Schema.org Course) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "المنهاج التفاعلي الشامل لصيانة الثلاجات المنزلية والذكية",
+      "description": "دورة تدريبية عملية ونظرية شاملة في تشخيص الأعطال وصيانة الثلاجات المنزلية (العادية، النوفروست No-Frost، والإنفرتر Inverter) ودوائر التبريد والكارتات الإلكترونية.",
+      "inLanguage": "ar",
+      "provider": {
+        "@type": "Organization",
+        "name": "أكاديمية صيانة الثلاجات المنزلية والذكية"
+      },
+      "educationalLevel": "Intermediate to Advanced",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online"
+      }
+    }
+    </script>
+
+    <!-- ربط ملف Manifest ديناميكي لدعم التثبيت كتطبيق ويب تقدمي (PWA) -->
+    <link id="pwa-manifest" rel="manifest" href="">
+    <script>
+        (function() {
+            const manifestObj = {
+                name: "أكاديمية صيانة الثلاجات المنزلية والذكية",
+                short_name: "صيانة الثلاجات",
+                description: "المنهاج التفاعلي الشامل لصيانة وإصلاح الثلاجات المنزلية والذكية",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#020617",
+                theme_color: "#0284c7",
+                dir: "rtl",
+                lang: "ar",
+                icons: [
+                    {
+                        src: "https://placehold.co/192x192/0284c7/ffffff?text=FRIDGE",
+                        sizes: "192x192",
+                        type: "image/png"
+                    },
+                    {
+                        src: "https://placehold.co/512x512/0284c7/ffffff?text=FRIDGE",
+                        sizes: "512x512",
+                        type: "image/png"
+                    }
+                ]
+            };
+            const stringManifest = JSON.stringify(manifestObj);
+            const blob = new Blob([stringManifest], { type: 'application/json' });
+            const manifestURL = URL.createObjectURL(blob);
+            document.getElementById('pwa-manifest').setAttribute('href', manifestURL);
+        })();
+    </script>
+
+    <!-- تحميل خط Tajawal العربي العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        },
+                        tech: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* تخصيص شريط التمرير والانتقالات */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0ea5e9;
+        }
+        .tab-transition {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(14, 165, 233, 0.4); }
+            50% { border-color: rgba(14, 165, 233, 1); }
+        }
+        .active-stage {
+            animation: pulse-border 2s infinite;
+        }
+
+        /* تنسيق قسم الدعم وزر Patreon */
+        .support-section {
+            background: linear-gradient(to left, #eff6ff, #eef2ff, #f8fafc);
+            border-top: 1px solid #e2e8f0;
+        }
+        .dark .support-section {
+            background: linear-gradient(to left, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.8));
+            border-top: 1px solid #1e293b;
+        }
+        .support-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(191, 219, 254, 0.8);
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.05);
+        }
+        .dark .support-card {
+            background-color: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+        }
+        .support-heart-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+        }
+        .btn-patreon {
+            background: linear-gradient(to left, #ff424d, #e63946);
+            color: #ffffff !important;
+            border: none;
+            border-radius: 1rem;
+            padding: 0.85rem 1.5rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            box-shadow: 0 8px 20px -4px rgba(225, 29, 72, 0.3);
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .btn-patreon:hover {
+            background: linear-gradient(to left, #e63946, #d62839);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -4px rgba(225, 29, 72, 0.4);
+        }
+        .btn-patreon i {
+            transition: transform 0.2s ease;
+        }
+        .btn-patreon:hover .fa-patreon {
+            transform: scale(1.15);
+        }
+        .btn-patreon:hover .fa-arrow-up-left-from-square {
+            transform: translate(-2px, -2px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-tech-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-500 selection:text-white transition-colors duration-300">
+
+    <!-- حاوية الإشعارات المخصصة بدلاً من alert -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+    <!-- نافذة منبثقة لتعليمات تثبيت التطبيق على مختلف الأجهزة (Install Modal) -->
+    <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl transform transition-all">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-lg shadow-md shadow-sky-500/20">📲</span>
+                    <div>
+                        <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">تثبيت التطبيق على جهازك</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">وصول سريع للمنهاج والمحاكيات كبرنامج مستقل</p>
+                    </div>
+                </div>
+                <button onclick="closeInstallModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="إغلاق">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="py-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <p class="font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2"><span>🤖</span> أندرويد (Chrome / Edge):</p>
+                    <p class="text-xs leading-relaxed">اضغط على أيقونة القائمة <strong>(⋮)</strong> في أعلى المتصفح، ثم اختر <strong>"تثبيت التطبيق" (Install App)</strong> أو <strong>"الإضافة إلى الشاشة الرئيسية"</strong>.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <p class="font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2"><span>🍎</span> آيفون وآيباد (Safari):</p>
+                    <p class="text-xs leading-relaxed">اضغط على زر المشاركة <strong>(Share)</strong> في شريط المتصفح، ثم مرر للأسفل واختر <strong>"إضافة إلى الصفحة الرئيسية" (Add to Home Screen)</strong>.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <p class="font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2"><span>💻</span> الحاسوب (Chrome / Edge):</p>
+                    <p class="text-xs leading-relaxed">انقر على أيقونة التثبيت في شريط العنوان بالأعلى، أو من قائمة المتصفح اختر <strong>"تثبيت أكاديمية صيانة الثلاجات"</strong>.</p>
+                </div>
+            </div>
+            <div class="pt-2 flex justify-end">
+                <button onclick="closeInstallModal()" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-lg shadow-sky-500/20 transition">
+                    فهمت، إغلاق النافذة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي الموحد (Top Action Bar) مع أزرار المشاركة والتثبيت -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-tech-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <!-- الجانب الأيمن: زر القائمة للهواتف + شعار المنصة -->
+            <div class="flex items-center gap-3 min-w-0">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-600 hover:text-white transition shrink-0" aria-label="فتح القائمة">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-bold shadow-md shadow-sky-500/20 shrink-0 text-lg">❄️</span>
+                    <div>
+                        <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">أكاديمية المعرفة</h1>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">صيانة وتشخيص الثلاجات المنزلية والذكية</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الجانب الأيسر: أزرار المشاركة، التثبيت، وتبديل المظهر -->
+            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <!-- زر مشاركة التطبيق -->
+                <button onclick="shareApp()" class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm font-bold transition shadow-sm" title="مشاركة المنهاج">
+                    <svg class="w-4 h-4 text-sky-600 dark:text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                    </svg>
+                    <span class="hidden sm:inline">مشاركة</span>
+                </button>
+
+                <!-- زر تثبيت التطبيق -->
+                <button id="install-app-btn" onclick="installApp()" class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-l from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold transition shadow-md shadow-sky-500/20" title="تثبيت التطبيق على جهازك">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span class="hidden sm:inline">تثبيت</span>
+                </button>
+
+                <!-- زر تبديل الوضع الليلي/النهاري -->
+                <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:bg-sky-600 hover:text-white border border-slate-200/80 dark:border-slate-700 transition" title="تبديل المظهر">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+<div class="container">
+<a href="https://electronics.haythamzeidan.workers.dev/" class="btn btn-sm btn-outline-info back-home-link d-inline-flex align-items-center gap-2 fw-semibold">
+<i class="bi bi-arrow-right-circle-fill fs-6"></i>
+<span>العودة إلى الصفحة الرئيسية</span>
+</a>
+</div>
+
+    <div class="flex min-h-screen">
+        <!-- الغطاء الخلفي للقائمة الجانبية على الهواتف -->
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden lg:hidden" onclick="closeMobileMenu()"></div>
+
+        <!-- الشريط الجانبي للتنقل وتتبع التقدم -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 lg:top-[65px] right-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-65px)] w-80 bg-white dark:bg-tech-900 border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between transform translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-xl lg:shadow-none">
+            <div class="p-5 overflow-y-auto flex-1">
+                <!-- الشعار والعنوان داخل القائمة الجانبية -->
+                <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-sky-500/30 text-lg">
+                            ❄️
+                        </div>
+                        <div>
+                            <h1 class="font-extrabold text-base leading-tight text-slate-900 dark:text-white">منهاج الدورة</h1>
+                            <p class="text-xs text-sky-600 dark:text-sky-400 font-medium">5 وحدات + مختبر عملي</p>
+                        </div>
+                    </div>
+                    <button onclick="closeMobileMenu()" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>
+                </div>
+
+                <!-- بطاقة نسبة الإنجاز -->
+                <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-4 mb-6 border border-slate-200/80 dark:border-slate-700/80">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400">نسبة إنجاز الدورة</span>
+                        <span id="progress-percentage" class="text-sm font-extrabold text-sky-600 dark:text-sky-400">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-sky-500 to-indigo-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <p id="progress-text" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2">أكمل الوحدات الخمس والاختبار النهائي للحصول على التقييم.</p>
+                </div>
+
+                <!-- قائمة الوحدات التدريبية -->
+                <div class="space-y-1.5">
+                    <p class="px-3 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">وحدات المنهاج التدريبي</p>
+                    <nav id="nav-list" class="space-y-1.5">
+                        <!-- يتم توليد العناصر ديناميكياً عبر JS -->
+                    </nav>
+                </div>
+
+                <!-- قسم الأدوات التفاعلية السريعة -->
+                <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+                    <p class="px-3 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">المختبر التفاعلي</p>
+                    <button onclick="navigateTo('lab-tester')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-800 hover:text-sky-600 transition">
+                        <span class="w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xs font-bold">⚙️</span>
+                        <span>محاكي فحص الضاغط والغاز</span>
+                    </button>
+                    <button onclick="navigateTo('lab-diagram')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-800 hover:text-sky-600 transition">
+                        <span class="w-7 h-7 rounded-lg bg-sky-100 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xs font-bold">🔄</span>
+                        <span>المخطط الداخلي التفاعلي</span>
+                    </button>
+                    <button onclick="navigateTo('lab-faults')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-800 hover:text-sky-600 transition">
+                        <span class="w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xs font-bold">🛠️</span>
+                        <span>مشخّص أعطال الثلاجات</span>
+                    </button>
+                    <button onclick="navigateTo('quiz')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 transition">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-500 text-white flex items-center justify-center text-xs">✓</span>
+                        <span>الاختبار التقييمي الشامل</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- تذييل الشريط الجانبي -->
+            <div class="p-4 border-t border-slate-100 dark:border-slate-800 text-center">
+                <button onclick="resetProgress()" class="text-xs text-slate-400 hover:text-rose-500 transition">إعادة تعيين سجل التقدم</button>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-10 max-w-6xl mx-auto">
+
+            <!-- ================= الوحدة 1: السلامة المهنية ودورة التبريد الميكانيكية ================= -->
+            <section id="section-unit1" class="course-section space-y-8">
+                <div class="bg-gradient-to-l from-sky-600 to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-sky-500/15 relative overflow-hidden">
+                    <div class="relative z-10">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold mb-3">الوحدة التدريبية الأولى</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">السلامة المهنية ودورة التبريد الميكانيكية</h2>
+                        <p class="text-sky-100 text-sm sm:text-base max-w-2xl leading-relaxed">القاعدة الذهبية في صيانة الثلاجات: التعامل الآمن مع غاز R600a القابل للاشتعال، تفريغ شحنة المكثفات، وفهم الدورة الميكانيكية للتبريد وأنواع الثلاجات الحديثة.</p>
+                    </div>
+                    <div class="absolute -left-10 -bottom-10 w-48 h-48 bg-white/10 rounded-full blur-2xl"></div>
+                </div>
+
+                <!-- بطاقات السلامة المهنية -->
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-2xl bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xl">⚠️</div>
+                        <div>
+                            <h3 class="text-xl font-bold">1.1 بروتوكولات السلامة مع غازات التبريد والكهرباء</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">الحماية من مخاطر الاشتعال في غاز الأيزوبيوتان R600a والصدمات الكهربائية في كارتة الإنفرتر</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="p-4 rounded-2xl bg-rose-50/60 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-800/50">
+                            <h4 class="font-bold text-rose-700 dark:text-rose-400 mb-2 flex items-center gap-2">
+                                <span>🔥</span> التعامل مع غاز R600a القابل للاشتعال
+                            </h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">معظم الثلاجات الحديثة تعمل بغاز <strong>R600a (Isobutane)</strong> المصنف A3 (شديد الاشتعال). يُمنع تماماً استخدام لمبة اللحام لفتح المواسير قبل طرد الغاز بالنيتروجين أو قص المواسير بقاطعة مواسير (Pipe Cutter) في مكان جيد التهوية!</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/50">
+                            <h4 class="font-bold text-amber-700 dark:text-amber-400 mb-2 flex items-center gap-2">
+                                <span>⚡</span> تفريغ مكثفات كارتة الإنفرتر والتقويم
+                            </h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">تحتوي كارتات ثلاجات الإنفرتر على مكثفات رئيسية (<strong>400V-450V DC</strong>) وكذلك مكثفات التقويم والتشغيل في الضواغط التقليدية. فرّغ المكثف بمقاومة تفريغ مناسبة وتأكد بالملتيميتر قبل لمس البوردة.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-sky-50/60 dark:bg-sky-950/30 border border-sky-200/60 dark:border-sky-800/50">
+                            <h4 class="font-bold text-sky-700 dark:text-sky-400 mb-2 flex items-center gap-2">
+                                <span>🥽</span> معدات الحماية واللحام الآمن
+                            </h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">ارتدِ نظارات الحماية والقفازات الجلدية أثناء اللحام بالنحاس لتجنب تطاير الفلكس الساخن، وضع <strong>حاجزاً حرارياً (Heat Shield)</strong> خلف المواسير لحماية جسم الثلاجة البلاستيكي والفوم العازل من الاحتراق.</p>
+                        </div>
+                    </div>
+
+                    <!-- قائمة تحقق تفاعلية قبل البدء بالصيانة -->
+                    <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-5 border border-slate-200 dark:border-slate-700">
+                        <h4 class="font-bold text-sm mb-3 text-slate-800 dark:text-slate-200">قائمة التحقق الإلزامية قبل صيانة الثلاجة (انقر للتأكيد):</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="safety-checklist">
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-sky-500 transition">
+                                <input type="checkbox" class="w-5 h-5 accent-sky-600 rounded">
+                                <span class="text-sm">فصل فيشة الكهرباء والتأكد من تفريغ مكثفات كارتة الإنفرتر</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-sky-500 transition">
+                                <input type="checkbox" class="w-5 h-5 accent-sky-600 rounded">
+                                <span class="text-sm">قراءة ملصق البيانات (Nameplate) لمعرفة نوع الفريون والوزن بالجرام</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-sky-500 transition">
+                                <input type="checkbox" class="w-5 h-5 accent-sky-600 rounded">
+                                <span class="text-sm">توفير تهوية جيدة وإبعاد أي مصدر شرر عند التعامل مع R600a</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-sky-500 transition">
+                                <input type="checkbox" class="w-5 h-5 accent-sky-600 rounded">
+                                <span class="text-sm">استخدام قاطعة المواسير (Tube Cutter) بدلاً من اللهب لفتح الدائرة</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أنواع الثلاجات المنزلية -->
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <h3 class="text-xl font-bold mb-4">1.2 الفرق الهندسي بين أنظمة الثلاجات (Direct Cool / No-Frost / Inverter)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+                        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40">
+                            <span class="px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400 text-xs font-bold">Direct Cool (الديفرست)</span>
+                            <h4 class="font-bold text-lg mt-2 mb-2">الثلاجات العادية (التبريد المباشر)</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">تعتمد على التبريد بالحمل الحراري الطبيعي داخل الفريزر والكابينة دون مروحة توزيع هواء، وتحتاج لإذابة الثلج يدوياً أو نصف أوتوماتيك عبر الثيرموستات الهوائي.</p>
+                            <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-1 list-disc list-inside">
+                                <li>بسيطة التصميم وسهلة الصيانة.</li>
+                                <li>أشهر أعطالها: تلف الثيرموستات الهوائي أو ثقب الفريزر بآلة حادة.</li>
+                            </ul>
+                        </div>
+                        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 text-xs font-bold">No-Frost System</span>
+                            <h4 class="font-bold text-lg mt-2 mb-2">ثلاجات النوفروست (مانعة تكون الصقيع)</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">تستخدم مبخراً مخفياً ومروحة لتوزيع الهواء البارد على الفريزر والكابينة عبر قنوات، مع دائرة إذابة صقيع أوتوماتيكية (سخان، ثيرموديسك، تايمر أو كارتة).</p>
+                            <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-1 list-disc list-inside">
+                                <li>أشهر أعطالها: تراكم الثلج على المبخر وتوقف التبريد في الكابينة السفلية.</li>
+                                <li>تحتاج لفحص سخان الإذابة، الثيرموديسك، ومروحة المبخر.</li>
+                            </ul>
+                        </div>
+                        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40">
+                            <span class="px-2.5 py-1 rounded-lg bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400 text-xs font-bold">Smart Inverter</span>
+                            <h4 class="font-bold text-lg mt-2 mb-2">الثلاجات الذكية والإنفرتر</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">تعمل بضاغط ثلاثي الأوجه متغير السرعة (BLDC / Linear Compressor) تتحكم فيه لوحة إلكترونية ذكية حسب قراءات حساسات NTC لترشيد استهلاك الكهرباء.</p>
+                            <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-1 list-disc list-inside">
+                                <li>لا تستخدم ريليه PTC تقليدي؛ بل وحدة IPM على الكارتة.</li>
+                                <li>تعرض أكواد أعطال رقمية أو ومضات LED للتشخيص.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- رسم توضيحي لدورة التبريد الميكانيكية -->
+                    <div class="p-5 rounded-2xl bg-slate-900 text-white">
+                        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                            <div class="flex-1">
+                                <h4 class="font-bold text-lg text-sky-400 mb-2">1.3 المكونات الخمسة لدورة التبريد المغلقة (Refrigeration Cycle)</h4>
+                                <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                                    تبدأ الدورة من <strong>1. الضاغط (Compressor)</strong> الذي يسحب غاز الفريون منخفض الضغط ويضغطه ليرتفع ضغطه وحرارته نحو <strong>2. المكثف (Condenser)</strong> حيث يتكثف إلى سائل دافئ، ثم يمر عبر <strong>3. الفلتر المجفف (Filter Drier)</strong> لامتصاص الرطوبة والشوائب، وبعده <strong>4. الأنبوب الشعري (Capillary Tube)</strong> الذي يخفض الضغط فجأة ليتبخر السائل داخل <strong>5. المبخر (Evaporator)</strong> ممتصاً الحرارة من داخل الثلاجة!
+                                </p>
+                            </div>
+                            <div class="w-full md:w-80 bg-slate-800 p-4 rounded-2xl border border-slate-700">
+                                <svg viewBox="0 0 300 120" class="w-full h-28">
+                                    <!-- المبخر -->
+                                    <rect x="20" y="12" width="260" height="20" rx="5" fill="#0284c7" opacity="0.9"/>
+                                    <text x="150" y="25" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Tajawal">5. المبخر (Evaporator - ضغط منخفض / برودة)</text>
+
+                                    <!-- الأنبوب الشعري والفلتر -->
+                                    <rect x="20" y="42" width="125" height="18" rx="4" fill="#38bdf8" opacity="0.85"/>
+                                    <text x="82" y="54" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="bold" font-family="Tajawal">4. الأنبوب الشعري (Capillary)</text>
+
+                                    <rect x="155" y="42" width="125" height="18" rx="4" fill="#fbbf24" opacity="0.9"/>
+                                    <text x="217" y="54" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="bold" font-family="Tajawal">3. الفلتر المجفف (Filter Drier)</text>
+
+                                    <!-- المكثف -->
+                                    <rect x="20" y="68" width="260" height="18" rx="4" fill="#f97316" opacity="0.85"/>
+                                    <text x="150" y="80" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Tajawal">2. المكثف (Condenser - ضغط مرتفع / طرد حرارة)</text>
+
+                                    <!-- الضاغط -->
+                                    <rect x="65" y="94" width="170" height="20" rx="6" fill="#ef4444"/>
+                                    <text x="150" y="107" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="Tajawal">1. الضاغط (Compressor)</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- زر إتمام الوحدة والانتقال -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="navigateTo('lab-tester')" class="px-5 py-3 rounded-2xl bg-sky-100 dark:bg-sky-500/20 text-sky-800 dark:text-sky-300 font-bold text-sm hover:bg-sky-200 transition">
+                        تجربة محاكي فحص الضاغط وضغوط الفريون ←
+                    </button>
+                    <button onclick="completeUnit('unit1', 'unit2')" class="px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-lg shadow-sky-500/25 transition flex items-center gap-2">
+                        <span>إتمام الوحدة الأولى والانتقال للثانية</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= الوحدة 2: الضاغط (Compressor) ودوائر التشغيل والحماية ================= -->
+            <section id="section-unit2" class="course-section hidden space-y-8">
+                <div class="bg-gradient-to-l from-amber-500 to-orange-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-amber-500/15">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">الوحدة التدريبية الثانية</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">الضاغط (Compressor) ودوائر التشغيل والحماية</h2>
+                    <p class="text-amber-50 text-sm sm:text-base max-w-2xl leading-relaxed">تشريح الضواغط الترددية التقليدية وضواغط الإنفرتر BLDC، تحديد أطراف C-S-R بالأومميتر، وفحص مجموعة التشغيل PTC Relay والـ Overload.</p>
+                </div>
+
+                <!-- شرح المراحل الرئيسية -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <span class="text-xs font-bold text-amber-600 dark:text-amber-400">النوع الأول</span>
+                        <h3 class="text-xl font-bold mt-1 mb-3">2.1 الضواغط الترددية ومجموعة التشغيل (PTC & Overload)</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            يحتوي الضاغط الترددي أحادي الطور على ثلاثة أطراف: <strong>المشترك (C - Common)</strong>، <strong>ملف التشغيل (R - Run)</strong>، و<strong>ملف التقويم (S - Start)</strong>. يُغذى الضاغط عبر قاطع الحماية الحراري (Overload) وريليه البداية (PTC Relay).
+                        </p>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 text-xs space-y-2 text-slate-600 dark:text-slate-300">
+                            <p><strong>• معادلة تحديد الأطراف بالأوم:</strong> مقاومة ملف التقويم (C-S) أكبر من مقاومة ملف التشغيل (C-R)، ومجموعهما يساوي المقاومة بين (R-S): <code>R(S-R) = R(C-S) + R(C-R)</code>.</p>
+                            <p><strong>• آلية عمل ريليه PTC:</strong> يمرر التيار لملف التقويم لحظة الإقلاع (أقل من ثانية) ثم يسخن قرص السيراميك داخله فترتفع مقاومته ويفصل ملف التقويم تلقائياً.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <span class="text-xs font-bold text-sky-600 dark:text-sky-400">النوع الثاني</span>
+                        <h3 class="text-xl font-bold mt-1 mb-3">2.2 ضواغط الإنفرتر (BLDC Inverter) ووحدة IPM</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            يعمل ضاغط الإنفرتر بتيار ثلاثي الأوجه متغير التردد (<strong>U - V - W</strong>) تُولده شريحة القدرة الذكية (<strong>IPM - Intelligent Power Module</strong>) الموجودة على كارتة الإنفرتر.
+                        </p>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 text-xs space-y-2 text-slate-600 dark:text-slate-300">
+                            <p><strong>• فحص ملفات ضاغط الإنفرتر:</strong> يجب أن تكون المقاومة متساوية تماماً بين الأطراف الثلاثة (<strong>U-V = V-W = U-W</strong>) وتتراوح غالباً بين <strong>8Ω إلى 18Ω</strong>.</p>
+                            <p><strong>• إشارة التحكم (PWM / Frequency):</strong> ترسل الكارتة الرئيسية إشارة تردد (مثل 60Hz إلى 150Hz) إلى كارتة الإنفرتر لتحديد سرعة دوران الضاغط حسب الحمل الحراري.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- جدول فحص الضاغط ومجموعة التشغيل -->
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold mb-2">2.3 الدليل العملي لفحص الضاغط ومجموعة التشغيل بالأوم والأمبير</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">خطوات التمييز الدقيق بين عطل الضاغط الميكانيكي/الكهربائي وعطل ريليه التشغيل أو كارتة الإنفرتر:</p>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                                    <th class="p-3.5 rounded-r-xl font-bold">نقطة الفحص</th>
+                                    <th class="p-3.5 font-bold">طريقة القياس</th>
+                                    <th class="p-3.5 font-bold">القراءة السليمة</th>
+                                    <th class="p-3.5 rounded-l-xl font-bold">التشخيص الفني</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-sky-600 dark:text-sky-400">ملفات الضاغط (C-R / C-S / R-S)</td>
+                                    <td class="p-3.5">قياس المقاومة بالأوم بعد نزع مجموعة التشغيل</td>
+                                    <td class="p-3.5 font-mono text-emerald-600 dark:text-emerald-400">R(R-S) = R(C-R) + R(C-S)</td>
+                                    <td class="p-3.5 text-rose-500">قراءة OL (مفتوح) = تلف الملفات أو فتح الأوفرلود الداخلي</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-amber-600 dark:text-amber-400">العزل الأرضي (Body Ground)</td>
+                                    <td class="p-3.5">القياس بين كل طرف من C-S-R وجسم الضاغط النحاسي</td>
+                                    <td class="p-3.5 font-mono text-emerald-600 dark:text-emerald-400">مقاومة لا نهائية (OL / >20MΩ)</td>
+                                    <td class="p-3.5 text-rose-500">وجود قراءة أوم أو صفارة = تفويت أرضي (يلزم تغيير الضاغط)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-indigo-600 dark:text-indigo-400">ريليه PTC و Overload</td>
+                                    <td class="p-3.5">قياس الأوم بين فتحتي PTC وقياس التوصيل على Overload</td>
+                                    <td class="p-3.5 font-mono text-emerald-600 dark:text-emerald-400">PTC: 15Ω–45Ω | Overload: 0Ω</td>
+                                    <td class="p-3.5 text-rose-500">رجّ الريليه؛ صوت خشخشة يعني تفتت قرص السيراميك بداخله</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-purple-600 dark:text-purple-400">أمبير التشغيل (Clamp Meter)</td>
+                                    <td class="p-3.5">وضع بنسة الأمبير على سلك الكهرباء الداخل للضاغط</td>
+                                    <td class="p-3.5 font-mono text-emerald-600 dark:text-emerald-400">0.6A – 1.3A (حسب قدرة الضاغط)</td>
+                                    <td class="p-3.5 text-rose-500">ارتفاع الأمبير (4A-7A) ثم فصل الأوفرلود = قفش ميكانيكي بالضاغط</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-5 p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/50 text-sm text-sky-900 dark:text-sky-200">
+                        <strong>نصيحة الورشة الذهبية:</strong> إذا وجدت الضاغط ساخناً جداً ويعطي قراءة مفتوحة (OL) على الطرف المشترك C، انتظر 45 دقيقة حتى يبرد تماماً ثم أعد القياس؛ لأن معظم الضواغط الحديثة مزودة بحماية حرارية داخلية (Internal Klixon) تفصل مؤقتاً عند السخونة الزائدة!
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="navigateTo('lab-diagram')" class="px-5 py-3 rounded-2xl bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 font-bold text-sm hover:bg-amber-200 transition">
+                        استكشف المخطط الداخلي التفاعلي ←
+                    </button>
+                    <button onclick="completeUnit('unit2', 'unit3')" class="px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-lg shadow-amber-500/25 transition flex items-center gap-2">
+                        <span>إتمام الوحدة الثانية والانتقال للثالثة</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= الوحدة 3: نظام إذابة الصقيع (Defrost) وتوزيع الهواء ================= -->
+            <section id="section-unit3" class="course-section hidden space-y-8">
+                <div class="bg-gradient-to-l from-emerald-600 to-teal-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-emerald-500/15">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">الوحدة التدريبية الثالثة</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">نظام إذابة الصقيع (Defrost System) وتوزيع الهواء في النوفروست</h2>
+                    <p class="text-emerald-100 text-sm sm:text-base max-w-2xl leading-relaxed">فهم آلية عمل دائرة الديفروست في ثلاجات النوفروست، تشخيص سبب تبريد الفريزر وتوقف تبريد الكابينة السفلية، وفحص السخان والثيرموديسك والمروحة.</p>
+                </div>
+
+                <!-- مكونات دائرة إذابة الصقيع -->
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold mb-2">3.1 المكونات الأربعة الأساسية لدائرة إذابة الصقيع (Defrost Circuit)</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">تعمل دائرة الديفروست كل 6 إلى 12 ساعة تشغيل للضاغط لمدة 20-30 دقيقة لإذابة الصقيع المتراكم على زعانف المبخر:</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800">
+                            <span class="text-xs font-extrabold text-sky-600">1. السخان (Heater)</span>
+                            <h4 class="font-bold text-base mt-1 mb-1">سخان الإذابة الزجاجي/المعدني</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يُثبت أسفل أو حول المبخر، وقدرته 120W إلى 250W. مقاومته السليمة بالأومميتر تتراوح بين <strong>200Ω إلى 450Ω</strong>.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+                            <span class="text-xs font-extrabold text-emerald-600">2. الثيرموديسك (Bi-metal)</span>
+                            <h4 class="font-bold text-base mt-1 mb-1">حساس إغلاق/فتح الدائرة</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يغلق الدائرة (0Ω) عندما تنخفض حرارة المبخر تحت <strong>-5°C</strong>، ويفتح الدائرة (OL) عند <strong>+10°C</strong> لفصل السخان بعد ذوبان الثلج.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+                            <span class="text-xs font-extrabold text-amber-600">3. الفيوز الحراري (Thermal Fuse)</span>
+                            <h4 class="font-bold text-base mt-1 mb-1">حماية الأمان القصوى (72°C–77°C)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يوصل على التوالي مع السخان لحماية الثلاجة من الحريق إذا تعطل الثيرموديسك وبقي السخان يعمل. قراءته السليمة <strong>0Ω (صفارة)</strong>.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-purple-50 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800">
+                            <span class="text-xs font-extrabold text-purple-600">4. التايمر / الكارتة</span>
+                            <h4 class="font-bold text-base mt-1 mb-1">مؤقت الإذابة (Defrost Timer)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يفصل الكهرباء عن الضاغط والمروحة ويوصلها للسخان. في الثلاجات الحديثة تقوم الكارتة الإلكترونية بهذه المهمة عبر ريليه السخان وحساس NTC.</p>
+                        </div>
+                    </div>
+
+                    <!-- نظام توزيع الهواء والمروحة وبوابة الهواء -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-base text-slate-900 dark:text-white mb-2">مروحة المبخر (Evaporator Fan Motor)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                تعمل إما بجهد <strong>220V AC</strong> أو <strong>12V DC</strong> (في الثلاجات الحديثة، وغالباً ما تحتوي على 3 أسلاك: موجب، سالب، وسلك إشارة السرعة FG). توقفها أو احتكاك ريشتها بالثلج المتراكم يمنع وصول الهواء البارد للكابينة السفلية ويضعف تجميد الفريزر.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-base text-slate-900 dark:text-white mb-2">بوابة الهواء (Air Damper) ومجرى التصريف</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                تتحكم بوابة الهواء (سواء كانت ميكانيكية بالبصيلة أو كهربائية بمحرك خطوي Stepper Motor) في كمية الهواء البارد النازل للكابينة السفلية. كما أن انسداد <strong>خرطوم تصريف مياه الإذابة (Drain Tube)</strong> يؤدي لتجمد الماء أسفل المبخر وتسرب المياه داخل الكابينة!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="navigateTo('lab-faults')" class="px-5 py-3 rounded-2xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-bold text-sm hover:bg-emerald-200 transition">
+                        استعرض أعطال النوفروست في المشخّص ←
+                    </button>
+                    <button onclick="completeUnit('unit3', 'unit4')" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-lg shadow-emerald-500/25 transition flex items-center gap-2">
+                        <span>إتمام الوحدة الثالثة والانتقال للرابعة</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= الوحدة 4: لوحة التحكم الإلكترونية (PCB) والحساسات (NTC) ================= -->
+            <section id="section-unit4" class="course-section hidden space-y-8">
+                <div class="bg-gradient-to-l from-purple-600 to-violet-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-purple-500/15">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">الوحدة التدريبية الرابعة</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">لوحة التحكم الإلكترونية (PCB) والحساسات (NTC Sensors)</h2>
+                    <p class="text-purple-100 text-sm sm:text-base max-w-2xl leading-relaxed">فهم لغة التخاطب بين الحساسات والمعالج: فحص حساسات NTC بمنحنى المقاومة والحرارة، دوائر التغذية على الكارتة، وأكواد الأعطال الذكية.</p>
+                </div>
+
+                <!-- الحساسات والدوائر الإلكترونية -->
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold mb-4">4.1 الحساسات والدوائر الرئيسية على الكارتة الإلكترونية للثلاجة</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-1">1. حساسات الحرارة NTC (Thermistors)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">مقاومة حرارية ذات معامل سالب (تزداد مقاومتها كلما انخفضت الحرارة). القيم القياسية الشائعة عند <strong>25°C</strong> هي <strong>2kΩ، 5kΩ، أو 10kΩ</strong> حسب الشركة المصنعة (LG / Samsung / Bosch).</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-1">2. توزيع الحساسات في الثلاجة</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يوجد عادةً: <strong>حساس الفريزر (F-Sensor)</strong>، <strong>حساس إذابة الصقيع (Defrost Sensor)</strong> مثبت على ماسورة المبخر، <strong>حساس الكابينة (R-Sensor)</strong>، وأحياناً حساس حراري خارجي للجو المحيط.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-1">3. دائرة التغذية على الكارتة (12V & 5V)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">تحول الكارتة 220V AC إلى <strong>12V DC</strong> لتشغيل الريلهات والمراوح، ثم منظم 7805 يخفضه إلى <strong>5V DC</strong> لتغذية المعالج (MCU) وشاشة العرض والحساسات.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-1">4. ريليهات التشغيل (Compressor & Heater Relays)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">تُقاد عبر مصفوفة ترانزستورات (مثل <strong>ULN2003</strong>). احتراق نقاط التلامس داخل ريليه السخان يوقف إذابة الصقيع تماماً رغم سلامة السخان والحساس!</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-1">5. صمام التمدد الإلكتروني (EEV / 3-Way Valve)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يُستخدم في ثلاجات التبريد المزدوج (Twin Cooling) لتوجيه الفريون إلى الفريزر أو الكابينة أو كليهما عبر محرك خطوي (Stepper Motor) بـ 5 أو 6 أسلاك.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-1">6. مفتاح الباب (Reed Switch / Door Switch)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">مفتاح مغناطيسي مخفي داخل إطار الباب يخبر الكارتة بإغلاق الباب لتشغيل مروحة التوزيع وإطفاء الإضاءة الداخلية.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- جدول أكواد الأعطال الذكية -->
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold mb-4">4.2 أشهر أكواد الأعطال الذكية (Error Codes) وكيفية التعامل معها</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-5 rounded-2xl bg-cyan-50/50 dark:bg-cyan-950/20 border border-cyan-200 dark:border-cyan-800">
+                            <h4 class="font-bold text-cyan-800 dark:text-cyan-400 mb-3">ثلاجات LG (أكواد الشاشة أو وميض LED الكارتة)</h4>
+                            <ul class="text-sm text-slate-700 dark:text-slate-300 space-y-2 list-disc list-inside">
+                                <li><strong>Er FS / Er rS:</strong> قصر أو قطع في حساس الفريزر (FS) أو حساس الكابينة (rS).</li>
+                                <li><strong>Er dS / Er dH:</strong> عطل في حساس إذابة الصقيع (dS) أو عدم اكتمال دورة الإذابة (dH) بسبب تلف السخان أو الفيوز الحراري.</li>
+                                <li><strong>Er FF / Er CF:</strong> عطل في مروحة الفريزر (FF) أو مروحة تبريد المكثف والضاغط (CF).</li>
+                                <li><strong>6 ومضات على كارتة الإنفرتر:</strong> زيادة حمل أو قصر في دائرة IPM للضاغط.</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800">
+                            <h4 class="font-bold text-amber-800 dark:text-amber-400 mb-3">ثلاجات Samsung (أكواد الفحص الذاتي)</h4>
+                            <ul class="text-sm text-slate-700 dark:text-slate-300 space-y-2 list-disc list-inside">
+                                <li><strong>1E / 2E:</strong> خطأ في حساس الفريزر (1E) أو حساس الثلاجة/الكابينة (2E).</li>
+                                <li><strong>5E / 10E:</strong> خطأ في حساس إذابة الصقيع للفريزر (5E) أو للكابينة (10E).</li>
+                                <li><strong>8E / 21E:</strong> عطل في صانع الثلج (Ice Maker) أو مروحة الفريزر (21E).</li>
+                                <li><strong>84C / 85C:</strong> قفش في الضاغط أو انخفاض/ارتفاع جهد الكهرباء الداخل للإنفرتر.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="navigateTo('lab-tester')" class="px-5 py-3 rounded-2xl bg-purple-100 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 font-bold text-sm hover:bg-purple-200 transition">
+                        اختبر محاكي مقاومة حساس NTC وضغوط الغاز ←
+                    </button>
+                    <button onclick="completeUnit('unit4', 'unit5')" class="px-6 py-3 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-bold shadow-lg shadow-purple-500/25 transition flex items-center gap-2">
+                        <span>إتمام الوحدة الرابعة والانتقال للخامسة</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= الوحدة 5: شحن الفريون، اللحام، التفريغ، ومشروع التخرج ================= -->
+            <section id="section-unit5" class="course-section hidden space-y-8">
+                <div class="bg-gradient-to-l from-slate-800 to-slate-900 dark:from-sky-600 dark:to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">الوحدة التدريبية الخامسة</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">شحن الفريون، اللحام بالنحاس، التفريغ (Vacuum)، ومشروع التخرج</h2>
+                    <p class="text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed">إتقان المهارات الميكانيكية الاحترافية: لحام النحاس والحديد، استبدال الفلتر، عمل فاكيوم عميق، والشحن بالوزن الدقيق لغازي R600a و R134a.</p>
+                </div>
+
+                <!-- اللحام والتفريغ والشحن -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <h3 class="text-lg font-bold mb-3 text-sky-600 dark:text-sky-400">5.1 مهارات اللحام الاحترافي وتجهيز الدائرة</h3>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2.5 leading-relaxed">
+                            <li><strong>• لحام النحاس بالنحاس والحديد بالنحاس:</strong> عند لحام نحاس مع نحاس تُستخدم أصابع الفضة (Silver Brazing Rods) دون فلكس؛ أما عند لحام ماسورة المكثف الحديدية مع الفلتر النحاسي فيجب استخدام <strong>فلكس اللحام (Brazing Flux)</strong> لتنظيف السطح ومنع الأكسدة.</li>
+                            <li><strong>• تركيب بلف الخدمة (Access Valve) والفلتر:</strong> يُلحم بلف الخدمة في ماسورة الشحن بالضاغط (مع إزالة إبرة البلف الداخلية قبل اللحام كي لا يحترق الجوان المطاطي). ويُستبدل الفلتر المجفف بفلتر جديد في كل عملية فتح للدائرة.</li>
+                            <li><strong>• كشف التسريب بالضغط (Nitrogen Pressure Test):</strong> قبل التفريغ، اضغط الدائرة بغاز النيتروجين الجاف عند <strong>120-150 PSI</strong> وافحص جميع اللحامات برغوة كشف التسريب (Leak Detector Foam) وتأكد من ثبات عداد الضغط.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <h3 class="text-lg font-bold mb-3 text-emerald-600 dark:text-emerald-400">5.2 التفريغ العميق (Vacuum) والشحن بالوزن الدقيق</h3>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2.5 leading-relaxed">
+                            <li><strong>• التفريغ العميق (Deep Vacuum):</strong> وصّل مضخة التفريغ (Vacuum Pump) لمدة <strong>20 إلى 30 دقيقة</strong> حتى يصل المؤشر إلى <strong>-30 inHg (500 Micron)</strong> لطرد الهواء والرطوبة بالكامل، ثم أغلق المحبس وانتظر 10 دقائق للتأكد من عدم ارتفاع المؤشر.</li>
+                            <li><strong>• الشحن بالوزن الدقيق (Digital Scale):</strong> خصوصاً مع غاز <strong>R600a</strong> (كمية الشحنة صغيرة جداً تتراوح بين <strong>35g إلى 75g</strong>!)؛ أي زيادة بمقدار 5 جرامات تسبب رجوع سائل للضاغط وارتفاع الأمبير.</li>
+                            <li><strong>• الضغوط القياسية أثناء العمل:</strong> يعمل غاز <strong>R600a</strong> تحت ضغط سالب يتراوح بين <strong>-3 إلى -8 PSI</strong> (أو 0.5-0.7 Bar مطلق)، بينما يعمل غاز <strong>R134a</strong> بين <strong>0 إلى +5 PSI</strong> على خط السحب.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- مشروع التخرج العملي -->
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border-2 border-sky-500/40 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-10 h-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-xl font-bold">🎓</span>
+                        <div>
+                            <h3 class="text-xl font-bold">5.3 متطلبات مشروع التخرج العملي (Capstone Project)</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">التقييم العملي النهائي لاجتياز دورة صيانة الثلاجات المنزلية والذكية بنجاح</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-sky-600 block mb-1">1. التشخيص المنهجي</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">استلام ثلاجة نوفروست أو إنفرتر معطوبة، وفحص الضاغط، السخان، الحساسات، والضغوط لتحديد العطل.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-sky-600 block mb-1">2. الإصلاح أو الشحن</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">إصلاح دائرة الديفروست أو الكارتة، أو استبدال الفلتر واللحام وعمل فاكيوم وشحن الفريون بالميزان.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-sky-600 block mb-1">3. الفحص الشامل</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">مراقبة وصول الفريزر إلى -18°C والكابينة إلى +4°C، وفحص أمبير الضاغط وفصل الثيرموستات.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-sky-600 block mb-1">4. التقرير الفني</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">توثيق القياسات الكهربائية والحرارية والضغوط وتقديم إرشادات التهوية والاستخدام للعميل.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="completeUnit('unit5', 'quiz')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-l from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2 mr-auto">
+                        <span>إتمام جميع الوحدات والانتقال للاختبار الشامل</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= المختبر 1: محاكي فحص ملفات الضاغط وضغوط الفريون وحساسات NTC ================= -->
+            <section id="section-lab-tester" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 text-xs font-bold">مختبر المحاكاة التفاعلي</span>
+                            <h2 class="text-2xl font-extrabold mt-2">محاكي فحص ملفات الضاغط (C-S-R) وضغوط الفريون وحساسات NTC</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">بدّل بين وضع فحص ملفات الضاغط بالأوم أو وضع محاكاة ضغوط الغاز ومقاومة حساسات الحرارة NTC.</p>
+                        </div>
+                        <!-- أزرار التبديل بين وضعي المحاكاة -->
+                        <div class="flex bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl shrink-0">
+                            <button onclick="switchTesterMode('comp')" id="mode-btn-comp" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow transition">
+                                ⚙️ فحص ملفات الضاغط (C-S-R)
+                            </button>
+                            <button onclick="switchTesterMode('gas')" id="mode-btn-gas" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition">
+                                🌡️ ضغوط الفريون وحساس NTC
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- لوحة التحكم والرسم التفاعلي -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- أدوات التحكم لوضع فحص الضاغط -->
+                        <div id="controls-comp" class="space-y-5 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-2">
+                                    <span>🔌 مقاومة ملف التشغيل (C - R)</span>
+                                    <span id="comp-r-val" class="text-sky-600 dark:text-sky-400">12 Ω</span>
+                                </div>
+                                <input type="range" id="comp-r-slider" min="6" max="24" step="1" value="12" class="w-full accent-sky-600 cursor-pointer" oninput="updateTesterSimulation()">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-2">
+                                    <span>⚡ مقاومة ملف التقويم (C - S)</span>
+                                    <span id="comp-s-val" class="text-amber-600 dark:text-amber-400">22 Ω</span>
+                                </div>
+                                <input type="range" id="comp-s-slider" min="14" max="45" step="1" value="22" class="w-full accent-amber-500 cursor-pointer" oninput="updateTesterSimulation()">
+                            </div>
+
+                            <div>
+                                <label class="text-sm font-bold block mb-2">🛠️ محاكاة حالة الضاغط</label>
+                                <select id="comp-fault-select" onchange="updateTesterSimulation()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                                    <option value="normal">سليم بالكامل (Normal C-S-R)</option>
+                                    <option value="open">قاطع / مفتوح (Open Winding / Internal Overload)</option>
+                                    <option value="short">قصر بين الملفات (Shorted Windings)</option>
+                                    <option value="ground">تفويت أرضي مع الجسم (Grounded to Body)</option>
+                                </select>
+                            </div>
+
+                            <!-- قراءات جهاز الفحص -->
+                            <div class="grid grid-cols-2 gap-3 pt-1">
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">المقاومة الكلية (R - S)</span>
+                                    <span id="stat-comp-rs" class="text-lg font-extrabold text-amber-600 dark:text-amber-400">34 Ω</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">عزل الجسم (Ground)</span>
+                                    <span id="stat-comp-gnd" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">OL (سليم)</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">تيار التشغيل المتوقع</span>
+                                    <span id="stat-comp-amp" class="text-lg font-extrabold text-sky-600 dark:text-sky-400">0.95 A</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">التشخيص الفني</span>
+                                    <span id="stat-comp-status" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">ملفات سليمة 100% ✓</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- أدوات التحكم لوضع ضغوط الفريون وحساس NTC (مخفية افتراضياً) -->
+                        <div id="controls-gas" class="hidden space-y-5 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1">
+                                    <span>🌡️ درجة حرارة المبخر / الكابينة</span>
+                                    <span id="gas-temp-val" class="text-sky-600 dark:text-sky-400">-15 °C</span>
+                                </div>
+                                <input type="range" id="gas-temp-slider" min="-20" max="10" step="1" value="-15" class="w-full accent-sky-600 cursor-pointer" oninput="updateTesterSimulation()">
+                            </div>
+
+                            <div>
+                                <label class="text-sm font-bold block mb-2">🧪 نوع غاز التبريد (Refrigerant)</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="setGasType('R600a')" id="gas-btn-r600a" class="py-2.5 rounded-xl text-xs font-bold bg-sky-600 text-white border border-sky-600">R600a (أيزوبيوتان)</button>
+                                    <button onclick="setGasType('R134a')" id="gas-btn-r134a" class="py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-tech-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">R134a (فريون 134)</button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">مقاومة حساس NTC (5kΩ)</span>
+                                    <span id="stat-ntc-ohm" class="text-lg font-extrabold text-purple-600 dark:text-purple-400">33.6 kΩ</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">ضغط خط السحب (Low Side)</span>
+                                    <span id="stat-gas-psi" class="text-lg font-extrabold text-amber-600 dark:text-amber-400">-5.2 PSI</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs leading-relaxed">
+                                <span class="font-bold text-emerald-600 dark:text-emerald-400 block mb-1">📊 القراءة الهندسية الحية:</span>
+                                <p id="gas-diag-text" class="text-slate-600 dark:text-slate-300">عند -15°C يرتفع معامل مقاومة حساس NTC عكسياً، ويعمل غاز R600a تحت ضغط تفريغ سالب طبيعي.</p>
+                            </div>
+                        </div>
+
+                        <!-- لوحة الرسم البياني والمرئي Canvas -->
+                        <div class="lg:col-span-2 bg-slate-900 rounded-2xl p-4 flex flex-col justify-between border border-slate-800">
+                            <div class="flex items-center justify-between mb-2 px-2">
+                                <span id="canvas-header-title" class="text-xs font-bold text-sky-400">محاكاة فحص أطراف الضاغط (C - S - R) بالأومميتر</span>
+                                <span class="text-[11px] text-slate-400">محاكاة فورية تفاعلية</span>
+                            </div>
+                            <div class="relative w-full h-72 sm:h-80">
+                                <canvas id="testerCanvas" class="w-full h-full rounded-xl"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= المختبر 2: المخطط التفاعلي لمراحل الثلاجة المنزلية والذكية ================= -->
+            <section id="section-lab-diagram" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400 text-xs font-bold">التشريح الوظيفي للثلاجة</span>
+                    <h2 class="text-2xl font-extrabold mt-2">المخطط الصندوقي التفاعلي للثلاجة المنزلية والذكية (Refrigerator Block Diagram)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">انقر على أي وحدة داخل الثلاجة لاستعراض مكوناتها، القياسات القياسية أثناء الفحص، وأشهر أعطالها العملية.</p>
+
+                    <!-- المخطط التفاعلي -->
+                    <div class="bg-slate-900 rounded-3xl p-6 mb-6 overflow-x-auto">
+                        <div class="min-w-[680px] flex flex-col gap-6">
+                            <!-- الصف العلوي: الدورة الميكانيكية للتبريد -->
+                            <div class="grid grid-cols-5 gap-3 items-center text-center">
+                                <button onclick="selectStage('compressor')" id="stage-btn-compressor" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-sky-500/50 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">⚙️</div>
+                                    <div class="font-bold text-sm">1. الضاغط والتشغيل</div>
+                                    <div class="text-[11px] text-amber-400 mt-1">Compressor / PTC / IPM</div>
+                                </button>
+                                <div class="text-amber-400 font-bold text-xl">←</div>
+                                <button onclick="selectStage('condenser')" id="stage-btn-condenser" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">🔥</div>
+                                    <div class="font-bold text-sm">2. المكثف والفلتر</div>
+                                    <div class="text-[11px] text-emerald-400 mt-1">Condenser & Capillary</div>
+                                </button>
+                                <div class="text-emerald-400 font-bold text-xl">←</div>
+                                <button onclick="selectStage('evaporator')" id="stage-btn-evaporator" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">❄️</div>
+                                    <div class="font-bold text-sm">3. المبخر والنوفروست</div>
+                                    <div class="text-[11px] text-sky-300 mt-1">Evaporator Cooling</div>
+                                </button>
+                            </div>
+
+                            <!-- الصف الأوسط: التحكم الكهربائي والإلكتروني -->
+                            <div class="grid grid-cols-5 gap-3 items-center text-center pt-2 border-t border-slate-800">
+                                <button onclick="selectStage('power_prot')" id="stage-btn-power_prot" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">🔌</div>
+                                    <div class="font-bold text-sm">7. الطاقة والحماية</div>
+                                    <div class="text-[11px] text-teal-400 mt-1">AC Input / Overload / Fuse</div>
+                                </button>
+                                <div class="text-teal-400 font-bold text-xl">↔</div>
+                                <button onclick="selectStage('pcb_ntc')" id="stage-btn-pcb_ntc" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">🧠</div>
+                                    <div class="font-bold text-sm">5. الكارتة والحساسات</div>
+                                    <div class="text-[11px] text-sky-400 mt-1">Main PCB & NTC Sensors</div>
+                                </button>
+                                <div class="text-sky-400 font-bold text-xl">←</div>
+                                <button onclick="selectStage('defrost')" id="stage-btn-defrost" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">♨️</div>
+                                    <div class="font-bold text-sm">4. دائرة إذابة الصقيع</div>
+                                    <div class="text-[11px] text-rose-400 mt-1">Heater / Bi-metal / Fuse</div>
+                                </button>
+                            </div>
+
+                            <!-- الصف السفلي: توزيع الهواء -->
+                            <div class="grid grid-cols-5 gap-3 items-center text-center pt-2 border-t border-slate-800">
+                                <div class="col-span-2 text-right text-xs text-slate-400 pr-2">
+                                    تدوير الهواء البارد من المبخر إلى حجرة التجميد والكابينة السفلية:
+                                </div>
+                                <div class="text-purple-400 font-bold text-xl">↓</div>
+                                <button onclick="selectStage('airflow')" id="stage-btn-airflow" class="col-span-2 stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">🌀</div>
+                                    <div class="font-bold text-sm">6. مروحة التبريد وبوابة الهواء (Evaporator Fan & Air Damper)</div>
+                                    <div class="text-[11px] text-cyan-400 mt-1">12V DC / 220V AC Fan & Damper Control</div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة تفاصيل المرحلة المختارة -->
+                    <div id="stage-details-panel" class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 transition-all">
+                        <!-- يتم تعبئتها عبر JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= المختبر 3: مشخّص أعطال الثلاجات ================= -->
+            <section id="section-lab-faults" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 text-xs font-bold">دليل ورشة الصيانة</span>
+                            <h2 class="text-2xl font-extrabold mt-2">مشخّص أعطال الثلاجات المنزلية والذكية (Refrigerator Troubleshooter)</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">ابحث بأعراض العطل للوصول إلى الجزء المتضرر، القياسات المطلوبة، وخطوات الإصلاح العملية.</p>
+                        </div>
+                        <div class="w-full md:w-72">
+                            <input type="text" id="fault-search" oninput="filterFaults()" placeholder="ابحث مثل: الكابينة لا تبرد أو تكتكة أو ثلج أو NTC..." class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-sky-500">
+                        </div>
+                    </div>
+
+                    <!-- أزرار تصفية سريعة -->
+                    <div class="flex flex-wrap gap-2 mb-6" id="fault-filters">
+                        <button onclick="setFaultCategory('all')" class="fault-cat-btn active px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white">جميع الأعطال</button>
+                        <button onclick="setFaultCategory('compressor')" class="fault-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">الضاغط والتبريد</button>
+                        <button onclick="setFaultCategory('defrost')" class="fault-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">إذابة الصقيع النوفروست</button>
+                        <button onclick="setFaultCategory('pcb')" class="fault-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">اللوحة الإلكترونية والحساسات</button>
+                        <button onclick="setFaultCategory('gas')" class="fault-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">التسريب والشحن</button>
+                    </div>
+
+                    <!-- قائمة بطاقات الأعطال -->
+                    <div id="faults-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- يتم توليدها ديناميكياً -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= الاختبار التقييمي الشامل ================= -->
+            <section id="section-quiz" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold">التقييم النهائي</span>
+                            <h2 class="text-2xl font-extrabold mt-2">اختبار الكفاءة في صيانة الثلاجات المنزلية والذكية</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">أجب عن الأسئلة الثمانية التالية لقياس مدى إتقانك للمهارات النظرية والعملية.</p>
+                        </div>
+                        <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition self-start">
+                            إعادة الاختبار
+                        </button>
+                    </div>
+
+                    <div id="quiz-container" class="space-y-6">
+                        <!-- يتم توليد الأسئلة عبر JS -->
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div id="quiz-result-box" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-sm">
+                        </div>
+                        <button onclick="submitQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-lg shadow-emerald-500/25 transition mr-auto">
+                            تصحيح الاختبار وعرض النتيجة
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم الدعم / Patreon -->
+            <section class="support-section py-4 mt-10 rounded-3xl px-4">
+                <div class="max-w-5xl mx-auto">
+                    <div class="support-card p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                        <!-- النص والأيقونة -->
+                        <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-right gap-3.5">
+                            <div class="support-heart-icon">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-slate-800 dark:text-slate-100 mb-0 leading-relaxed text-sm sm:text-base">
+                                    إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد من المحتوى المجاني:
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- زر Patreon الاحترافي -->
+                        <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                            <i class="fa-brands fa-patreon text-lg"></i>
+                            <span>ادعم المحتوى على Patreon</span>
+                            <i class="fa-solid fa-arrow-up-left-from-square text-xs opacity-75"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= تذييل التطبيق (Footer) ================= -->
+            <footer class="mt-8 pt-6 pb-6 border-t border-slate-200 dark:border-slate-800">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-5">
+                    <!-- حقوق التطوير والتصميم -->
+                    <div class="flex items-center gap-3.5 text-center md:text-right">
+                        <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 items-center justify-center text-xl shrink-0">
+                            ❄️
+                        </div>
+                        <div>
+                            <p class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">
+                                جميع الحقوق محفوظة © 2026 — تصميم وتطوير هيثم زيدان
+                            </p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                المنهاج التدريبي التفاعلي المفتوح لتأهيل مهندسي وفنيي صيانة الثلاجات المنزلية والذكية.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- زر GitHub الاحترافي -->
+                    <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-sky-600 text-white font-bold text-sm transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 shrink-0">
+                        <svg class="w-5 h-5 fill-current text-white transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                        </svg>
+                        <span>تابعني على GitHub</span>
+                        <svg class="w-4 h-4 text-slate-400 group-hover:text-white transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </a>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // ==================== إدارة المشاركة وتثبيت التطبيق (Share & PWA Install) ====================
+        let deferredInstallPrompt = null;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            showToast('تم تثبيت التطبيق على جهازك بنجاح! 🎉', 'success');
+        });
+
+        async function shareApp() {
+            const shareData = {
+                title: 'أكاديمية صيانة الثلاجات المنزلية والذكية | المنهاج التفاعلي الشامل',
+                text: 'اكتشف المنهاج التفاعلي الشامل لتعلم صيانة وإصلاح الثلاجات المنزلية والنوفروست والإنفرتر، مع محاكي فحص الضواغط وغازات التبريد ومشخّص الأعطال الذكي.',
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                    showToast('تمت مشاركة المنهاج بنجاح!', 'success');
+                } catch (err) {
+                    if (err.name !== 'AbortError') {
+                        copyLinkFallback(shareData.url);
+                    }
+                }
+            } else {
+                copyLinkFallback(shareData.url);
+            }
+        }
+
+        function copyLinkFallback(url) {
+            const textArea = document.createElement('textarea');
+            textArea.value = url;
+            textArea.style.position = 'fixed';
+            textArea.style.opacity = '0';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ رابط التطبيق إلى الحافظة لمشاركته 📋', 'success');
+            } catch (err) {
+                showToast('تعذر نسخ الرابط تلقائياً، يمكنك نسخه من شريط العنوان.', 'warning');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        async function installApp() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    showToast('جارٍ تثبيت التطبيق على جهازك...', 'success');
+                }
+                deferredInstallPrompt = null;
+            } else {
+                openInstallModal();
+            }
+        }
+
+        function openInstallModal() {
+            const modal = document.getElementById('install-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInstallModal() {
+            const modal = document.getElementById('install-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==================== 1. بيانات المنهاج وحالة التقدم ====================
+        const unitsMeta = [
+            { id: 'unit1', num: '01', title: 'السلامة ودورة التبريد الميكانيكية' },
+            { id: 'unit2', num: '02', title: 'الضاغط ودوائر التشغيل والحماية' },
+            { id: 'unit3', num: '03', title: 'نظام إذابة الصقيع وتوزيع الهواء' },
+            { id: 'unit4', num: '04', title: 'لوحة التحكم والحساسات NTC' },
+            { id: 'unit5', num: '05', title: 'شحن الفريون ومشروع التخرج' },
+        ];
+
+        let state = {
+            currentSection: 'unit1',
+            completedUnits: JSON.parse(localStorage.getItem('fridge_completed_units') || '[]'),
+            quizPassed: JSON.parse(localStorage.getItem('fridge_quiz_passed') || 'false'),
+            darkMode: localStorage.getItem('fridge_dark_mode') === 'true'
+        };
+
+        // ==================== 2. بيانات المخطط الداخلي للثلاجة ====================
+        const fridgeStages = {
+            compressor: {
+                title: '1. الضاغط ومجموعة التشغيل / الإنفرتر (Compressor & Start/IPM)',
+                voltage: 'التقليدي: 220V AC (0.6A–1.3A) | الإنفرتر: 3-Phase Variable Freq (U-V-W)',
+                components: 'الضاغط المحكم (Hermetic Compressor)، أطراف التوصيل (C-S-R أو U-V-W)، ريليه PTC، قاطع الحماية الحراري Overload، أو شريحة IPM على كارتة الإنفرتر.',
+                faults: 'صوت تكتكة كل دقيقة دون دوران (فشل الإقلاع)، ارتفاع الأمبير وفصل الأوفرلود (قفش ميكانيكي)، تفويت أرضي، أو احتراق شريحة IPM في كارتة الإنفرتر.',
+                tip: 'عند فحص ضاغط الإنفرتر، تأكد من تساوي المقاومة بين الأطراف الثلاثة U-V-W (غالباً 10Ω-16Ω) وعدم وجود أي توصيل مع جسم الضاغط.'
+            },
+            condenser: {
+                title: '2. المكثف والفلتر المجفف والأنبوب الشعري (Condenser, Filter & Capillary)',
+                voltage: 'الضغط المرتفع (High Side): 110–150 PSI (R134a) أو 65–95 PSI (R600a)',
+                components: 'شبكة المكثف الخلفية أو الجانبية المدمجة (Skin Condenser)، الفلتر المجفف المملوء بحبيبات السيليكا جل (Filter Drier)، والأنبوب الشعري النحاسي الدقيق (Capillary Tube).',
+                faults: 'انسداد جزئي أو كلي في الفلتر أو الأنبوب الشعري بالرطوبة أو الزيت المتفحم، ضعف التبريد بسبب اتساخ المكثف بالغبار، أو تسريب في مواسير التسخين الجانبية.',
+                tip: 'عند لمس الفلتر المجفف أثناء عمل الثلاجة يجب أن يكون دافئاً؛ إذا كان بارداً أو عليه تعرق/ثلج فهذا دليل قاطع على وجود سدد بالفلتر أو الكابلري!'
+            },
+            evaporator: {
+                title: '3. المبخر ونظام النوفروست (Evaporator Coil)',
+                voltage: 'الضغط المنخفض (Low Side): -3 إلى -8 PSI (R600a) أو 0 إلى +5 PSI (R134a)',
+                components: 'ملف التبريد المصنوع من الألمنيوم ذي الزعانف الدقيقة (Finned Evaporator)، وحوض تجميع مياه الإذابة المزود بفتحة تصريف (Drain Hole).',
+                faults: 'تراكم كتلة ثلجية صلبة تغلق مجرى الهواء بالكامل بسبب عطل في دائرة الديفروست، أو ثقب في مواسير الألمنيوم يؤدي لتسرب الفريون وسحب رطوبة داخل الدائرة.',
+                tip: 'في بداية عمل الثلاجة السليمة، يغطي الصقيع الخفيف مواسير المبخر بالكامل بالتساوي؛ تكون الثلج في أول ماسورتين فقط يعني نقص شحنة الفريون أو سدد جزئي.'
+            },
+            defrost: {
+                title: '4. دائرة إذابة الصقيع الأوتوماتيكية (Defrost System)',
+                voltage: '220V AC خلال دورة الإذابة (مقاومة السخان السليم: 200Ω – 450Ω)',
+                components: 'سخان الإذابة (Defrost Heater)، ثيرموديسك الإذابة (Bi-metal Thermostat)، الفيوز الحراري (Thermal Fuse 72°C)، وتايمر الإذابة أو ريليه السخان بالكارتة.',
+                faults: 'تلف سخان الإذابة (قراءة OL)، احتراق الفيوز الحراري، تعطل الثيرموديسك في وضع الفتح الدائم، أو تلف نقاط تلامس ريليه السخان على الكارتة.',
+                tip: 'الثيرموديسك يجب أن يعطي قراءة 0Ω فقط عندما يكون بارداً تحت الصفر؛ اختبره بوضعه في كوب ثلج مجروش لمدة 5 دقائق قبل القياس بالأومميتر!'
+            },
+            pcb_ntc: {
+                title: '5. لوحة التحكم الإلكترونية وحساسات الحرارة (Main PCB & NTC Sensors)',
+                voltage: 'تغذية الكارتة: 220V AC — الجهود الداخلية: 12V DC و 5V DC',
+                components: 'المعالج الدقيق (MCU)، منظمات الجهد، ريليهات القيادة، حساسات الحرارة NTC (2kΩ / 5kΩ / 10kΩ عند 25°C)، ولوحة الشاشة والأزرار الأمامية.',
+                faults: 'انحراف قيمة حساس NTC فيعطي قراءة خاطئة للكارتة (مما يجعل الثلاجة تفصل مبكراً أو لا تفصل)، تلف مكثفات دائرة الباور على الكارتة، أو ظهور أكواد خطأ.',
+                tip: 'قارن مقاومة حساس NTC المقاسة بالملتيميتر مع جدول الشركة المصنعة عند درجة الحرارة الحالية؛ أي انحراف يتجاوز 15% يستوجب استبدال الحساس فوراً.'
+            },
+            airflow: {
+                title: '6. مروحة التبريد وبوابة الهواء (Evaporator Fan & Air Damper)',
+                voltage: 'المروحة: 12V DC أو 220V AC — بوابة الهواء: Stepper Motor 12V DC أو بلف حراري',
+                components: 'مروحة توزيع الهواء في الفريزر، مجاري الهواء (Air Ducts)، بوابة التحكم بتدفق الهواء للكابينة السفلية (Damper)، ومفتاح الباب المغناطيسي (Reed Switch).',
+                faults: 'توقف المروحة عن الدوران (يؤدي لتجميد الفريزر وانعدام التبريد في الكابينة السفلية)، أو تجمد بوابة الهواء Damper في وضع الإغلاق.',
+                tip: 'بعض الثلاجات توقف مروحة الفريزر بمجرد فتح الباب؛ اضغط بيدك على مفتاح الباب (Door Switch) أو قرّب مغناطيساً من الحساس للتأكد من دوران المروحة!'
+            },
+            power_prot: {
+                title: '7. مصدر الطاقة والحماية الكهربائية (AC Input & Protection)',
+                voltage: '220V – 240V AC (50/60Hz)',
+                components: 'كابل الطاقة الرئيسي، فيوز الحماية على الكارتة، الفايرستور (MOV) للحماية من ارتفاع الجهد المفاجئ، وقاطع الحماية الحراري للضاغط (Overload Protector).',
+                faults: 'انقطاع كامل للكهرباء عن الثلاجة (Dead Refrigerator) بسبب انفجار الفايرستور والفيوز إثر تذبذب التيار الكهربائي، أو تلف كابل التوصيل الرئيسي.',
+                tip: 'انصح العميل دائماً بتركيب منظم جهد أو جهاز حماية من انقطاع وعودة الكهرباء المفاجئة (مؤخر زمني 3-5 دقائق) لحماية الضاغط وكارتة الإنفرتر.'
+            }
+        };
+
+        // ==================== 3. قاعدة بيانات أعطال الثلاجات ====================
+        const faultDatabase = [
+            {
+                code: 'Freezer OK / Fridge Warm',
+                name: 'الفريزر يجمد جيداً والكابينة السفلية لا تبرد (عطل شائع جداً)',
+                category: 'defrost',
+                severity: 'شائع جداً',
+                causes: 'تراكم الثلج على المبخر وسد مجاري الهواء بسبب عطل في دائرة الديفروست (السخان، الثيرموديسك، أو الفيوز الحراري)، أو توقف مروحة الفريزر أو انسداد بوابة الهواء Damper.',
+                steps: [
+                    'افتح غطاء الفريزر الخلفي وتحقق من وجود كتلة ثلجية كثيفة تغطي المبخر.',
+                    'افحص بالأومميتر كلاً من: سخان الإذابة (200Ω–450Ω)، الفيوز الحراري (0Ω)، والثيرموديسك وهو بارد (0Ω).',
+                    'تأكد من دوران مروحة المبخر وسلامة فتح بوابة الهواء (Air Damper) وتسليك مجرى تصريف المياه.'
+                ]
+            },
+            {
+                code: 'Clicking Sound',
+                name: 'صوت تكتكة من خلف الثلاجة كل دقيقة مع عدم وجود تبريد',
+                category: 'compressor',
+                severity: 'حرج',
+                causes: 'محاولة الضاغط الإقلاع وفصل قاطع الحماية الحراري (Overload) بسبب تلف ريليه PTC، أو انخفاض الجهد الكهربائي، أو قفش ميكانيكي في الضاغط.',
+                steps: [
+                    'افصل الكهرباء وانزع مجموعة التشغيل (PTC Relay & Overload) من جانب الضاغط.',
+                    'افحص ملفات الضاغط C-S-R بالأوم وتأكد من عدم وجود قصر أو تفويت أرضي.',
+                    'ركّب ريليه PTC وأوفرلود جديدين وراقب أمبير الإقلاع؛ إذا بقي الأمبير مرتفعاً (فوق 4A) وفصل الأوفرلود فالضاغط تالف ميكانيكياً.'
+                ]
+            },
+            {
+                code: 'No Cooling / Running',
+                name: 'الضاغط يعمل باستمرار ولكن لا يوجد تبريد نهائياً في الفريزر أو الكابينة',
+                category: 'gas',
+                severity: 'عالي',
+                causes: 'تسريب شحنة الفريون بالكامل من الدائرة، أو سدد كلي في الفلتر المجفف / الأنبوب الشعري، أو تفويت بلوف الضاغط (ضعف كبس الضاغط).',
+                steps: [
+                    'تحسس مواسير المكثف والفلتر؛ برودتها التامة رغم عمل الضاغط تدل على فقدان الفريون أو سدد كلي.',
+                    'ركّب بلف خدمة ولاحظ قراءة العداد؛ وجود تفريغ شديد تحت -20 inHg أثناء العمل يعني سدد كلي في الكابلري/الفلتر.',
+                    'اضغط الدائرة بالنيتروجين لكشف مكان التسريب، غيّر الفلتر، اعمل فاكيوم عميق واشحن الفريون بالميزان.'
+                ]
+            },
+            {
+                code: 'Not Stopping / Ice',
+                name: 'الثلاجة تعمل باستمرار ولا تفصل وتجمد الأطعمة في الكابينة السفلية',
+                category: 'pcb',
+                severity: 'متوسط',
+                causes: 'انحراف قيمة حساس الحرارة NTC للكابينة (أو تلف الثيرموستات في الثلاجات العادية)، أو التصاق نقاط تلامس ريليه الضاغط على الكارتة، أو تلف جوان باب الثلاجة.',
+                steps: [
+                    'افحص سلامة جوان الباب المغناطيسي (Door Gasket) وتأكد من عدم دخول هواء ساخن رطب.',
+                    'قس مقاومة حساس الكابينة (R-Sensor NTC) وقارنها بجدول القيم القياسية واستبدله عند وجود انحراف.',
+                    'افحص ريليه الضاغط على الكارتة الإلكترونية للتأكد من عدم التصاق نقاط التلامس (Welded Contacts).'
+                ]
+            },
+            {
+                code: 'Water Leak Inside',
+                name: 'تسريب مياه داخل الكابينة السفلية أو أسفل الثلاجة',
+                category: 'defrost',
+                severity: 'منخفض',
+                causes: 'انسداد فتحة وخرطوم تصريف مياه إذابة الصقيع (Drain Pipe) ببقايا الطعام أو تجمد المياه بداخله، أو امتلاء حوض التبخير الخلفي فوق الضاغط.',
+                steps: [
+                    'أذب الثلج المتراكم أسفل مبخر الفريزر بالماء الدافئ.',
+                    'مرر سلكاً بلاستيكياً مرناً في فتحة التصريف حتى ينزل الماء بحرية إلى الحوض الخلفي فوق الضاغط.',
+                    'تأكد من ثبات حوض التبخير فوق الضاغط وسلامته من الشروخ.'
+                ]
+            },
+            {
+                code: 'NTC Error Code',
+                name: 'ظهور كود خطأ حساس (مثل Er FS / Er rS / 1E / 5E) على الشاشة',
+                category: 'pcb',
+                severity: 'متوسط',
+                causes: 'قطع في سلك الحساس، تآكل فيشة التوصيل بسبب الرطوبة، أو تلف عنصر المقاومة الحرارية NTC نفسه.',
+                steps: [
+                    'افصل فيشة الحساس من الكارتة وقس مقاومته بالأومميتر؛ قراءة OL تعني قطعاً، وقراءة 0Ω تعني قصراً.',
+                    'نظف أطراف التوصيل من الأكسدة وتأكد من سلامة الضفيرة الواصلة للفريزر.',
+                    'استبدل الحساس بآخر مطابق تماماً لنفس قيمة المقاومة القياسية (مثل 5kΩ أو 10kΩ عند 25°C).'
+                ]
+            },
+            {
+                code: 'Inverter Not Starting',
+                name: 'توقف ضاغط الإنفرتر ووميض لمبة LED على كارتة الإنفرتر',
+                category: 'compressor',
+                severity: 'عالي',
+                causes: 'فقدان إشارة التشغيل القادمة من الكارتة الرئيسية، تلف مكثفات التنعيم أو شريحة IPM على كارتة الإنفرتر، أو تلف ملفات الضاغط BLDC.',
+                steps: [
+                    'عدّ عدد ومضات لمبة LED على كارتة الإنفرتر لمعرفة الكود المحدد حسب كتالوج الشركة.',
+                    'قس تساوي مقاومة ملفات الضاغط الثلاثة U-V-W وتأكد من سلامة العزل الأرضي.',
+                    'تحقق من وصول جهد 220V AC وإشارة التردد من الكارتة الرئيسية إلى كارتة الإنفرتر.'
+                ]
+            },
+            {
+                code: 'Hot Sides',
+                name: 'سخونة ملحوظة في الجوانب الخارجية للثلاجة مع ضعف نسبي في التبريد',
+                category: 'gas',
+                severity: 'منخفض',
+                causes: 'وجود مواسير المكثف المدمجة (Skin Condenser) داخل الجوانب، وتزداد سخونتها عند انعدام التهوية الخلفية/الجانبية أو اتساخ شبكة المكثف وتوقف مروحتها.',
+                steps: [
+                    'تأكد من ترك مسافة تهوية لا تقل عن 10-15 سم خلف وجانبي الثلاجة وبعيداً عن مصادر الحرارة.',
+                    'نظف شبكة المكثف الخلفية من الغبار وتأكد من عمل مروحة تبريد المكثف (Condenser Fan) إن وجدت.',
+                    'قس أمبير الضاغط للتأكد من عدم وجود زيادة في شحنة الفريون أو سدد جزئي.'
+                ]
+            }
+        ];
+
+        // ==================== 4. أسئلة الاختبار التقييمي ====================
+        const quizQuestions = [
+            {
+                q: '1. عند صيانة ثلاجة تعمل بغاز التبريد R600a (الأيزوبيوتان)، ما الإجراء الإلزامي للسلامة قبل فتح مواسير الدائرة؟',
+                options: [
+                    'استخدام لمبة اللحام مباشرة لفتح ماسورة الشحن',
+                    'العمل في مكان جيد التهوية، إبعاد أي مصدر شرر، وقص الماسورة بقاطعة مواسير (Pipe Cutter) بدلاً من اللهب',
+                    'زيادة شحنة الغاز بمقدار الضعف لضمان التبريد',
+                    'تشغيل الضاغط أثناء اللحام'
+                ],
+                answer: 1,
+                explanation: 'غاز R600a شديد الاشتعال (فئة A3)، لذا يُمنع استخدام اللهب لفتح الدائرة ويُستخدم قاطع المواسير في مكان جيد التهوية.'
+            },
+            {
+                q: '2. عند قياس أطراف ضاغط ترددي سليم بالأومميتر، وجدت المقاومة بين (C-R) تساوي 12Ω وبين (C-S) تساوي 22Ω؛ فكم يجب أن تكون المقاومة بين (R-S)؟',
+                options: [
+                    '10 Ω',
+                    '34 Ω (مجموع مقاومة ملف التشغيل وملف التقويم)',
+                    '0 Ω',
+                    '120 Ω'
+                ],
+                answer: 1,
+                explanation: 'يتصل ملف التشغيل وملف التقويم على التوالي عبر النقطة المشتركة C، لذا فإن R(R-S) = R(C-R) + R(C-S) = 12 + 22 = 34Ω.'
+            },
+            {
+                q: '3. ثلاجة نوفروست تجمد في الفريزر بشكل طبيعي ولكن الكابينة السفلية دافئة تماماً؛ ما السبب الأكثر شيوعاً لهذا العطل؟',
+                options: [
+                    'احتراق الضاغط بالكامل',
+                    'تراكم الثلج على المبخر وسد مجرى الهواء بسبب عطل في دائرة الديفروست (السخان أو الثيرموديسك أو الفيوز الحراري) أو توقف المروحة',
+                    'ارتفاع جهد الكهرباء في المنزل',
+                    'تلف الإضاءة الداخلية للكابينة'
+                ],
+                answer: 1,
+                explanation: 'تعتمد الكابينة السفلية في ثلاجات النوفروست على الهواء البارد القادم من مبخر الفريزر؛ انسداد المبخر بالثلج أو توقف المروحة يمنع نزول البرودة.'
+            },
+            {
+                q: '4. ما القراءة السليمة لثيرموديسك إذابة الصقيع (Bi-metal Defrost Thermostat) عند اختباره بالأومميتر وهو مغمور في الثلج (تحت -5°C)؟',
+                options: [
+                    'دائرة مفتوحة (OL)',
+                    'توصيل كامل (0Ω / صفارة)، ثم يفتح الدائرة عند ارتفاع حرارته فوق +10°C',
+                    '10 kΩ',
+                    '220 V'
+                ],
+                answer: 1,
+                explanation: 'يعمل الثيرموديسك كمفتاح حراري يغلق الدائرة عندما يكون المبخر بارداً للسماح بمرور التيار للسخان، ثم يفتحها عند ذوبان الثلج وارتفاع الحرارة.'
+            },
+            {
+                q: '5. كيف تتصرف مقاومة حساس الحرارة NTC (Thermistor) عند انخفاض درجة الحرارة داخل الفريزر؟',
+                options: [
+                    'تقل مقاومته وتقترب من الصفر',
+                    'تزداد مقاومته بشكل عكسي كلما انخفضت درجة الحرارة',
+                    'تبقى ثابتة دائماً عند 5 kΩ',
+                    'تتحول إلى جهد متردد'
+                ],
+                answer: 1,
+                explanation: 'حساس NTC ذو معامل حراري سالب (Negative Temperature Coefficient)، أي أن مقاومته تزداد كلما انخفضت الحرارة وتقل كلما ارتفعت الحرارة.'
+            },
+            {
+                q: '6. ما وظيفة عمل التفريغ العميق (Deep Vacuum) للدائرة قبل شحن الفريون؟',
+                options: [
+                    'تبريد جسم الضاغط من الخارج',
+                    'طرد الهواء والغازات غير القابلة للتكثف وتبخير أي رطوبة داخل المواسير لمنع تجمدها وسدد الأنبوب الشعري',
+                    'تنظيف الفريزر من الداخل',
+                    'فحص ريليه PTC'
+                ],
+                answer: 1,
+                explanation: 'وجود أدنى نسبة رطوبة داخل الدائرة يتجمد عند مخرج الأنبوب الشعري ويسبب سدد الرطوبة وتوقف التبريد، لذا يُعد الفاكيوم العميق خطوة أساسية.'
+            },
+            {
+                q: '7. ما الضغط القياسي المتوقع على خط السحب (Low Side) أثناء عمل ثلاجة مشحونة بغاز R600a بكفاءة؟',
+                options: [
+                    'ضغط سالب يتراوح بين -3 إلى -8 PSI',
+                    '+45 PSI',
+                    '+120 PSI',
+                    '+25 PSI'
+                ],
+                answer: 0,
+                explanation: 'يعمل غاز R600a عند ضغط تبخير منخفض يكون تحت الضغط الجوي (بين -3 و -8 PSI على عداد الضغط المنخفض).'
+            },
+            {
+                q: '8. عند فحص ضاغط إنفرتر (BLDC Inverter)، كيف تتأكد من سلامة ملفاته الداخلية بالأومميتر؟',
+                options: [
+                    'يجب أن تكون المقاومة مختلفة تماماً بين كل طرفين',
+                    'يجب أن تكون المقاومة متساوية تماماً بين الأطراف الثلاثة (U-V = V-W = U-W) مع عدم وجود أي توصيل مع جسم الضاغط',
+                    'توصيله مباشرة بكهرباء 220V دون كارتة',
+                    'قياس المقاومة بين طرف واحد والأرض فقط'
+                ],
+                answer: 1,
+                explanation: 'ضاغط الإنفرتر هو محرك ثلاثي الأوجه متماثل الملفات، لذا يجب أن تتساوى المقاومة بين أزواج أطرافه الثلاثة وتكون معزولة تماماً عن الجسم.'
+            }
+        ];
+
+        // ==================== 5. وظائف التنقل وتحديث الواجهة ====================
+        function initApp() {
+            if (state.darkMode) {
+                document.documentElement.classList.add('dark');
+            }
+            renderSidebar();
+            updateProgressUI();
+            navigateTo(state.currentSection);
+            selectStage('compressor');
+            renderFaults(faultDatabase);
+            renderQuiz();
+        }
+
+        function toggleTheme() {
+            state.darkMode = !state.darkMode;
+            localStorage.setItem('fridge_dark_mode', state.darkMode);
+            document.documentElement.classList.toggle('dark', state.darkMode);
+            if (state.currentSection === 'lab-tester') {
+                updateTesterSimulation();
+            }
+        }
+
+        function renderSidebar() {
+            const navList = document.getElementById('nav-list');
+            navList.innerHTML = unitsMeta.map(unit => {
+                const isCompleted = state.completedUnits.includes(unit.id);
+                const isActive = state.currentSection === unit.id;
+                return `
+                    <button onclick="navigateTo('${unit.id}')" class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-right text-sm transition ${
+                        isActive 
+                        ? 'bg-sky-600 text-white font-bold shadow-md shadow-sky-500/20' 
+                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium'
+                    }">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${
+                                isActive 
+                                ? 'bg-white/20 text-white' 
+                                : isCompleted 
+                                    ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400' 
+                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
+                            }">${isCompleted ? '✓' : unit.num}</span>
+                            <span class="truncate">${unit.title}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function navigateTo(sectionId) {
+            state.currentSection = sectionId;
+            document.querySelectorAll('.course-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById('section-' + sectionId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+            renderSidebar();
+            closeMobileMenu();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (sectionId === 'lab-tester') {
+                setTimeout(updateTesterSimulation, 50);
+            }
+        }
+
+        function completeUnit(unitId, nextSectionId) {
+            if (!state.completedUnits.includes(unitId)) {
+                state.completedUnits.push(unitId);
+                localStorage.setItem('fridge_completed_units', JSON.stringify(state.completedUnits));
+                showToast('أحسنت! تم تسجيل إتمام الوحدة بنجاح 🎉', 'success');
+            }
+            updateProgressUI();
+            if (nextSectionId) {
+                navigateTo(nextSectionId);
+            }
+        }
+
+        function updateProgressUI() {
+            const totalSteps = unitsMeta.length + 1;
+            const doneSteps = state.completedUnits.length + (state.quizPassed ? 1 : 0);
+            const percent = Math.round((doneSteps / totalSteps) * 100);
+
+            document.getElementById('progress-percentage').textContent = percent + '%';
+            document.getElementById('progress-bar').style.width = percent + '%';
+
+            const textEl = document.getElementById('progress-text');
+            if (percent === 100) {
+                textEl.textContent = 'مبارك! لقد أتممت المنهاج التدريبي والاختبار بنجاح.';
+            } else {
+                textEl.textContent = `أنجزت ${state.completedUnits.length} من 5 وحدات ${state.quizPassed ? '+ اجتياز الاختبار' : ''}`;
+            }
+        }
+
+        function resetProgress() {
+            state.completedUnits = [];
+            state.quizPassed = false;
+            localStorage.removeItem('fridge_completed_units');
+            localStorage.removeItem('fridge_quiz_passed');
+            renderSidebar();
+            updateProgressUI();
+            resetQuiz();
+            showToast('تمت إعادة تعيين سجل التقدم.', 'info');
+        }
+
+        // ==================== 6. قائمة الهواتف ====================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.remove('translate-x-full');
+            backdrop.classList.remove('hidden');
+        });
+
+        function closeMobileMenu() {
+            sidebar.classList.add('translate-x-full');
+            backdrop.classList.add('hidden');
+        }
+
+        // ==================== 7. محاكي فحص الضاغط وضغوط الفريون وحساس NTC ====================
+        let testerMode = 'comp';
+        let selectedGasType = 'R600a';
+
+        function switchTesterMode(mode) {
+            testerMode = mode;
+            const btnComp = document.getElementById('mode-btn-comp');
+            const btnGas = document.getElementById('mode-btn-gas');
+            const ctrlComp = document.getElementById('controls-comp');
+            const ctrlGas = document.getElementById('controls-gas');
+            const titleEl = document.getElementById('canvas-header-title');
+
+            if (mode === 'comp') {
+                btnComp.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow transition';
+                btnGas.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+                ctrlComp.classList.remove('hidden');
+                ctrlGas.classList.add('hidden');
+                titleEl.textContent = 'محاكاة فحص أطراف الضاغط (C - S - R) بالأومميتر';
+            } else {
+                btnGas.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow transition';
+                btnComp.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+                ctrlGas.classList.remove('hidden');
+                ctrlComp.classList.add('hidden');
+                titleEl.textContent = 'محاكاة ضغط الفريون ومنحنى مقاومة حساس NTC';
+            }
+            updateTesterSimulation();
+        }
+
+        function setGasType(gas) {
+            selectedGasType = gas;
+            const b600 = document.getElementById('gas-btn-r600a');
+            const b134 = document.getElementById('gas-btn-r134a');
+            if (gas === 'R600a') {
+                b600.className = 'py-2.5 rounded-xl text-xs font-bold bg-sky-600 text-white border border-sky-600';
+                b134.className = 'py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-tech-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+            } else {
+                b134.className = 'py-2.5 rounded-xl text-xs font-bold bg-sky-600 text-white border border-sky-600';
+                b600.className = 'py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-tech-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+            }
+            updateTesterSimulation();
+        }
+
+        function updateTesterSimulation() {
+            const canvas = document.getElementById('testerCanvas');
+            if (!canvas) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width * window.devicePixelRatio;
+            canvas.height = rect.height * window.devicePixelRatio;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+
+            const w = rect.width;
+            const h = rect.height;
+            ctx.clearRect(0, 0, w, h);
+
+            if (testerMode === 'comp') {
+                const rVal = parseInt(document.getElementById('comp-r-slider').value);
+                const sVal = parseInt(document.getElementById('comp-s-slider').value);
+                const fault = document.getElementById('comp-fault-select').value;
+
+                document.getElementById('comp-r-val').textContent = `${rVal} Ω`;
+                document.getElementById('comp-s-val').textContent = `${sVal} Ω`;
+
+                let rsDisplay = `${rVal + sVal} Ω`;
+                let gndDisplay = 'OL (سليم)';
+                let ampDisplay = (11.5 / rVal).toFixed(2) + ' A';
+                let statusText = 'ملفات سليمة 100% ✓';
+                let statusColor = 'text-emerald-600 dark:text-emerald-400';
+
+                if (fault === 'open') {
+                    rsDisplay = 'OL (مفتوح)';
+                    ampDisplay = '0.00 A';
+                    statusText = 'قطع في الملفات ✗';
+                    statusColor = 'text-rose-500';
+                } else if (fault === 'short') {
+                    rsDisplay = '2.4 Ω (قصر)';
+                    ampDisplay = '5.80 A (يفصل)';
+                    statusText = 'قصر داخلي بين الملفات ⚠️';
+                    statusColor = 'text-amber-500';
+                } else if (fault === 'ground') {
+                    gndDisplay = '4.2 Ω (تفويت!)';
+                    ampDisplay = 'Trip (قصر أرضي)';
+                    statusText = 'تفويت أرضي بالجسم ✗';
+                    statusColor = 'text-rose-500';
+                }
+
+                document.getElementById('stat-comp-rs').textContent = rsDisplay;
+                document.getElementById('stat-comp-gnd').textContent = gndDisplay;
+                document.getElementById('stat-comp-amp').textContent = ampDisplay;
+                const statusEl = document.getElementById('stat-comp-status');
+                statusEl.textContent = statusText;
+                statusEl.className = `text-xs font-extrabold ${statusColor}`;
+
+                // رسم شاشة الأومميتر الرقمي في الأعلى
+                ctx.fillStyle = '#0f172a';
+                ctx.strokeStyle = '#334155';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(20, 15, w - 40, 56, 12);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#38bdf8';
+                ctx.font = 'bold 13px Tajawal';
+                ctx.fillText('قراءة جهاز الأومميتر (Multimeter Ohm Mode):', 35, 38);
+
+                ctx.fillStyle = fault === 'normal' ? '#34d399' : '#f43f5e';
+                ctx.font = 'bold 17px monospace';
+                ctx.fillText(`R(R-S): ${rsDisplay}   |   Body: ${gndDisplay}`, 35, 60);
+
+                // رسم هيكل الضاغط وأطراف التوصيل الثلاثة C-S-R
+                const cx = w / 2;
+                const cy = h / 2 + 32;
+
+                // جسم الضاغط الدائري
+                ctx.fillStyle = '#1e293b';
+                ctx.strokeStyle = fault === 'ground' ? '#f43f5e' : '#475569';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.arc(cx, cy, 82, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // مثلث الأطراف C - S - R
+                const pC = { x: cx, y: cy - 38 };
+                const pS = { x: cx - 38, y: cy + 25 };
+                const pR = { x: cx + 38, y: cy + 25 };
+
+                // خطوط التوصيل الداخلية
+                ctx.strokeStyle = fault === 'open' ? '#ef4444' : fault === 'short' ? '#f59e0b' : '#38bdf8';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(pC.x, pC.y);
+                ctx.lineTo(pS.x, pS.y);
+                ctx.moveTo(pC.x, pC.y);
+                ctx.lineTo(pR.x, pR.y);
+                ctx.stroke();
+
+                // تسميات المقاومات على الأضلاع
+                ctx.fillStyle = '#fbbf24';
+                ctx.font = 'bold 12px monospace';
+                ctx.fillText(fault === 'open' ? 'OL' : `${sVal}Ω`, cx - 55, cy - 8);
+                ctx.fillStyle = '#38bdf8';
+                ctx.fillText(fault === 'open' ? 'OL' : `${rVal}Ω`, cx + 28, cy - 8);
+
+                // رسم الدبابيس (Pins)
+                const pins = [
+                    { pos: pC, label: 'C', color: '#f43f5e' },
+                    { pos: pS, label: 'S', color: '#fbbf24' },
+                    { pos: pR, label: 'R', color: '#38bdf8' }
+                ];
+                pins.forEach(p => {
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.pos.x, p.pos.y, 13, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = 'bold 13px monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(p.label, p.pos.x, p.pos.y + 4);
+                });
+                ctx.textAlign = 'right';
+            } else {
+                // وضع محاكاة ضغوط الفريون وحساس NTC
+                const tempC = parseInt(document.getElementById('gas-temp-slider').value);
+                document.getElementById('gas-temp-val').textContent = `${tempC} °C`;
+
+                // معادلة حساب مقاومة NTC 5kΩ عند 25°C (Beta = 3950)
+                const tKelvin = tempC + 273.15;
+                const t25 = 298.15;
+                const ntcKOhm = 5.0 * Math.exp(3950 * ((1 / tKelvin) - (1 / t25)));
+
+                // حساب ضغط خط السحب التقريبي بالـ PSI
+                let lowSidePsi = 0;
+                if (selectedGasType === 'R600a') {
+                    lowSidePsi = -8.5 + ((tempC + 20) * 0.65);
+                } else {
+                    lowSidePsi = -1.0 + ((tempC + 20) * 1.15);
+                }
+
+                document.getElementById('stat-ntc-ohm').textContent = ntcKOhm.toFixed(1) + ' kΩ';
+                document.getElementById('stat-gas-psi').textContent = (lowSidePsi >= 0 ? '+' : '') + lowSidePsi.toFixed(1) + ' PSI';
+
+                const diagEl = document.getElementById('gas-diag-text');
+                if (tempC <= -10) {
+                    diagEl.textContent = `✓ وضع التجميد العميق (${tempC}°C): ترتفع مقاومة حساس NTC إلى ${ntcKOhm.toFixed(1)} kΩ، ويعمل غاز ${selectedGasType} عند ضغط سحب ${lowSidePsi.toFixed(1)} PSI.`;
+                } else if (tempC <= 4) {
+                    diagEl.textContent = `✓ وضع تبريد الكابينة (${tempC}°C): مقاومة حساس NTC تبلغ ${ntcKOhm.toFixed(1)} kΩ، وهو النطاق القياسي لفصل الكارتة عند اكتمال التبريد.`;
+                } else {
+                    diagEl.textContent = `⚠️ درجة حرارة مرتفعة (${tempC}°C): تنخفض مقاومة NTC إلى ${ntcKOhm.toFixed(1)} kΩ فترسل الكارتة أمر تشغيل مستمر للضاغط.`;
+                }
+
+                // رسم عداد الضغط (Manifold Gauge) ومؤشر المقاومة على Canvas
+                const gaugeX = w * 0.32;
+                const gaugeY = h * 0.54;
+                const radius = Math.min(w * 0.22, h * 0.34);
+
+                // إطار العداد الأزرق (Low Pressure Gauge)
+                ctx.fillStyle = '#0f172a';
+                ctx.strokeStyle = '#0284c7';
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.arc(gaugeX, gaugeY, radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // تدرج المقياس
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(gaugeX, gaugeY, radius - 14, Math.PI * 0.75, Math.PI * 2.25);
+                ctx.stroke();
+
+                // زاوية الإبرة حسب الضغط
+                const normPsi = Math.max(0, Math.min(1, (lowSidePsi + 15) / 50));
+                const angle = Math.PI * 0.75 + normPsi * (Math.PI * 1.5);
+                ctx.strokeStyle = '#f43f5e';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(gaugeX, gaugeY);
+                ctx.lineTo(gaugeX + Math.cos(angle) * (radius - 20), gaugeY + Math.sin(angle) * (radius - 20));
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 12px Tajawal';
+                ctx.textAlign = 'center';
+                ctx.fillText(`عداد الضغط (${selectedGasType})`, gaugeX, gaugeY + radius + 22);
+                ctx.fillStyle = '#fbbf24';
+                ctx.font = 'bold 14px monospace';
+                ctx.fillText(`${lowSidePsi.toFixed(1)} PSI`, gaugeX, gaugeY + 28);
+
+                // رسم شريط مقاومة حساس NTC على اليمين
+                const barX = w * 0.65;
+                const barY = h * 0.22;
+                const barW = w * 0.24;
+                const barH = h * 0.58;
+
+                ctx.fillStyle = '#1e293b';
+                ctx.strokeStyle = '#475569';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(barX, barY, barW, barH, 12);
+                ctx.fill();
+                ctx.stroke();
+
+                const fillRatio = Math.min(1, ntcKOhm / 50);
+                const fillH = (barH - 12) * fillRatio;
+                ctx.fillStyle = '#a855f7';
+                ctx.beginPath();
+                ctx.roundRect(barX + 6, barY + barH - 6 - fillH, barW - 12, fillH, 8);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 12px Tajawal';
+                ctx.fillText('مقاومة حساس NTC', barX + barW / 2, barY + barH + 22);
+                ctx.fillStyle = '#e879f9';
+                ctx.font = 'bold 14px monospace';
+                ctx.fillText(`${ntcKOhm.toFixed(1)} kΩ`, barX + barW / 2, barY - 10);
+                ctx.textAlign = 'right';
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            if (state.currentSection === 'lab-tester') updateTesterSimulation();
+        });
+
+        // ==================== 8. المخطط التفاعلي لمراحل الثلاجة ====================
+        function selectStage(stageKey) {
+            document.querySelectorAll('.stage-card').forEach(btn => {
+                btn.classList.remove('border-sky-400', 'bg-slate-700', 'active-stage');
+                btn.classList.add('border-slate-700');
+            });
+            const activeBtn = document.getElementById('stage-btn-' + stageKey);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-slate-700');
+                activeBtn.classList.add('border-sky-400', 'bg-slate-700', 'active-stage');
+            }
+
+            const data = fridgeStages[stageKey];
+            const panel = document.getElementById('stage-details-panel');
+            panel.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-700">
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">${data.title}</h3>
+                        <span class="px-3 py-1 rounded-xl bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 text-xs font-bold font-mono">${data.voltage}</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                            <span class="font-bold text-sky-600 dark:text-sky-400 block mb-1">🔧 المكونات الرئيسية في هذه المرحلة:</span>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">${data.components}</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                            <span class="font-bold text-rose-600 dark:text-rose-400 block mb-1">⚠️ أشهر الأعطال في هذه المرحلة:</span>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">${data.faults}</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-900 dark:text-emerald-200">
+                        <strong>💡 نصيحة الخبير الميدانية:</strong> ${data.tip}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== 9. مشخّص أعطال الثلاجات ====================
+        let currentFaultCategory = 'all';
+
+        function setFaultCategory(cat) {
+            currentFaultCategory = cat;
+            document.querySelectorAll('.fault-cat-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+            });
+            event.target.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+            event.target.classList.add('bg-sky-600', 'text-white');
+            filterFaults();
+        }
+
+        function filterFaults() {
+            const query = document.getElementById('fault-search').value.trim().toLowerCase();
+            const filtered = faultDatabase.filter(item => {
+                const matchCat = currentFaultCategory === 'all' || item.category === currentFaultCategory;
+                const matchText = item.code.toLowerCase().includes(query) ||
+                                  item.name.toLowerCase().includes(query) ||
+                                  item.causes.toLowerCase().includes(query);
+                return matchCat && matchText;
+            });
+            renderFaults(filtered);
+        }
+
+        function renderFaults(list) {
+            const grid = document.getElementById('faults-grid');
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400">لا توجد نتائج مطابقة لبحثك. جرّب كلمة أخرى مثل "الكابينة" أو "تكتكة" أو "ثلج" أو "NTC".</div>`;
+                return;
+            }
+            grid.innerHTML = list.map(f => `
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-xl bg-rose-500 text-white font-mono font-extrabold text-xs">${f.code}</span>
+                            <span class="text-xs font-bold text-slate-400">الأولوية: ${f.severity}</span>
+                        </div>
+                        <h4 class="font-bold text-base text-slate-900 dark:text-white mb-2">${f.name}</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3"><strong>السبب المحتمل:</strong> ${f.causes}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-200 dark:border-slate-700">
+                        <span class="text-xs font-bold text-sky-600 dark:text-sky-400 block mb-1.5">خطوات الفحص والإصلاح:</span>
+                        <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside">
+                            ${f.steps.map(s => `<li>${s}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== 10. الاختبار التقييمي ====================
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizQuestions.map((item, qIdx) => `
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700" id="q-block-${qIdx}">
+                    <h4 class="font-bold text-base mb-3 text-slate-900 dark:text-white">${item.q}</h4>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-sky-500 transition">
+                                <input type="radio" name="quiz-q-${qIdx}" value="${oIdx}" class="w-4 h-4 accent-sky-600">
+                                <span class="text-sm">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="q-feedback-${qIdx}" class="hidden mt-3 p-3 rounded-xl text-xs leading-relaxed"></div>
+                </div>
+            `).join('');
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            let answeredCount = 0;
+
+            quizQuestions.forEach((item, qIdx) => {
+                const selected = document.querySelector(`input[name="quiz-q-${qIdx}"]:checked`);
+                const feedback = document.getElementById(`q-feedback-${qIdx}`);
+                feedback.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-300', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+
+                if (selected) {
+                    answeredCount++;
+                    const val = parseInt(selected.value);
+                    if (val === item.answer) {
+                        score++;
+                        feedback.classList.add('bg-emerald-100', 'text-emerald-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-300');
+                        feedback.innerHTML = `<strong>✓ إجابة صحيحة!</strong> ${item.explanation}`;
+                    } else {
+                        feedback.classList.add('bg-rose-100', 'text-rose-800', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+                        feedback.innerHTML = `<strong>✗ إجابة غير صحيحة.</strong> الإجابة الصحيحة هي: <em>${item.options[item.answer]}</em>.<br>${item.explanation}`;
+                    }
+                } else {
+                    feedback.classList.add('bg-rose-100', 'text-rose-800', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+                    feedback.innerHTML = `يرجى اختيار إجابة لهذا السؤال. التوضيح: ${item.explanation}`;
+                }
+            });
+
+            if (answeredCount < quizQuestions.length) {
+                showToast('يرجى الإجابة على جميع الأسئلة قبل عرض النتيجة النهائية.', 'warning');
+                return;
+            }
+
+            const resultBox = document.getElementById('quiz-result-box');
+            resultBox.classList.remove('hidden');
+            const percent = Math.round((score / quizQuestions.length) * 100);
+            resultBox.innerHTML = `النتيجة النهائية: ${score} من ${quizQuestions.length} (${percent}%) — ${percent >= 75 ? 'ممتاز! لقد اجتزت الاختبار بنجاح 🏆' : 'يُنصح بمراجعة الوحدات وإعادة المحاولة.'}`;
+
+            if (percent >= 75) {
+                state.quizPassed = true;
+                localStorage.setItem('fridge_quiz_passed', 'true');
+                updateProgressUI();
+                showToast('مبارك! اجتزت اختبار الكفاءة بنجاح 🏆', 'success');
+            }
+        }
+
+        function resetQuiz() {
+            renderQuiz();
+            document.getElementById('quiz-result-box').classList.add('hidden');
+        }
+
+        // ==================== 11. نظام الإشعارات المخصص ====================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                warning: 'bg-amber-500 text-white',
+                info: 'bg-slate-800 text-white'
+            };
+            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-lg text-sm font-bold transition-all duration-300 transform translate-y-2 opacity-0`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // تشغيل التطبيق عند التحميل
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>

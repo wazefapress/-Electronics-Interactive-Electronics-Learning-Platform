@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ===================================================================== -->
+    <!-- أكواد تحسين محركات البحث (SEO Meta Tags & Structured Data)            -->
+    <!-- ===================================================================== -->
+    <title>تقنيات اللحام للإلكترونيات | الدليل التفاعلي الشامل لفك وتركيب SMD و THT</title>
+    <meta name="description" content="دليل تعليمي وتفاعلي متكامل باللغة العربية لتعلم تقنيات فك ولحام القطع الإلكترونية SMD و THT، اختيار درجات الحرارة، استخدام الشبلونة، صيانة المسارات النحاسية، الحفاظ على الأدوات، والسلامة المهنية.">
+    <meta name="keywords" content="تقنيات اللحام, لحام الإلكترونيات, فك وتركيب SMD, لحام THT, محطة الهواء الساخن, كاوية اللحام, الشبلونة, Reballing, مساعد اللحام Flux, قصدير اللحام, إصلاح المسارات النحاسية, صيانة الإلكترونيات">
+    <meta name="author" content="هيثم زيدان">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="canonical" href="https://soldering-guide.haythamzeidan.workers.dev/">
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:title" content="تقنيات اللحام للإلكترونيات | الدليل التفاعلي الشامل">
+    <meta property="og:description" content="تعلم احتراف فك ولحام القطع الإلكترونية السطحية SMD والتقليدية THT، حاسبة درجات الحرارة، الشبلونة، وصيانة البوردات.">
+    <meta property="og:site_name" content="تقنيات اللحام للإلكترونيات">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="تقنيات اللحام للإلكترونيات | الدليل التفاعلي الشامل">
+    <meta name="twitter:description" content="المرجع الهندسي التفاعلي لفنيي ومهندسي الإلكترونيات: أدوات اللحام، درجات الحرارة، الشبلونة، وإصلاح المسارات.">
+
+    <!-- Schema.org JSON-LD للمحتوى التعليمي -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "تقنيات اللحام للإلكترونيات - الدليل التفاعلي لفك وتركيب القطع الإلكترونية SMD و THT",
+      "description": "منصة تعليمية تفاعلية تغطي أدوات اللحام، محطات الهواء الساخن، أنواع القصدير والفلكس، الشبلونة، إصلاح المسارات المقطوعة، والسلامة المهنية.",
+      "inLanguage": "ar",
+      "author": {
+        "@type": "Person",
+        "name": "هيثم زيدان",
+        "url": "https://soldering-guide.haythamzeidan.workers.dev"
+      },
+      "proficiencyLevel": "Beginner to Expert"
+    }
+    </script>
+
+    <!-- خطوط جوجل العربية الاحترافية (Cairo & Tajawal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        pcb: {
+                            950: '#060d18',
+                            900: '#0b1426',
+                            800: '#111e36',
+                            700: '#1a2c4e',
+                            copper: '#f59e0b',
+                            gold: '#fbbf24',
+                            cyan: '#06b6d4',
+                            emerald: '#10b981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .pcb-grid-bg {
+            background-image: 
+                radial-gradient(rgba(6, 182, 212, 0.12) 1px, transparent 1px),
+                linear-gradient(to right, rgba(245, 158, 11, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(245, 158, 11, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px, 48px 48px, 48px 48px;
+        }
+        .glass-card {
+            backdrop-filter: blur(12px);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        @media (hover: hover) {
+            .glass-card:hover {
+                transform: translateY(-3px);
+            }
+        }
+        /* إخفاء شريط التمرير الأفقي للتبويبات مع إبقاء التمرير فعالاً */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.85; }
+            50% { opacity: 1; filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.6)); }
+        }
+        .tip-glow {
+            animation: pulseGlow 2.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-pcb-950 dark:text-slate-100 pcb-grid-bg min-h-screen w-full overflow-x-hidden flex flex-col selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- ===================================================================== -->
+    <!-- الشريط العلوي (Header) مع أزرار المشاركة والتثبيت وتبديل المظهر       -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-50 w-full bg-white/90 dark:bg-pcb-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between min-h-[4rem] sm:h-20 py-2 gap-2 sm:gap-3">
+                
+                <!-- الشعار وعنوان التطبيق -->
+                <a href="#" class="flex items-center gap-2 sm:gap-3 group focus:outline-none min-w-0">
+                    <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 p-1.5 sm:p-2 shadow-lg shadow-amber-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-slate-950 tip-glow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14.5 4.5l5 5"/>
+                            <path d="M18 2l4 4-9.5 9.5-4-4L18 2z"/>
+                            <path d="M8.5 11.5L4 16l-2 6 6-2 4.5-4.5"/>
+                            <circle cx="19" cy="19" r="2"/>
+                            <path d="M14 19h3"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="text-sm sm:text-xl font-extrabold tracking-tight bg-gradient-to-l from-amber-500 via-orange-400 to-cyan-400 bg-clip-text text-transparent truncate">
+                            تقنيات اللحام للإلكترونيات
+                        </h1>
+                        <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 hidden sm:block truncate">
+                            الدليل التفاعلي الشامل لصيانة SMD و THT
+                        </p>
+                    </div>
+                </a>
+
+                <!-- أزرار التحكم العلوية: مشاركة، تثبيت، وتبديل السمة -->
+                <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                    <!-- زر المشاركة (تم تصحيح إغلاق الوسم) -->
+                    <button id="shareBtn" type="button" aria-label="مشاركة التطبيق"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-pcb-800 dark:hover:bg-pcb-700 text-slate-700 dark:text-cyan-300 border border-slate-200 dark:border-slate-700 transition-all active:scale-95 cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                        </svg>
+                        <span class="hidden xs:inline sm:inline">مشاركة</span>
+                    </button>
+
+                    <!-- زر التثبيت (PWA Install) -->
+                    <button id="installBtn" type="button" aria-label="تثبيت التطبيق"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-l from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-md shadow-amber-500/20 transition-all active:scale-95 cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        <span>تثبيت</span>
+                    </button>
+
+                    <!-- زر تبديل الوضع الليلي/النهاري -->
+                    <button id="themeToggle" type="button" aria-label="تبديل المظهر"
+                        class="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-pcb-800 dark:hover:bg-pcb-700 text-slate-700 dark:text-amber-400 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">
+                        <svg id="sunIcon" class="w-4 h-4 sm:w-5 sm:h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                        <svg id="moonIcon" class="w-4 h-4 sm:w-5 sm:h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- رابط العودة إلى الصفحة الرئيسية بتنسيق متجاوب -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-4">
+        <a href="https://electronics.haythamzeidan.workers.dev/"
+           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 transition-all">
+            <i class="bi bi-arrow-right-circle-fill text-base"></i>
+            <span>العودة إلى الصفحة الرئيسية</span>
+        </a>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- القسم الترحيبي والبحث الفوري والتنقل السريع                          -->
+    <!-- ===================================================================== -->
+    <section class="relative pt-5 pb-6 sm:pt-8 sm:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        <div class="bg-gradient-to-br from-slate-900 via-pcb-900 to-pcb-800 rounded-3xl p-5 sm:p-10 text-white border border-slate-800 shadow-2xl relative overflow-hidden">
+            <!-- زخرفة مسارات إلكترونية خلفية -->
+            <div class="absolute inset-0 opacity-15 pointer-events-none">
+                <svg class="w-full h-full" viewBox="0 0 800 300" fill="none" preserveAspectRatio="none">
+                    <path d="M0 50 H180 L220 90 H450 L490 50 H800" stroke="#06b6d4" stroke-width="2"/>
+                    <circle cx="180" cy="50" r="5" fill="#f59e0b"/>
+                    <circle cx="490" cy="50" r="5" fill="#f59e0b"/>
+                    <path d="M0 220 H260 L310 170 H600 L640 210 H800" stroke="#f59e0b" stroke-width="2"/>
+                    <circle cx="260" cy="220" r="5" fill="#06b6d4"/>
+                    <circle cx="640" cy="210" r="5" fill="#06b6d4"/>
+                </svg>
+            </div>
+
+            <div class="relative z-10 max-w-3xl">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 mb-4">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                    مرجع هندسي تفاعلي متكامل
+                </span>
+                <h2 class="text-xl sm:text-4xl font-black leading-tight mb-4">
+                    احترف تقنيات الفك واللحام للقطع الإلكترونية <span class="text-amber-400">SMD</span> و <span class="text-cyan-400">THT</span>
+                </h2>
+                <p class="text-slate-300 text-xs sm:text-base leading-relaxed mb-6">
+                    دليلك العملي الشامل لاستخدام وصيانة معدات اللحام، اختيار درجات الحرارة الدقيقة، التعامل مع القصدير السائل والفلكس، الشبلونة (Reballing)، إصلاح المسارات النحاسية المقطوعة، وتطبيق معايير السلامة المهنية.
+                </p>
+
+                <!-- شريط البحث التفاعلي -->
+                <div class="relative max-w-xl w-full">
+                    <input id="searchInput" type="text" placeholder="ابحث عن أداة أو تقنية (شبلونة، فلكس، مسارات، 63/37)..."
+                        class="w-full pl-11 pr-4 py-3 sm:py-3.5 rounded-2xl bg-slate-950/80 border border-slate-700 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 text-white placeholder-slate-400 text-xs sm:text-base outline-none transition-all">
+                    <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- شريط التصفية السريع للأقسام -->
+        <nav aria-label="أقسام التطبيق" class="mt-6 flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 w-full">
+            <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 bg-amber-500 text-slate-950 shadow-md transition-all cursor-pointer">
+                الكل (عرض شامل)
+            </button>
+            <button data-filter="tools" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 bg-white dark:bg-pcb-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-amber-400 transition-all cursor-pointer">
+                🔧 الأدوات والرؤوس والفوهات
+            </button>
+            <button data-filter="consumables" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 bg-white dark:bg-pcb-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-amber-400 transition-all cursor-pointer">
+                🧪 القصدير والفلكس
+            </button>
+            <button data-filter="techniques" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 bg-white dark:bg-pcb-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-amber-400 transition-all cursor-pointer">
+                🔬 تقنيات الفك والشبلونة والمسارات
+            </button>
+            <button data-filter="temp-calc" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 bg-white dark:bg-pcb-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-amber-400 transition-all cursor-pointer">
+                🌡️ حاسبة درجات الحرارة
+            </button>
+            <button data-filter="safety" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 bg-white dark:bg-pcb-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-amber-400 transition-all cursor-pointer">
+                🛡️ التنظيف والفحص والسلامة
+            </button>
+            <button data-filter="quiz" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 bg-white dark:bg-pcb-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-amber-400 transition-all cursor-pointer">
+                🎯 اختبر معلوماتك
+            </button>
+        </nav>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- المحتوى التعليمي الرئيسي                                              -->
+    <!-- ===================================================================== -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full space-y-12">
+
+        <!-- رسالة عدم وجود نتائج بحث -->
+        <div id="noResults" class="hidden text-center py-12 px-4 bg-white dark:bg-pcb-800/60 rounded-3xl border border-slate-200 dark:border-slate-800">
+            <p class="text-base sm:text-lg font-bold text-slate-600 dark:text-slate-300">لم يتم العثور على نتائج مطابقة لبحثك.</p>
+            <button id="resetSearchBtn" class="mt-3 px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm cursor-pointer">إعادة ضبط البحث</button>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- القسم 1: الأدوات الأساسية، الرؤوس، الفوهات، وطرق الحفاظ عليها      -->
+        <!-- ================================================================= -->
+        <section data-category="tools" class="content-section space-y-6">
+            <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center font-black text-base sm:text-lg border border-amber-500/30 shrink-0">01</span>
+                <div class="min-w-0">
+                    <h3 class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">الأدوات والمعدات الأساسية وطرق الحفاظ عليها</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">الاستخدام الصحيح والصيانة الوقائية لإطالة عمر معداتك</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                
+                <!-- 1. كاوية اللحام -->
+                <article class="searchable-card glass-card bg-white dark:bg-pcb-800/80 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400">أداة أساسية</span>
+                            <svg class="w-7 h-7 text-amber-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-base sm:text-lg font-extrabold mb-2 text-slate-900 dark:text-white">كاوية اللحام (Soldering Iron)</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            تُستخدم لنقل الحرارة بدقة إلى نقطة التلامس (Pad) وطرف القطعة الإلكترونية. يُفضل استخدام المحطات ذات التحكم الرقمي بالحرارة (مثل T12 أو JBC) لسرعة تعويض الفقد الحراري.
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-700 pt-3">
+                            <li><strong class="text-cyan-600 dark:text-cyan-400">طريقة الاستخدام:</strong> لامس الرأس للنقطة لمدة 1-2 ثانية، ثم مرر سلك القصدير على الجهة المقابلة وليس على رأس الكاوية مباشرة.</li>
+                            <li><strong class="text-emerald-600 dark:text-emerald-400">الحفاظ عليها:</strong> نظف الرأس بالصوف النحاسي (Brass Wool) بدلاً من الإسفنجة المبللة لتجنب الصدمة الحرارية، وقم بتغليف الرأس بطبقة قصدير (Tinning) قبل إطفاء الكاوية لمنع الأكسدة.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 2. محطة الهواء الساخن -->
+                <article class="searchable-card glass-card bg-white dark:bg-pcb-800/80 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">فك وتركيب SMD</span>
+                            <svg class="w-7 h-7 text-cyan-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-base sm:text-lg font-extrabold mb-2 text-slate-900 dark:text-white">محطة الهواء الساخن (Hot Air Station)</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            ضرورية لفك وتركيب الدوائر المتكاملة متعددة الأرجل (QFP, QFN, BGA) والقطع السطحية الدقيقة دون تلامس ميكانيكي مباشر قد يقتلع المسارات.
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-700 pt-3">
+                            <li><strong class="text-cyan-600 dark:text-cyan-400">طريقة الاستخدام:</strong> وجه الفوهة بزاوية عمودية (90 درجة) على بعد 1-2 سم مع حركة دائرية مستمرة لتوزيع الحرارة بالتساوي وتجنب حرق البوردة.</li>
+                            <li><strong class="text-emerald-600 dark:text-emerald-400">الحفاظ عليها:</strong> لا تفصل الكهرباء مباشرة بعد الاستخدام! ضع الذراع على الحامل واترك مضخة الهواء تبرد السخان تلقائياً حتى تنخفض الحرارة تحت 100°C.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 3. شافط اللحام اليدوي والكهربائي -->
+                <article class="searchable-card glass-card bg-white dark:bg-pcb-800/80 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-purple-500/15 text-purple-600 dark:text-purple-400">تنظيف الثقوب THT</span>
+                            <svg class="w-7 h-7 text-purple-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-base sm:text-lg font-extrabold mb-2 text-slate-900 dark:text-white">شافط اللحام اليدوي والكهربائي</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            يُستخدم لسحب القصدير المنصهر من ثقوب اللوحة الإلكترونية (Through-Hole) لتحرير أرجل المكثفات والمحولات والموصلات الكبيرة.
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-700 pt-3">
+                            <li><strong class="text-cyan-600 dark:text-cyan-400">الفرق والاستخدام:</strong> اليدوي (الزنبركي) يتطلب تسخين النقطة بالكاوية أولاً ثم تقريب فوهة السيليكون والضغط؛ الكهربائي يجمع بين التسخين والشفط بضغطة زر واحدة لسرعة فائقة.</li>
+                            <li><strong class="text-emerald-600 dark:text-emerald-400">الحفاظ عليه:</strong> أفرغ خزان القصدير باستمرار، ونظف فوهة الشافط الكهربائي بإبرة التنظيف المعدنية لمنع انسدادها.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 4. سلك سحب وتنظيف القصدير -->
+                <article class="searchable-card glass-card bg-white dark:bg-pcb-800/80 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400">تنظيف المسارات</span>
+                            <svg class="w-7 h-7 text-amber-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-base sm:text-lg font-extrabold mb-2 text-slate-900 dark:text-white">سلك سحب القصدير (Solder Wick)</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            جديلة نحاسية دقيقة مطلية بالفلكس تعمل بالخاصية الشعرية لامتصاص بقايا القصدير الزائد وتسطيح نقاط التلامس (Pads) قبل تركيب شرائح SMD الجديدة.
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-700 pt-3">
+                            <li><strong class="text-cyan-600 dark:text-cyan-400">الطريقة الاحترافية:</strong> ضع القليل من الفلكس الإضافي على الجديلة، ضعها فوق القصدير، ثم اضغط برأس الكاوية العريض فوقها. ارفع الكاوية والجديلة معاً فور تشبعها.</li>
+                            <li><strong class="text-rose-500">تحذير هام:</strong> لا تسحب الجديلة بقوة إذا بردت والتصقت بالبوردة، لأن ذلك سيؤدي لاقتلاع المسار النحاسي فوراً!</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 5. رؤوس كاوية اللحام -->
+                <article class="searchable-card glass-card bg-white dark:bg-pcb-800/80 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">اختيار الرأس</span>
+                            <svg class="w-7 h-7 text-cyan-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-base sm:text-lg font-extrabold mb-2 text-slate-900 dark:text-white">أنواع رؤوس كاوية اللحام (Tips)</h4>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                            <li><strong class="text-amber-500">رأس السكين (Knife / K-Tip):</strong> الأكثر مرونة، مثالي للحام السحب (Drag Soldering) لأرجل المعالجات وتنظيف البوردات بالجديلة.</li>
+                            <li><strong class="text-amber-500">رأس المفك العريض (Chisel / D-Tip):</strong> الأفضل لنقل كمية حرارة عالية بسرعة إلى القطع الكبيرة والمشتتات الحرارية.</li>
+                            <li><strong class="text-amber-500">الرأس المدبب المنحني (Bent Conical / J-Tip):</strong> مثالي للوصول إلى الأماكن الضيقة وتحت المجهر للحام القطع الدقيقة جداً (0201 / 0402).</li>
+                            <li><strong class="text-cyan-500">تبييض الرأس (Tip Tinning):</strong> تغطية طرف الرأس بطبقة قصدير لامعة باستمرار لمنع الأكسدة ونقل الحرارة بكفاءة.</li>
+                            <li><strong class="text-emerald-600 dark:text-emerald-400">الصيانة:</strong> ممنوع تماماً برد أو حك رأس الكاوية بالمبرد أو الورق الزجاجي لأن ذلك يزيل طبقة الحديد الواقية ويتلف الرأس.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 6. فوهات محطة الهواء الساخن -->
+                <article class="searchable-card glass-card bg-white dark:bg-pcb-800/80 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">توجيه الهواء</span>
+                            <svg class="w-7 h-7 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-base sm:text-lg font-extrabold mb-2 text-slate-900 dark:text-white">فوهات محطة الهواء الساخن (Nozzles)</h4>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                            <li><strong class="text-cyan-500">الفوهات الدائرية الصغيرة (3mm - 5mm):</strong> لتركيز الحرارة على المقاومات والمكثفات السطحية الدقيقة دون تأثر القطع المجاورة.</li>
+                            <li><strong class="text-cyan-500">الفوهات المتوسطة والكبيرة (8mm - 12mm):</strong> لفك وتركيب شرائح IC المتوسطة والكبيرة وكونكتورات الشحن.</li>
+                            <li><strong class="text-cyan-500">الفوهات المنحنية (45° Angled):</strong> تسهل العمل تحت الميكروسكوب وتمنع اصطدام يدك بالعدسة أثناء التسخين.</li>
+                            <li><strong class="text-rose-500">تنبيه السلامة:</strong> لا تستخدم فوهة ضيقة جداً مع تدفق هواء مرتفع وحرارة عالية لفترة طويلة حتى لا يرتد الهواء الساخن ويحرق سخان المحطة.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 7. بطاقة مستقلة: تبييض وتكسية رؤوس كاوية اللحام (Tip Tinning) -->
+                <article class="searchable-card glass-card bg-white dark:bg-pcb-800/80 rounded-2xl p-5 sm:p-6 border border-amber-500/40 dark:border-amber-500/30 shadow-sm md:col-span-2 lg:col-span-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-600 dark:text-amber-400">صيانة وحماية الرأس</span>
+                            <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">تبييض أو تكسية رؤوس كاوية اللحام (Soldering Iron Tip Tinning)</h4>
+                        </div>
+                        <span class="text-xs font-semibold text-cyan-600 dark:text-cyan-400">أساس كفاءة النقل الحراري</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                        <strong>ما هو التبييض (Tip Tinning)؟</strong> هو عملية تغطية الطرف العامل لرأس كاوية اللحام بطبقة رقيقة ولامعة من القصدير قبل وأثناء وبعد العمل. يعمل القصدير السائل كجسر حراري ينقل الحرارة فوراً إلى القطعة ويمنع وصول الأكسجين إلى سطح الرأس المعدني، مما يحميه من الأكسدة والسواد (De-wetting).
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-pcb-900/80 border border-slate-200 dark:border-slate-700">
+                            <h5 class="font-bold text-amber-500 mb-1.5">1. تبييض الرأس الجديد لأول مرة:</h5>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                عند تشغيل رأس جديد، اضبط الحرارة على <strong>250°C - 300°C</strong> وأثناء ارتفاع حرارته ضع عليه سلك القصدير (63/37) مباشرة ليذوب ويغطي الطرف بالكامل قبل أن يتأكسد بفعل الحرارة العالية.
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-pcb-900/80 border border-slate-200 dark:border-slate-700">
+                            <h5 class="font-bold text-cyan-500 mb-1.5">2. التبييض أثناء وبعد العمل:</h5>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                امسح الرأس في <strong>الصوف النحاسي (Brass Wool)</strong> لإزالة بقايا الفلكس المحروق، ثم أضف قطرة قصدير جديدة لامعة واتركها على الرأس عند وضعه في الحامل أو قبل إطفاء الكاوية.
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-pcb-900/80 border border-slate-200 dark:border-slate-700">
+                            <h5 class="font-bold text-emerald-500 mb-1.5">3. معجون إحياء وتبييض الرؤوس (Tip Tinner):</h5>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                إذا اسودّ الرأس ورفض التماسك بالقصدير، اغمسه في <strong>معجون Tip Tinner/Activator</strong> لثانيتين ثم نظفه بالصوف النحاسي وغطِّه بالقصدير؛ وتجنب الإسفنجة المبللة بالماء البارد لتفادي تشقق الرأس.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- القسم 2: المواد الاستهلاكية (القصدير ومساعد اللحام Flux)           -->
+        <!-- ================================================================= -->
+        <section data-category="consumables" class="content-section space-y-6">
+            <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center font-black text-base sm:text-lg border border-cyan-500/30 shrink-0">02</span>
+                <div class="min-w-0">
+                    <h3 class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">المواد الاستهلاكية: أنواع القصدير ومساعد اللحام (Flux)</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">كيف تختار السبيكة المناسبة ونوع الفلكس لكل عملية صيانة</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+                <!-- بطاقة أنواع القصدير -->
+                <div class="searchable-card glass-card bg-white dark:bg-pcb-800/80 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+                    <h4 class="text-base sm:text-lg font-extrabold text-amber-500 mb-4 flex items-center gap-2">
+                        <span>⚡</span> أنواع القصدير (العادي والسائل) ومتى يُستخدم كل نوع
+                    </h4>
+                    <div class="space-y-4 text-sm">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-pcb-900/80 border border-slate-200 dark:border-slate-700">
+                            <div class="flex flex-wrap justify-between items-center gap-2 mb-1.5">
+                                <span class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">1. سلك القصدير المحتوي على الرصاص (Leaded 63/37)</span>
+                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 shrink-0">انصهار: 183°C</span>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+                                يتكون من 63% قصدير و37% رصاص. يتميز بأنه سبيكة "يوتكتيكية" (ينصهر ويتجمد عند درجة حرارة واحدة دون مرحلة عجينية)، ويعطي لمعاناً قوياً وسهولة فائقة في الصيانة اليدوية.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-pcb-900/80 border border-slate-200 dark:border-slate-700">
+                            <div class="flex flex-wrap justify-between items-center gap-2 mb-1.5">
+                                <span class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">2. القصدير الخالي من الرصاص (Lead-Free SAC305)</span>
+                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 shrink-0">انصهار: 217°C - 221°C</span>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+                                يُستخدم في المصانع الحديثة للالتزام بالمعايير البيئية (RoHS). يتطلب حرارة أعلى ويكون لونه مطفياً قليلاً. عند صيانة بوردات المصنع، يُنصح بخلطه بقصدير 63/37 لخفض درجة انصهاره وتسهيل الفك.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-pcb-900/80 border border-slate-200 dark:border-slate-700">
+                            <div class="flex flex-wrap justify-between items-center gap-2 mb-1.5">
+                                <span class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">3. القصدير السائل / المعجون (Solder Paste)</span>
+                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 shrink-0">138°C أو 183°C</span>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+                                حبيبات قصدير مجهرية معلقة داخل الفلكس. <strong>متى يُستخدم؟</strong> ضروري لإعادة بناء أرجل الآيسيهات (Reballing) باستخدام الشبلونة، وللحام القطع السطحية SMD بالهواء الساخن. النوع 138°C (البزموت) ممتاز لفك الموصلات البلاستيكية دون إذابتها!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة مساعد اللحام (Flux) -->
+                <div class="searchable-card glass-card bg-white dark:bg-pcb-800/80 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+                    <h4 class="text-base sm:text-lg font-extrabold text-cyan-500 mb-4 flex items-center gap-2">
+                        <span>💧</span> مساعد اللحام (Flux): وظيفته، أنواعه، وطريقة استخدامه
+                    </h4>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+                        <strong>القاعدة الذهبية في الصيانة: "لا لحام ناجح بدون فلكس".</strong> يقوم الفلكس بإزالة طبقة الأكسيد غير المرئية عن النحاس، وتقليل التوتر السطحي للقصدير ليتكور بشكل مثالي على الأرجل ويمنع الالتصاق (Bridging)، كما ينقل الحرارة بالتساوي.
+                    </p>
+                    <div class="space-y-3 text-xs sm:text-sm">
+                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-pcb-900/80 border border-slate-200 dark:border-slate-700">
+                            <h5 class="font-bold text-amber-500 mb-1">• فلكس الراتنج (Rosin / RMA Flux):</h5>
+                            <p class="text-slate-600 dark:text-slate-300">طبيعي وفعال جداً في إزالة الأكسدة القوية، لكنه يترك بقايا لزجة داكنة يجب تنظيفها بالكحول بعد الانتهاء.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-pcb-900/80 border border-slate-200 dark:border-slate-700">
+                            <h5 class="font-bold text-cyan-500 mb-1">• فلكس لا يحتاج تنظيف (No-Clean Gel/Paste Flux):</h5>
+                            <p class="text-slate-600 dark:text-slate-300">الأكثر شيوعاً في صيانة الهواتف واللابتوب (مثل Amtech). غير موصل للكهرباء ولا يسبب تآكلاً، ومع ذلك يُفضل تنظيفه لمظهر احترافي.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-pcb-900/80 border border-slate-200 dark:border-slate-700">
+                            <h5 class="font-bold text-rose-500 dark:text-rose-400 mb-1">• الفلكس الحمضي / السائل (Acid / Water-Soluble):</h5>
+                            <p class="text-slate-600 dark:text-slate-300">مخصص فقط للحام الأسلاك النحاسية السميكة أو المعادن الصعبة، <strong>ويُمنع استخدامه نهائياً على البوردات الإلكترونية</strong> لأنه يسبب تآكل المسارات وتوصيل كهربائي خفي.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- القسم 3: تقنيات الفك والتركيب المتقدمة (SMD, THT, الشبلونة, المسارات) -->
+        <!-- ================================================================= -->
+        <section data-category="techniques" class="content-section space-y-6">
+            <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center font-black text-base sm:text-lg border border-emerald-500/30 shrink-0">03</span>
+                <div class="min-w-0">
+                    <h3 class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">تقنيات الفك والتركيب المتقدمة والصيانة الدقيقة</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">خطوات عملية للتعامل مع الشبلونة، المشتتات الحرارية، وإعادة بناء المسارات النحاسية</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                
+                <!-- 1. تقنيات SMD و THT -->
+                <article class="searchable-card glass-card bg-white dark:bg-pcb-800/80 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+                    <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+                        تقنيات فك وتركيب SMD والفتحة النافذة THT
+                    </h4>
+                    <div class="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <p><strong class="text-amber-500">القطع التقليدية (THT):</strong> لفك مكثف، مقاومة، آيسي أو منافذ ذات أرجل نافذة، أضف قليلاً من القصدير الجديد لتسهيل انتقال الحرارة، سخّن الرجل بالتناوب واسحب القطعة برفق، ثم نظف الثقوب بشافط اللحام أو سلك الشفط قبل تركيب البديل.</p>
+                        <p><strong class="text-cyan-500">القطع السطحية (SMD):</strong> ضع الفلكس حول القطعة، وسخّن بالهواء الساخن بحركة دائرية. لا ترفع القطعة بالملقط إلا بعد أن ترى القصدير قد انصهر تماماً وأصبحت القطعة "تسبح" بحرية لتجنب اقتلاع نقاط التلامس (Pads).</p>
+                        <p><strong class="text-emerald-500">لحام السحب (Drag Soldering):</strong> لتركيب آيسيهات QFP ذات الأرجل المتقاربة، ثبت زاويتين متقابلتين أولاً، ضع كمية وفيرة من الفلكس، ثم اسحب رأس الكاوية (السكين) المحمل بالقليل من القصدير على طول الأرجل بنعومة.</p>
+                    </div>
+                </article>
+
+                <!-- 2. فك وتركيب القطع باستخدام الشبلونة (Reballing) -->
+                <article class="searchable-card glass-card bg-white dark:bg-pcb-800/80 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+                    <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-cyan-500 shrink-0"></span>
+                        فك وتركيب القطع باستخدام الشبلونة (BGA Reballing)
+                    </h4>
+                    <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <li><strong>التنظيف والتسوية:</strong> بعد فك الآيسي (BGA)، نظف سطحه وسطح البوردة بالجديلة النحاسية والفلكس حتى تصبح النقاط مسطحة تماماً.</li>
+                        <li><strong>تثبيت الشبلونة (Stencil):</strong> ضع الآيسي داخل القالب المطابق له، وطابق ثقوب الشبلونة المعدنية فوق نقاط الآيسي بدقة متناهية.</li>
+                        <li><strong>فرد القصدير السائل:</strong> جفف القصدير السائل (183°C) قليلاً بمنديل ورقي لتقليل رطوبته، ثم افرده بشفرة معدنية (Spatula) بزاوية 45° لملء جميع الثقوب بالتساوي.</li>
+                        <li><strong>التسخين وتكوين الكرات:</strong> أمسك الشبلونة بالملقط وسخّن بالهواء الساخن (حرارة 280°C وهواء منخفض 30%) حتى تتحول حبيبات القصدير إلى كرات لامعة متساوية الحجم، ثم اتركها تبرد وارفع الشبلونة.</li>
+                        <li><strong>التركيب النهائي:</strong> ضع طبقة رقيقة جداً من الفلكس على البوردة، ضع الآيسي في اتجاهه الصحيح (حسب نقطة الدليل)، وسخّن بالهواء الساخن حتى يهبط الآيسي في مكانه ذاتياً (Self-Alignment).</li>
+                    </ol>
+                </article>
+
+                <!-- 3. التعامل مع القطع الملحومة بمشتت حراري -->
+                <article class="searchable-card glass-card bg-white dark:bg-pcb-800/80 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+                    <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-orange-500 shrink-0"></span>
+                        التعامل مع القطع الملحومة بمشتت حراري أو أرضي كبير
+                    </h4>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">
+                        الترانزستورات (MOSFETs)، منظمات الجهد، وموصلات الشحن المتصلة بطبقة الأرضي (Ground Plane) أو بمشتت معدني تمتص الحرارة بسرعة هائلة مما يمنع انصهار القصدير.
+                    </p>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <li><strong class="text-amber-500">التسخين المسبق (Preheating):</strong> سخّن المنطقة المحيطة بالقطعة بالهواء الساخن (على حرارة 150°C - 200°C) لمدة 30 ثانية لرفع حرارة اللوحة ككل قبل تسليط الكاوية.</li>
+                        <li><strong class="text-amber-500">الكتلة الحرارية للرأس:</strong> استخدم رأس كاوية عريض (Chisel أو Knife) وارفع درجة الحرارة إلى 380°C - 420°C لضمان تدفق حراري مستمر.</li>
+                        <li><strong class="text-amber-500">تقنية القصدير منخفض الانصهار:</strong> أضف قليلاً من القصدير إلى نقاط اللحام لخفض درجة انصهار السبيكة الأصلية وتسهيل الفك دون إتلاف المشتت أو البوردة.</li>
+                    </ul>
+                </article>
+
+                <!-- 4. إعادة صيانة ولحام المسارات النحاسية المقطوعة -->
+                <article class="searchable-card glass-card bg-white dark:bg-pcb-800/80 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+                    <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+                        إعادة صيانة ولحام المسارات النحاسية المقطوعة (Trace Repair)
+                    </h4>
+                    <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <li><strong>كشط طبقة الحماية (Solder Mask):</strong> باستخدام مشرط جراحي دقيق (رقم 11) وتحت المجهر، اكشط الطبقة الخضراء/السوداء برفق لكشف النحاس اللامع قبل وبعد مكان القطع بمسافة 2 ملم.</li>
+                        <li><strong>القصدير التمهيدي (Tinning):</strong> ضع نقطة فلكس صغيرة ومرر رأس الكاوية بالقصدير لتغطية النحاس المكشوف بطبقة لامعة.</li>
+                        <li><strong>توصيل السلك المعزول (Jumper Wire):</strong> استخدم سلكاً نحاسياً معزولاً بقطر 0.1mm أو 0.02mm، اكشط طرفيه والحمهما بين نقطتي النحاس لتعويض المسار المقطوع.</li>
+                        <li><strong>التثبيت والعزل بالأشعة فوق البنفسجية:</strong> ضع طبقة رقيقة من قناع اللحام السائل (UV Curable Solder Mask) فوق السلك والنقطة، وسلّط مصباح UV لمدة 15-30 ثانية لتصليبه وحمايته من الرطوبة والحركة.</li>
+                    </ol>
+                </article>
+
+                <!-- 5. بطاقة متكاملة: تقنية التبييض المسبق (Pre-tinning) -->
+                <article class="searchable-card glass-card bg-white dark:bg-pcb-800/80 rounded-2xl p-5 sm:p-6 border border-cyan-500/40 dark:border-cyan-500/30 shadow-sm md:col-span-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shrink-0"></span>
+                            تقنية التبييض المسبق (Pre-tinning) للأطراف والمسارات والأسلاك
+                        </h4>
+                        <span class="px-3 py-1 rounded-lg text-xs font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">لضمان لحام سريع ومتين</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                        <strong>التبييض المسبق (Pre-tinning)</strong> هو تغطية كل من السطحين المراد لحامهما (مثل طرف السلك النحاسي، رجل القطعة الإلكترونية، أو وسادة اللحام Pad على البوردة) بطبقة رقيقة ومنتظمة من القصدير بشكل منفصل قبل جمعهما معاً.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-pcb-900/80 border border-slate-200 dark:border-slate-700">
+                            <h5 class="font-bold text-amber-500 mb-1.5">متى ولماذا نستخدمه؟</h5>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>قبل لحام الأسلاك النحاسية متعددة الشعيرات لمنع تفرقها وتسهيل تماسكها.</li>
+                                <li>مع أرجل القطع القديمة أو المؤكسدة لضمان قبولها للقصدير.</li>
+                                <li>لتجهيز وسائد البوردة (Pads) قبل وضع شرائح SMD أو موصلات الشحن.</li>
+                                <li>عند لحام سلكين ببعضهما للحصول على وصلة سريعة دون حرق العازل.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-pcb-900/80 border border-slate-200 dark:border-slate-700">
+                            <h5 class="font-bold text-cyan-500 mb-1.5">خطوات التبييض المسبق الصحيحة:</h5>
+                            <ol class="list-decimal list-inside space-y-1">
+                                <li>نظف السطح وضع لمسة خفيفة من الفلكس.</li>
+                                <li>سخّن السلك أو رجل القطعة برأس الكاوية المبيّض.</li>
+                                <li>مرر سلك القصدير على القطعة نفسها ليتوزع بالتساوي (تجنب وضع القصدير على الكاوية ونقله لأن الفلكس سيحترق قبل الوصول).</li>
+                                <li>اجمع الطرفين المبيّضين وسخّنهما معاً لثانية واحدة ليندمجا فوراً.</li>
+                            </ol>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-pcb-900/80 border border-slate-200 dark:border-slate-700">
+                            <h5 class="font-bold text-emerald-500 mb-1.5">دوره الحاسم في إصلاح المسارات:</h5>
+                            <p class="leading-relaxed">
+                                عند تعويض مسار مقطوع بسلك توصيل دقيق (Jumper Wire 0.02mm - 0.1mm)، يُعد <strong>تبييض طرف السلك وتبييض النحاس المكشوف على البوردة مسبقاً</strong> خطوة إلزامية؛ حيث يسمح ذلك بلحام السلك بلمسة خاطفة لا تتجاوز نصف ثانية دون اقتلاع المسار الضعيف.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- القسم 4: حاسبة ودليل درجات الحرارة التفاعلي                       -->
+        <!-- ================================================================= -->
+        <section data-category="temp-calc" class="content-section space-y-6">
+            <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-orange-500/15 text-orange-500 flex items-center justify-center font-black text-base sm:text-lg border border-orange-500/30 shrink-0">04</span>
+                <div class="min-w-0">
+                    <h3 class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">حاسبة ودليل درجات الحرارة وتدفق الهواء</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر نوع القطعة الإلكترونية للحصول على الإعدادات المثالية للكاوية ومحطة الهواء الساخن</p>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-pcb-800/90 rounded-3xl p-5 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-lg">
+                <label class="block text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">اختر القطعة أو العملية المطلوبة:</label>
+                <div id="componentSelector" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6 sm:mb-8">
+                    <button type="button" data-comp="smd-passive" class="comp-btn active p-3 rounded-xl text-xs sm:text-sm font-bold border text-center transition-all cursor-pointer bg-amber-500 text-slate-950 border-amber-500 shadow">
+                        مقاومات ومكثفات SMD
+                    </button>
+                    <button type="button" data-comp="qfp-ic" class="comp-btn p-3 rounded-xl text-xs sm:text-sm font-bold border text-center transition-all cursor-pointer bg-slate-50 dark:bg-pcb-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400">
+                        شرائح QFP / SOP
+                    </button>
+                    <button type="button" data-comp="bga-chip" class="comp-btn p-3 rounded-xl text-xs sm:text-sm font-bold border text-center transition-all cursor-pointer bg-slate-50 dark:bg-pcb-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400">
+                        معالجات وشرائح BGA
+                    </button>
+                    <button type="button" data-comp="usb-port" class="comp-btn p-3 rounded-xl text-xs sm:text-sm font-bold border text-center transition-all cursor-pointer bg-slate-50 dark:bg-pcb-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400">
+                        كونكتورات شحن و HDMI
+                    </button>
+                    <button type="button" data-comp="tht-comp" class="comp-btn p-3 rounded-xl text-xs sm:text-sm font-bold border text-center transition-all cursor-pointer bg-slate-50 dark:bg-pcb-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400">
+                        قطع THT بفتحة نافذة
+                    </button>
+                    <button type="button" data-comp="heatsink-mosfet" class="comp-btn p-3 rounded-xl text-xs sm:text-sm font-bold border text-center transition-all cursor-pointer bg-slate-50 dark:bg-pcb-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400">
+                        موسفيت ومشتت حراري
+                    </button>
+                </div>
+
+                <!-- لوحة عرض النتائج الديناميكية -->
+                <div id="tempResultPanel" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                    <!-- بطاقة كاوية اللحام -->
+                    <div class="p-5 rounded-2xl bg-gradient-to-br from-amber-500/10 to-orange-500/5 border border-amber-500/30">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-amber-500 uppercase">كاوية اللحام (Soldering Iron)</span>
+                            <span class="text-xl">🌡️</span>
+                        </div>
+                        <div id="resIronTemp" class="text-xl sm:text-3xl font-black text-slate-900 dark:text-white mb-2">320°C - 350°C</div>
+                        <p id="resIronTip" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"><strong>الرأس الموصى به:</strong> رأس مدبب منحني (J-Tip) أو سكين صغير.</p>
+                    </div>
+
+                    <!-- بطاقة محطة الهواء الساخن -->
+                    <div class="p-5 rounded-2xl bg-gradient-to-br from-cyan-500/10 to-blue-500/5 border border-cyan-500/30">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-cyan-500 uppercase">محطة الهواء الساخن (Hot Air)</span>
+                            <span class="text-xl">💨</span>
+                        </div>
+                        <div id="resHotAirTemp" class="text-xl sm:text-3xl font-black text-slate-900 dark:text-white mb-2">330°C - 360°C</div>
+                        <p id="resHotAirFlow" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"><strong>تدفق الهواء والفوهة:</strong> هواء 30% - 40% | فوهة 4mm - 5mm.</p>
+                    </div>
+
+                    <!-- بطاقة النصائح والتحذيرات الهندسية -->
+                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-pcb-900 border border-slate-200 dark:border-slate-700 flex flex-col justify-center">
+                        <span class="text-xs font-bold text-emerald-500 mb-1">💡 نصيحة هندسية وتحذير:</span>
+                        <p id="resProTip" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                            قلل تدفق الهواء مع القطع الصغيرة جداً (0402/0201) حتى لا تطير القطع المجاورة بفعل ضغط الهواء.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- القسم 5: التنظيف، الفحص، والسلامة المهنية                         -->
+        <!-- ================================================================= -->
+        <section data-category="safety" class="content-section space-y-6">
+            <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center font-black text-base sm:text-lg border border-rose-500/30 shrink-0">05</span>
+                <div class="min-w-0">
+                    <h3 class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">ما بعد اللحام: التنظيف، الفحص، والسلامة المهنية</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">خطوات إنهاء الصيانة باحترافية وحماية الفني واللوحة الإلكترونية</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                
+                <!-- 1. إجراءات التنظيف بعد التركيب -->
+                <article class="searchable-card glass-card bg-white dark:bg-pcb-800/80 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-xl mb-4">✨</div>
+                    <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-3">إجراءات التنظيف بعد التركيب</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <li><strong>الكحول الأيزوبروبيلي (IPA 99.9%):</strong> هو المذيب الآمن والأساسي لإزالة بقايا الفلكس دون ترك رطوبة أو أملاح على البوردة.</li>
+                        <li><strong>الفرشاة المضادة للكهرباء الساكنة (ESD Brush):</strong> افرك منطقة اللحام برفق بعد وضع الكحول، ثم جففها بمنديل خالٍ من الوبر (Lint-Free Wipe).</li>
+                        <li><strong>حوض التنظيف بالموجات فوق الصوتية (Ultrasonic):</strong> يُستخدم للبوردات التي تعرضت للسوائل أو لتنظيف شامل تحت شرائح BGA، مع ضرورة التجفيف الكامل بعدها.</li>
+                        <li><strong>تجنب:</strong> لا تستخدم الثنر القوي أو البنزين قرب المكونات البلاستيكية والميكروفونات والكاميرات لأنها تتلفها فوراً.</li>
+                    </ul>
+                </article>
+
+                <!-- 2. فحص واختبار الجهاز بعد التركيب -->
+                <article class="searchable-card glass-card bg-white dark:bg-pcb-800/80 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-xl mb-4">🔍</div>
+                    <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-3">فحص واختبار الجهاز بعد التركيب</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <li><strong>الفحص البصري الدقيق:</strong> افحص جميع الأرجل تحت المجهر للتأكد من عدم وجود تلامس (Short/Bridge) أو لحام بارد (Cold Joint) أو كرات قصدير متناثرة.</li>
+                        <li><strong>القياس بالأفوميتر قبل التشغيل:</strong> اضبط الأفوميتر على وضع الصفارة/الدايود وافحص خطوط التغذية الرئيسية (VCC) مع الأرضي (GND) للتأكد من عدم وجود قصر دائرة قبل توصيل الطاقة.</li>
+                        <li><strong>التشغيل بمزود طاقة معملي (DC Power Supply):</strong> وصّل الجهاز بمزود طاقة مع تحديد التيار (Current Limit) ومراقبة سحب الأمبير لاكتشاف أي سحب غير طبيعي فوراً قبل احتراق القطع.</li>
+                    </ul>
+                </article>
+
+                <!-- 3. السلامة المهنية -->
+                <article class="searchable-card glass-card bg-white dark:bg-pcb-800/80 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-xl mb-4">🛡️</div>
+                    <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-3">قواعد السلامة المهنية في ورشة اللحام</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <li><strong>شفاط الأبخرة (Fume Extractor):</strong> أبخرة الفلكس المتصاعدة تحتوي على مركبات مهيجة للجهاز التنفسي والعينين؛ اجعل شفاط الفلتر الكربوني قريباً من منطقة العمل دائماً.</li>
+                        <li><strong>الحماية من الكهرباء الساكنة (ESD):</strong> ارتدِ سوار التأريض (ESD Wrist Strap) واعمل على مفرش سيليكون عازل للحرارة ومؤرض لحماية المعالجات الحساسة.</li>
+                        <li><strong>حماية العينين واليدين:</strong> ارتدِ نظارات واقية عند قص أرجل القطع أو استخدام القصدير السائل لتجنب تطاير شظايا القصدير الساخن.</li>
+                        <li><strong>النظافة الشخصية:</strong> اغسل يديك جيداً بالماء والصابون بعد التعامل مع القصدير المحتوي على الرصاص وتجنب الأكل أو الشرب على طاولة الصيانة.</li>
+                    </ul>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- القسم 6: اختبر معلوماتك (اختبار تشخيصي تفاعلي)                    -->
+        <!-- ================================================================= -->
+        <section data-category="quiz" class="content-section space-y-6">
+            <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+                <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-purple-500/15 text-purple-500 flex items-center justify-center font-black text-base sm:text-lg border border-purple-500/30 shrink-0">06</span>
+                <div class="min-w-0">
+                    <h3 class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">اختبر معلوماتك الهندسية</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">تحدَّ نفسك في مواقف الصيانة العملية</p>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-pcb-800/90 rounded-3xl p-5 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-lg max-w-3xl mx-auto">
+                <div id="quizContainer">
+                    <div class="flex items-center justify-between gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-3">
+                        <span id="quizProgress">السؤال 1 من 5</span>
+                        <span id="quizScoreBadge" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-500">النتيجة: 0</span>
+                    </div>
+                    <h4 id="quizQuestion" class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white mb-5 leading-relaxed"></h4>
+                    <div id="quizOptions" class="space-y-3"></div>
+                    <div id="quizFeedback" class="hidden mt-4 p-4 rounded-xl text-xs sm:text-sm font-semibold leading-relaxed"></div>
+                    <div class="mt-6 flex justify-end">
+                        <button id="nextQuestionBtn" type="button" class="hidden px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition-all cursor-pointer">
+                            السؤال التالي ←
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- التذييل (Footer) مع حقوق التطوير والتصميم ورابط GitHub الاحترافي      -->
+    <!-- ===================================================================== -->
+    <footer class="bg-white dark:bg-pcb-900 border-t border-slate-200 dark:border-slate-800 py-8 px-4 sm:px-6 lg:px-8 mt-auto w-full">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+            <div>
+                <p class="text-sm font-bold text-slate-800 dark:text-slate-200">
+                    تقنيات اللحام للإلكترونيات &copy; <span id="currentYear">2026</span>
+                </p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    جميع الحقوق محفوظة — تصميم وتطوير: <span class="font-bold text-amber-500">هيثم زيدان</span>
+                </p>
+            </div>
+
+            <!-- رابط GitHub الاحترافي -->
+            <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer"
+                class="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-pcb-800 dark:hover:bg-pcb-700 text-white border border-slate-700 hover:border-amber-500/50 shadow-md transition-all">
+                <svg class="w-5 h-5 text-slate-300 group-hover:text-amber-400 transition-colors shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                </svg>
+                <div class="text-right">
+                    <span class="block text-[10px] text-slate-400 leading-none">تطوير وبرمجة</span>
+                    <span class="block text-xs sm:text-sm font-bold tracking-wide group-hover:text-amber-400 transition-colors">GitHub / wazefapress</span>
+                </div>
+            </a>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة تعليمات التثبيت المنبثقة (Install Modal)                        -->
+    <!-- ===================================================================== -->
+    <div id="installModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-pcb-800 rounded-3xl max-w-md w-full p-5 sm:p-6 border border-slate-200 dark:border-slate-700 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                    <span class="text-amber-500">📲</span> تثبيت التطبيق على جهازك
+                </h3>
+                <button id="closeInstallModal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer">✕</button>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+                يمكنك تثبيت تطبيق <strong>"تقنيات اللحام للإلكترونيات"</strong> على شاشتك الرئيسية للوصول السريع إليه في أي وقت أثناء العمل في الورشة:
+            </p>
+            <div class="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-pcb-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 leading-relaxed">
+                <p><strong>• على أندرويد (Chrome):</strong> اضغط على قائمة النقاط الثلاث (⋮) في الأعلى ثم اختر <strong>"تثبيت التطبيق"</strong> أو <strong>"الإضافة إلى الشاشة الرئيسية"</strong>.</p>
+                <p><strong>• على آيفون (Safari):</strong> اضغط على زر المشاركة (مربع يخرج منه سهم) في الأسفل ثم اختر <strong>"إضافة إلى الصفحة الرئيسية"</strong>.</p>
+                <p><strong>• على الكمبيوتر (Chrome / Edge):</strong> اضغط على أيقونة التثبيت الموجودة في شريط العنوان بالأعلى.</p>
+            </div>
+            <button id="confirmInstallModalBtn" type="button" class="mt-5 w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-all cursor-pointer">
+                حسناً، فهمت
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- إشعار منبثق (Toast Notification) بديل عن alert()                      -->
+    <!-- ===================================================================== -->
+    <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center justify-center text-center max-w-[90vw] px-4 sm:px-5 py-3 rounded-2xl bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 font-bold text-xs sm:text-sm shadow-xl border border-slate-700 dark:border-amber-400 transition-all">
+        <span id="toastMessage">تم نسخ رابط التطبيق بنجاح!</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- البرمجة التفاعلية (JavaScript)                                       -->
+    <!-- ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // تحديث السنة تلقائياً
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            // -----------------------------------------------------------------
+            // 1. نظام الإشعارات (Toast)
+            // -----------------------------------------------------------------
+            const toastEl = document.getElementById('toastNotification');
+            const toastMsg = document.getElementById('toastMessage');
+            let toastTimer;
+
+            function showToast(message) {
+                toastMsg.textContent = message;
+                toastEl.classList.remove('hidden');
+                toastEl.classList.add('flex');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.add('hidden');
+                    toastEl.classList.remove('flex');
+                }, 3200);
+            }
+
+            // -----------------------------------------------------------------
+            // 2. تبديل المظهر (داكن / فاتح)
+            // -----------------------------------------------------------------
+            const themeToggle = document.getElementById('themeToggle');
+            themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                const isDark = document.documentElement.classList.contains('dark');
+                showToast(isDark ? 'تم تفعيل الوضع الهندسي الداكن' : 'تم تفعيل الوضع النهاري الفاتح');
+            });
+
+            // -----------------------------------------------------------------
+            // 3. زر المشاركة (Web Share API + Fallback Copy)
+            // -----------------------------------------------------------------
+            const shareBtn = document.getElementById('shareBtn');
+            shareBtn.addEventListener('click', async () => {
+                const shareData = {
+                    title: 'تقنيات اللحام للإلكترونيات',
+                    text: 'تطبيق تعليمي تفاعلي شامل لتقنيات فك ولحام القطع الإلكترونية SMD و THT والشبلونة وإصلاح المسارات.',
+                    url: window.location.href
+                };
+
+                if (navigator.share) {
+                    try {
+                        await navigator.share(shareData);
+                        showToast('شكراً لمشاركتك التطبيق!');
+                    } catch (err) {
+                        if (err.name !== 'AbortError') {
+                            copyFallback(window.location.href);
+                        }
+                    }
+                } else {
+                    copyFallback(window.location.href);
+                }
+            });
+
+            function copyFallback(text) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text)
+                        .then(() => showToast('تم نسخ رابط التطبيق إلى الحافظة للمشاركة!'))
+                        .catch(() => legacyCopy(text));
+                } else {
+                    legacyCopy(text);
+                }
+            }
+
+            function legacyCopy(text) {
+                const tempInput = document.createElement('input');
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('تم نسخ رابط التطبيق إلى الحافظة للمشاركة!');
+                } catch (e) {
+                    showToast('يمكنك نسخ الرابط من شريط العنوان ومشاركته.');
+                }
+                document.body.removeChild(tempInput);
+            }
+
+            // -----------------------------------------------------------------
+            // 4. زر التثبيت (PWA Install Prompt + Modal Guide)
+            // -----------------------------------------------------------------
+            let deferredPrompt = null;
+            const installBtn = document.getElementById('installBtn');
+            const installModal = document.getElementById('installModal');
+            const closeInstallModal = document.getElementById('closeInstallModal');
+            const confirmInstallModalBtn = document.getElementById('confirmInstallModalBtn');
+
+            if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+                const swCode = `self.addEventListener('fetch', function(event) {});`;
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                navigator.serviceWorker.register(swUrl).catch(() => {});
+            }
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+            });
+
+            installBtn.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    if (outcome === 'accepted') {
+                        showToast('جاري تثبيت التطبيق على جهازك...');
+                    }
+                    deferredPrompt = null;
+                } else {
+                    installModal.classList.remove('hidden');
+                    installModal.classList.add('flex');
+                }
+            });
+
+            [closeInstallModal, confirmInstallModalBtn].forEach(btn => {
+                btn.addEventListener('click', () => {
+                    installModal.classList.add('hidden');
+                    installModal.classList.remove('flex');
+                });
+            });
+
+            installModal.addEventListener('click', (e) => {
+                if (e.target === installModal) {
+                    installModal.classList.add('hidden');
+                    installModal.classList.remove('flex');
+                }
+            });
+
+            // -----------------------------------------------------------------
+            // 5. البحث الفوري وتصفية الأقسام
+            // -----------------------------------------------------------------
+            const searchInput = document.getElementById('searchInput');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const sections = document.querySelectorAll('.content-section');
+            const noResults = document.getElementById('noResults');
+            const resetSearchBtn = document.getElementById('resetSearchBtn');
+
+            let currentFilter = 'all';
+
+            function applyFilters() {
+                const query = searchInput.value.trim().toLowerCase();
+                let visibleSectionsCount = 0;
+
+                sections.forEach(section => {
+                    const cat = section.getAttribute('data-category');
+                    const matchesCategory = (currentFilter === 'all' || currentFilter === cat);
+
+                    if (!matchesCategory) {
+                        section.classList.add('hidden');
+                        return;
+                    }
+
+                    const cards = section.querySelectorAll('.searchable-card');
+                    if (cards.length > 0 && query !== '') {
+                        let anyCardVisible = false;
+                        cards.forEach(card => {
+                            const text = card.textContent.toLowerCase();
+                            if (text.includes(query)) {
+                                card.classList.remove('hidden');
+                                anyCardVisible = true;
+                            } else {
+                                card.classList.add('hidden');
+                            }
+                        });
+                        if (anyCardVisible) {
+                            section.classList.remove('hidden');
+                            visibleSectionsCount++;
+                        } else {
+                            section.classList.add('hidden');
+                        }
+                    } else {
+                        cards.forEach(card => card.classList.remove('hidden'));
+                        const sectionText = section.textContent.toLowerCase();
+                        if (query === '' || sectionText.includes(query)) {
+                            section.classList.remove('hidden');
+                            visibleSectionsCount++;
+                        } else {
+                            section.classList.add('hidden');
+                        }
+                    }
+                });
+
+                if (visibleSectionsCount === 0) {
+                    noResults.classList.remove('hidden');
+                } else {
+                    noResults.classList.add('hidden');
+                }
+            }
+
+            searchInput.addEventListener('input', applyFilters);
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-amber-500', 'text-slate-950', 'shadow-md');
+                        b.classList.add('bg-white', 'dark:bg-pcb-800', 'text-slate-700', 'dark:text-slate-200');
+                    });
+                    btn.classList.remove('bg-white', 'dark:bg-pcb-800', 'text-slate-700', 'dark:text-slate-200');
+                    btn.classList.add('bg-amber-500', 'text-slate-950', 'shadow-md');
+
+                    currentFilter = btn.getAttribute('data-filter');
+                    applyFilters();
+                });
+            });
+
+            resetSearchBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                currentFilter = 'all';
+                filterBtns[0].click();
+            });
+
+            // -----------------------------------------------------------------
+            // 6. حاسبة درجات الحرارة وتدفق الهواء التفاعلية
+            // -----------------------------------------------------------------
+            const tempDatabase = {
+                'smd-passive': {
+                    ironTemp: '320°C - 350°C',
+                    ironTip: 'رأس مدبب منحني (J-Tip) أو سكين صغير.',
+                    hotAirTemp: '330°C - 360°C',
+                    hotAirFlow: 'هواء 30% - 40% | فوهة صغيرة (4mm - 5mm).',
+                    proTip: 'قلل تدفق الهواء مع المقاومات والمكثفات الصغيرة جداً (0402/0201) حتى لا تطير القطع المجاورة بفعل ضغط الهواء.'
+                },
+                'qfp-ic': {
+                    ironTemp: '340°C - 360°C',
+                    ironTip: 'رأس سكين (K-Tip) مثالي للحام السحب (Drag Soldering).',
+                    hotAirTemp: '360°C - 380°C',
+                    hotAirFlow: 'هواء 45% - 55% | فوهة متوسطة (8mm).',
+                    proTip: 'استخدم كمية وفيرة من الفلكس عند سحب القصدير على أرجل QFP لمنع التلامس (Bridging) بين الأرجل المتقاربة.'
+                },
+                'bga-chip': {
+                    ironTemp: '330°C (للتنظيف)',
+                    ironTip: 'رأس سكين عريض لتنظيف نقاط البوردة بالجديلة النحاسية.',
+                    hotAirTemp: '380°C - 410°C',
+                    hotAirFlow: 'هواء 50% - 60% | فوهة كبيرة (10mm - 12mm).',
+                    proTip: 'غطِّ القطع البلاستيكية والآيسيهات المجاورة بشريط كابتون (Kapton Tape) عازل للحرارة، ولا ترفع المعالج إلا بعد أن يتحرك بمرونة عند لمسه بالملقط.'
+                },
+                'usb-port': {
+                    ironTemp: '370°C - 400°C',
+                    ironTip: 'رأس مفك عريض (Chisel) لتسخين قواعد التثبيت الأرضية.',
+                    hotAirTemp: '360°C - 390°C',
+                    hotAirFlow: 'هواء 60% | التسخين من أسفل البوردة إن أمكن.',
+                    proTip: 'أضف قصدير منخفض الانصهار (138°C) على قواعد السوكت وسخّن من أسفل البوردة لحماية الأجزاء البلاستيكية الداخلية للكونكتور من الذوبان.'
+                },
+                'tht-comp': {
+                    ironTemp: '350°C - 380°C',
+                    ironTip: 'رأس مفك متوسط (Chisel 2.4mm).',
+                    hotAirTemp: 'غير مستحسن',
+                    hotAirFlow: 'يُفضل استخدام الكاوية وشافط اللحام لحماية جسم المكثف.',
+                    proTip: 'لا توجه الهواء الساخن مباشرة على المكثفات الكيميائية الأسطوانية لأنها قد تنفجر بسبب تمدد السائل بداخلها!'
+                },
+                'heatsink-mosfet': {
+                    ironTemp: '390°C - 430°C',
+                    ironTip: 'رأس سكين كبير أو مفك عريض عالي الكتلة الحرارية.',
+                    hotAirTemp: '400°C - 430°C',
+                    hotAirFlow: 'هواء 70% - 80% | فوهة كبيرة (12mm).',
+                    proTip: 'طبقة النحاس الأرضية تسحب الحرارة بسرعة؛ قم بتسخين المنطقة المحيطة أولاً لمدة 30 ثانية ثم استخدم الكاوية والهواء الساخن معاً.'
+                }
+            };
+
+            const compBtns = document.querySelectorAll('.comp-btn');
+            compBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    compBtns.forEach(b => {
+                        b.classList.remove('bg-amber-500', 'text-slate-950', 'border-amber-500', 'shadow');
+                        b.classList.add('bg-slate-50', 'dark:bg-pcb-900', 'text-slate-700', 'dark:text-slate-300', 'border-slate-200', 'dark:border-slate-700');
+                    });
+                    btn.classList.remove('bg-slate-50', 'dark:bg-pcb-900', 'text-slate-700', 'dark:text-slate-300', 'border-slate-200', 'dark:border-slate-700');
+                    btn.classList.add('bg-amber-500', 'text-slate-950', 'border-amber-500', 'shadow');
+
+                    const data = tempDatabase[btn.getAttribute('data-comp')];
+                    document.getElementById('resIronTemp').textContent = data.ironTemp;
+                    document.getElementById('resIronTip').innerHTML = `<strong>الرأس الموصى به:</strong> ${data.ironTip}`;
+                    document.getElementById('resHotAirTemp').textContent = data.hotAirTemp;
+                    document.getElementById('resHotAirFlow').innerHTML = `<strong>تدفق الهواء والفوهة:</strong> ${data.hotAirFlow}`;
+                    document.getElementById('resProTip').textContent = data.proTip;
+                });
+            });
+
+            // -----------------------------------------------------------------
+            // 7. نظام الاختبار التشخيصي التفاعلي (Quiz)
+            // -----------------------------------------------------------------
+            const quizData = [
+                {
+                    q: '1. ما هو الإجراء الصحيح لحماية سخان محطة الهواء الساخن بعد الانتهاء من العمل؟',
+                    options: [
+                        'فصل التيار الكهربائي مباشرة من المفتاح الرئيسي لتوفير الطاقة',
+                        'وضع الذراع على الحامل وتركها تبرد تلقائياً حتى تنخفض الحرارة تحت 100°C قبل الإطفاء',
+                        'تغطية فوهة الهواء الساخن بقطعة قماش مبللة لتبريدها بسرعة'
+                    ],
+                    correct: 1,
+                    explanation: 'إجابة ممتازة! وضع الذراع على الحامل يشغّل وضع التبريد التلقائي بالمضخة لحماية عنصر التسخين من الاحتراق.'
+                },
+                {
+                    q: '2. لماذا يُنصح بخلط قصدير المصنع (الخالي من الرصاص) بقصدير 63/37 عند فك القطع؟',
+                    options: [
+                        'لخفض درجة انصهار السبيكة من 220°C إلى حوالي 183°C وتسهيل الفك بأمان',
+                        'لزيادة مقاومة الدائرة الكهربائية',
+                        'لتغيير لون المسارات النحاسية إلى اللون الأخضر'
+                    ],
+                    correct: 0,
+                    explanation: 'صحيح! سبيكة 63/37 تخفض درجة الانصهار وتمنع تعريض البوردة لحرارة مفرطة قد تتلف المسارات.'
+                },
+                {
+                    q: '3. عند استخدام سلك سحب القصدير (Solder Wick)، ما الخطأ الذي يسبب اقتلاع المسار النحاسي؟',
+                    options: [
+                        'إضافة القليل من الفلكس على الجديلة النحاسية',
+                        'شد وسحب الجديلة بقوة بعد أن برد القصدير والتصق بالبوردة',
+                        'استخدام رأس كاوية عريض لتوزيع الحرارة'
+                    ],
+                    correct: 1,
+                    explanation: 'دقيق جداً! يجب رفع الكاوية والجديلة معاً في نفس اللحظة بينما القصدير لا يزال منصهراً بالكامل.'
+                },
+                {
+                    q: '4. ما هي المادة الأفضل والأكثر أماناً لتنظيف بقايا الفلكس بعد الانتهاء من اللحام؟',
+                    options: [
+                        'الماء العادي وفرشاة معدنية خشنة',
+                        'الكحول الأيزوبروبيلي عالي النقاء (IPA 99%) مع فرشاة ESD ناعمة',
+                        'الثنر القوي المخصص للدهانات'
+                    ],
+                    correct: 1,
+                    explanation: 'رائع! الكحول الأيزوبروبيلي 99% يذيب الفلكس ويتبخر بسرعة دون ترك أي رطوبة أو تآكل.'
+                },
+                {
+                    q: '5. ما هي الفائدة الأساسية من "تبييض رأس كاوية اللحام (Tip Tinning)" والتبييض المسبق للأطراف (Pre-tinning)؟',
+                    options: [
+                        'منع تأكسد الرأس، تحسين كفاءة النقل الحراري، وضمان اندماج سريع ومتين للقصدير مع الأطراف والأسلاك',
+                        'خفض درجة حرارة الغرفة المحيطة بالبوردة الإلكترونية',
+                        'إذابة الطبقة الخضراء العازلة (Solder Mask) تلقائياً'
+                    ],
+                    correct: 0,
+                    explanation: 'ممتاز! تبييض الرأس يحميه من السواد والتآكل ويعمل كجسر حراري، بينما التبييض المسبق للأطراف والأسلاك يضمن لحاماً سريعاً دون إجهاد القطع بالحرارة.'
+                }
+            ];
+
+            let currentQ = 0;
+            let score = 0;
+            let answered = false;
+
+            const quizProgress = document.getElementById('quizProgress');
+            const quizScoreBadge = document.getElementById('quizScoreBadge');
+            const quizQuestion = document.getElementById('quizQuestion');
+            const quizOptions = document.getElementById('quizOptions');
+            const quizFeedback = document.getElementById('quizFeedback');
+            const nextQuestionBtn = document.getElementById('nextQuestionBtn');
+
+            function renderQuestion() {
+                answered = false;
+                const item = quizData[currentQ];
+                quizProgress.textContent = `السؤال ${currentQ + 1} من ${quizData.length}`;
+                quizScoreBadge.textContent = `النتيجة: ${score}`;
+                quizQuestion.textContent = item.q;
+                quizFeedback.classList.add('hidden');
+                nextQuestionBtn.classList.add('hidden');
+                quizOptions.innerHTML = '';
+
+                item.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'w-full text-right p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-pcb-900 hover:border-amber-400 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 transition-all cursor-pointer leading-relaxed';
+                    btn.textContent = opt;
+                    btn.addEventListener('click', () => handleAnswer(idx, btn));
+                    quizOptions.appendChild(btn);
+                });
+            }
+
+            function handleAnswer(selectedIdx, clickedBtn) {
+                if (answered) return;
+                answered = true;
+                const item = quizData[currentQ];
+                const allBtns = quizOptions.querySelectorAll('button');
+
+                allBtns.forEach((b, i) => {
+                    b.disabled = true;
+                    if (i === item.correct) {
+                        b.classList.remove('border-slate-200', 'dark:border-slate-700', 'bg-slate-50', 'dark:bg-pcb-900');
+                        b.classList.add('bg-emerald-500/20', 'border-emerald-500', 'text-emerald-700', 'dark:text-emerald-300');
+                    }
+                });
+
+                if (selectedIdx === item.correct) {
+                    score++;
+                    quizScoreBadge.textContent = `النتيجة: ${score}`;
+                    quizFeedback.className = 'mt-4 p-4 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 leading-relaxed';
+                    quizFeedback.textContent = item.explanation;
+                } else {
+                    clickedBtn.classList.remove('border-slate-200', 'dark:border-slate-700', 'bg-slate-50', 'dark:bg-pcb-900');
+                    clickedBtn.classList.add('bg-rose-500/20', 'border-rose-500', 'text-rose-700', 'dark:text-rose-300');
+                    quizFeedback.className = 'mt-4 p-4 rounded-xl text-xs sm:text-sm font-semibold bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 leading-relaxed';
+                    quizFeedback.textContent = `إجابة غير صحيحة. ${item.explanation}`;
+                }
+
+                quizFeedback.classList.remove('hidden');
+                nextQuestionBtn.textContent = (currentQ < quizData.length - 1) ? 'السؤال التالي ←' : 'إعادة الاختبار ↻';
+                nextQuestionBtn.classList.remove('hidden');
+            }
+
+            nextQuestionBtn.addEventListener('click', () => {
+                if (currentQ < quizData.length - 1) {
+                    currentQ++;
+                } else {
+                    currentQ = 0;
+                    score = 0;
+                }
+                renderQuestion();
+            });
+
+            renderQuestion();
+        });
+    </script>
+</body>
+</html>

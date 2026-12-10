@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة تجميع الدراجة الكهربائية الشاملة | E-Bike Builder Pro</title>
+    <meta name="theme-color" content="#090d16">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="حاسبة E-Bike">
+
+    <!-- Google Fonts: Cairo & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+   <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap 5.3 RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: rgba(17, 24, 39, 0.78);
+            --card-border: rgba(56, 189, 248, 0.18);
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --accent-purple: #8b5cf6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(6, 182, 212, 0.1) 0%, transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.09) 0%, transparent 42%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .mono-num {
+            font-family: 'JetBrains Mono', monospace;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.65);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.36);
+        }
+
+        .section-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 0.85rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 1.12rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        /* Form Controls */
+        .form-label {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 0.35rem;
+        }
+
+        .form-control, .form-select {
+            background-color: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #f8fafc;
+            border-radius: 10px;
+            padding: 0.55rem 0.85rem;
+            font-weight: 600;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: rgba(15, 23, 42, 0.98);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 0.2rem rgba(6, 182, 212, 0.22);
+            color: #fff;
+        }
+
+        .input-group-text {
+            background-color: rgba(30, 41, 59, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: var(--accent-cyan);
+            font-weight: 700;
+            font-size: 0.84rem;
+        }
+
+        /* Preset Chips */
+        .preset-btn {
+            background: rgba(30, 41, 59, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            color: #e2e8f0;
+            border-radius: 9px;
+            padding: 0.35rem 0.7rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.16s ease;
+        }
+
+        .preset-btn:hover, .preset-btn.active {
+            background: rgba(6, 182, 212, 0.22);
+            border-color: var(--accent-cyan);
+            color: #fff;
+        }
+
+        /* Stat Boxes */
+        .stat-box {
+            background: rgba(15, 23, 42, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 1rem;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--stat-color, var(--accent-cyan));
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-value {
+            font-size: 1.48rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .stat-sub {
+            font-size: 0.77rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+        }
+
+        /* Hero Banner for Controller & Protection */
+        .hardware-hero {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(16, 185, 129, 0.12));
+            border: 1px solid rgba(6, 182, 212, 0.38);
+            border-radius: 15px;
+            padding: 1.15rem;
+        }
+
+        .spec-pill {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 11px;
+            padding: 0.75rem;
+            height: 100%;
+        }
+
+        /* Top Navbar & PWA Buttons */
+        .top-navbar {
+            background: rgba(9, 13, 22, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        .btn-install-pwa {
+            background: linear-gradient(135deg, #06b6d4, #10b981);
+            border: none;
+            color: #05111a;
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .btn-install-pwa:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+            color: #020617;
+        }
+
+        .btn-share-app {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #38bdf8;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .btn-share-app:hover {
+            background: rgba(56, 189, 248, 0.18);
+            border-color: #38bdf8;
+            color: #fff;
+        }
+
+        /* Interactive Wiring SVG Container */
+        .wiring-canvas-wrap {
+            background: radial-gradient(circle at center, rgba(15, 23, 42, 0.95) 0%, rgba(7, 11, 20, 0.98) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 14px;
+            padding: 0.75rem;
+            overflow-x: auto;
+        }
+
+        .svg-node {
+            cursor: pointer;
+            transition: filter 0.2s ease;
+        }
+
+        .svg-node:hover {
+            filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.65));
+        }
+
+        /* Mode Toggle Pills */
+        .nav-pills .nav-link {
+            color: #94a3b8;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            font-weight: 700;
+            font-size: 0.82rem;
+            border-radius: 9px;
+            padding: 0.4rem 0.8rem;
+        }
+
+        .nav-pills .nav-link.active {
+            background: rgba(6, 182, 212, 0.22);
+            border-color: var(--accent-cyan);
+            color: #fff;
+        }
+
+        /* Toast Notification */
+        .toast-custom {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 9999;
+            background: #0f172a;
+            border: 1px solid var(--accent-emerald);
+            color: #fff;
+            padding: 0.85rem 1.25rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            max-width: 360px;
+            transform: translateY(130%);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .toast-custom.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Professional Footer */
+        .app-footer {
+            background: rgba(9, 13, 22, 0.94);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(56, 189, 248, 0.16);
+            margin-top: auto;
+        }
+
+        .github-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.5rem 1.15rem;
+            border-radius: 12px;
+            background: rgba(30, 41, 59, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #f1f5f9;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .github-link-btn:hover {
+            background: #f8fafc;
+            color: #0f172a;
+            border-color: #f8fafc;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(248, 250, 252, 0.18);
+        }
+
+        .github-link-btn i {
+            font-size: 1.15rem;
+            transition: transform 0.25s ease;
+        }
+
+        .github-link-btn:hover i {
+            transform: rotate(-8deg) scale(1.1);
+        }
+        /* تنسيق قسم الدعم وزر Patreon */
+.support-section {
+    background: linear-gradient(to left, #eff6ff, #eef2ff, #f8fafc);
+    border-top: 1px solid #e2e8f0;
+}
+.support-card {
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(191, 219, 254, 0.8);
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.05);
+}
+.support-heart-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
+}
+.btn-patreon {
+    background: linear-gradient(to left, #ff424d, #e63946);
+    color: #ffffff !important;
+    border: none;
+    border-radius: 1rem;
+    padding: 0.85rem 1.5rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    box-shadow: 0 8px 20px -4px rgba(225, 29, 72, 0.3);
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+.btn-patreon:hover {
+    background: linear-gradient(to left, #e63946, #d62839);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -4px rgba(225, 29, 72, 0.4);
+}
+.btn-patreon i {
+    transition: transform 0.2s ease;
+}
+.btn-patreon:hover .fa-patreon {
+    transform: scale(1.15);
+}
+.btn-patreon:hover .fa-arrow-up-left-from-square {
+    transform: translate(-2px, -2px);
+}
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Top Sticky Navbar -->
+    <nav class="navbar navbar-expand-lg top-navbar py-3 mb-4">
+        <div class="container">
+            <div class="d-flex align-items-center gap-3">
+                <div class="icon-box bg-info bg-opacity-25 text-info border border-info border-opacity-50">
+                    <i class="bi bi-bicycle fs-4"></i>
+                </div>
+                <div>
+                    <h1 class="h5 mb-0 fw-bold text-white">حاسبة تجميع الدراجة الكهربائية الشاملة <span class="badge bg-info text-dark fs-6 align-middle me-1">Pro</span></h1>
+                    <small class="text-secondary d-none d-sm-inline">تصميم المحرك، البطارية، وحدة التحكم (Controller)، الأسلاك ومخطط التوصيل</small>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex flex-wrap align-items-center gap-2 mt-3 mt-lg-0">
+                <button type="button" class="btn btn-share-app btn-sm rounded-3 px-3 py-2" id="btnShareApp" title="مشاركة رابط التطبيق">
+                    <i class="bi bi-share-fill ms-1"></i> مشاركة التطبيق
+                </button>
+                <button type="button" class="btn btn-install-pwa btn-sm rounded-3 px-3 py-2" id="btnInstallApp" title="تثبيت التطبيق على جهازك">
+                    <i class="bi bi-download ms-1"></i> تثبيت التطبيق
+                </button>
+                <div class="vr bg-secondary opacity-25 d-none d-sm-block mx-1" style="height: 24px;"></div>
+                <button type="button" class="btn btn-info btn-sm rounded-3 px-3 py-2 fw-bold text-dark" id="btnCopyReport">
+                    <i class="bi bi-clipboard-check ms-1"></i> نسخ التقرير
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-3 px-2 py-2" id="btnReset" title="إعادة ضبط القيم الافتراضية">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </button>
+            </div>
+        </div>
+        <div class="container">
+<a href="https://electronics.haythamzeidan.workers.dev/" class="btn btn-sm btn-outline-info back-home-link d-inline-flex align-items-center gap-2 fw-semibold">
+<i class="bi bi-arrow-right-circle-fill fs-6"></i>
+<span>العودة إلى الصفحة الرئيسية</span>
+</a>
+</div>
+
+    </nav>
+
+    <!-- Main Application Container -->
+    <main class="container pb-5">
+        <div class="row g-4">
+
+            <!-- RIGHT COLUMN: INPUT PARAMETERS -->
+            <div class="col-lg-5">
+
+                <!-- 1. Motor & Frame Specifications -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-info">
+                            <span class="icon-box bg-info bg-opacity-10 text-info"><i class="bi bi-gear-wide-connected"></i></span>
+                            1. مواصفات المحرك والهيكل
+                        </h2>
+                    </div>
+
+                    <div class="row g-3">
+                        <!-- Motor Type -->
+                        <div class="col-sm-6">
+                            <label for="motorType" class="form-label">نوع المحرك (Motor Type)</label>
+                            <select class="form-select" id="motorType">
+                                <option value="hub_rear" selected>Hub Motor (محور خلفي)</option>
+                                <option value="hub_front">Hub Motor (محور أمامي)</option>
+                                <option value="mid_drive">Mid-Drive (محرك وسطي بناقل حركة)</option>
+                            </select>
+                        </div>
+
+                        <!-- System Voltage -->
+                        <div class="col-sm-6">
+                            <label for="sysVoltage" class="form-label">الجهد الاسمي للنظام (V)</label>
+                            <select class="form-select mono-num" id="sysVoltage">
+                                <option value="24">24V (7S Li-ion)</option>
+                                <option value="36">36V (10S Li-ion)</option>
+                                <option value="48" selected>48V (13S Li-ion)</option>
+                                <option value="52">52V (14S Li-ion)</option>
+                                <option value="60">60V (16S Li-ion)</option>
+                                <option value="72">72V (20S Li-ion)</option>
+                            </select>
+                        </div>
+
+                        <!-- Nominal Motor Power -->
+                        <div class="col-12">
+                            <label class="form-label d-flex justify-content-between">
+                                <span>القدرة الاسمية للمحرك (Watts)</span>
+                                <span class="text-info small">اختر أو أدخل يدوياً</span>
+                            </label>
+                            <div class="d-flex flex-wrap gap-1 mb-2">
+                                <button type="button" class="preset-btn watt-preset" data-w="250">250W</button>
+                                <button type="button" class="preset-btn watt-preset" data-w="350">350W</button>
+                                <button type="button" class="preset-btn watt-preset" data-w="500">500W</button>
+                                <button type="button" class="preset-btn watt-preset" data-w="750">750W</button>
+                                <button type="button" class="preset-btn watt-preset active" data-w="1000">1000W</button>
+                                <button type="button" class="preset-btn watt-preset" data-w="1500">1500W</button>
+                                <button type="button" class="preset-btn watt-preset" data-w="2000">2000W</button>
+                                <button type="button" class="preset-btn watt-preset" data-w="3000">3000W</button>
+                            </div>
+                            <div class="input-group">
+                                <input type="number" class="form-control mono-num" id="motorWatts" value="1000" min="100" max="15000" step="50">
+                                <span class="input-group-text">Watts</span>
+                            </div>
+                        </div>
+
+                        <!-- Motor Winding / KV / RPM -->
+                        <div class="col-12">
+                            <label class="form-label">معامل لف المحرك / السرعة (<span class="mono-num">KV</span> أو <span class="mono-num">RPM</span> عند الجهد المحدد)</label>
+                            <div class="d-flex flex-wrap gap-1 mb-2">
+                                <button type="button" class="preset-btn winding-preset" data-kv="7.5">عزم عالي Torque (~7.5 KV)</button>
+                                <button type="button" class="preset-btn winding-preset active" data-kv="9.8">متوازن Standard (~9.8 KV)</button>
+                                <button type="button" class="preset-btn winding-preset" data-kv="12.5">سرعة عالية Speed (~12.5 KV)</button>
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <div class="input-group input-group-sm">
+                                        <span class="input-group-text">KV</span>
+                                        <input type="number" class="form-control mono-num" id="motorKv" value="9.8" min="3" max="30" step="0.1">
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="input-group input-group-sm">
+                                        <span class="input-group-text">RPM</span>
+                                        <input type="number" class="form-control mono-num" id="motorRpm" value="470" min="100" max="2000" step="5">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Wheel Size & Tire Type -->
+                        <div class="col-sm-6">
+                            <label for="wheelSize" class="form-label">مقاس العجلة (إنش)</label>
+                            <select class="form-select mono-num" id="wheelSize">
+                                <option value="16">16" (طي / سكوتر)</option>
+                                <option value="20">20" (BMX / Fat)</option>
+                                <option value="24">24" (متوسطة)</option>
+                                <option value="26" selected>26" (جبلية قياسية)</option>
+                                <option value="27.5">27.5" (650B)</option>
+                                <option value="29">29" / 700c (طريق/جبلية)</option>
+                            </select>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="tireType" class="form-label">نوع الإطار (Tire)</label>
+                            <select class="form-select" id="tireType">
+                                <option value="standard" selected>إطار قياسي (1.75" - 2.4")</option>
+                                <option value="fat">إطار عريض (Fat Tire 4.0")</option>
+                            </select>
+                        </div>
+
+                        <!-- Total Weight & Terrain -->
+                        <div class="col-sm-6">
+                            <label for="totalWeight" class="form-label">الوزن الإجمالي (راكب + دراجة)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control mono-num" id="totalWeight" value="105" min="35" max="300" step="1">
+                                <span class="input-group-text">kg</span>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="terrainType" class="form-label">طبيعة التضاريس</label>
+                            <select class="form-select" id="terrainType">
+                                <option value="flat" selected>طرق مستوية (مدينة)</option>
+                                <option value="hills">تلال ومنحدرات متوسطة</option>
+                                <option value="mountain">جبلية وعرة وصعود حاد</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Battery Pack & BMS Specifications -->
+                <div class="glass-card p-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-success">
+                            <span class="icon-box bg-success bg-opacity-10 text-success"><i class="bi bi-battery-charging"></i></span>
+                            2. مواصفات البطارية والشاحن
+                        </h2>
+                    </div>
+
+                    <!-- Mode Switcher: Direct Ah vs Cells (S x P) -->
+                    <ul class="nav nav-pills mb-3 gap-2" id="batteryModeTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="tab-direct-ah" data-bs-toggle="pill" data-bs-target="#pane-direct-ah" type="button" role="tab">
+                                إدخال السعة مباشرة (Ah)
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tab-cells-sp" data-bs-toggle="pill" data-bs-target="#pane-cells-sp" type="button" role="tab">
+                                حساب من خلايا الليثيوم (S × P)
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content mb-3">
+                        <!-- Direct Ah Input -->
+                        <div class="tab-pane fade show active" id="pane-direct-ah" role="tabpanel">
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <label for="batteryAhDirect" class="form-label">سعة البطارية (Ah)</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control mono-num" id="batteryAhDirect" value="20" min="2" max="200" step="0.5">
+                                        <span class="input-group-text">Ah</span>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="batteryMaxDischargeDirect" class="form-label">أقصى تفريغ مستمر للبطارية</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control mono-num" id="batteryMaxDischargeDirect" value="40" min="5" max="300" step="1">
+                                        <span class="input-group-text">A</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cells S x P Input -->
+                        <div class="tab-pane fade" id="pane-cells-sp" role="tabpanel">
+                            <div class="row g-2">
+                                <div class="col-4">
+                                    <label for="cellSeriesS" class="form-label">توالي (<span class="mono-num">S</span>)</label>
+                                    <input type="number" class="form-control mono-num" id="cellSeriesS" value="13" min="4" max="30">
+                                </div>
+                                <div class="col-4">
+                                    <label for="cellParallelP" class="form-label">توازي (<span class="mono-num">P</span>)</label>
+                                    <input type="number" class="form-control mono-num" id="cellParallelP" value="6" min="1" max="30">
+                                </div>
+                                <div class="col-4">
+                                    <label for="singleCellMah" class="form-label">سعة الخلية</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control mono-num px-2" id="singleCellMah" value="3200" min="1000" max="5000" step="100">
+                                        <span class="input-group-text px-1">mAh</span>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="singleCellAmp" class="form-label">تيار تفريغ الخلية الواحدة (A)</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="number" class="form-control mono-num" id="singleCellAmp" value="10" min="2" max="45" step="0.5">
+                                        <span class="input-group-text">A / خلية</span>
+                                        <span class="input-group-text bg-dark text-success mono-num" id="spSummaryBadge">13S6P = 78 خلية (19.2Ah)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <!-- Battery Chemistry -->
+                        <div class="col-sm-6">
+                            <label for="batteryChem" class="form-label">نوع كيمياء البطارية</label>
+                            <select class="form-select" id="batteryChem">
+                                <option value="liion" selected>Li-ion (3.7V / امتلاء 4.2V)</option>
+                                <option value="lifepo4">LiFePO4 (3.2V / امتلاء 3.65V)</option>
+                            </select>
+                        </div>
+
+                        <!-- Charger Current -->
+                        <div class="col-sm-6">
+                            <label for="chargerAmps" class="form-label">تيار الشاحن (Amps)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control mono-num" id="chargerAmps" value="4" min="1" max="30" step="0.5">
+                                <span class="input-group-text">A</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- LEFT COLUMN: PERFORMANCE, CONTROLLER/WIRING & INTERACTIVE SCHEMATIC -->
+            <div class="col-lg-7">
+
+                <!-- Compatibility Alerts Box -->
+                <div id="alertsContainer" class="mb-3"></div>
+
+                <!-- 4. Performance & Range Results Dashboard -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-white">
+                            <span class="icon-box bg-primary bg-opacity-20 text-primary"><i class="bi bi-speedometer2"></i></span>
+                            الأداء المتوقع للدراجة الكهربائية
+                        </h2>
+                        <span class="badge bg-info bg-opacity-25 text-info border border-info border-opacity-50 mono-num fs-6" id="packEnergyBadge">960 Wh</span>
+                    </div>
+
+                    <div class="row g-3">
+                        <!-- Max Speed -->
+                        <div class="col-6 col-md-4">
+                            <div class="stat-box" style="--stat-color: #06b6d4;">
+                                <div class="stat-label">السرعة القصوى العملية</div>
+                                <div class="stat-value text-info mono-num" id="resRealSpeed">46.5 km/h</div>
+                                <div class="stat-sub">النظرية بدون مقاومة: <span class="mono-num" id="resTheoSpeed">52.0 km/h</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Range PAS -->
+                        <div class="col-6 col-md-4">
+                            <div class="stat-box" style="--stat-color: #10b981;">
+                                <div class="stat-label">المدى مع البدال (PAS)</div>
+                                <div class="stat-value text-success mono-num" id="resRangePas">78 km</div>
+                                <div class="stat-sub">استهلاك ~<span class="mono-num" id="resWhKmPas">12.3</span> Wh/km</div>
+                            </div>
+                        </div>
+
+                        <!-- Range Throttle Only -->
+                        <div class="col-6 col-md-4">
+                            <div class="stat-box" style="--stat-color: #f59e0b;">
+                                <div class="stat-label">المدى بالخانق فقط (Throttle)</div>
+                                <div class="stat-value text-warning mono-num" id="resRangeThrottle">45 km</div>
+                                <div class="stat-sub">استهلاك ~<span class="mono-num" id="resWhKmThrottle">21.3</span> Wh/km</div>
+                            </div>
+                        </div>
+
+                        <!-- Climbing Ability & Torque -->
+                        <div class="col-6 col-md-4">
+                            <div class="stat-box" style="--stat-color: #8b5cf6;">
+                                <div class="stat-label">قدرة تسلق المرتفعات</div>
+                                <div class="stat-value mono-num" id="resClimbGrade">16%</div>
+                                <div class="stat-sub">العزم المقدر: <span class="mono-num" id="resTorque">68 Nm</span> (<span id="resClimbRating">ممتاز</span>)</div>
+                            </div>
+                        </div>
+
+                        <!-- Battery Voltage Range -->
+                        <div class="col-6 col-md-4">
+                            <div class="stat-box" style="--stat-color: #ec4899;">
+                                <div class="stat-label">نطاق جهد البطارية</div>
+                                <div class="stat-value mono-num fs-5 pt-1" id="resVoltageSpan">39.0V - 54.6V</div>
+                                <div class="stat-sub">الاسمي: <span class="mono-num" id="resNomVSub">48.0V</span> | <span class="mono-num" id="resAhSub">20Ah</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Charging Time -->
+                        <div class="col-6 col-md-4">
+                            <div class="stat-box" style="--stat-color: #38bdf8;">
+                                <div class="stat-label">زمن الشحن الكامل</div>
+                                <div class="stat-value mono-num" id="resChargeTime">5.5 ساعة</div>
+                                <div class="stat-sub">بشاحن <span class="mono-num" id="resChargerSpecSub">54.6V / 4A</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Controller, BMS, Wiring & Fuse Sizing -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-warning">
+                            <span class="icon-box bg-warning bg-opacity-10 text-warning"><i class="bi bi-cpu-fill"></i></span>
+                            3. وحدة التحكم (Controller) والأسلاك والحماية
+                        </h2>
+                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50" id="compatibilityStatus">توافق مثالي 100%</span>
+                    </div>
+
+                    <!-- Controller Recommendation Banner -->
+                    <div class="hardware-hero mb-3">
+                        <div class="row align-items-center g-3">
+                            <div class="col-md-7">
+                                <div class="small text-info fw-bold mb-1">وحدة التحكم الموصى بها (Controller):</div>
+                                <div class="h4 fw-bold text-white mb-1 mono-num" id="recControllerTitle">48V 25A-30A Sinewave Controller</div>
+                                <div class="small text-light opacity-75" id="recControllerDesc">
+                                    تيار مستمر 22A وتيار ذروة 30A لتغذية محرك 1000W بسلاسة وكفاءة عالية.
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="p-2 rounded-3 bg-dark bg-opacity-60 border border-info border-opacity-25 text-center">
+                                    <div class="small text-secondary">لوحة الحماية المطلوبة (BMS):</div>
+                                    <div class="fw-bold text-success mono-num fs-5" id="recBmsTitle">13S 48V 40A BMS</div>
+                                    <div class="small text-secondary" style="font-size: 0.72rem;">مع هامش أمان 25% فوق تيار الكنترولر</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wires & Breaker Grid -->
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="spec-pill">
+                                <div class="small text-secondary mb-1"><i class="bi bi-plug-fill text-danger ms-1"></i> أسلاك البطارية الرئيسية</div>
+                                <div class="fw-bold text-white mono-num fs-5" id="recBatteryWire">12 AWG (4 mm²)</div>
+                                <div class="small text-muted mt-1">مع فيشة XT60 أو XT90 مضادة للشرارة</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="spec-pill">
+                                <div class="small text-secondary mb-1"><i class="bi bi-bezier2 text-warning ms-1"></i> أسلاك فاز المحرك (Phase)</div>
+                                <div class="fw-bold text-white mono-num fs-5" id="recPhaseWire">12 AWG (4 mm²)</div>
+                                <div class="small text-muted mt-1">3 أسلاك رئيسية + 5 أسلاك حساس Hall</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="spec-pill">
+                                <div class="small text-secondary mb-1"><i class="bi bi-shield-check text-info ms-1"></i> القاطع / الفيوز الرئيسي</div>
+                                <div class="fw-bold text-info mono-num fs-5" id="recFuseSpec">35A - 40A Fuse</div>
+                                <div class="small text-muted mt-1">يركب على الخط الموجب (+) قبل الكنترولر</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Wiring Diagram SVG -->
+                <div class="glass-card p-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-info">
+                            <span class="icon-box bg-info bg-opacity-10 text-info"><i class="bi bi-diagram-3-fill"></i></span>
+                            مخطط التوصيل الكهربائي التفاعلي (Wiring Diagram)
+                        </h2>
+                        <span class="small text-secondary">انقر على أي مكون لعرض تفاصيل التوصيل</span>
+                    </div>
+
+                    <!-- Selected Component Detail Bar -->
+                    <div class="alert alert-dark border-info border-opacity-25 py-2 px-3 mb-3 d-flex align-items-center justify-content-between" id="diagramInfoBar">
+                        <div class="small">
+                            <i class="bi bi-info-circle-fill text-info ms-1"></i>
+                            <strong class="text-white" id="diagNodeTitle">نظرة عامة على الدائرة:</strong>
+                            <span class="text-light opacity-75" id="diagNodeDesc">تخرج الطاقة من البطارية عبر الـ BMS والقاطع إلى وحدة التحكم، التي تنظم الطاقة للمحرك وتستقبل إشارات الخانق والـ PAS والفرامل.</span>
+                        </div>
+                    </div>
+
+                    <div class="wiring-canvas-wrap">
+                        <svg id="ebikeWiringSvg" viewBox="0 0 820 420" width="100%" style="min-width: 650px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <marker id="arrowCyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/>
+                                </marker>
+                                <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+                                </marker>
+                                <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+                                </marker>
+                            </defs>
+
+                            <!-- Background Grid Lines -->
+                            <rect width="820" height="420" rx="12" fill="#070b14"/>
+
+                            <!-- WIRING CONNECTIONS -->
+                            <!-- Battery to BMS (B-) -->
+                            <path d="M 150 225 L 185 225" stroke="#94a3b8" stroke-width="4" fill="none"/>
+                            <text x="167" y="218" fill="#94a3b8" font-size="10" font-family="JetBrains Mono" text-anchor="middle">B-</text>
+
+                            <!-- Battery (+) to Fuse/Breaker -->
+                            <path d="M 150 175 L 220 175" stroke="#f43f5e" stroke-width="4" fill="none" marker-end="url(#arrowRed)"/>
+                            <text x="185" y="166" fill="#f43f5e" font-size="11" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">B+</text>
+
+                            <!-- Fuse to Controller (+) -->
+                            <path d="M 300 175 L 355 175" stroke="#f43f5e" stroke-width="4" fill="none" marker-end="url(#arrowRed)"/>
+                            <text x="328" y="164" fill="#fb7185" font-size="10" font-family="JetBrains Mono" text-anchor="middle" id="svgWireBatLabel">12AWG</text>
+
+                            <!-- BMS (P-) to Controller (-) -->
+                            <path d="M 280 225 L 355 225" stroke="#64748b" stroke-width="4" fill="none" marker-end="url(#arrowCyan)"/>
+                            <text x="318" y="242" fill="#94a3b8" font-size="10" font-family="JetBrains Mono" text-anchor="middle">P- (GND)</text>
+
+                            <!-- Controller to Motor (3 Phase Wires: U, V, W) -->
+                            <path d="M 505 170 L 625 170" stroke="#f59e0b" stroke-width="3.5" fill="none" marker-end="url(#arrowCyan)"/>
+                            <path d="M 505 185 L 625 185" stroke="#10b981" stroke-width="3.5" fill="none" marker-end="url(#arrowCyan)"/>
+                            <path d="M 505 200 L 625 200" stroke="#3b82f6" stroke-width="3.5" fill="none" marker-end="url(#arrowCyan)"/>
+                            <text x="565" y="160" fill="#fbbf24" font-size="10" font-family="JetBrains Mono" text-anchor="middle" id="svgPhaseLabel">3-Phase (U,V,W)</text>
+
+                            <!-- Controller to Motor (Hall Sensor Cable) -->
+                            <path d="M 505 225 L 625 225" stroke="#a855f7" stroke-width="2" stroke-dasharray="4,3" fill="none"/>
+                            <text x="565" y="240" fill="#c084fc" font-size="9.5" font-family="JetBrains Mono" text-anchor="middle">Hall Sensors (5V)</text>
+
+                            <!-- Peripherals Connections (Top & Bottom to Controller) -->
+                            <!-- Display LCD -->
+                            <path d="M 430 135 L 430 85" stroke="#06b6d4" stroke-width="2.5" fill="none"/>
+                            <text x="468" y="112" fill="#38bdf8" font-size="9.5" font-family="JetBrains Mono">UART / 5-Pin</text>
+
+                            <!-- Throttle -->
+                            <path d="M 380 265 L 250 325" stroke="#10b981" stroke-width="2.2" fill="none"/>
+                            <!-- Brake Cut-off -->
+                            <path d="M 430 265 L 430 325" stroke="#f43f5e" stroke-width="2.2" fill="none"/>
+                            <!-- PAS Sensor -->
+                            <path d="M 480 265 L 610 325" stroke="#f59e0b" stroke-width="2.2" fill="none"/>
+
+                            <!-- NODES (Interactive) -->
+                            <!-- 1. Battery Pack -->
+                            <g class="svg-node" data-node="battery">
+                                <rect x="20" y="145" width="130" height="110" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="2.5"/>
+                                <text x="85" y="175" fill="#10b981" font-size="13" font-weight="bold" font-family="Cairo" text-anchor="middle">حزمة البطارية</text>
+                                <text x="85" y="198" fill="#ffffff" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle" id="svgBatSpec">48V 20Ah</text>
+                                <text x="85" y="218" fill="#94a3b8" font-size="10" font-family="JetBrains Mono" text-anchor="middle" id="svgBatWh">960 Wh</text>
+                                <text x="85" y="240" fill="#34d399" font-size="9.5" font-family="Cairo" text-anchor="middle">انقر للتفاصيل</text>
+                            </g>
+
+                            <!-- 2. Fuse / Circuit Breaker -->
+                            <g class="svg-node" data-node="fuse">
+                                <rect x="220" y="153" width="80" height="44" rx="8" fill="#1e1b2e" stroke="#f43f5e" stroke-width="2"/>
+                                <text x="260" y="172" fill="#fb7185" font-size="11" font-weight="bold" font-family="Cairo" text-anchor="middle">قاطع حماية</text>
+                                <text x="260" y="189" fill="#ffffff" font-size="11" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle" id="svgFuseSpec">35A Fuse</text>
+                            </g>
+
+                            <!-- 3. BMS Board -->
+                            <g class="svg-node" data-node="bms">
+                                <rect x="185" y="205" width="95" height="44" rx="8" fill="#0f292e" stroke="#06b6d4" stroke-width="2"/>
+                                <text x="232" y="224" fill="#38bdf8" font-size="11" font-weight="bold" font-family="Cairo" text-anchor="middle">لوحة BMS</text>
+                                <text x="232" y="241" fill="#ffffff" font-size="11" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle" id="svgBmsSpec">40A BMS</text>
+                            </g>
+
+                            <!-- 4. Controller (Center Hub) -->
+                            <g class="svg-node" data-node="controller">
+                                <rect x="355" y="135" width="150" height="130" rx="14" fill="#111c33" stroke="#06b6d4" stroke-width="3"/>
+                                <text x="430" y="165" fill="#06b6d4" font-size="14" font-weight="bold" font-family="Cairo" text-anchor="middle">وحدة التحكم</text>
+                                <text x="430" y="184" fill="#94a3b8" font-size="10.5" font-family="JetBrains Mono" text-anchor="middle">Controller</text>
+                                <rect x="372" y="196" width="116" height="28" rx="6" fill="#090d16"/>
+                                <text x="430" y="215" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle" id="svgCtrlSpec">48V 25A</text>
+                                <text x="430" y="248" fill="#cbd5e1" font-size="10" font-family="Cairo" text-anchor="middle">عقل الدراجة وموزع الطاقة</text>
+                            </g>
+
+                            <!-- 5. Electric Motor -->
+                            <g class="svg-node" data-node="motor">
+                                <rect x="625" y="140" width="170" height="120" rx="14" fill="#1c1917" stroke="#f59e0b" stroke-width="2.5"/>
+                                <text x="710" y="170" fill="#fbbf24" font-size="14" font-weight="bold" font-family="Cairo" text-anchor="middle">المحرك الكهربائي</text>
+                                <text x="710" y="193" fill="#ffffff" font-size="13" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle" id="svgMotorSpec">1000W Hub</text>
+                                <text x="710" y="214" fill="#94a3b8" font-size="11" font-family="JetBrains Mono" text-anchor="middle" id="svgWheelSpec">26" Wheel</text>
+                                <text x="710" y="242" fill="#fcd34d" font-size="9.5" font-family="Cairo" text-anchor="middle">انقر للتفاصيل</text>
+                            </g>
+
+                            <!-- 6. LCD Display -->
+                            <g class="svg-node" data-node="display">
+                                <rect x="360" y="25" width="140" height="60" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                                <text x="430" y="50" fill="#38bdf8" font-size="12" font-weight="bold" font-family="Cairo" text-anchor="middle">الشاشة الرقمية LCD</text>
+                                <text x="430" y="70" fill="#94a3b8" font-size="10" font-family="Cairo" text-anchor="middle">زر التشغيل + السرعة + البطارية</text>
+                            </g>
+
+                            <!-- 7. Throttle -->
+                            <g class="svg-node" data-node="throttle">
+                                <rect x="170" y="325" width="145" height="65" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+                                <text x="242" y="352" fill="#34d399" font-size="12" font-weight="bold" font-family="Cairo" text-anchor="middle">مقبض الخانق (Throttle)</text>
+                                <text x="242" y="372" fill="#94a3b8" font-size="10" font-family="JetBrains Mono" text-anchor="middle">3-Pin (5V / GND / Signal)</text>
+                            </g>
+
+                            <!-- 8. Brake Sensors -->
+                            <g class="svg-node" data-node="brakes">
+                                <rect x="355" y="325" width="150" height="65" rx="10" fill="#0f172a" stroke="#f43f5e" stroke-width="2"/>
+                                <text x="430" y="352" fill="#fb7185" font-size="12" font-weight="bold" font-family="Cairo" text-anchor="middle">حساسات الفرامل (E-Brake)</text>
+                                <text x="430" y="372" fill="#94a3b8" font-size="10" font-family="Cairo" text-anchor="middle">فصل المحرك فوراً عند الكبح</text>
+                            </g>
+
+                            <!-- 9. PAS Sensor -->
+                            <g class="svg-node" data-node="pas">
+                                <rect x="545" y="325" width="155" height="65" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+                                <text x="622" y="352" fill="#fbbf24" font-size="12" font-weight="bold" font-family="Cairo" text-anchor="middle">حساس البدال (PAS)</text>
+                                <text x="622" y="372" fill="#94a3b8" font-size="10" font-family="Cairo" text-anchor="middle">مساعدة ذكية أثناء التبديل</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+<!-- قسم الدعم / Patreon -->
+    <section class="support-section py-4">
+        <div class="container">
+            <div class="support-card p-4 p-md-5 d-flex flex-column flex-md-row align-items-center justify-content-between gap-4">
+                
+                <!-- النص والأيقونة -->
+                <div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start text-center text-sm-end gap-3">
+                    <div class="support-heart-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div>
+                        <p class="fw-bold text-dark mb-0 lh-base" style="font-size: 0.95rem;">
+                            إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد من الدروس المجانية بجودة أعلى:
+                        </p>
+                    </div>
+                </div>
+
+                <!-- زر Patreon الاحترافي -->
+                <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                    <i class="fa-brands fa-patreon fs-5"></i>
+                    <span>ادعم المحتوى على Patreon</span>
+                    <i class="fa-solid fa-arrow-up-left-from-square small opacity-75"></i>
+                </a>
+
+            </div>
+        </div>
+    </section>
+    <!-- Professional Footer -->
+    <footer class="app-footer py-4 mt-5">
+        <div class="container">
+            <div class="row align-items-center gy-3">
+                <div class="col-md-7 text-center text-md-end">
+                    <div class="d-flex flex-column flex-sm-row align-items-center justify-content-center justify-content-md-start gap-2">
+                        <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 px-2 py-1">
+                            <i class="bi bi-bicycle ms-1"></i> E-Bike Builder Pro
+                        </span>
+                        <span class="text-light small fw-semibold">
+                            جميع الحقوق محفوظة &copy; <span class="mono-num">2026</span> | تصميم وتطوير:
+                            <strong class="text-info"> هيثم زيدان (Haytham Zeidan)</strong>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-5 text-center text-md-start">
+                    <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="github-link-btn" aria-label="حساب GitHub للمهندس هيثم زيدان">
+                        <i class="bi bi-github"></i>
+                        <span>GitHub / wazefapress</span>
+                        <i class="bi bi-box-arrow-up-left small opacity-75"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Toast Notification -->
+    <div class="toast-custom" id="appToast">
+        <i class="bi bi-check-circle-fill text-success fs-5" id="toastIcon"></i>
+        <div>
+            <div class="fw-bold small" id="toastTitle">تم بنجاح!</div>
+            <div class="text-secondary" id="toastSubtitle" style="font-size: 0.76rem;">تمت العملية بنجاح.</div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /**
+         * E-Bike Builder & Engineering Calculator
+         * Calculates real-world top speed, PAS/Throttle range, climbing grade, torque,
+         * controller sizing, BMS rating, wire gauges (AWG/mm²), fuse rating, and interactive SVG diagram.
+         */
+
+        const STANDARD_CONTROLLERS = [15, 17, 20, 22, 25, 30, 35, 40, 45, 50, 60, 80, 100, 120, 150];
+        const STANDARD_BMS = [15, 20, 25, 30, 35, 40, 50, 60, 80, 100, 120, 150, 200];
+
+        // DOM Elements
+        const els = {
+            motorType: document.getElementById('motorType'),
+            sysVoltage: document.getElementById('sysVoltage'),
+            motorWatts: document.getElementById('motorWatts'),
+            motorKv: document.getElementById('motorKv'),
+            motorRpm: document.getElementById('motorRpm'),
+            wheelSize: document.getElementById('wheelSize'),
+            tireType: document.getElementById('tireType'),
+            totalWeight: document.getElementById('totalWeight'),
+            terrainType: document.getElementById('terrainType'),
+
+            tabDirectAh: document.getElementById('tab-direct-ah'),
+            tabCellsSp: document.getElementById('tab-cells-sp'),
+            batteryAhDirect: document.getElementById('batteryAhDirect'),
+            batteryMaxDischargeDirect: document.getElementById('batteryMaxDischargeDirect'),
+            cellSeriesS: document.getElementById('cellSeriesS'),
+            cellParallelP: document.getElementById('cellParallelP'),
+            singleCellMah: document.getElementById('singleCellMah'),
+            singleCellAmp: document.getElementById('singleCellAmp'),
+            spSummaryBadge: document.getElementById('spSummaryBadge'),
+            batteryChem: document.getElementById('batteryChem'),
+            chargerAmps: document.getElementById('chargerAmps'),
+
+            alertsContainer: document.getElementById('alertsContainer'),
+            packEnergyBadge: document.getElementById('packEnergyBadge'),
+            resRealSpeed: document.getElementById('resRealSpeed'),
+            resTheoSpeed: document.getElementById('resTheoSpeed'),
+            resRangePas: document.getElementById('resRangePas'),
+            resWhKmPas: document.getElementById('resWhKmPas'),
+            resRangeThrottle: document.getElementById('resRangeThrottle'),
+            resWhKmThrottle: document.getElementById('resWhKmThrottle'),
+            resClimbGrade: document.getElementById('resClimbGrade'),
+            resTorque: document.getElementById('resTorque'),
+            resClimbRating: document.getElementById('resClimbRating'),
+            resVoltageSpan: document.getElementById('resVoltageSpan'),
+            resNomVSub: document.getElementById('resNomVSub'),
+            resAhSub: document.getElementById('resAhSub'),
+            resChargeTime: document.getElementById('resChargeTime'),
+            resChargerSpecSub: document.getElementById('resChargerSpecSub'),
+
+            compatibilityStatus: document.getElementById('compatibilityStatus'),
+            recControllerTitle: document.getElementById('recControllerTitle'),
+            recControllerDesc: document.getElementById('recControllerDesc'),
+            recBmsTitle: document.getElementById('recBmsTitle'),
+            recBatteryWire: document.getElementById('recBatteryWire'),
+            recPhaseWire: document.getElementById('recPhaseWire'),
+            recFuseSpec: document.getElementById('recFuseSpec'),
+
+            // SVG Nodes
+            svgWireBatLabel: document.getElementById('svgWireBatLabel'),
+            svgPhaseLabel: document.getElementById('svgPhaseLabel'),
+            svgBatSpec: document.getElementById('svgBatSpec'),
+            svgBatWh: document.getElementById('svgBatWh'),
+            svgFuseSpec: document.getElementById('svgFuseSpec'),
+            svgBmsSpec: document.getElementById('svgBmsSpec'),
+            svgCtrlSpec: document.getElementById('svgCtrlSpec'),
+            svgMotorSpec: document.getElementById('svgMotorSpec'),
+            svgWheelSpec: document.getElementById('svgWheelSpec'),
+            diagNodeTitle: document.getElementById('diagNodeTitle'),
+            diagNodeDesc: document.getElementById('diagNodeDesc'),
+
+            // Buttons & Toast
+            btnShareApp: document.getElementById('btnShareApp'),
+            btnInstallApp: document.getElementById('btnInstallApp'),
+            btnCopyReport: document.getElementById('btnCopyReport'),
+            btnReset: document.getElementById('btnReset'),
+            appToast: document.getElementById('appToast'),
+            toastIcon: document.getElementById('toastIcon'),
+            toastTitle: document.getElementById('toastTitle'),
+            toastSubtitle: document.getElementById('toastSubtitle')
+        };
+
+        let isCellMode = false;
+        let currentReport = {};
+        let currentDiagDetails = {};
+
+        // Helper: Show Custom Toast
+        let toastTimer;
+        function showToast(title, subtitle, iconClass = 'bi-check-circle-fill text-success') {
+            els.toastTitle.textContent = title;
+            els.toastSubtitle.textContent = subtitle;
+            els.toastIcon.className = `bi ${iconClass} fs-5`;
+            els.appToast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                els.appToast.classList.remove('show');
+            }, 3800);
+        }
+
+        // Sync KV <-> RPM
+        function syncRpmFromKv() {
+            const v = parseFloat(els.sysVoltage.value) || 48;
+            const kv = parseFloat(els.motorKv.value) || 9.8;
+            els.motorRpm.value = Math.round(v * kv);
+        }
+
+        function syncKvFromRpm() {
+            const v = parseFloat(els.sysVoltage.value) || 48;
+            const rpm = parseFloat(els.motorRpm.value) || 470;
+            els.motorKv.value = (rpm / v).toFixed(2);
+        }
+
+        // Sync default S count when System Voltage changes
+        function syncDefaultSeriesFromVoltage() {
+            const v = parseInt(els.sysVoltage.value) || 48;
+            const isLifepo4 = els.batteryChem.value === 'lifepo4';
+            const mapLiion = { 24: 7, 36: 10, 48: 13, 52: 14, 60: 16, 72: 20 };
+            const mapLifepo4 = { 24: 8, 36: 12, 48: 15, 52: 16, 60: 19, 72: 23 };
+            els.cellSeriesS.value = isLifepo4 ? (mapLifepo4[v] || 15) : (mapLiion[v] || 13);
+        }
+
+        // Wire Gauge Lookup Table (AWG & mm²)
+        function getWireGauge(amps) {
+            if (amps <= 18) return { awg: "14 AWG (2.5 mm²)", short: "14AWG" };
+            if (amps <= 28) return { awg: "12 AWG (4.0 mm²)", short: "12AWG" };
+            if (amps <= 45) return { awg: "10 AWG (6.0 mm²)", short: "10AWG" };
+            if (amps <= 70) return { awg: "8 AWG (10 mm²)", short: "8AWG" };
+            if (amps <= 105) return { awg: "6 AWG (16 mm²)", short: "6AWG" };
+            return { awg: "4 AWG (25 mm²)", short: "4AWG" };
+        }
+
+        /**
+         * Core Engineering Calculation Function
+         */
+        function calculateEbike() {
+            const motorType = els.motorType.value;
+            const nomVoltage = parseFloat(els.sysVoltage.value) || 48;
+            const motorWatts = Math.max(100, parseFloat(els.motorWatts.value) || 1000);
+            const motorRpm = Math.max(50, parseFloat(els.motorRpm.value) || 470);
+            const wheelInch = parseFloat(els.wheelSize.value) || 26;
+            const isFatTire = els.tireType.value === 'fat';
+            const totalWeight = Math.max(30, parseFloat(els.totalWeight.value) || 105);
+            const terrain = els.terrainType.value;
+            const chem = els.batteryChem.value;
+            const chargerA = Math.max(0.5, parseFloat(els.chargerAmps.value) || 4);
+
+            // 1. Battery Calculations (Direct Ah vs Cells SxP)
+            let batAh = 20;
+            let batMaxAmp = 40;
+            let seriesCount = 13;
+            let cellNote = "";
+
+            if (isCellMode) {
+                const S = Math.max(1, parseInt(els.cellSeriesS.value) || 13);
+                const P = Math.max(1, parseInt(els.cellParallelP.value) || 6);
+                const cMah = Math.max(500, parseFloat(els.singleCellMah.value) || 3200);
+                const cAmp = Math.max(1, parseFloat(els.singleCellAmp.value) || 10);
+
+                seriesCount = S;
+                batAh = (P * cMah) / 1000;
+                batMaxAmp = P * cAmp;
+                els.spSummaryBadge.textContent = `${S}S${P}P = ${S * P} خلية (${batAh.toFixed(1)}Ah / ${batMaxAmp.toFixed(0)}A)`;
+                cellNote = ` (${S}S${P}P - ${S * P} خلية)`;
+            } else {
+                batAh = Math.max(1, parseFloat(els.batteryAhDirect.value) || 20);
+                batMaxAmp = Math.max(5, parseFloat(els.batteryMaxDischargeDirect.value) || 40);
+                const mapLiion = { 24: 7, 36: 10, 48: 13, 52: 14, 60: 16, 72: 20 };
+                const mapLifepo4 = { 24: 8, 36: 12, 48: 15, 52: 16, 60: 19, 72: 23 };
+                seriesCount = chem === 'lifepo4' ? (mapLifepo4[nomVoltage] || 15) : (mapLiion[nomVoltage] || 13);
+            }
+
+            // Voltage Span based on Chemistry
+            const cellMaxV = chem === 'lifepo4' ? 3.65 : 4.20;
+            const cellMinV = chem === 'lifepo4' ? 2.50 : 2.80;
+            const packMaxV = seriesCount * cellMaxV;
+            const packMinV = seriesCount * cellMinV;
+            const packWh = nomVoltage * batAh;
+
+            // 2. Speed Calculations
+            // Outer diameter in meters: wheel inch + tire profile (~2.1" standard, ~4.0" fat)
+            const tireProfileInch = isFatTire ? 3.8 : 2.1;
+            const outerDiameterM = (wheelInch + tireProfileInch) * 0.0254;
+            const circumferenceM = Math.PI * outerDiameterM;
+
+            // Theoretical unloaded speed (km/h)
+            const midDriveGearBonus = motorType === 'mid_drive' ? 1.12 : 1.0;
+            const theoSpeedKmh = (motorRpm * circumferenceM * 60 / 1000) * midDriveGearBonus;
+
+            // Aerodynamic & Rolling Resistance Real-world Speed Limit
+            // Power needed scales roughly with v^3 (aero) + v (rolling)
+            const aeroFactor = isFatTire ? 0.86 : 0.91;
+            const weightPenalty = Math.max(0.84, 1 - ((totalWeight - 85) * 0.0012));
+            const powerCapSpeed = Math.pow(motorWatts * (motorType === 'mid_drive' ? 1.15 : 1.0), 0.36) * 4.45 * (isFatTire ? 0.92 : 1.0);
+            const realSpeedKmh = Math.min(theoSpeedKmh * aeroFactor * weightPenalty, powerCapSpeed);
+
+            // 3. Range & Energy Consumption (Wh/km)
+            let baseWhPerKmThrottle = 16.5;
+            if (isFatTire) baseWhPerKmThrottle *= 1.18;
+            if (terrain === 'hills') baseWhPerKmThrottle *= 1.25;
+            if (terrain === 'mountain') baseWhPerKmThrottle *= 1.50;
+            baseWhPerKmThrottle *= (totalWeight / 95);
+            if (motorWatts >= 1500) baseWhPerKmThrottle *= 1.15;
+
+            const whPerKmPas = baseWhPerKmThrottle * 0.58; // Pedal assist saves ~42% energy
+            // Usable battery capacity ~88% to protect lifespan
+            const usableWh = packWh * 0.88;
+            const rangeThrottleKm = usableWh / baseWhPerKmThrottle;
+            const rangePasKm = usableWh / whPerKmPas;
+
+            // 4. Torque & Hill Climbing Ability
+            const wheelRadiusM = outerDiameterM / 2;
+            // Estimate mechanical power at climb speed (~18 km/h = 5 m/s)
+            const efficiency = motorType === 'mid_drive' ? 0.85 : 0.80;
+            const climbSpeedMs = 5.0;
+            const midDriveTorqueMultiplier = motorType === 'mid_drive' ? 1.65 : 1.0;
+            const estimatedTorqueNm = ((motorWatts * efficiency) / (climbSpeedMs / wheelRadiusM)) * midDriveTorqueMultiplier;
+
+            // Max sustainable incline grade (%)
+            const tractionForceN = estimatedTorqueNm / wheelRadiusM;
+            const rollingResistN = totalWeight * 9.81 * (isFatTire ? 0.015 : 0.008);
+            const netClimbForceN = Math.max(0, tractionForceN - rollingResistN);
+            const maxGradePercent = Math.min(45, (netClimbForceN / (totalWeight * 9.81)) * 100);
+
+            let climbRating = "ممتاز للتلال";
+            if (maxGradePercent < 9) climbRating = "للطرق المستوية";
+            else if (maxGradePercent < 15) climbRating = "جيد للمنحدرات";
+            else if (maxGradePercent >= 22) climbRating = "قوة تسلق جبارة";
+
+            // 5. Controller, BMS, Wires & Fuse Sizing
+            const nominalMotorAmp = motorWatts / nomVoltage;
+            // Recommended Controller Peak Amp (~1.25x to 1.4x nominal current)
+            const targetControllerPeak = nominalMotorAmp * 1.3;
+            const recCtrlPeakA = STANDARD_CONTROLLERS.find(a => a >= targetControllerPeak) || Math.ceil(targetControllerPeak / 10) * 10;
+            const recCtrlContA = Math.round(recCtrlPeakA * 0.72);
+
+            // Recommended BMS (at least 1.25x controller peak current)
+            const targetBmsA = recCtrlPeakA * 1.25;
+            const recBmsA = STANDARD_BMS.find(a => a >= targetBmsA) || Math.ceil(targetBmsA / 20) * 20;
+
+            // Wires & Fuse
+            const batWire = getWireGauge(recCtrlPeakA);
+            const phaseWire = getWireGauge(recCtrlPeakA * 1.15);
+            const recFuseA = Math.ceil((recCtrlPeakA * 1.25) / 5) * 5;
+
+            // Charging Time
+            const chargeHours = (batAh / chargerA) * 1.12; // +12% CC/CV taper
+
+            // 6. Smart Compatibility Diagnostics & Alerts
+            const alerts = [];
+            if (batMaxAmp < recCtrlPeakA) {
+                alerts.push({
+                    type: 'danger',
+                    icon: 'bi-exclamation-octagon-fill',
+                    text: `تحذير عنق زجاجة: أقصى تيار تفريغ للبطارية (${batMaxAmp.toFixed(0)}A) أقل من تيار ذروة وحدة التحكم (${recCtrlPeakA}A)! قد تفصل البطارية فجأة عند التسارع. ارفع قدرة تفريغ البطارية.`
+                });
+            }
+            if (terrain === 'mountain' && motorWatts < 750 && motorType !== 'mid_drive') {
+                alerts.push({
+                    type: 'warning',
+                    icon: 'bi-exclamation-triangle-fill',
+                    text: `تنبيه تضاريس: محرك Hub بقدرة ${motorWatts}W قد يسخن في الطرق الجبلية الوعرة. يُنصح بمحرك 1000W+ أو محرك وسطي Mid-Drive.`
+                });
+            }
+            if (chargerA > batAh * 0.5) {
+                alerts.push({
+                    type: 'warning',
+                    icon: 'bi-battery-half',
+                    text: `تيار الشاحن (${chargerA}A) مرتفع نسبياً لسعة البطارية (${batAh.toFixed(1)}Ah) ويتجاوز معدل 0.5C الآمن لعمر الخلايا الطويل.`
+                });
+            }
+
+            renderAlerts(alerts);
+
+            // 7. Update UI Elements
+            els.packEnergyBadge.textContent = `${Math.round(packWh)} Wh`;
+            els.resRealSpeed.textContent = `${realSpeedKmh.toFixed(1)} km/h`;
+            els.resTheoSpeed.textContent = `${theoSpeedKmh.toFixed(1)} km/h`;
+
+            els.resRangePas.textContent = `${Math.round(rangePasKm)} km`;
+            els.resWhKmPas.textContent = whPerKmPas.toFixed(1);
+
+            els.resRangeThrottle.textContent = `${Math.round(rangeThrottleKm)} km`;
+            els.resWhKmThrottle.textContent = baseWhPerKmThrottle.toFixed(1);
+
+            els.resClimbGrade.textContent = `${maxGradePercent.toFixed(0)}%`;
+            els.resTorque.textContent = `${Math.round(estimatedTorqueNm)} Nm`;
+            els.resClimbRating.textContent = climbRating;
+
+            els.resVoltageSpan.textContent = `${packMinV.toFixed(1)}V - ${packMaxV.toFixed(1)}V`;
+            els.resNomVSub.textContent = `${nomVoltage}V`;
+            els.resAhSub.textContent = `${batAh.toFixed(1)}Ah`;
+
+            els.resChargeTime.textContent = `${chargeHours.toFixed(1)} ساعة`;
+            els.resChargerSpecSub.textContent = `${packMaxV.toFixed(1)}V / ${chargerA}A`;
+
+            // Hardware Recommendations UI
+            const ctrlTypeLabel = motorWatts >= 1500 ? 'Sinewave / FOC' : 'Sinewave';
+            els.recControllerTitle.textContent = `${nomVoltage}V ${recCtrlContA}A-${recCtrlPeakA}A ${ctrlTypeLabel} Controller`;
+            els.recControllerDesc.textContent = `تيار مستمر ${recCtrlContA}A وتيار ذروة ${recCtrlPeakA}A لتشغيل محرك ${motorWatts}W بأداء هادئ وبدون حرارة زائدة.`;
+            els.recBmsTitle.textContent = `${seriesCount}S ${nomVoltage}V ${recBmsA}A ${chem === 'lifepo4' ? 'LiFePO4' : 'Li-ion'} BMS`;
+
+            els.recBatteryWire.textContent = batWire.awg;
+            els.recPhaseWire.textContent = phaseWire.awg;
+            els.recFuseSpec.textContent = `${recFuseA}A - ${recFuseA + 5}A Fuse`;
+
+            if (alerts.length === 0) {
+                els.compatibilityStatus.className = 'badge bg-success bg-opacity-25 text-success border border-success border-opacity-50';
+                els.compatibilityStatus.textContent = 'توافق مثالي 100%';
+            } else {
+                els.compatibilityStatus.className = 'badge bg-warning bg-opacity-25 text-warning border border-warning border-opacity-50';
+                els.compatibilityStatus.textContent = `يوجد ${alerts.length} تنبيه هندسي`;
+            }
+
+            // Update SVG Diagram Labels
+            const motorShortLabel = motorType === 'mid_drive' ? 'Mid-Drive' : (motorType === 'hub_front' ? 'Front Hub' : 'Rear Hub');
+            els.svgBatSpec.textContent = `${nomVoltage}V ${batAh.toFixed(1)}Ah`;
+            els.svgBatWh.textContent = `${Math.round(packWh)} Wh (${batMaxAmp.toFixed(0)}A Max)`;
+            els.svgFuseSpec.textContent = `${recFuseA}A Fuse`;
+            els.svgBmsSpec.textContent = `${seriesCount}S ${recBmsA}A`;
+            els.svgCtrlSpec.textContent = `${nomVoltage}V ${recCtrlPeakA}A`;
+            els.svgMotorSpec.textContent = `${motorWatts}W ${motorShortLabel}`;
+            els.svgWheelSpec.textContent = `${wheelInch}" ${isFatTire ? 'Fat Tire' : 'Wheel'}`;
+            els.svgWireBatLabel.textContent = batWire.short;
+            els.svgPhaseLabel.textContent = `3-Phase (${phaseWire.short})`;
+
+            // Update Interactive Diagram Click Info
+            currentDiagDetails = {
+                battery: {
+                    title: `حزمة البطارية (${nomVoltage}V ${batAh.toFixed(1)}Ah${cellNote})`,
+                    desc: `الطاقة المخزنة ${Math.round(packWh)}Wh، جهد الامتلاء ${packMaxV.toFixed(1)}V وجهد القطع ${packMinV.toFixed(1)}V. يُوصل الخط الموجب B+ للقاطع، والسالب B- للـ BMS.`
+                },
+                fuse: {
+                    title: `قاطع الحماية الرئيسي (${recFuseA}A DC Breaker / Fuse)`,
+                    desc: `يركب على السلك الموجب الرئيسي (${batWire.awg}) لحماية البطارية ووحدة التحكم من القصر الكهربائي المفاجئ.`
+                },
+                bms: {
+                    title: `لوحة إدارة البطارية (${seriesCount}S ${recBmsA}A BMS)`,
+                    desc: `تحمي الخلايا من الشحن الزائد والتفريغ العميق وتوازن الجهد. يخرج منها السلك السالب P- نحو وحدة التحكم.`
+                },
+                controller: {
+                    title: `وحدة التحكم (${nomVoltage}V ${recCtrlPeakA}A Controller)`,
+                    desc: `تستقبل الطاقة من البطارية وتحولها إلى 3 أطوار (U, V, W) للمحرك، وتدير الشاشة والخانق وحساسات الفرامل والـ PAS.`
+                },
+                motor: {
+                    title: `المحرك الكهربائي (${motorWatts}W ${motorShortLabel})`,
+                    desc: `يتصل بوحدة التحكم عبر 3 أسلاك فاز سميكة (${phaseWire.awg}) + فيشة 5 أسلاك لحساسات Hall لتحديد زاوية الدوران.`
+                },
+                display: {
+                    title: `الشاشة الرقمية (LCD / Color Display)`,
+                    desc: `تتصل بوحدة التحكم عبر كابل 5 أسلاك (UART) وتشمل زر تشغيل النظام، اختيار مستويات المساعدة (PAS 1-5)، وعرض السرعة والجهد.`
+                },
+                throttle: {
+                    title: `مقبض الخانق (Throttle - 3 Wires)`,
+                    desc: `يعمل بجهد 5V (أحمر +5V، أسود GND، أخضر/أبيض إشارة الإخراج 0.8V-4.2V) للتحكم المباشر بالسرعة بدون تبديل.`
+                },
+                brakes: {
+                    title: `حساسات الفرامل (E-Brake Cut-off Sensors)`,
+                    desc: `ميزة أمان أساسية: بمجرد الضغط على مقبض الفرامل ترسل إشارة لوحدة التحكم لقطع الطاقة عن المحرك فوراً.`
+                },
+                pas: {
+                    title: `حساس مساعدة البدال (PAS Sensor)`,
+                    desc: `يركب عند محور البدالات (Crank) ويستشعر حركة التبديل ليعطيك دفعة كهربائية سلسة تضاعف مدى البطارية ليصل إلى ${Math.round(rangePasKm)} كم.`
+                }
+            };
+
+            // Save Report Data
+            currentReport = {
+                motor: `${motorWatts}W ${motorShortLabel} (${nomVoltage}V / ${motorRpm} RPM)`,
+                wheel: `${wheelInch}" (${isFatTire ? 'Fat Tire 4.0"' : 'Standard Tire'}) | الوزن الإجمالي: ${totalWeight}kg`,
+                battery: `${nomVoltage}V ${batAh.toFixed(1)}Ah (${Math.round(packWh)}Wh)${cellNote} - تفريغ ${batMaxAmp.toFixed(0)}A`,
+                voltageRange: `${packMinV.toFixed(1)}V - ${packMaxV.toFixed(1)}V (${chem === 'lifepo4' ? 'LiFePO4' : 'Li-ion'})`,
+                speed: `العملية ${realSpeedKmh.toFixed(1)} km/h (النظرية ${theoSpeedKmh.toFixed(1)} km/h)`,
+                range: `مع البدال (PAS): ${Math.round(rangePasKm)} km | بالخانق فقط: ${Math.round(rangeThrottleKm)} km`,
+                climb: `انحدار حتى ${maxGradePercent.toFixed(0)}% (العزم المقدر ${Math.round(estimatedTorqueNm)} Nm)`,
+                controller: `${nomVoltage}V ${recCtrlContA}A-${recCtrlPeakA}A ${ctrlTypeLabel} Controller`,
+                bms: `${seriesCount}S ${nomVoltage}V ${recBmsA}A BMS`,
+                wiring: `أسلاك البطارية: ${batWire.awg} | أسلاك الفاز: ${phaseWire.awg} | القاطع: ${recFuseA}A`,
+                charger: `${packMaxV.toFixed(1)}V / ${chargerA}A (زمن الشحن ~${chargeHours.toFixed(1)} ساعة)`
+            };
+
+            // Sync active buttons
+            document.querySelectorAll('.watt-preset').forEach(btn => {
+                btn.classList.toggle('active', parseInt(btn.dataset.w) === motorWatts);
+            });
+        }
+
+        function renderAlerts(alerts) {
+            if (alerts.length === 0) {
+                els.alertsContainer.innerHTML = '';
+                return;
+            }
+            els.alertsContainer.innerHTML = alerts.map(a => `
+                <div class="alert alert-${a.type} d-flex align-items-center gap-2 py-2 px-3 mb-2 rounded-3 shadow-sm" role="alert">
+                    <i class="bi ${a.icon} fs-5 flex-shrink-0"></i>
+                    <div class="small fw-semibold">${a.text}</div>
+                </div>
+            `).join('');
+        }
+
+        // Event Listeners
+        [
+            els.motorType, els.motorWatts, els.wheelSize, els.tireType,
+            els.totalWeight, els.terrainType, els.batteryAhDirect,
+            els.batteryMaxDischargeDirect, els.cellSeriesS, els.cellParallelP,
+            els.singleCellMah, els.singleCellAmp, els.chargerAmps
+        ].forEach(el => el.addEventListener('input', calculateEbike));
+
+        els.sysVoltage.addEventListener('change', () => {
+            syncRpmFromKv();
+            syncDefaultSeriesFromVoltage();
+            calculateEbike();
+        });
+
+        els.batteryChem.addEventListener('change', () => {
+            syncDefaultSeriesFromVoltage();
+            calculateEbike();
+        });
+
+        els.motorKv.addEventListener('input', () => {
+            syncRpmFromKv();
+            calculateEbike();
+        });
+
+        els.motorRpm.addEventListener('input', () => {
+            syncKvFromRpm();
+            calculateEbike();
+        });
+
+        // Watt Presets
+        document.querySelectorAll('.watt-preset').forEach(btn => {
+            btn.addEventListener('click', () => {
+                els.motorWatts.value = btn.dataset.w;
+                calculateEbike();
+            });
+        });
+
+        // Winding Presets
+        document.querySelectorAll('.winding-preset').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.winding-preset').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                els.motorKv.value = btn.dataset.kv;
+                syncRpmFromKv();
+                calculateEbike();
+            });
+        });
+
+        // Battery Mode Tabs
+        els.tabDirectAh.addEventListener('shown.bs.tab', () => {
+            isCellMode = false;
+            calculateEbike();
+        });
+        els.tabCellsSp.addEventListener('shown.bs.tab', () => {
+            isCellMode = true;
+            calculateEbike();
+        });
+
+        // Interactive SVG Diagram Nodes Click
+        document.querySelectorAll('.svg-node').forEach(node => {
+            node.addEventListener('click', () => {
+                const key = node.dataset.node;
+                const info = currentDiagDetails[key];
+                if (info) {
+                    els.diagNodeTitle.textContent = info.title + ':';
+                    els.diagNodeDesc.textContent = info.desc;
+                }
+            });
+        });
+
+        // Reset Button
+        els.btnReset.addEventListener('click', () => {
+            els.motorType.value = 'hub_rear';
+            els.sysVoltage.value = '48';
+            els.motorWatts.value = 1000;
+            els.motorKv.value = 9.8;
+            syncRpmFromKv();
+            els.wheelSize.value = '26';
+            els.tireType.value = 'standard';
+            els.totalWeight.value = 105;
+            els.terrainType.value = 'flat';
+            els.batteryAhDirect.value = 20;
+            els.batteryMaxDischargeDirect.value = 40;
+            els.cellSeriesS.value = 13;
+            els.cellParallelP.value = 6;
+            els.singleCellMah.value = 3200;
+            els.singleCellAmp.value = 10;
+            els.batteryChem.value = 'liion';
+            els.chargerAmps.value = 4;
+
+            document.querySelectorAll('.winding-preset').forEach((b, i) => b.classList.toggle('active', i === 1));
+            calculateEbike();
+            showToast('تمت إعادة الضبط', 'تم استرجاع الإعدادات الهندسية الافتراضية.');
+        });
+
+        // Cross-browser safe copy helper
+        function copyTextToClipboard(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+        }
+
+        // Copy Engineering Report
+        els.btnCopyReport.addEventListener('click', () => {
+            const r = currentReport;
+            const reportText = `🚲 تقرير تجميع الدراجة الكهربائية الشاملة (E-Bike Pro)
+==================================================
+⚙️ المحرك والهيكل:
+• المحرك: ${r.motor}
+• العجلة والوزن: ${r.wheel}
+
+🔋 البطارية والشحن:
+• البطارية: ${r.battery}
+• نطاق الجهد: ${r.voltageRange}
+• الشاحن: ${r.charger}
+
+⚡ وحدة التحكم والأسلاك والحماية:
+• وحدة التحكم (Controller): ${r.controller}
+• لوحة الحماية (BMS): ${r.bms}
+• الأسلاك والقاطع: ${r.wiring}
+
+🚀 الأداء المتوقع:
+• السرعة القصوى: ${r.speed}
+• المدى بالشحنة الواحدة: ${r.range}
+• قدرة تسلق المرتفعات: ${r.climb}
+==================================================`;
+
+            copyTextToClipboard(reportText);
+            showToast('تم نسخ تقرير الدراجة الكهربائية!', 'يمكنك الآن لصقه في ملاحظاتك أو مشاركته مع الفني.');
+        });
+
+        // Web Share API + Fallback
+        els.btnShareApp.addEventListener('click', async () => {
+            const shareData = {
+                title: 'حاسبة تجميع الدراجة الكهربائية الشاملة | E-Bike Builder Pro',
+                text: 'أداة هندسية احترافية لحساب مواصفات تجميع الدراجة الكهربائية (المحرك، البطارية، وحدة التحكم، الأسلاك، المدى والسرعة).',
+                url: window.location.href
+            };
+
+            if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+                try {
+                    await navigator.share(shareData);
+                    showToast('شكراً لمشاركة التطبيق!', 'تم فتح نافذة المشاركة بنجاح.', 'bi-share-fill text-info');
+                } catch (err) {
+                    if (err.name !== 'AbortError') {
+                        copyTextToClipboard(window.location.href);
+                        showToast('تم نسخ رابط التطبيق!', 'انسخ الرابط وشاركه مع أصدقائك.', 'bi-link-45deg text-info');
+                    }
+                }
+            } else {
+                copyTextToClipboard(window.location.href);
+                showToast('تم نسخ رابط التطبيق للحافظة!', 'يمكنك الآن مشاركة الرابط في أي مكان.', 'bi-link-45deg text-info');
+            }
+        });
+
+        // PWA Setup: Dynamic Manifest, SVG Icon & Service Worker
+        let deferredInstallPrompt = null;
+        (function setupDynamicPWA() {
+            try {
+                const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                    <rect width="512" height="512" rx="110" fill="#090d16"/>
+                    <circle cx="155" cy="330" r="68" fill="none" stroke="#06b6d4" stroke-width="22"/>
+                    <circle cx="365" cy="330" r="68" fill="none" stroke="#10b981" stroke-width="22"/>
+                    <path d="M155 330 L235 210 L325 210 L365 330 M235 210 L265 330 L155 330 M325 210 L305 165 L345 165" fill="none" stroke="#f8fafc" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M268 125 L235 180 L265 180 L252 225 L292 168 L262 168 Z" fill="#f59e0b"/>
+                </svg>`;
+                const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+                const manifestObj = {
+                    name: 'حاسبة تجميع الدراجة الكهربائية الشاملة',
+                    short_name: 'حاسبة E-Bike',
+                    description: 'حاسبة هندسية متكاملة لتجميع الدراجات الكهربائية وحساب السرعة والمدى ووحدة التحكم والأسلاك',
+                    start_url: window.location.href,
+                    display: 'standalone',
+                    background_color: '#090d16',
+                    theme_color: '#090d16',
+                    dir: 'rtl',
+                    lang: 'ar',
+                    icons: [
+                        { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                        { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                    ]
+                };
+
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const linkEl = document.createElement('link');
+                linkEl.rel = 'manifest';
+                linkEl.href = URL.createObjectURL(manifestBlob);
+                document.head.appendChild(linkEl);
+
+                if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                    const swCode = `
+                        const CACHE_NAME = 'ebike-builder-pro-v1';
+                        self.addEventListener('install', () => self.skipWaiting());
+                        self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
+                        self.addEventListener('fetch', (e) => {
+                            if (e.request.method !== 'GET') return;
+                            e.respondWith(
+                                fetch(e.request)
+                                    .then((res) => {
+                                        const clone = res.clone();
+                                        caches.open(CACHE_NAME).then((c) => c.put(e.request, clone));
+                                        return res;
+                                    })
+                                    .catch(() => caches.match(e.request))
+                            );
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+                }
+            } catch (err) {
+                console.warn('PWA init info:', err);
+            }
+        })();
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            els.btnInstallApp.innerHTML = '<i class="bi bi-download ms-1"></i> تثبيت التطبيق الآن';
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            showToast('تم تثبيت التطبيق بنجاح!', 'يمكنك الآن فتح حاسبة الدراجة الكهربائية من شاشتك الرئيسية بدون إنترنت.', 'bi-patch-check-fill text-success');
+        });
+
+        els.btnInstallApp.addEventListener('click', async () => {
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+            if (isStandalone) {
+                showToast('التطبيق مثبت ويعمل بالفعل!', 'أنت تستخدم التطبيق حالياً بوضع التطبيق المستقل.', 'bi-check-circle-fill text-info');
+                return;
+            }
+
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') deferredInstallPrompt = null;
+            } else if (isIOS) {
+                showToast('التثبيت على iPhone / iPad', 'اضغط على زر المشاركة (Share) في متصفح Safari ثم اختر "إضافة إلى الشاشة الرئيسية".', 'bi-apple text-info');
+            } else {
+                showToast('تثبيت التطبيق على جهازك', 'افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".', 'bi-info-circle-fill text-warning');
+            }
+        });
+
+        // Initial Run
+        window.addEventListener('DOMContentLoaded', () => {
+            syncRpmFromKv();
+            calculateEbike();
+        });
+    </script>
+</body>
+</html>

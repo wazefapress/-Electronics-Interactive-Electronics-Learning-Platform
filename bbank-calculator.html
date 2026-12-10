@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة تجميع البطاريات الرصاصية وأنظمة الطاقة | Lead-Acid Pro</title>
+    <meta name="theme-color" content="#090d16">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="حاسبة البطاريات الرصاصية">
+
+    <!-- Google Fonts: Cairo & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3 RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+   <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: rgba(17, 24, 39, 0.8);
+            --card-border: rgba(245, 158, 11, 0.22);
+            --accent-amber: #f59e0b;
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-rose: #f43f5e;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 14% 16%, rgba(245, 158, 11, 0.1) 0%, transparent 42%),
+                radial-gradient(circle at 86% 84%, rgba(6, 182, 212, 0.09) 0%, transparent 42%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .mono-num {
+            font-family: 'JetBrains Mono', monospace;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.65);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(245, 158, 11, 0.42);
+        }
+
+        .section-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 0.85rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 1.12rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        /* Form Controls */
+        .form-label {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 0.35rem;
+        }
+
+        .form-control, .form-select {
+            background-color: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #f8fafc;
+            border-radius: 10px;
+            padding: 0.55rem 0.85rem;
+            font-weight: 600;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: rgba(15, 23, 42, 0.98);
+            border-color: var(--accent-amber);
+            box-shadow: 0 0 0 0.2rem rgba(245, 158, 11, 0.22);
+            color: #fff;
+        }
+
+        .input-group-text {
+            background-color: rgba(30, 41, 59, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: var(--accent-amber);
+            font-weight: 700;
+            font-size: 0.84rem;
+        }
+
+        /* Preset Chips */
+        .preset-btn {
+            background: rgba(30, 41, 59, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            color: #e2e8f0;
+            border-radius: 9px;
+            padding: 0.36rem 0.72rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: all 0.16s ease;
+        }
+
+        .preset-btn:hover, .preset-btn.active {
+            background: rgba(245, 158, 11, 0.22);
+            border-color: var(--accent-amber);
+            color: #fff;
+        }
+
+        /* Stat Boxes */
+        .stat-box {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 1rem;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--stat-color, var(--accent-amber));
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-value {
+            font-size: 1.44rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .stat-sub {
+            font-size: 0.77rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+        }
+
+        /* 3-Stage Charger Box */
+        .charger-stage-card {
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            border-radius: 12px;
+            padding: 0.75rem;
+            text-align: center;
+            height: 100%;
+        }
+
+        /* Top Navbar & PWA Buttons */
+        .top-navbar {
+            background: rgba(9, 13, 22, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        .btn-install-pwa {
+            background: linear-gradient(135deg, #f59e0b, #10b981);
+            border: none;
+            color: #05111a;
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .btn-install-pwa:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+            color: #020617;
+        }
+
+        .btn-share-app {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(245, 158, 11, 0.38);
+            color: #fbbf24;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .btn-share-app:hover {
+            background: rgba(245, 158, 11, 0.18);
+            border-color: #fbbf24;
+            color: #fff;
+        }
+
+        /* Interactive SVG Wiring Container */
+        .wiring-canvas-wrap {
+            background: radial-gradient(circle at center, rgba(15, 23, 42, 0.95) 0%, rgba(7, 11, 20, 0.98) 100%);
+            border: 1px solid rgba(245, 158, 11, 0.22);
+            border-radius: 14px;
+            padding: 0.75rem;
+            overflow-x: auto;
+        }
+
+        /* Toast Notification */
+        .toast-custom {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 9999;
+            background: #0f172a;
+            border: 1px solid var(--accent-emerald);
+            color: #fff;
+            padding: 0.85rem 1.25rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            max-width: 360px;
+            transform: translateY(130%);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .toast-custom.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Professional Footer */
+        .app-footer {
+            background: rgba(9, 13, 22, 0.95);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(245, 158, 11, 0.18);
+            margin-top: auto;
+        }
+
+        .github-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.5rem 1.15rem;
+            border-radius: 12px;
+            background: rgba(30, 41, 59, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #f1f5f9;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .github-link-btn:hover {
+            background: #f8fafc;
+            color: #0f172a;
+            border-color: #f8fafc;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(248, 250, 252, 0.18);
+        }
+        /* تنسيق قسم الدعم وزر Patreon */
+.support-section {
+    background: linear-gradient(to left, #eff6ff, #eef2ff, #f8fafc);
+    border-top: 1px solid #e2e8f0;
+}
+.support-card {
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(191, 219, 254, 0.8);
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.05);
+}
+.support-heart-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
+}
+.btn-patreon {
+    background: linear-gradient(to left, #ff424d, #e63946);
+    color: #ffffff !important;
+    border: none;
+    border-radius: 1rem;
+    padding: 0.85rem 1.5rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    box-shadow: 0 8px 20px -4px rgba(225, 29, 72, 0.3);
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+.btn-patreon:hover {
+    background: linear-gradient(to left, #e63946, #d62839);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -4px rgba(225, 29, 72, 0.4);
+}
+.btn-patreon i {
+    transition: transform 0.2s ease;
+}
+.btn-patreon:hover .fa-patreon {
+    transform: scale(1.15);
+}
+.btn-patreon:hover .fa-arrow-up-left-from-square {
+    transform: translate(-2px, -2px);
+}
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- 1. Top Sticky Navbar -->
+    <nav class="navbar navbar-expand-lg top-navbar py-3 mb-4">
+        <div class="container">
+            <div class="d-flex align-items-center gap-3">
+                <div class="icon-box bg-warning bg-opacity-25 text-warning border border-warning border-opacity-50">
+                    <i class="bi bi-battery-full fs-4"></i>
+                </div>
+                <div>
+                    <h1 class="h5 mb-0 fw-bold text-white">حاسبة تجميع البطاريات الرصاصية الشاملة <span class="badge bg-warning text-dark fs-6 align-middle me-1">Pro</span></h1>
+                    <small class="text-secondary d-none d-sm-inline">أنظمة الطاقة الشمسية والـ UPS (AGM, Gel, Tubular, Flooded) + مراحل الشحن والكابلات</small>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex flex-wrap align-items-center gap-2 mt-3 mt-lg-0">
+                <button type="button" class="btn btn-share-app btn-sm rounded-3 px-3 py-2" id="btnShareApp" title="مشاركة رابط التطبيق">
+                    <i class="bi bi-share-fill ms-1"></i> مشاركة التطبيق
+                </button>
+                <button type="button" class="btn btn-install-pwa btn-sm rounded-3 px-3 py-2" id="btnInstallApp" title="تثبيت التطبيق على جهازك">
+                    <i class="bi bi-download ms-1"></i> تثبيت التطبيق
+                </button>
+                <div class="vr bg-secondary opacity-25 d-none d-sm-block mx-1" style="height: 24px;"></div>
+                <button type="button" class="btn btn-warning btn-sm rounded-3 px-3 py-2 fw-bold text-dark" id="btnCopyReport">
+                    <i class="bi bi-clipboard-check ms-1"></i> نسخ التقرير
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-3 px-2 py-2" id="btnReset" title="إعادة ضبط القيم الافتراضية">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </button>
+            </div>
+        </div>
+        <div class="container">
+<a href="https://electronics.haythamzeidan.workers.dev/" class="btn btn-sm btn-outline-info back-home-link d-inline-flex align-items-center gap-2 fw-semibold">
+<i class="bi bi-arrow-right-circle-fill fs-6"></i>
+<span>العودة إلى الصفحة الرئيسية</span>
+</a>
+</div>
+
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container pb-5">
+        <div class="row g-4">
+
+            <!-- RIGHT COLUMN: INPUTS -->
+            <div class="col-lg-5">
+
+                <!-- 2. Single Lead-Acid Battery Specifications -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-warning">
+                            <span class="icon-box bg-warning bg-opacity-10 text-warning"><i class="bi bi-battery-charging"></i></span>
+                            1. مواصفات البطارية الرصاصية الواحدة
+                        </h2>
+                    </div>
+
+                    <div class="row g-3">
+                        <!-- Battery Chemistry Type -->
+                        <div class="col-sm-7">
+                            <label for="batType" class="form-label">نوع البطارية (Technology)</label>
+                            <select class="form-select" id="batType">
+                                <option value="agm" selected>AGM (مغلقة جافة - DoD 50%)</option>
+                                <option value="gel">Gel (جل ديب سايكل - DoD 60%)</option>
+                                <option value="tubular">Tubular (أنبوبية شمسية - DoD 75%)</option>
+                                <option value="flooded">Flooded (سائلة مفتوحة - DoD 50%)</option>
+                            </select>
+                        </div>
+
+                        <!-- Single Battery Voltage -->
+                        <div class="col-sm-5">
+                            <label for="batVolt" class="form-label">جهد البطارية الواحدة</label>
+                            <select class="form-select mono-num" id="batVolt">
+                                <option value="2">2V (خلية عملاقة)</option>
+                                <option value="6">6V (ديب سايكل)</option>
+                                <option value="12" selected>12V (قياسية)</option>
+                            </select>
+                        </div>
+
+                        <!-- Capacity Ah & Rate -->
+                        <div class="col-sm-7">
+                            <label for="batAh" class="form-label">سعة البطارية الواحدة (Ah)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control mono-num" id="batAh" value="200" min="5" max="3000" step="5">
+                                <span class="input-group-text">Ah</span>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-5">
+                            <label for="cRate" class="form-label">معيار السعة</label>
+                            <select class="form-select mono-num" id="cRate">
+                                <option value="C20" selected>C20 (قياسي)</option>
+                                <option value="C10">C10 (شمسية/صناعي)</option>
+                            </select>
+                        </div>
+
+                        <!-- Safe Depth of Discharge (DoD %) -->
+                        <div class="col-12">
+                            <label for="dodSlider" class="form-label d-flex justify-content-between">
+                                <span>عمق التفريغ الآمن اليومي (<span class="mono-num">DoD%</span>) للحفاظ على العمر:</span>
+                                <strong class="text-warning mono-num" id="dodLabel">50%</strong>
+                            </label>
+                            <input type="range" class="form-range" id="dodSlider" min="30" max="85" step="5" value="50">
+                            <div class="d-flex justify-content-between small text-secondary" style="font-size: 0.74rem;">
+                                <span>30% (عمر طويل جداً)</span>
+                                <span>50% (AGM/Flooded)</span>
+                                <span>75% (Tubular)</span>
+                            </div>
+                        </div>
+
+                        <!-- Weight & Price -->
+                        <div class="col-sm-6">
+                            <label for="batWeight" class="form-label">وزن البطارية الواحدة</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control mono-num" id="batWeight" value="58" min="1" max="250" step="0.5">
+                                <span class="input-group-text">kg</span>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="batPrice" class="form-label">سعر البطارية الواحدة</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control mono-num" id="batPrice" value="240" min="0" step="5">
+                                <span class="input-group-text">$</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Battery Bank Configuration (Series x Parallel) -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-info">
+                            <span class="icon-box bg-info bg-opacity-10 text-info"><i class="bi bi-grid-3x3-gap-fill"></i></span>
+                            2. تكوين بنك البطاريات (توالي × توازي)
+                        </h2>
+                    </div>
+
+                    <!-- System Voltage Quick Select -->
+                    <div class="mb-3">
+                        <label class="form-label text-secondary small">اختر جهد النظام / الإنفرتر (يضبط التوالي S تلقائياً):</label>
+                        <div class="d-flex flex-wrap gap-1">
+                            <button type="button" class="preset-btn sys-v-btn" data-v="12">12V</button>
+                            <button type="button" class="preset-btn sys-v-btn" data-v="24">24V</button>
+                            <button type="button" class="preset-btn sys-v-btn" data-v="36">36V</button>
+                            <button type="button" class="preset-btn sys-v-btn active" data-v="48">48V</button>
+                            <button type="button" class="preset-btn sys-v-btn" data-v="72">72V</button>
+                            <button type="button" class="preset-btn sys-v-btn" data-v="96">96V</button>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <!-- Series (S) -->
+                        <div class="col-sm-6">
+                            <label for="seriesCount" class="form-label">عدد البطاريات توالي (<span class="text-info mono-num">S</span>)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control mono-num" id="seriesCount" value="4" min="1" max="48" step="1">
+                                <span class="input-group-text">S</span>
+                            </div>
+                        </div>
+
+                        <!-- Parallel (P) -->
+                        <div class="col-sm-6">
+                            <label for="parallelCount" class="form-label">عدد الصفوف توازي (<span class="text-success mono-num">P</span>)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control mono-num" id="parallelCount" value="2" min="1" max="12" step="1">
+                                <span class="input-group-text">P</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Auto Parallel Calculator Helper -->
+                    <div class="p-3 rounded-3" style="background: rgba(15, 23, 42, 0.6); border: 1px dashed rgba(245, 158, 11, 0.3);">
+                        <div class="small fw-bold text-warning mb-2"><i class="bi bi-magic ms-1"></i> حاسبة التوازي التلقائية حسب احتياجك:</div>
+                        <div class="row g-2 align-items-end">
+                            <div class="col-6">
+                                <label for="loadWatts" class="form-label small mb-1">قدرة الأحمال / الإنفرتر</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="number" class="form-control mono-num" id="loadWatts" value="1500" min="50" max="50000" step="50">
+                                    <span class="input-group-text">W</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <label for="backupHours" class="form-label small mb-1">ساعات التشغيل المطلوبة</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="number" class="form-control mono-num" id="backupHours" value="5" min="0.5" max="72" step="0.5">
+                                    <span class="input-group-text">ساعة</span>
+                                </div>
+                            </div>
+                            <div class="col-12 mt-2 d-flex gap-2">
+                                <button type="button" class="btn btn-outline-warning btn-sm w-100 fw-bold" id="btnAutoCalcP">
+                                    <i class="bi bi-calculator ms-1"></i> احسب عدد صفوف التوازي (P) لتغطية الحمل
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- LEFT COLUMN: OUTPUTS, 3-STAGE CHARGER, CABLES & SVG DIAGRAM -->
+            <div class="col-lg-7">
+
+                <!-- Engineering Warnings Container -->
+                <div id="alertsBox" class="mb-3"></div>
+
+                <!-- Bank Results Dashboard -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-white">
+                            <span class="icon-box bg-warning bg-opacity-20 text-warning"><i class="bi bi-speedometer2"></i></span>
+                            مواصفات بنك البطاريات الكلي (<span class="text-warning mono-num" id="badgeConfig">4S2P</span>)
+                        </h2>
+                        <span class="badge bg-warning text-dark fs-6 mono-num" id="badgeTotalBats">8 بطاريات</span>
+                    </div>
+
+                    <div class="row g-3">
+                        <!-- System Voltage -->
+                        <div class="col-6 col-md-4">
+                            <div class="stat-box" style="--stat-color: #f59e0b;">
+                                <div class="stat-label">جهد البنك الاسمي (System V)</div>
+                                <div class="stat-value text-warning mono-num" id="resSysVolt">48 V</div>
+                                <div class="stat-sub">نطاق التشغيل: <span class="mono-num" id="resVoltRange">42.0V - 57.6V</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Total Capacity Ah -->
+                        <div class="col-6 col-md-4">
+                            <div class="stat-box" style="--stat-color: #06b6d4;">
+                                <div class="stat-label">السعة الإجمالية (Total Ah)</div>
+                                <div class="stat-value text-info mono-num" id="resTotalAh">400 Ah</div>
+                                <div class="stat-sub">معيار القياس: <span class="mono-num" id="resCRateSub">C20</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Usable Energy vs Total Energy -->
+                        <div class="col-6 col-md-4">
+                            <div class="stat-box" style="--stat-color: #10b981;">
+                                <div class="stat-label">الطاقة الصافية القابلة للسحب</div>
+                                <div class="stat-value text-success mono-num" id="resUsableKwh">9.60 kWh</div>
+                                <div class="stat-sub">الإجمالية: <span class="mono-num" id="resTotalKwh">19.20 kWh</span> (<span class="mono-num" id="resDodSub">50%</span>)</div>
+                            </div>
+                        </div>
+
+                        <!-- Backup Runtime -->
+                        <div class="col-6 col-md-4">
+                            <div class="stat-box" style="--stat-color: #8b5cf6;">
+                                <div class="stat-label">زمن التشغيل على حمل <span class="mono-num" id="resLoadSub">1500W</span></div>
+                                <div class="stat-value mono-num" style="color: #c084fc;" id="resRuntime">5.8 ساعة</div>
+                                <div class="stat-sub">تيار السحب: <strong class="text-white mono-num" id="resLoadAmp">34.7 A</strong> (بكفاءة 90%)</div>
+                            </div>
+                        </div>
+
+                        <!-- Total Weight -->
+                        <div class="col-6 col-md-4">
+                            <div class="stat-box" style="--stat-color: #ec4899;">
+                                <div class="stat-label">الوزن الإجمالي للبنك</div>
+                                <div class="stat-value mono-num" id="resTotalWeight">464 kg</div>
+                                <div class="stat-sub">تأكد من متانة الحامل والأرضية</div>
+                            </div>
+                        </div>
+
+                        <!-- Total Cost -->
+                        <div class="col-6 col-md-4">
+                            <div class="stat-box" style="--stat-color: #38bdf8;">
+                                <div class="stat-label">التكلفة التقديرية للبنك</div>
+                                <div class="stat-value mono-num" id="resTotalCost">$1,920</div>
+                                <div class="stat-sub">لـ <span class="mono-num" id="resBatCountSub">8</span> بطاريات</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. 3-Stage Charger, Copper Cables & DC Breaker -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-info">
+                            <span class="icon-box bg-info bg-opacity-10 text-info"><i class="bi bi-lightning-charge-fill"></i></span>
+                            3. إعدادات الشاحن (3 مراحل) والكابلات وقاطع الحماية
+                        </h2>
+                        <span class="badge bg-info bg-opacity-25 text-info border border-info border-opacity-50" id="chemLabelBadge">AGM Battery</span>
+                    </div>
+
+                    <!-- 3-Stage Charging Voltages -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-4">
+                            <div class="charger-stage-card">
+                                <div class="small text-secondary">1. جهد الشحن السريع (Bulk)</div>
+                                <div class="fw-bold text-warning mono-num fs-5 my-1" id="voltBulk">57.6 V</div>
+                                <div class="text-muted" style="font-size: 0.72rem;">المرحلة الرئيسية</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="charger-stage-card">
+                                <div class="small text-secondary">2. جهد الامتصاص (Absorption)</div>
+                                <div class="fw-bold text-info mono-num fs-5 my-1" id="voltAbsorb">57.6 V</div>
+                                <div class="text-muted" style="font-size: 0.72rem;">تثبيت الامتلاء</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="charger-stage-card">
+                                <div class="small text-secondary">3. جهد التعويم (Float)</div>
+                                <div class="fw-bold text-success mono-num fs-5 my-1" id="voltFloat">54.4 V</div>
+                                <div class="text-muted" style="font-size: 0.72rem;">الحفاظ على الشحن</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charging Current, Time, Cables & Breaker -->
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="p-3 rounded-3 h-100" style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(255,255,255,0.07);">
+                                <div class="small text-secondary mb-1"><i class="bi bi-battery-charging text-success ms-1"></i> تيار الشحن الموصى به</div>
+                                <div class="fw-bold text-success mono-num fs-5" id="recChargeAmp">40A - 60A</div>
+                                <div class="small text-muted mt-1" id="recChargeTime">زمن الشحن: ~5.5 ساعة (0.1C-0.15C)</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="p-3 rounded-3 h-100" style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(255,255,255,0.07);">
+                                <div class="small text-secondary mb-1"><i class="bi bi-bezier2 text-warning ms-1"></i> مقاس الكابلات النحاسية</div>
+                                <div class="fw-bold text-warning mono-num fs-5" id="recCableSpec">6 AWG (16 mm²)</div>
+                                <div class="small text-muted mt-1">لربط البطاريات والإنفرتر بأقل فقد جهد</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="p-3 rounded-3 h-100" style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(255,255,255,0.07);">
+                                <div class="small text-secondary mb-1"><i class="bi bi-shield-check text-danger ms-1"></i> قاطع الحماية (DC Breaker)</div>
+                                <div class="fw-bold text-danger mono-num fs-5" id="recBreakerSpec">63A DC Fuse</div>
+                                <div class="small text-muted mt-1">يركب على الخط الموجب (+) الرئيسي</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Interactive Cross-Corner Wiring Schematic (SVG) -->
+                <div class="glass-card p-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-success">
+                            <span class="icon-box bg-success bg-opacity-10 text-success"><i class="bi bi-diagram-3-fill"></i></span>
+                            مخطط التوصيل البصري المتوازن (<span class="mono-num" id="svgHeaderConfig">4S × 2P</span>)
+                        </h2>
+                        <span class="badge bg-dark border border-success text-success">توصيل الأقطاب المتعاكسة (Diagonal Take-Off)</span>
+                    </div>
+
+                    <p class="small text-secondary mb-2">
+                        <i class="bi bi-lightbulb-fill text-warning ms-1"></i>
+                        <strong>قاعدة هندسية:</strong> عند ربط صفوف على التوازي، يتم أخذ الطرف الموجب (+) للإنفرتر من بداية الصف الأول، والطرف السالب (-) من نهاية الصف الأخير لضمان تساوي تيار الشحن والتفريغ بين جميع البطاريات.
+                    </p>
+
+                    <div class="wiring-canvas-wrap" id="svgDiagramContainer">
+                        <!-- Generated dynamically via JavaScript -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+<!-- قسم الدعم / Patreon -->
+    <section class="support-section py-4">
+        <div class="container">
+            <div class="support-card p-4 p-md-5 d-flex flex-column flex-md-row align-items-center justify-content-between gap-4">
+                
+                <!-- النص والأيقونة -->
+                <div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start text-center text-sm-end gap-3">
+                    <div class="support-heart-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div>
+                        <p class="fw-bold text-dark mb-0 lh-base" style="font-size: 0.95rem;">
+                            إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد من الدروس المجانية بجودة أعلى:
+                        </p>
+                    </div>
+                </div>
+
+                <!-- زر Patreon الاحترافي -->
+                <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                    <i class="fa-brands fa-patreon fs-5"></i>
+                    <span>ادعم المحتوى على Patreon</span>
+                    <i class="fa-solid fa-arrow-up-left-from-square small opacity-75"></i>
+                </a>
+
+            </div>
+        </div>
+    </section>
+    <!-- 6. Professional Footer -->
+    <footer class="app-footer py-4 mt-5">
+        <div class="container">
+            <div class="row align-items-center gy-3">
+                <div class="col-md-7 text-center text-md-end">
+                    <div class="d-flex flex-column flex-sm-row align-items-center justify-content-center justify-content-md-start gap-2">
+                        <span class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 px-2 py-1">
+                            <i class="bi bi-battery-full ms-1"></i> Lead-Acid Bank Pro
+                        </span>
+                        <span class="text-light small fw-semibold">
+                            جميع الحقوق محفوظة &copy; <span class="mono-num">2026</span> | تصميم وتطوير:
+                            <strong class="text-warning">هيثم زيدان (Haytham Zeidan)</strong>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-5 text-center text-md-start">
+                    <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="github-link-btn" aria-label="حساب GitHub للمهندس هيثم زيدان">
+                        <i class="bi bi-github"></i>
+                        <span>GitHub / wazefapress</span>
+                        <i class="bi bi-box-arrow-up-left small opacity-75"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Toast Notification -->
+    <div class="toast-custom" id="appToast">
+        <i class="bi bi-check-circle-fill text-success fs-5" id="toastIcon"></i>
+        <div>
+            <div class="fw-bold small" id="toastTitle">تم بنجاح!</div>
+            <div class="text-secondary" id="toastSubtitle" style="font-size: 0.76rem;">تمت العملية بنجاح.</div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /**
+         * Lead-Acid Battery Bank & Solar/UPS Calculator Pro
+         * Supports AGM, Gel, Tubular, and Flooded batteries (2V, 6V, 12V),
+         * 3-stage charging parameters, copper cable sizing, DC breaker calculation,
+         * balanced diagonal parallel SVG schematic, and full PWA support.
+         */
+
+        // Chemistry Voltage & DoD Profiles (Per 12V equivalent block, scaled by V/12)
+        const CHEM_PROFILES = {
+            agm: {
+                label: 'AGM Sealed',
+                defaultDod: 50,
+                bulkPer12V: 14.40,
+                absorbPer12V: 14.40,
+                floatPer12V: 13.60,
+                cutoffPer12V: 10.50
+            },
+            gel: {
+                label: 'Gel Deep Cycle',
+                defaultDod: 60,
+                bulkPer12V: 14.20,
+                absorbPer12V: 14.20,
+                floatPer12V: 13.50,
+                cutoffPer12V: 10.50
+            },
+            tubular: {
+                label: 'Tubular Solar',
+                defaultDod: 75,
+                bulkPer12V: 14.80,
+                absorbPer12V: 14.70,
+                floatPer12V: 13.65,
+                cutoffPer12V: 10.50
+            },
+            flooded: {
+                label: 'Flooded Lead-Acid',
+                defaultDod: 50,
+                bulkPer12V: 14.60,
+                absorbPer12V: 14.60,
+                floatPer12V: 13.50,
+                cutoffPer12V: 10.50
+            }
+        };
+
+        // DOM Elements Cache
+        const els = {
+            batType: document.getElementById('batType'),
+            batVolt: document.getElementById('batVolt'),
+            batAh: document.getElementById('batAh'),
+            cRate: document.getElementById('cRate'),
+            dodSlider: document.getElementById('dodSlider'),
+            dodLabel: document.getElementById('dodLabel'),
+            batWeight: document.getElementById('batWeight'),
+            batPrice: document.getElementById('batPrice'),
+
+            seriesCount: document.getElementById('seriesCount'),
+            parallelCount: document.getElementById('parallelCount'),
+            loadWatts: document.getElementById('loadWatts'),
+            backupHours: document.getElementById('backupHours'),
+            btnAutoCalcP: document.getElementById('btnAutoCalcP'),
+
+            alertsBox: document.getElementById('alertsBox'),
+            badgeConfig: document.getElementById('badgeConfig'),
+            badgeTotalBats: document.getElementById('badgeTotalBats'),
+
+            resSysVolt: document.getElementById('resSysVolt'),
+            resVoltRange: document.getElementById('resVoltRange'),
+            resTotalAh: document.getElementById('resTotalAh'),
+            resCRateSub: document.getElementById('resCRateSub'),
+            resUsableKwh: document.getElementById('resUsableKwh'),
+            resTotalKwh: document.getElementById('resTotalKwh'),
+            resDodSub: document.getElementById('resDodSub'),
+            resLoadSub: document.getElementById('resLoadSub'),
+            resRuntime: document.getElementById('resRuntime'),
+            resLoadAmp: document.getElementById('resLoadAmp'),
+            resTotalWeight: document.getElementById('resTotalWeight'),
+            resTotalCost: document.getElementById('resTotalCost'),
+            resBatCountSub: document.getElementById('resBatCountSub'),
+
+            chemLabelBadge: document.getElementById('chemLabelBadge'),
+            voltBulk: document.getElementById('voltBulk'),
+            voltAbsorb: document.getElementById('voltAbsorb'),
+            voltFloat: document.getElementById('voltFloat'),
+            recChargeAmp: document.getElementById('recChargeAmp'),
+            recChargeTime: document.getElementById('recChargeTime'),
+            recCableSpec: document.getElementById('recCableSpec'),
+            recBreakerSpec: document.getElementById('recBreakerSpec'),
+
+            svgHeaderConfig: document.getElementById('svgHeaderConfig'),
+            svgDiagramContainer: document.getElementById('svgDiagramContainer'),
+
+            btnShareApp: document.getElementById('btnShareApp'),
+            btnInstallApp: document.getElementById('btnInstallApp'),
+            btnCopyReport: document.getElementById('btnCopyReport'),
+            btnReset: document.getElementById('btnReset'),
+            appToast: document.getElementById('appToast'),
+            toastIcon: document.getElementById('toastIcon'),
+            toastTitle: document.getElementById('toastTitle'),
+            toastSubtitle: document.getElementById('toastSubtitle')
+        };
+
+        let currentReport = {};
+
+        // Toast Notification Helper
+        let toastTimer;
+        function showToast(title, subtitle, iconClass = 'bi-check-circle-fill text-success') {
+            els.toastTitle.textContent = title;
+            els.toastSubtitle.textContent = subtitle;
+            els.toastIcon.className = `bi ${iconClass} fs-5`;
+            els.appToast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => els.appToast.classList.remove('show'), 3800);
+        }
+
+        // Copper Cable Size Lookup (Based on continuous DC current & voltage drop safety)
+        function getCopperCableSpec(amps) {
+            if (amps <= 20) return "12 AWG (4 mm²)";
+            if (amps <= 32) return "10 AWG (6 mm²)";
+            if (amps <= 50) return "8 AWG (10 mm²)";
+            if (amps <= 75) return "6 AWG (16 mm²)";
+            if (amps <= 115) return "4 AWG (25 mm²)";
+            if (amps <= 155) return "2 AWG (35 mm²)";
+            if (amps <= 210) return "1/0 AWG (50 mm²)";
+            if (amps <= 275) return "2/0 AWG (70 mm²)";
+            return "4/0 AWG (95 mm²)";
+        }
+
+        // Standard DC Breaker / Fuse Sizes
+        function getStandardBreaker(amps) {
+            const standards = [16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 300, 400];
+            return standards.find(s => s >= amps) || Math.ceil(amps / 50) * 50;
+        }
+
+        /**
+         * Main Lead-Acid Bank Calculation Engine
+         */
+        function calculateLeadAcid() {
+            const typeKey = els.batType.value;
+            const profile = CHEM_PROFILES[typeKey] || CHEM_PROFILES.agm;
+
+            const singleV = parseFloat(els.batVolt.value) || 12;
+            const singleAh = Math.max(1, parseFloat(els.batAh.value) || 200);
+            const cRate = els.cRate.value;
+            const dodPct = parseFloat(els.dodSlider.value) || 50;
+            els.dodLabel.textContent = `${dodPct}%`;
+
+            const singleWeight = Math.max(0, parseFloat(els.batWeight.value) || 0);
+            const singlePrice = Math.max(0, parseFloat(els.batPrice.value) || 0);
+
+            const S = Math.min(48, Math.max(1, parseInt(els.seriesCount.value) || 1));
+            const P = Math.min(16, Math.max(1, parseInt(els.parallelCount.value) || 1));
+
+            const loadW = Math.max(0, parseFloat(els.loadWatts.value) || 0);
+
+            // 1. Core Bank Specs
+            const totalBats = S * P;
+            const sysVolt = S * singleV;
+            const totalAh = P * singleAh;
+            const totalWh = sysVolt * totalAh;
+            const totalKwh = totalWh / 1000;
+
+            const usableWh = totalWh * (dodPct / 100);
+            const usableKwh = usableWh / 1000;
+
+            const totalWeightKg = totalBats * singleWeight;
+            const totalCost = totalBats * singlePrice;
+
+            // 2. Load Current & Runtime (Accounting for ~90% Inverter efficiency)
+            const inverterEff = 0.90;
+            const dcLoadWatts = loadW / inverterEff;
+            const loadCurrentA = sysVolt > 0 ? (dcLoadWatts / sysVolt) : 0;
+            const runtimeHours = dcLoadWatts > 0 ? (usableWh / dcLoadWatts) : 0;
+
+            // 3. 3-Stage Charger Voltages (Scaled relative to 12V nominal)
+            const scale12 = sysVolt / 12;
+            const bulkV = profile.bulkPer12V * scale12;
+            const absorbV = profile.absorbPer12V * scale12;
+            const floatV = profile.floatPer12V * scale12;
+            const cutoffV = profile.cutoffPer12V * scale12;
+
+            // Recommended Charging Current: 0.10C to 0.15C of total bank Ah
+            const chargeAmpMin = totalAh * 0.10;
+            const chargeAmpMax = totalAh * 0.15;
+            // Estimate recharge time to replenish DoD energy (with ~1.18 charge factor)
+            const ahToReplenish = totalAh * (dodPct / 100) * 1.18;
+            const avgChargeA = (chargeAmpMin + chargeAmpMax) / 2;
+            const estChargeHours = avgChargeA > 0 ? (ahToReplenish / avgChargeA) : 0;
+
+            // 4. Copper Cables & DC Breaker Sizing
+            const designCurrentA = Math.max(loadCurrentA, chargeAmpMax);
+            const cableSpec = getCopperCableSpec(designCurrentA * 1.15);
+            const breakerA = getStandardBreaker(designCurrentA * 1.25);
+
+            // 5. Smart Engineering Warnings
+            const alerts = [];
+            if (P >= 4) {
+                alerts.push({
+                    type: 'warning',
+                    icon: 'bi-exclamation-triangle-fill',
+                    text: `تحذير هندسي (${P} صفوف توازي): توصيل أكثر من 3 صفوف بطاريات رصاصية على التوازي قد يسبب عدم توازن التيار وتلف البطاريات مبكراً. يُنصح باستخدام بطاريات بسعة أكبر (Ah) لتقليل عدد الصفوف.`
+                });
+            }
+            if ((typeKey === 'agm' || typeKey === 'flooded') && dodPct > 55) {
+                alerts.push({
+                    type: 'danger',
+                    icon: 'bi-battery-half',
+                    text: `تنبيه عمر البطارية: ضبط عمق التفريغ على ${dodPct}% لبطاريات ${profile.label} سيقلل عدد دورات الشحن (Cycle Life) بشكل حاد. الحد المثالي الموصى به هو 50%.`
+                });
+            }
+            if (typeKey === 'flooded') {
+                alerts.push({
+                    type: 'info',
+                    icon: 'bi-wind',
+                    text: `ملاحظة سلامة: البطاريات السائلة (Flooded) تطلق غاز الهيدروجين أثناء الشحن؛ تأكد من وضعها في مكان جيد التهوية وفحص مستوى الماء المقطر دورياً.`
+                });
+            }
+
+            renderAlerts(alerts);
+
+            // 6. Update UI Elements
+            els.badgeConfig.textContent = `${S}S${P}P`;
+            els.badgeTotalBats.textContent = `${totalBats} ${totalBats === 1 ? 'بطارية' : (totalBats <= 10 ? 'بطاريات' : 'بطارية')}`;
+
+            els.resSysVolt.textContent = `${sysVolt} V`;
+            els.resVoltRange.textContent = `${cutoffV.toFixed(1)}V - ${bulkV.toFixed(1)}V`;
+
+            els.resTotalAh.textContent = `${totalAh.toLocaleString('en-US')} Ah`;
+            els.resCRateSub.textContent = cRate;
+
+            els.resUsableKwh.textContent = `${usableKwh.toFixed(2)} kWh`;
+            els.resTotalKwh.textContent = `${totalKwh.toFixed(2)} kWh`;
+            els.resDodSub.textContent = `${dodPct}% DoD`;
+
+            els.resLoadSub.textContent = `${loadW}W`;
+            els.resRuntime.textContent = `${runtimeHours.toFixed(1)} ساعة`;
+            els.resLoadAmp.textContent = `${loadCurrentA.toFixed(1)} A`;
+
+            els.resTotalWeight.textContent = `${totalWeightKg.toLocaleString('en-US')} kg`;
+            els.resTotalCost.textContent = `$${totalCost.toLocaleString('en-US')}`;
+            els.resBatCountSub.textContent = totalBats;
+
+            // Charger & Cables UI
+            els.chemLabelBadge.textContent = profile.label;
+            els.voltBulk.textContent = `${bulkV.toFixed(1)} V`;
+            els.voltAbsorb.textContent = `${absorbV.toFixed(1)} V`;
+            els.voltFloat.textContent = `${floatV.toFixed(1)} V`;
+
+            els.recChargeAmp.textContent = `${chargeAmpMin.toFixed(0)}A - ${chargeAmpMax.toFixed(0)}A`;
+            els.recChargeTime.textContent = `زمن الشحن: ~${estChargeHours.toFixed(1)} ساعة (0.1C-0.15C)`;
+            els.recCableSpec.textContent = cableSpec;
+            els.recBreakerSpec.textContent = `${breakerA}A DC Breaker`;
+
+            // Sync System Voltage Preset Buttons
+            document.querySelectorAll('.sys-v-btn').forEach(btn => {
+                const targetSysV = parseInt(btn.dataset.v);
+                btn.classList.toggle('active', targetSysV === sysVolt);
+            });
+
+            // Render Interactive SVG Wiring Diagram
+            els.svgHeaderConfig.textContent = `${S}S × ${P}P`;
+            renderLeadAcidSvg(S, P, singleV, singleAh, sysVolt, totalAh, breakerA, cableSpec);
+
+            // Save Report Object
+            currentReport = {
+                type: profile.label,
+                singleSpec: `${singleV}V ${singleAh}Ah (${cRate}) | عمق التفريغ: ${dodPct}%`,
+                config: `${S}S${P}P (إجمالي ${totalBats} بطارية)`,
+                sysVolt: `${sysVolt}V (نطاق التشغيل: ${cutoffV.toFixed(1)}V - ${bulkV.toFixed(1)}V)`,
+                capacity: `${totalAh}Ah | الطاقة الكلية: ${totalKwh.toFixed(2)}kWh | الصافية القابلة للسحب: ${usableKwh.toFixed(2)}kWh`,
+                runtime: `${runtimeHours.toFixed(1)} ساعة على حمل ${loadW}W (تيار السحب ${loadCurrentA.toFixed(1)}A)`,
+                chargerStages: `Bulk: ${bulkV.toFixed(1)}V | Absorption: ${absorbV.toFixed(1)}V | Float: ${floatV.toFixed(1)}V`,
+                chargeAmp: `${chargeAmpMin.toFixed(0)}A - ${chargeAmpMax.toFixed(0)}A (زمن الشحن ~${estChargeHours.toFixed(1)} ساعة)`,
+                cablesBreaker: `الكابلات: ${cableSpec} | القاطع: ${breakerA}A DC`,
+                weightCost: `الوزن الكلي: ${totalWeightKg}kg | التكلفة التقديرية: $${totalCost}`
+            };
+        }
+
+        function renderAlerts(alerts) {
+            if (alerts.length === 0) {
+                els.alertsBox.innerHTML = '';
+                return;
+            }
+            els.alertsBox.innerHTML = alerts.map(a => `
+                <div class="alert alert-${a.type} d-flex align-items-center gap-2 py-2 px-3 mb-2 rounded-3 shadow-sm" role="alert">
+                    <i class="bi ${a.icon} fs-5 flex-shrink-0"></i>
+                    <div class="small fw-semibold">${a.text}</div>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * Renders Balanced Diagonal Take-Off SVG Wiring Diagram
+         */
+        function renderLeadAcidSvg(S, P, singleV, singleAh, sysVolt, totalAh, breakerA, cableSpec) {
+            const renderS = Math.min(S, 6);
+            const renderP = Math.min(P, 4);
+
+            const batW = 105;
+            const batH = 56;
+            const gapX = 36;
+            const gapY = 34;
+            const startX = 180;
+            const startY = 45;
+
+            const svgW = Math.max(720, startX + renderS * (batW + gapX) + 60);
+            const svgH = Math.max(250, startY + renderP * (batH + gapY) + 55);
+
+            let svg = `<svg viewBox="0 0 ${svgW} ${svgH}" width="100%" style="min-width: 620px; height: auto;" xmlns="http://www.w3.org/2000/svg">
+                <rect width="${svgW}" height="${svgH}" rx="12" fill="#070b14"/>`;
+
+            // Inverter / Load Box on the Left
+            const invY = (svgH / 2) - 55;
+            svg += `
+                <rect x="18" y="${invY}" width="120" height="110" rx="12" fill="#111c33" stroke="#06b6d4" stroke-width="2.5"/>
+                <text x="78" y="${invY + 32}" fill="#38bdf8" font-size="13" font-weight="bold" font-family="Cairo" text-anchor="middle">الإنفرتر / الشاحن</text>
+                <text x="78" y="${invY + 55}" fill="#ffffff" font-size="12" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">${sysVolt}V ${totalAh}Ah</text>
+                <text x="78" y="${invY + 76}" fill="#fbbf24" font-size="10" font-family="JetBrains Mono" text-anchor="middle">Breaker: ${breakerA}A</text>
+                <text x="78" y="${invY + 95}" fill="#94a3b8" font-size="9.5" font-family="JetBrains Mono" text-anchor="middle">${cableSpec.split(' ')[0]} AWG</text>
+            `;
+
+            // Draw Rows (Parallel Strings) and Columns (Series Batteries)
+            for (let p = 0; p < renderP; p++) {
+                const y = startY + p * (batH + gapY);
+
+                // Parallel Vertical Bus Connectors between rows
+                if (p > 0) {
+                    const prevY = startY + (p - 1) * (batH + gapY);
+                    // Left (+) parallel link
+                    svg += `<line x1="${startX + 18}" y1="${prevY}" x2="${startX + 18}" y2="${y}" stroke="#f43f5e" stroke-width="3"/>`;
+                    // Right (-) parallel link
+                    const lastBatX = startX + (renderS - 1) * (batW + gapX) + batW - 18;
+                    svg += `<line x1="${lastBatX}" y1="${prevY}" x2="${lastBatX}" y2="${y}" stroke="#94a3b8" stroke-width="3"/>`;
+                }
+
+                for (let s = 0; s < renderS; s++) {
+                    const x = startX + s * (batW + gapX);
+
+                    // Series Jumper Wire to next battery in row
+                    if (s < renderS - 1) {
+                        const x1 = x + batW - 18;
+                        const x2 = x + batW + gapX + 18;
+                        svg += `<path d="M ${x1} ${y} L ${x1} ${y - 12} L ${x2} ${y - 12} L ${x2} ${y}" stroke="#f59e0b" stroke-width="2.5" fill="none"/>`;
+                    }
+
+                    // Battery Body
+                    svg += `
+                        <rect x="${x}" y="${y}" width="${batW}" height="${batH}" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+                        <!-- Positive Terminal (+) Left -->
+                        <rect x="${x + 12}" y="${y - 5}" width="12" height="5" rx="1" fill="#f43f5e"/>
+                        <text x="${x + 18}" y="${y + 15}" fill="#fb7185" font-size="11" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">+</text>
+                        <!-- Negative Terminal (-) Right -->
+                        <rect x="${x + batW - 24}" y="${y - 5}" width="12" height="5" rx="1" fill="#94a3b8"/>
+                        <text x="${x + batW - 18}" y="${y + 15}" fill="#cbd5e1" font-size="11" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">-</text>
+                        <!-- Label -->
+                        <text x="${x + batW / 2}" y="${y + 33}" fill="#ffffff" font-size="11" font-weight="bold" font-family="JetBrains Mono" text-anchor="middle">${singleV}V ${singleAh}Ah</text>
+                        <text x="${x + batW / 2}" y="${y + 47}" fill="#94a3b8" font-size="9" font-family="JetBrains Mono" text-anchor="middle">P${p + 1}-S${s + 1}</text>
+                    `;
+                }
+            }
+
+            // Diagonal Main Take-Off Wires to Inverter
+            // Top-Left Positive (+) Main Cable
+            const posStartX = startX + 18;
+            const posStartY = startY;
+            svg += `<path d="M 138 ${invY + 30} L ${posStartX} ${invY + 30} L ${posStartX} ${posStartY}" stroke="#f43f5e" stroke-width="3.5" fill="none"/>`;
+            svg += `<text x="158" y="${invY + 23}" fill="#fb7185" font-size="11" font-weight="bold" font-family="JetBrains Mono">+</text>`;
+
+            // Bottom-Right Negative (-) Main Cable (Diagonal Balance!)
+            const negEndX = startX + (renderS - 1) * (batW + gapX) + batW - 18;
+            const negEndY = startY + (renderP - 1) * (batH + gapY) + batH;
+            const bottomBusY = svgH - 22;
+            svg += `<path d="M 138 ${invY + 80} L 155 ${invY + 80} L 155 ${bottomBusY} L ${negEndX} ${bottomBusY} L ${negEndX} ${negEndY}" stroke="#94a3b8" stroke-width="3.5" fill="none"/>`;
+            svg += `<text x="158" y="${invY + 74}" fill="#cbd5e1" font-size="11" font-weight="bold" font-family="JetBrains Mono">-</text>`;
+
+            if (S > renderS || P > renderP) {
+                svg += `<text x="${svgW / 2 + 60}" y="${svgH - 7}" fill="#fbbf24" font-size="10.5" font-family="Cairo" text-anchor="middle">* تم رسم (${renderS}S × ${renderP}P) كنموذج توضيحي للتوصيل المتوازن من أصل (${S}S × ${P}P)</text>`;
+            }
+
+            svg += `</svg>`;
+            els.svgDiagramContainer.innerHTML = svg;
+        }
+
+        // Event Listeners
+        els.batType.addEventListener('change', () => {
+            const prof = CHEM_PROFILES[els.batType.value];
+            if (prof) {
+                els.dodSlider.value = prof.defaultDod;
+            }
+            calculateLeadAcid();
+        });
+
+        [
+            els.batVolt, els.batAh, els.cRate, els.dodSlider,
+            els.batWeight, els.batPrice, els.seriesCount,
+            els.parallelCount, els.loadWatts, els.backupHours
+        ].forEach(el => el.addEventListener('input', calculateLeadAcid));
+
+        // System Voltage Preset Buttons
+        document.querySelectorAll('.sys-v-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetSysV = parseInt(btn.dataset.v) || 48;
+                const singleV = parseFloat(els.batVolt.value) || 12;
+                const neededS = Math.max(1, Math.round(targetSysV / singleV));
+                els.seriesCount.value = neededS;
+                calculateLeadAcid();
+            });
+        });
+
+        // Auto Calculate Parallel Rows (P) from Load Watts & Backup Hours
+        els.btnAutoCalcP.addEventListener('click', () => {
+            const loadW = Math.max(10, parseFloat(els.loadWatts.value) || 1500);
+            const hours = Math.max(0.5, parseFloat(els.backupHours.value) || 5);
+            const dodPct = (parseFloat(els.dodSlider.value) || 50) / 100;
+            const singleV = parseFloat(els.batVolt.value) || 12;
+            const singleAh = Math.max(1, parseFloat(els.batAh.value) || 200);
+            const S = Math.max(1, parseInt(els.seriesCount.value) || 4);
+
+            const sysVolt = S * singleV;
+            const inverterEff = 0.90;
+            const neededUsableWh = (loadW / inverterEff) * hours;
+            const neededTotalWh = neededUsableWh / dodPct;
+            const neededTotalAh = neededTotalWh / sysVolt;
+            const neededP = Math.max(1, Math.ceil(neededTotalAh / singleAh));
+
+            els.parallelCount.value = neededP;
+            calculateLeadAcid();
+            showToast('تم حساب صفوف التوازي!', `تحتاج إلى ${neededP} صفوف توازي لتشغيل ${loadW}W لمدة ${hours} ساعة بأمان.`);
+        });
+
+        // Reset Button
+        els.btnReset.addEventListener('click', () => {
+            els.batType.value = 'agm';
+            els.batVolt.value = '12';
+            els.batAh.value = 200;
+            els.cRate.value = 'C20';
+            els.dodSlider.value = 50;
+            els.batWeight.value = 58;
+            els.batPrice.value = 240;
+            els.seriesCount.value = 4;
+            els.parallelCount.value = 2;
+            els.loadWatts.value = 1500;
+            els.backupHours.value = 5;
+            calculateLeadAcid();
+            showToast('تمت إعادة الضبط', 'تم استرجاع القيم الافتراضية لبنك 48V 400Ah.');
+        });
+
+        // Safe Clipboard Copy Helper
+        function copyTextToClipboard(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+        }
+
+        // Copy Engineering Report
+        els.btnCopyReport.addEventListener('click', () => {
+            const r = currentReport;
+            const text = `🔋 تقرير تصميم بنك البطاريات الرصاصية (Lead-Acid Bank Pro)
+=========================================================
+• نوع البطارية: ${r.type}
+• مواصفات البطارية الواحدة: ${r.singleSpec}
+• التكوين الهندسي: ${r.config}
+• جهد النظام: ${r.sysVolt}
+• السعة والطاقة: ${r.capacity}
+• زمن التشغيل المتوقع: ${r.runtime}
+
+⚡ إعدادات الشاحن والحماية:
+• مراحل الشحن الثلاث: ${r.chargerStages}
+• تيار الشحن الموصى به: ${r.chargeAmp}
+• الكابلات والقاطع: ${r.cablesBreaker}
+• الوزن والتكلفة: ${r.weightCost}
+=========================================================`;
+            copyTextToClipboard(text);
+            showToast('تم نسخ التقرير الهندسي!', 'يمكنك الآن لصق مواصفات بنك البطاريات ومشاركتها.');
+        });
+
+        // Web Share API + Fallback
+        els.btnShareApp.addEventListener('click', async () => {
+            const shareData = {
+                title: 'حاسبة تجميع البطاريات الرصاصية الشاملة | Lead-Acid Pro',
+                text: 'حاسبة هندسية متكاملة لتصميم بنوك البطاريات الرصاصية (AGM, Gel, Tubular, Flooded) وإعدادات الشاحن والكابلات.',
+                url: window.location.href
+            };
+            if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+                try {
+                    await navigator.share(shareData);
+                    showToast('شكراً لمشاركة التطبيق!', 'تم فتح نافذة المشاركة بنجاح.', 'bi-share-fill text-warning');
+                } catch (err) {
+                    if (err.name !== 'AbortError') {
+                        copyTextToClipboard(window.location.href);
+                        showToast('تم نسخ رابط التطبيق!', 'انسخ الرابط وشاركه مع أصدقائك.', 'bi-link-45deg text-warning');
+                    }
+                }
+            } else {
+                copyTextToClipboard(window.location.href);
+                showToast('تم نسخ رابط التطبيق للحافظة!', 'يمكنك الآن مشاركة الرابط في أي مكان.', 'bi-link-45deg text-warning');
+            }
+        });
+
+        // PWA Setup: Dynamic Manifest, SVG Icon & Service Worker
+        let deferredInstallPrompt = null;
+        (function setupDynamicPWA() {
+            try {
+                const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                    <rect width="512" height="512" rx="110" fill="#090d16"/>
+                    <rect x="116" y="150" width="280" height="230" rx="28" fill="none" stroke="#f59e0b" stroke-width="24"/>
+                    <rect x="155" y="115" width="48" height="35" rx="8" fill="#f43f5e"/>
+                    <rect x="309" y="115" width="48" height="35" rx="8" fill="#94a3b8"/>
+                    <path d="M270 195 L220 270 L260 270 L242 335 L296 255 L256 255 Z" fill="#10b981"/>
+                </svg>`;
+                const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+                const manifestObj = {
+                    name: 'حاسبة تجميع البطاريات الرصاصية الشاملة',
+                    short_name: 'Lead-Acid Pro',
+                    description: 'حاسبة هندسية متكاملة لتصميم بنوك البطاريات الرصاصية وأنظمة الطاقة الشمسية والـ UPS',
+                    start_url: window.location.href,
+                    display: 'standalone',
+                    background_color: '#090d16',
+                    theme_color: '#090d16',
+                    dir: 'rtl',
+                    lang: 'ar',
+                    icons: [
+                        { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                        { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                    ]
+                };
+
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const linkEl = document.createElement('link');
+                linkEl.rel = 'manifest';
+                linkEl.href = URL.createObjectURL(manifestBlob);
+                document.head.appendChild(linkEl);
+
+                if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                    const swCode = `
+                        const CACHE_NAME = 'lead-acid-pro-v1';
+                        self.addEventListener('install', () => self.skipWaiting());
+                        self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
+                        self.addEventListener('fetch', (e) => {
+                            if (e.request.method !== 'GET') return;
+                            e.respondWith(
+                                fetch(e.request)
+                                    .then((res) => {
+                                        const clone = res.clone();
+                                        caches.open(CACHE_NAME).then((c) => c.put(e.request, clone));
+                                        return res;
+                                    })
+                                    .catch(() => caches.match(e.request))
+                            );
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+                }
+            } catch (err) {
+                console.warn('PWA init info:', err);
+            }
+        })();
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            els.btnInstallApp.innerHTML = '<i class="bi bi-download ms-1"></i> تثبيت التطبيق الآن';
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            showToast('تم تثبيت التطبيق بنجاح!', 'يمكنك الآن فتح حاسبة البطاريات الرصاصية من شاشتك الرئيسية بدون إنترنت.', 'bi-patch-check-fill text-success');
+        });
+
+        els.btnInstallApp.addEventListener('click', async () => {
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+            if (isStandalone) {
+                showToast('التطبيق مثبت ويعمل بالفعل!', 'أنت تستخدم التطبيق حالياً بوضع التطبيق المستقل.', 'bi-check-circle-fill text-info');
+                return;
+            }
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') deferredInstallPrompt = null;
+            } else if (isIOS) {
+                showToast('التثبيت على iPhone / iPad', 'اضغط على زر المشاركة (Share) في Safari ثم اختر "إضافة إلى الشاشة الرئيسية".', 'bi-apple text-info');
+            } else {
+                showToast('تثبيت التطبيق على جهازك', 'افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".', 'bi-info-circle-fill text-warning');
+            }
+        });
+
+        // Initial Calculation
+        window.addEventListener('DOMContentLoaded', calculateLeadAcid);
+    </script>
+</body>
+</html>

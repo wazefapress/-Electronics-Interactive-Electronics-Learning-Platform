@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة تجميع بطاريات الليثيوم 18650 واختيار BMS</title>
+    <meta name="theme-color" content="#0b0f19">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="حاسبة 18650 & BMS">
+    
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3 RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+   <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --card-bg: rgba(20, 27, 45, 0.78);
+            --card-border: rgba(56, 189, 248, 0.18);
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --accent-indigo: #6366f1;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .mono-num {
+            font-family: 'JetBrains Mono', monospace;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.38);
+        }
+
+        .section-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 0.85rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .icon-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        /* Form Controls */
+        .form-label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 0.35rem;
+        }
+
+        .form-control, .form-select {
+            background-color: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #f8fafc;
+            border-radius: 10px;
+            padding: 0.55rem 0.85rem;
+            font-weight: 600;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: rgba(15, 23, 42, 0.98);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 0.2rem rgba(6, 182, 212, 0.2);
+            color: #fff;
+        }
+
+        .input-group-text {
+            background-color: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: var(--accent-cyan);
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        /* Preset Chips */
+        .preset-btn {
+            background: rgba(30, 41, 59, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            color: #e2e8f0;
+            border-radius: 8px;
+            padding: 0.35rem 0.65rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.15s ease;
+        }
+
+        .preset-btn:hover, .preset-btn.active {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: var(--accent-cyan);
+            color: #fff;
+        }
+
+        /* Stat Boxes */
+        .stat-box {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 0.95rem;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--stat-color, var(--accent-cyan));
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-value {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .stat-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Visual Battery Matrix */
+        .matrix-container {
+            background: rgba(9, 13, 22, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 12px;
+            padding: 1rem;
+            overflow-x: auto;
+            max-height: 360px;
+        }
+
+        .series-bus {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+            padding: 4px 8px;
+            background: rgba(30, 41, 59, 0.45);
+            border-radius: 8px;
+            border-right: 3px solid var(--accent-cyan);
+            min-width: max-content;
+        }
+
+        .series-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            width: 58px;
+            flex-shrink: 0;
+        }
+
+        .cell-18650 {
+            width: 26px;
+            height: 44px;
+            border-radius: 5px;
+            background: linear-gradient(145deg, #10b981, #047857);
+            border: 1px solid #34d399;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2px 0;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+            flex-shrink: 0;
+        }
+
+        .cell-18650::before {
+            content: '';
+            width: 10px;
+            height: 3px;
+            background: #e2e8f0;
+            border-radius: 2px 2px 0 0;
+            margin-top: -5px;
+        }
+
+        .cell-18650 span {
+            font-size: 0.55rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1;
+        }
+
+        /* BMS Badge Highlight */
+        .bms-hero {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(16, 185, 129, 0.14));
+            border: 1px solid rgba(6, 182, 212, 0.4);
+            border-radius: 14px;
+            padding: 1.15rem;
+        }
+
+        .wire-tag {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin: 2px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .wire-b-minus { background: #1e293b; color: #f8fafc; border: 1px solid #64748b; }
+        .wire-b-mid { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+        .wire-b-plus { background: rgba(244, 63, 94, 0.2); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.5); }
+
+        /* Custom Range Slider */
+        input[type=range].form-range::-webkit-slider-thumb {
+            background: var(--accent-cyan);
+        }
+
+        /* Toast Notification */
+        .toast-custom {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 9999;
+            background: #0f172a;
+            border: 1px solid var(--accent-emerald);
+            color: #fff;
+            padding: 0.85rem 1.25rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            transform: translateY(120%);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .toast-custom.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Top Navbar & PWA Buttons */
+        .top-navbar {
+            background: rgba(11, 15, 25, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        .btn-install-pwa {
+            background: linear-gradient(135deg, #06b6d4, #10b981);
+            border: none;
+            color: #06111c;
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .btn-install-pwa:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+            color: #020617;
+        }
+
+        .btn-share-app {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #38bdf8;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .btn-share-app:hover {
+            background: rgba(56, 189, 248, 0.18);
+            border-color: #38bdf8;
+            color: #fff;
+        }
+
+        /* Professional Footer */
+        .app-footer {
+            background: rgba(11, 15, 25, 0.92);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(56, 189, 248, 0.16);
+            margin-top: auto;
+        }
+
+        .github-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.5rem 1.1rem;
+            border-radius: 12px;
+            background: rgba(30, 41, 59, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #f1f5f9;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .github-link-btn:hover {
+            background: #f8fafc;
+            color: #0f172a;
+            border-color: #f8fafc;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(248, 250, 252, 0.18);
+        }
+
+        .github-link-btn i {
+            font-size: 1.15rem;
+            transition: transform 0.25s ease;
+        }
+
+        .github-link-btn:hover i {
+            transform: rotate(-8deg) scale(1.1);
+        }
+        /* تنسيق قسم الدعم وزر Patreon */
+.support-section {
+    background: linear-gradient(to left, #eff6ff, #eef2ff, #f8fafc);
+    border-top: 1px solid #e2e8f0;
+}
+.support-card {
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(191, 219, 254, 0.8);
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.05);
+}
+.support-heart-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
+}
+.btn-patreon {
+    background: linear-gradient(to left, #ff424d, #e63946);
+    color: #ffffff !important;
+    border: none;
+    border-radius: 1rem;
+    padding: 0.85rem 1.5rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    box-shadow: 0 8px 20px -4px rgba(225, 29, 72, 0.3);
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+.btn-patreon:hover {
+    background: linear-gradient(to left, #e63946, #d62839);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -4px rgba(225, 29, 72, 0.4);
+}
+.btn-patreon i {
+    transition: transform 0.2s ease;
+}
+.btn-patreon:hover .fa-patreon {
+    transform: scale(1.15);
+}
+.btn-patreon:hover .fa-arrow-up-left-from-square {
+    transform: translate(-2px, -2px);
+}
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-expand-lg top-navbar py-3 mb-4">
+        <div class="container">
+            <div class="d-flex align-items-center gap-3">
+                <div class="icon-box bg-info bg-opacity-25 text-info border border-info border-opacity-50">
+                    <i class="bi bi-battery-charging fs-4"></i>
+                </div>
+                <div>
+                    <h1 class="h5 mb-0 fw-bold text-white">مُصمّم حزم بطاريات الليثيوم <span class="text-info mono-num">18650</span></h1>
+                    <small class="text-secondary d-none d-sm-inline">حاسبة التجميع الهندسي + اختيار لوحة الحماية BMS وشرائح النيكل</small>
+                </div>
+            </div>
+            
+            <!-- Action Buttons: Share, Install PWA, Copy Report, Reset -->
+            <div class="d-flex flex-wrap align-items-center gap-2 mt-3 mt-lg-0">
+                <button type="button" class="btn btn-share-app btn-sm rounded-3 px-3 py-2" id="btnShareApp" title="مشاركة رابط التطبيق">
+                    <i class="bi bi-share-fill ms-1"></i> مشاركة التطبيق
+                </button>
+                <button type="button" class="btn btn-install-pwa btn-sm rounded-3 px-3 py-2" id="btnInstallApp" title="تثبيت التطبيق على جهازك">
+                    <i class="bi bi-download ms-1"></i> تثبيت التطبيق
+                </button>
+                <div class="vr bg-secondary opacity-25 d-none d-sm-block mx-1" style="height: 24px;"></div>
+                <button type="button" class="btn btn-info btn-sm rounded-3 px-3 py-2 fw-bold text-dark" id="btnCopyReport">
+                    <i class="bi bi-clipboard-check ms-1"></i> نسخ التقرير
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-3 px-2 py-2" id="btnReset" title="إعادة ضبط القيم الافتراضية">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </button>
+            </div>
+        </div>
+        <div class="container">
+<a href="https://electronics.haythamzeidan.workers.dev/" class="btn btn-sm btn-outline-info back-home-link d-inline-flex align-items-center gap-2 fw-semibold">
+<i class="bi bi-arrow-right-circle-fill fs-6"></i>
+<span>العودة إلى الصفحة الرئيسية</span>
+</a>
+</div>
+
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container pb-5">
+        <div class="row g-4">
+            
+            <!-- RIGHT COLUMN: INPUTS (مواصفات الخلية + تكوين الحزمة) -->
+            <div class="col-lg-5">
+                
+                <!-- 1. Cell Specifications Card -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-info">
+                            <span class="icon-box bg-info bg-opacity-10 text-info"><i class="bi bi-cpu"></i></span>
+                            1. مواصفات خلية 18650 الواحدة
+                        </h2>
+                    </div>
+
+                    <!-- Quick Cell Presets -->
+                    <div class="mb-3">
+                        <label class="form-label text-secondary small">قوالب خلايا شائعة (اختيار سريع):</label>
+                        <div class="d-flex flex-wrap gap-1">
+                            <button type="button" class="preset-btn cell-preset" data-cap="2600" data-amp="5.2" data-nom="3.7" data-max="4.2" data-min="2.75" data-weight="45">طاقة قياسية 2600mAh (5A)</button>
+                            <button type="button" class="preset-btn cell-preset active" data-cap="3000" data-amp="15" data-nom="3.7" data-max="4.2" data-min="2.5" data-weight="47">عالية التفريغ 3000mAh (15A)</button>
+                            <button type="button" class="preset-btn cell-preset" data-cap="3500" data-amp="10" data-nom="3.6" data-max="4.2" data-min="2.5" data-weight="48">سعة قصوى 3500mAh (10A)</button>
+                            <button type="button" class="preset-btn cell-preset" data-cap="2500" data-amp="20" data-nom="3.7" data-max="4.2" data-min="2.5" data-weight="45">باور تولز 2500mAh (20A)</button>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <!-- Cell Capacity -->
+                        <div class="col-sm-6">
+                            <label for="cellCapacity" class="form-label">سعة الخلية (mAh)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control mono-num" id="cellCapacity" value="3000" min="500" max="5000" step="50">
+                                <span class="input-group-text">mAh</span>
+                            </div>
+                        </div>
+
+                        <!-- Max Continuous Discharge -->
+                        <div class="col-sm-6">
+                            <label for="cellMaxAmp" class="form-label">أقصى تفريغ مستمر (A)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control mono-num" id="cellMaxAmp" value="15" min="1" max="50" step="0.5">
+                                <span class="input-group-text">A</span>
+                            </div>
+                        </div>
+
+                        <!-- Nominal Voltage -->
+                        <div class="col-sm-4">
+                            <label for="cellNomVolt" class="form-label">الجهد الاسمي</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control mono-num" id="cellNomVolt" value="3.7" min="2.0" max="4.0" step="0.1">
+                                <span class="input-group-text">V</span>
+                            </div>
+                        </div>
+
+                        <!-- Full Charge Voltage -->
+                        <div class="col-sm-4">
+                            <label for="cellMaxVolt" class="form-label">جهد الامتلاء</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control mono-num" id="cellMaxVolt" value="4.2" min="3.0" max="4.4" step="0.05">
+                                <span class="input-group-text">V</span>
+                            </div>
+                        </div>
+
+                        <!-- Cut-off Voltage -->
+                        <div class="col-sm-4">
+                            <label for="cellMinVolt" class="form-label">جهد القطع</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control mono-num" id="cellMinVolt" value="2.8" min="2.0" max="3.3" step="0.05">
+                                <span class="input-group-text">V</span>
+                            </div>
+                        </div>
+
+                        <!-- Weight & Price -->
+                        <div class="col-sm-6">
+                            <label for="cellWeight" class="form-label">وزن الخلية (اختياري)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control mono-num" id="cellWeight" value="47" min="20" max="100" step="1">
+                                <span class="input-group-text">g</span>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="cellPrice" class="form-label">سعر الخلية (اختياري)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control mono-num" id="cellPrice" value="3.5" min="0" step="0.1">
+                                <span class="input-group-text">$</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Pack Configuration Card -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-success">
+                            <span class="icon-box bg-success bg-opacity-10 text-success"><i class="bi bi-grid-3x3-gap"></i></span>
+                            2. تكوين الحزمة (توالي × توازي)
+                        </h2>
+                    </div>
+
+                    <!-- System Voltage Quick Select -->
+                    <div class="mb-3">
+                        <label class="form-label text-secondary small">اختر فولتية النظام الشائعة (تضبط التوالي S تلقائياً):</label>
+                        <div class="d-flex flex-wrap gap-1">
+                            <button type="button" class="preset-btn sys-volt-btn" data-s="3">12V (3S)</button>
+                            <button type="button" class="preset-btn sys-volt-btn" data-s="4">14.8V (4S)</button>
+                            <button type="button" class="preset-btn sys-volt-btn" data-s="7">24V (7S)</button>
+                            <button type="button" class="preset-btn sys-volt-btn" data-s="10">36V (10S)</button>
+                            <button type="button" class="preset-btn sys-volt-btn active" data-s="13">48V (13S)</button>
+                            <button type="button" class="preset-btn sys-volt-btn" data-s="14">52V (14S)</button>
+                            <button type="button" class="preset-btn sys-volt-btn" data-s="16">60V (16S)</button>
+                            <button type="button" class="preset-btn sys-volt-btn" data-s="20">72V (20S)</button>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 align-items-end">
+                        <!-- Series (S) -->
+                        <div class="col-sm-6">
+                            <label for="seriesCount" class="form-label">عدد الخلايا توالي (<span class="text-info">S</span> - لرفع الجهد)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control mono-num" id="seriesCount" value="13" min="1" max="32" step="1">
+                                <span class="input-group-text">S</span>
+                            </div>
+                        </div>
+
+                        <!-- Parallel (P) -->
+                        <div class="col-sm-6">
+                            <label for="parallelCount" class="form-label">عدد الخلايا توازي (<span class="text-success">P</span> - لرفع السعة)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control mono-num" id="parallelCount" value="5" min="1" max="40" step="1">
+                                <span class="input-group-text">P</span>
+                            </div>
+                        </div>
+
+                        <!-- Target Ah Helper -->
+                        <div class="col-12">
+                            <div class="p-3 rounded-3" style="background: rgba(15, 23, 42, 0.55); border: 1px dashed rgba(148, 163, 184, 0.25);">
+                                <label for="targetAhInput" class="form-label d-flex justify-content-between">
+                                    <span><i class="bi bi-magic text-warning ms-1"></i> أو أدخل السعة المطلوبة بالأمبير-ساعة (Ah) لحساب التوازي تلقائياً:</span>
+                                </label>
+                                <div class="input-group input-group-sm">
+                                    <input type="number" class="form-control mono-num" id="targetAhInput" placeholder="مثال: 15 أو 20" min="1" step="0.5">
+                                    <span class="input-group-text">Ah</span>
+                                    <button class="btn btn-outline-info fw-bold" type="button" id="btnCalcPFromAh">احسب عدد التوازي (P)</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Load & Application Input (For BMS Sizing) -->
+                <div class="glass-card p-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-warning">
+                            <span class="icon-box bg-warning bg-opacity-10 text-warning"><i class="bi bi-lightning-charge"></i></span>
+                            3. بيانات الحمل / المحرك (لتحديد BMS)
+                        </h2>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-sm-7">
+                            <label for="loadWatts" class="form-label">قدرة المحرك أو الحمل المستمر (Watts)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control mono-num" id="loadWatts" value="1000" min="10" max="15000" step="50">
+                                <span class="input-group-text">W</span>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-5">
+                            <label for="safetyMargin" class="form-label">هامش الأمان</label>
+                            <select class="form-select mono-num" id="safetyMargin">
+                                <option value="1.2">20% (عادي)</option>
+                                <option value="1.25" selected>25% (موصى به)</option>
+                                <option value="1.35">35% (أحمال ثقيلة)</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between small text-secondary">
+                                <span>تيار الحمل الفعلي عند الجهد الاسمي: <strong class="text-white mono-num" id="actualLoadAmp">20.8 A</strong></span>
+                                <span>مع هامش الأمان: <strong class="text-warning mono-num" id="safeLoadAmp">26.0 A</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- LEFT COLUMN: OUTPUTS, BMS & VISUAL SCHEMATIC -->
+            <div class="col-lg-7">
+                
+                <!-- Pack Results Dashboard -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-white">
+                            <span class="icon-box bg-primary bg-opacity-20 text-primary"><i class="bi bi-speedometer2"></i></span>
+                            مواصفات حزمة البطارية الناتجة (<span class="text-info mono-num" id="badgeConfig">13S5P</span>)
+                        </h2>
+                        <span class="badge bg-info text-dark fs-6 mono-num" id="badgeTotalCells">65 خلية</span>
+                    </div>
+
+                    <div class="row g-3">
+                        <!-- Nominal Voltage -->
+                        <div class="col-6 col-md-4">
+                            <div class="stat-box" style="--stat-color: #06b6d4;">
+                                <div class="stat-label">الجهد الاسمي (Nominal)</div>
+                                <div class="stat-value text-info mono-num" id="resNomVolt">48.1 V</div>
+                                <div class="stat-sub">نطاق التشغيل: <span class="mono-num" id="resVoltRange">32.5V - 54.6V</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Total Capacity -->
+                        <div class="col-6 col-md-4">
+                            <div class="stat-box" style="--stat-color: #10b981;">
+                                <div class="stat-label">السعة الكلية (Capacity)</div>
+                                <div class="stat-value text-success mono-num" id="resTotalAh">15.0 Ah</div>
+                                <div class="stat-sub"><span class="mono-num" id="resTotalMah">15,000</span> mAh</div>
+                            </div>
+                        </div>
+
+                        <!-- Total Energy -->
+                        <div class="col-6 col-md-4">
+                            <div class="stat-box" style="--stat-color: #f59e0b;">
+                                <div class="stat-label">الطاقة المخزنة (Energy)</div>
+                                <div class="stat-value text-warning mono-num" id="resTotalWh">721.5 Wh</div>
+                                <div class="stat-sub"><span class="mono-num" id="resTotalKwh">0.72</span> kWh</div>
+                            </div>
+                        </div>
+
+                        <!-- Max Continuous Discharge -->
+                        <div class="col-6 col-md-4">
+                            <div class="stat-box" style="--stat-color: #f43f5e;">
+                                <div class="stat-label">أقصى تيار تفريغ للحزمة</div>
+                                <div class="stat-value text-danger mono-num" id="resMaxAmp">75.0 A</div>
+                                <div class="stat-sub">أقصى قدرة: <span class="mono-num" id="resMaxWatt">3,608</span> W</div>
+                            </div>
+                        </div>
+
+                        <!-- Total Cells & Weight -->
+                        <div class="col-6 col-md-4">
+                            <div class="stat-box" style="--stat-color: #8b5cf6;">
+                                <div class="stat-label">الوزن التقديري للحزمة</div>
+                                <div class="stat-value mono-num" id="resWeight">3.36 kg</div>
+                                <div class="stat-sub">شامل ~10% للنيكل والعوازل</div>
+                            </div>
+                        </div>
+
+                        <!-- Estimated Cost -->
+                        <div class="col-6 col-md-4">
+                            <div class="stat-box" style="--stat-color: #ec4899;">
+                                <div class="stat-label">التكلفة التقديرية للخلايا</div>
+                                <div class="stat-value mono-num" id="resCost">$227.5</div>
+                                <div class="stat-sub">لـ <span class="mono-num" id="resCellCountSub">65</span> خلية (بدون BMS)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BMS Selection & Wiring Guide -->
+                <div class="glass-card p-4 mb-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-info">
+                            <span class="icon-box bg-info bg-opacity-10 text-info"><i class="bi bi-motherboard"></i></span>
+                            حاسبة اختيار وتوصيل لوحة الحماية (BMS)
+                        </h2>
+                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50" id="chemBadge">Li-ion 3.7V</span>
+                    </div>
+
+                    <!-- Chemistry Warning Alert (Hidden by default) -->
+                    <div class="alert alert-warning d-flex align-items-center gap-2 py-2 px-3 rounded-3 d-none" id="chemWarning" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+                        <div class="small" id="chemWarningText"></div>
+                    </div>
+
+                    <!-- BMS Hero Recommendation -->
+                    <div class="bms-hero mb-3">
+                        <div class="row align-items-center g-3">
+                            <div class="col-md-7">
+                                <div class="small text-info fw-bold mb-1">المواصفة الموصى بها لشراء BMS:</div>
+                                <div class="h3 fw-bold text-white mb-1 mono-num" id="bmsSpecTitle">13S 48V 30A Li-ion BMS</div>
+                                <div class="small text-light opacity-75" id="bmsReasonText">
+                                    مناسب لحمل 1000W (تيار آمن 26A) وأقل من قدرة الحزمة القصوى (75A).
+                                </div>
+                            </div>
+                            <div class="col-md-5 text-md-start">
+                                <div class="p-2 rounded-3 bg-dark bg-opacity-50 border border-secondary border-opacity-25">
+                                    <div class="small text-secondary">الشاحن الموصى به (CC/CV):</div>
+                                    <div class="fw-bold text-warning mono-num fs-5" id="chargerSpec">54.6V / 3.0A - 7.5A</div>
+                                    <div class="small text-secondary" id="chargeTimeEst" style="font-size: 0.72rem;">زمن الشحن التقريبي: 2.2 - 5.2 ساعة</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Technical Hardware Details (Nickel Strip & Balance Wires) -->
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="p-3 rounded-3 h-100" style="background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255,255,255,0.07);">
+                                <h6 class="fw-bold text-warning mb-2"><i class="bi bi-layers ms-1"></i> شرائح النيكل النقي (Pure Nickel)</h6>
+                                <p class="small text-secondary mb-2">
+                                    التيار المار لكل مجموعة توازي بناءً على الحمل: <strong class="text-white mono-num" id="ampPerParallel">5.2 A</strong>
+                                </p>
+                                <div class="p-2 rounded bg-dark border border-warning border-opacity-25 text-center">
+                                    <span class="fw-bold text-warning mono-num" id="nickelRecommendation">0.15mm × 8mm (طبقة واحدة)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="p-3 rounded-3 h-100" style="background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255,255,255,0.07);">
+                                <h6 class="fw-bold text-info mb-2"><i class="bi bi-diagram-3 ms-1"></i> أسلاك الموازنة (Balance Wires)</h6>
+                                <p class="small text-secondary mb-2">
+                                    إجمالي عدد الأسلاك المطلوبة: <strong class="text-white mono-num" id="balanceWireCount">14 سلك</strong> (<span class="mono-num">S + 1</span>)
+                                </p>
+                                <div id="balanceWiresList" class="d-flex flex-wrap">
+                                    <!-- Generated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Battery Matrix Schematic -->
+                <div class="glass-card p-4">
+                    <div class="section-header">
+                        <h2 class="section-title text-success">
+                            <span class="icon-box bg-success bg-opacity-10 text-success"><i class="bi bi-grid"></i></span>
+                            المخطط البصري لتوصيل الخلايا (<span class="mono-num" id="matrixTitle">13S × 5P</span>)
+                        </h2>
+                        <span class="small text-secondary" id="matrixNote">كل صف يمثل مجموعة توازي (3.7V)</span>
+                    </div>
+
+                    <div class="matrix-container" id="batteryMatrix">
+                        <!-- Dynamic SVG/HTML Battery Cells Grid -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+<!-- قسم الدعم / Patreon -->
+    <section class="support-section py-4">
+        <div class="container">
+            <div class="support-card p-4 p-md-5 d-flex flex-column flex-md-row align-items-center justify-content-between gap-4">
+                
+                <!-- النص والأيقونة -->
+                <div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start text-center text-sm-end gap-3">
+                    <div class="support-heart-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div>
+                        <p class="fw-bold text-dark mb-0 lh-base" style="font-size: 0.95rem;">
+                            إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد من الدروس المجانية بجودة أعلى:
+                        </p>
+                    </div>
+                </div>
+
+                <!-- زر Patreon الاحترافي -->
+                <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                    <i class="fa-brands fa-patreon fs-5"></i>
+                    <span>ادعم المحتوى على Patreon</span>
+                    <i class="fa-solid fa-arrow-up-left-from-square small opacity-75"></i>
+                </a>
+
+            </div>
+        </div>
+    </section>
+    <!-- Professional Footer -->
+    <footer class="app-footer py-4 mt-5">
+        <div class="container">
+            <div class="row align-items-center gy-3">
+                <div class="col-md-7 text-center text-md-end">
+                    <div class="d-flex flex-column flex-sm-row align-items-center justify-content-center justify-content-md-start gap-2">
+                        <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 px-2 py-1">
+                            <i class="bi bi-code-slash ms-1"></i> 18650 &amp; BMS Pro
+                        </span>
+                        <span class="text-light small fw-semibold">
+                            جميع الحقوق محفوظة &copy; <span class="mono-num">2026</span> | تصميم وتطوير:
+                            <strong class="text-info"> هيثم زيدان (Haytham Zeidan)</strong>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-5 text-center text-md-start">
+                    <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="github-link-btn" aria-label="حساب GitHub للمهندس هيثم زيدان">
+                        <i class="bi bi-github"></i>
+                        <span>GitHub / wazefapress</span>
+                        <i class="bi bi-box-arrow-up-left small opacity-75"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Toast Notification -->
+    <div class="toast-custom" id="copyToast">
+        <i class="bi bi-check-circle-fill text-success fs-5" id="toastIcon"></i>
+        <div>
+            <div class="fw-bold small" id="toastTitle">تم النسخ بنجاح!</div>
+            <div class="text-secondary" id="toastSubtitle" style="font-size: 0.75rem;">يمكنك الآن لصقه في ملاحظاتك أو مشاركته.</div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /**
+         * 18650 Battery Pack & BMS Engineering Calculator
+         * Handles real-time electrical calculations, BMS sizing, nickel strip recommendations,
+         * visual schematic generation, and report exporting.
+         */
+
+        // Standard BMS Ampere ratings available in the market
+        const STANDARD_BMS_RATINGS = [10, 15, 20, 25, 30, 35, 40, 50, 60, 80, 100, 120, 150, 200];
+
+        // DOM Elements Cache
+        const els = {
+            cellCapacity: document.getElementById('cellCapacity'),
+            cellMaxAmp: document.getElementById('cellMaxAmp'),
+            cellNomVolt: document.getElementById('cellNomVolt'),
+            cellMaxVolt: document.getElementById('cellMaxVolt'),
+            cellMinVolt: document.getElementById('cellMinVolt'),
+            cellWeight: document.getElementById('cellWeight'),
+            cellPrice: document.getElementById('cellPrice'),
+            
+            seriesCount: document.getElementById('seriesCount'),
+            parallelCount: document.getElementById('parallelCount'),
+            targetAhInput: document.getElementById('targetAhInput'),
+            btnCalcPFromAh: document.getElementById('btnCalcPFromAh'),
+            
+            loadWatts: document.getElementById('loadWatts'),
+            safetyMargin: document.getElementById('safetyMargin'),
+            actualLoadAmp: document.getElementById('actualLoadAmp'),
+            safeLoadAmp: document.getElementById('safeLoadAmp'),
+            
+            badgeConfig: document.getElementById('badgeConfig'),
+            badgeTotalCells: document.getElementById('badgeTotalCells'),
+            resNomVolt: document.getElementById('resNomVolt'),
+            resVoltRange: document.getElementById('resVoltRange'),
+            resTotalAh: document.getElementById('resTotalAh'),
+            resTotalMah: document.getElementById('resTotalMah'),
+            resTotalWh: document.getElementById('resTotalWh'),
+            resTotalKwh: document.getElementById('resTotalKwh'),
+            resMaxAmp: document.getElementById('resMaxAmp'),
+            resMaxWatt: document.getElementById('resMaxWatt'),
+            resWeight: document.getElementById('resWeight'),
+            resCost: document.getElementById('resCost'),
+            resCellCountSub: document.getElementById('resCellCountSub'),
+            
+            chemBadge: document.getElementById('chemBadge'),
+            chemWarning: document.getElementById('chemWarning'),
+            chemWarningText: document.getElementById('chemWarningText'),
+            bmsSpecTitle: document.getElementById('bmsSpecTitle'),
+            bmsReasonText: document.getElementById('bmsReasonText'),
+            chargerSpec: document.getElementById('chargerSpec'),
+            chargeTimeEst: document.getElementById('chargeTimeEst'),
+            ampPerParallel: document.getElementById('ampPerParallel'),
+            nickelRecommendation: document.getElementById('nickelRecommendation'),
+            balanceWireCount: document.getElementById('balanceWireCount'),
+            balanceWiresList: document.getElementById('balanceWiresList'),
+            
+            matrixTitle: document.getElementById('matrixTitle'),
+            matrixNote: document.getElementById('matrixNote'),
+            batteryMatrix: document.getElementById('batteryMatrix'),
+            
+            btnReset: document.getElementById('btnReset'),
+            btnCopyReport: document.getElementById('btnCopyReport'),
+            btnShareApp: document.getElementById('btnShareApp'),
+            btnInstallApp: document.getElementById('btnInstallApp'),
+            copyToast: document.getElementById('copyToast'),
+            toastIcon: document.getElementById('toastIcon'),
+            toastTitle: document.getElementById('toastTitle'),
+            toastSubtitle: document.getElementById('toastSubtitle')
+        };
+
+        // Helper: Show Custom Toast Message
+        let toastTimeout;
+        function showToast(title, subtitle, iconClass = 'bi-check-circle-fill text-success') {
+            els.toastTitle.textContent = title;
+            els.toastSubtitle.textContent = subtitle;
+            els.toastIcon.className = `bi ${iconClass} fs-5`;
+            els.copyToast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                els.copyToast.classList.remove('show');
+            }, 3500);
+        }
+
+        // Store latest computed state for report copying
+        let currentReportData = {};
+
+        /**
+         * Main Calculation & UI Update Function
+         */
+        function calculateAll() {
+            // 1. Parse and sanitize inputs
+            const capMah = Math.max(100, parseFloat(els.cellCapacity.value) || 3000);
+            const cellAmp = Math.max(0.5, parseFloat(els.cellMaxAmp.value) || 15);
+            const nomVolt = Math.max(1.5, parseFloat(els.cellNomVolt.value) || 3.7);
+            const maxVolt = Math.max(2.0, parseFloat(els.cellMaxVolt.value) || 4.2);
+            const minVolt = Math.max(1.5, parseFloat(els.cellMinVolt.value) || 2.5);
+            const weightG = Math.max(0, parseFloat(els.cellWeight.value) || 0);
+            const priceUnit = Math.max(0, parseFloat(els.cellPrice.value) || 0);
+
+            const S = Math.min(40, Math.max(1, parseInt(els.seriesCount.value) || 1));
+            const P = Math.min(50, Math.max(1, parseInt(els.parallelCount.value) || 1));
+
+            const loadW = Math.max(0, parseFloat(els.loadWatts.value) || 0);
+            const margin = parseFloat(els.safetyMargin.value) || 1.25;
+
+            // 2. Core Pack Calculations
+            const totalCells = S * P;
+            const packNomVolt = S * nomVolt;
+            const packMaxVolt = S * maxVolt;
+            const packMinVolt = S * minVolt;
+
+            const packTotalMah = P * capMah;
+            const packTotalAh = packTotalMah / 1000;
+            const packTotalWh = packNomVolt * packTotalAh;
+            const packTotalKwh = packTotalWh / 1000;
+
+            const packMaxDischargeAmp = P * cellAmp;
+            const packMaxPowerWatt = packNomVolt * packMaxDischargeAmp;
+
+            // Add ~10% weight overhead for nickel strips, fish paper, BMS, and heatshrink
+            const packWeightKg = ((totalCells * weightG) * 1.10) / 1000;
+            const packTotalCost = totalCells * priceUnit;
+
+            // 3. Load & BMS Calculations
+            const actualLoadA = packNomVolt > 0 ? (loadW / packNomVolt) : 0;
+            const requiredSafeA = actualLoadA * margin;
+
+            // Find next standard BMS amperage >= requiredSafeA
+            let recommendedBmsA = STANDARD_BMS_RATINGS.find(r => r >= requiredSafeA);
+            if (!recommendedBmsA) {
+                recommendedBmsA = Math.ceil(requiredSafeA / 50) * 50;
+            }
+
+            // Determine Chemistry type based on nominal voltage
+            let chemLabel = "Li-ion 3.7V";
+            let isLifepo4 = false;
+            if (nomVolt <= 3.35) {
+                chemLabel = "LiFePO4 3.2V";
+                isLifepo4 = true;
+            }
+
+            // Chemistry & Overload Checks
+            let warnings = [];
+            if (isLifepo4) {
+                warnings.push("تنبيه: الجهد الاسمي للخلية يشير إلى بطارية LiFePO4 (3.2V). تأكد من شراء BMS مخصص لـ LiFePO4 (3.65V) وليس Li-ion (4.2V)!");
+            }
+            if (requiredSafeA > packMaxDischargeAmp) {
+                warnings.push(`تحذير خطير: تيار الحمل المطلوب (${requiredSafeA.toFixed(1)}A) يتجاوز أقصى قدرة تفريغ مستمر للخلايا (${packMaxDischargeAmp.toFixed(1)}A)! قم بزيادة عدد الخلايا على التوازي (P) أو اختر خلايا بتفريغ أعلى.`);
+            }
+
+            // Charger Specs (0.2C conservative to 0.5C standard)
+            const chargeAmpLow = Math.max(1, packTotalAh * 0.2);
+            const chargeAmpHigh = Math.max(1.5, packTotalAh * 0.5);
+            const chargeHoursMin = (packTotalAh / chargeAmpHigh) * 1.1; // +10% CV phase overhead
+            const chargeHoursMax = (packTotalAh / chargeAmpLow) * 1.1;
+
+            // Nickel Strip Recommendation based on current per parallel strip
+            // Note: In a pack, current splits across P parallel cells, or passes through series bridges
+            const currentPerCellLoad = actualLoadA / P;
+            const effectiveCurrentForNickel = Math.max(actualLoadA, recommendedBmsA * 0.8);
+            const nickelSpec = getNickelRecommendation(effectiveCurrentForNickel, P);
+
+            // 4. Update UI Elements
+            els.badgeConfig.textContent = `${S}S${P}P`;
+            els.badgeTotalCells.textContent = `${totalCells} خلية`;
+
+            els.resNomVolt.textContent = `${packNomVolt.toFixed(1)} V`;
+            els.resVoltRange.textContent = `${packMinVolt.toFixed(1)}V - ${packMaxVolt.toFixed(1)}V`;
+
+            els.resTotalAh.textContent = `${packTotalAh.toFixed(2)} Ah`;
+            els.resTotalMah.textContent = packTotalMah.toLocaleString('en-US');
+
+            els.resTotalWh.textContent = `${packTotalWh.toFixed(1)} Wh`;
+            els.resTotalKwh.textContent = packTotalKwh.toFixed(2);
+
+            els.resMaxAmp.textContent = `${packMaxDischargeAmp.toFixed(1)} A`;
+            els.resMaxWatt.textContent = Math.round(packMaxPowerWatt).toLocaleString('en-US');
+
+            els.resWeight.textContent = `${packWeightKg.toFixed(2)} kg`;
+            els.resCost.textContent = `$${packTotalCost.toFixed(1)}`;
+            els.resCellCountSub.textContent = totalCells;
+
+            els.actualLoadAmp.textContent = `${actualLoadA.toFixed(1)} A`;
+            els.safeLoadAmp.textContent = `${requiredSafeA.toFixed(1)} A`;
+
+            // BMS UI
+            els.chemBadge.textContent = chemLabel;
+            if (warnings.length > 0) {
+                els.chemWarning.classList.remove('d-none');
+                els.chemWarningText.innerHTML = warnings.join('<br>');
+            } else {
+                els.chemWarning.classList.add('d-none');
+            }
+
+            const roundedSysV = Math.round(packNomVolt);
+            els.bmsSpecTitle.textContent = `${S}S ${roundedSysV}V ${recommendedBmsA}A ${chemLabel.split(' ')[0]} BMS`;
+            els.bmsReasonText.textContent = `مناسب لحمل ${loadW}W (تيار آمن ${requiredSafeA.toFixed(1)}A) — قدرة الحزمة القصوى ${packMaxDischargeAmp.toFixed(1)}A.`;
+            els.chargerSpec.textContent = `${packMaxVolt.toFixed(1)}V / ${chargeAmpLow.toFixed(1)}A - ${chargeAmpHigh.toFixed(1)}A`;
+            els.chargeTimeEst.textContent = `زمن الشحن التقريبي: ${chargeHoursMin.toFixed(1)} - ${chargeHoursMax.toFixed(1)} ساعة (0.2C-0.5C)`;
+
+            els.ampPerParallel.textContent = `${currentPerCellLoad.toFixed(2)} A / خلية`;
+            els.nickelRecommendation.textContent = nickelSpec;
+
+            // Balance Wires UI
+            els.balanceWireCount.textContent = `${S + 1} سلك`;
+            renderBalanceWires(S);
+
+            // Visual Matrix UI
+            els.matrixTitle.textContent = `${S}S × ${P}P`;
+            els.matrixNote.textContent = `كل صف يمثل مجموعة توازي (${nomVolt}V × ${P} = ${(P * capMah / 1000).toFixed(1)}Ah)`;
+            renderBatteryMatrix(S, P, nomVolt);
+
+            // Sync active system voltage buttons
+            document.querySelectorAll('.sys-volt-btn').forEach(btn => {
+                btn.classList.toggle('active', parseInt(btn.dataset.s) === S);
+            });
+
+            // Save data for report
+            currentReportData = {
+                config: `${S}S${P}P`,
+                totalCells,
+                capMah,
+                cellAmp,
+                packNomVolt: packNomVolt.toFixed(1),
+                packMinVolt: packMinVolt.toFixed(1),
+                packMaxVolt: packMaxVolt.toFixed(1),
+                packTotalAh: packTotalAh.toFixed(2),
+                packTotalWh: packTotalWh.toFixed(1),
+                packMaxDischargeAmp: packMaxDischargeAmp.toFixed(1),
+                packMaxPowerWatt: Math.round(packMaxPowerWatt),
+                packWeightKg: packWeightKg.toFixed(2),
+                packTotalCost: packTotalCost.toFixed(1),
+                bmsTitle: `${S}S ${roundedSysV}V ${recommendedBmsA}A ${chemLabel.split(' ')[0]} BMS`,
+                charger: `${packMaxVolt.toFixed(1)}V (${chargeAmpLow.toFixed(1)}A - ${chargeAmpHigh.toFixed(1)}A)`,
+                nickelSpec,
+                wiresCount: S + 1
+            };
+        }
+
+        /**
+         * Determines Pure Nickel Strip size based on total pack current & parallel width
+         */
+        function getNickelRecommendation(totalCurrent, P) {
+            // Current per bridge connection roughly scales with totalCurrent / P (for series interconnects)
+            const ampPerBridge = totalCurrent / Math.max(1, P);
+            if (ampPerBridge <= 5) {
+                return "0.15mm × 8mm (طبقة واحدة - نيكل نقي)";
+            } else if (ampPerBridge <= 8) {
+                return "0.20mm × 8mm أو 0.15mm × 10mm (طبقة واحدة)";
+            } else if (ampPerBridge <= 13) {
+                return "0.20mm × 10mm (طبقة واحدة) أو 0.15mm (طبقتين)";
+            } else {
+                return "0.20mm × 10mm (طبقتين) + تعزيز بأسلاك نحاسية";
+            }
+        }
+
+        /**
+         * Renders Balance Wire Tags (B-, B1, B2... B+)
+         */
+        function renderBalanceWires(S) {
+            let html = `<span class="wire-tag wire-b-minus">B-</span>`;
+            const maxVisible = 14;
+            if (S <= maxVisible) {
+                for (let i = 1; i < S; i++) {
+                    html += `<span class="wire-tag wire-b-mid">B${i}</span>`;
+                }
+            } else {
+                for (let i = 1; i <= 5; i++) {
+                    html += `<span class="wire-tag wire-b-mid">B${i}</span>`;
+                }
+                html += `<span class="wire-tag wire-b-mid">...</span>`;
+                for (let i = S - 3; i < S; i++) {
+                    html += `<span class="wire-tag wire-b-mid">B${i}</span>`;
+                }
+            }
+            html += `<span class="wire-tag wire-b-plus">B+ (B${S})</span>`;
+            els.balanceWiresList.innerHTML = html;
+        }
+
+        /**
+         * Renders Visual Battery Matrix Schematic
+         */
+        function renderBatteryMatrix(S, P, nomVolt) {
+            const maxRenderS = Math.min(S, 24);
+            const maxRenderP = Math.min(P, 20);
+            let html = '';
+
+            for (let s = 1; s <= maxRenderS; s++) {
+                const cumulativeV = (s * nomVolt).toFixed(1);
+                html += `<div class="series-bus">`;
+                html += `<div class="series-label">S${s} <span class="text-secondary fw-normal">(${cumulativeV}V)</span></div>`;
+                
+                for (let p = 1; p <= maxRenderP; p++) {
+                    html += `<div class="cell-18650" title="مجموعة ${s} - خلية ${p}"><span>+</span><span>18650</span><span>-</span></div>`;
+                }
+
+                if (P > maxRenderP) {
+                    html += `<span class="badge bg-secondary ms-2 mono-num">+${P - maxRenderP} خلايا</span>`;
+                }
+                html += `</div>`;
+            }
+
+            if (S > maxRenderS) {
+                html += `<div class="text-center text-secondary small py-2">... تم عرض أول ${maxRenderS} مجموعات توالي من أصل ${S}S لتسهيل العرض ...</div>`;
+            }
+
+            els.batteryMatrix.innerHTML = html;
+        }
+
+        // Event Listeners for Real-time Inputs
+        const inputElements = [
+            els.cellCapacity, els.cellMaxAmp, els.cellNomVolt,
+            els.cellMaxVolt, els.cellMinVolt, els.cellWeight,
+            els.cellPrice, els.seriesCount, els.parallelCount,
+            els.loadWatts, els.safetyMargin
+        ];
+
+        inputElements.forEach(el => {
+            el.addEventListener('input', calculateAll);
+        });
+
+        // Cell Presets Click Handler
+        document.querySelectorAll('.cell-preset').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cell-preset').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                els.cellCapacity.value = btn.dataset.cap;
+                els.cellMaxAmp.value = btn.dataset.amp;
+                els.cellNomVolt.value = btn.dataset.nom;
+                els.cellMaxVolt.value = btn.dataset.max;
+                els.cellMinVolt.value = btn.dataset.min;
+                els.cellWeight.value = btn.dataset.weight;
+                calculateAll();
+            });
+        });
+
+        // System Voltage Presets Click Handler
+        document.querySelectorAll('.sys-volt-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                els.seriesCount.value = btn.dataset.s;
+                calculateAll();
+            });
+        });
+
+        // Calculate P from Desired Ah Button
+        els.btnCalcPFromAh.addEventListener('click', () => {
+            const desiredAh = parseFloat(els.targetAhInput.value);
+            const capMah = parseFloat(els.cellCapacity.value) || 3000;
+            if (desiredAh && desiredAh > 0) {
+                const neededP = Math.max(1, Math.round((desiredAh * 1000) / capMah));
+                els.parallelCount.value = neededP;
+                calculateAll();
+            }
+        });
+
+        // Reset Button
+        els.btnReset.addEventListener('click', () => {
+            els.cellCapacity.value = 3000;
+            els.cellMaxAmp.value = 15;
+            els.cellNomVolt.value = 3.7;
+            els.cellMaxVolt.value = 4.2;
+            els.cellMinVolt.value = 2.8;
+            els.cellWeight.value = 47;
+            els.cellPrice.value = 3.5;
+            els.seriesCount.value = 13;
+            els.parallelCount.value = 5;
+            els.targetAhInput.value = '';
+            els.loadWatts.value = 1000;
+            els.safetyMargin.value = '1.25';
+            
+            document.querySelectorAll('.cell-preset').forEach((b, idx) => {
+                b.classList.toggle('active', idx === 1);
+            });
+            calculateAll();
+        });
+
+        // Copy Full Report to Clipboard
+        els.btnCopyReport.addEventListener('click', () => {
+            const r = currentReportData;
+            const reportText = `🔋 تقرير تصميم حزمة بطارية ليثيوم 18650
+==============================
+• التكوين الهندسي: ${r.config} (إجمالي ${r.totalCells} خلية)
+• مواصفات الخلية: ${r.capMah}mAh / تفريغ ${r.cellAmp}A
+• الجهد الاسمي: ${r.packNomVolt}V (النطاق: ${r.packMinVolt}V - ${r.packMaxVolt}V)
+• السعة الكلية: ${r.packTotalAh}Ah
+• الطاقة المخزنة: ${r.packTotalWh}Wh
+• أقصى تيار تفريغ مستمر للحزمة: ${r.packMaxDischargeAmp}A (${r.packMaxPowerWatt}W)
+• الوزن التقديري: ${r.packWeightKg}kg | التكلفة التقديرية: $${r.packTotalCost}
+
+🛡️ مواصفات الحماية والشحن (BMS & Charger):
+• لوحة الحماية المطلوبة: ${r.bmsTitle}
+• عدد أسلاك الموازنة: ${r.wiresCount} سلك (B- إلى B+)
+• الشاحن الموصى به: ${r.charger}
+• شرائح النيكل المقترحة: ${r.nickelSpec}
+==============================`;
+
+            // Fallback clipboard copy compatible with all iframes
+            copyTextToClipboard(reportText);
+            showToast('تم نسخ التقرير الهندسي بنجاح!', 'يمكنك الآن لصقه في ملاحظاتك أو مشاركته.');
+        });
+
+        // Helper: Cross-browser & Iframe Safe Clipboard Copy
+        function copyTextToClipboard(text) {
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = text;
+            tempTextArea.style.position = 'fixed';
+            tempTextArea.style.opacity = '0';
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+        }
+
+        // ==========================================
+        // 1. WEB SHARE API + CLIPBOARD FALLBACK
+        // ==========================================
+        els.btnShareApp.addEventListener('click', async () => {
+            const shareData = {
+                title: 'حاسبة تجميع بطاريات الليثيوم 18650 و BMS',
+                text: 'أداة هندسية احترافية لتصميم حزم بطاريات الليثيوم 18650 وحساب لوحة الحماية BMS المناسبة وشرائح النيكل.',
+                url: window.location.href
+            };
+
+            if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+                try {
+                    await navigator.share(shareData);
+                    showToast('شكراً لمشاركة التطبيق!', 'تم فتح نافذة المشاركة بنجاح.', 'bi-share-fill text-info');
+                } catch (err) {
+                    if (err.name !== 'AbortError') {
+                        copyTextToClipboard(window.location.href);
+                        showToast('تم نسخ رابط التطبيق!', 'انسخ الرابط وشاركه مع أصدقائك.', 'bi-link-45deg text-info');
+                    }
+                }
+            } else {
+                copyTextToClipboard(window.location.href);
+                showToast('تم نسخ رابط التطبيق للحافظة!', 'يمكنك الآن مشاركة الرابط في أي مكان.', 'bi-link-45deg text-info');
+            }
+        });
+
+        // ==========================================
+        // 2. PWA DYNAMIC MANIFEST, SERVICE WORKER & INSTALL HANDLER
+        // ==========================================
+        let deferredInstallPrompt = null;
+
+        // Generate Dynamic SVG Icon & Web App Manifest via Blob URL
+        (function setupDynamicPWA() {
+            try {
+                const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                    <rect width="512" height="512" rx="110" fill="#0b0f19"/>
+                    <rect x="146" y="110" width="220" height="330" rx="34" fill="none" stroke="#06b6d4" stroke-width="26"/>
+                    <rect x="206" y="72" width="100" height="38" rx="12" fill="#06b6d4"/>
+                    <rect x="176" y="150" width="160" height="260" rx="18" fill="#10b981"/>
+                    <path d="M272 195l-52 85h44l-12 75 56-85h-44z" fill="#0b0f19"/>
+                </svg>`;
+                const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+                const manifestObj = {
+                    name: 'حاسبة تجميع بطاريات الليثيوم 18650 و BMS',
+                    short_name: 'حاسبة 18650',
+                    description: 'حاسبة هندسية متكاملة لتصميم حزم بطاريات الليثيوم 18650 واختيار لوحة الحماية BMS',
+                    start_url: window.location.href,
+                    display: 'standalone',
+                    background_color: '#0b0f19',
+                    theme_color: '#0b0f19',
+                    dir: 'rtl',
+                    lang: 'ar',
+                    icons: [
+                        { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                        { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                    ]
+                };
+
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const linkEl = document.createElement('link');
+                linkEl.rel = 'manifest';
+                linkEl.href = manifestUrl;
+                document.head.appendChild(linkEl);
+
+                // Register Dynamic Service Worker for Offline Caching
+                if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                    const swCode = `
+                        const CACHE_NAME = '18650-bms-calc-v1';
+                        self.addEventListener('install', (e) => {
+                            self.skipWaiting();
+                        });
+                        self.addEventListener('activate', (e) => {
+                            e.waitUntil(clients.claim());
+                        });
+                        self.addEventListener('fetch', (e) => {
+                            if (e.request.method !== 'GET') return;
+                            e.respondWith(
+                                fetch(e.request)
+                                    .then((res) => {
+                                        const resClone = res.clone();
+                                        caches.open(CACHE_NAME).then((cache) => cache.put(e.request, resClone));
+                                        return res;
+                                    })
+                                    .catch(() => caches.match(e.request))
+                            );
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
+                }
+            } catch (e) {
+                console.warn('PWA setup notice:', e);
+            }
+        })();
+
+        // Listen for browser's beforeinstallprompt event
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            els.btnInstallApp.innerHTML = '<i class="bi bi-download ms-1"></i> تثبيت التطبيق الآن';
+        });
+
+        // Listen for successful installation
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            showToast('تم تثبيت التطبيق بنجاح!', 'يمكنك الآن تشغيل الحاسبة من شاشتك الرئيسية بدون إنترنت.', 'bi-patch-check-fill text-success');
+        });
+
+        // Install Button Click Handler
+        els.btnInstallApp.addEventListener('click', async () => {
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+            if (isStandalone) {
+                showToast('التطبيق مثبت ويعمل بالفعل!', 'أنت تستخدم التطبيق حالياً بوضع التطبيق المستقل.', 'bi-check-circle-fill text-info');
+                return;
+            }
+
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    deferredInstallPrompt = null;
+                }
+            } else if (isIOS) {
+                showToast('التثبيت على أجهزة iPhone / iPad', 'اضغط على أيقونة المشاركة (Share) في شريط Safari ثم اختر "إضافة إلى الشاشة الرئيسية".', 'bi-apple text-info');
+            } else {
+                showToast('تثبيت التطبيق على جهازك', 'افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية" (Add to Home Screen).', 'bi-info-circle-fill text-warning');
+            }
+        });
+
+        // Initial calculation on load
+        window.addEventListener('DOMContentLoaded', calculateAll);
+    </script>
+</body>
+</html>

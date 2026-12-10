@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية صيانة مسجل السيارة ومضخم الصوت | المنصة الهندسية الشاملة</title>
+
+    <!-- وسوم تحسين محركات البحث الأساسية (SEO Meta Tags) -->
+    <meta name="description" content="منصة تعليمية تفاعلية متكاملة لتعلم صيانة وإصلاح مسجلات السيارات (1-DIN / 2-DIN / Android Head Units) ومضخمات الصوت (Class AB & Class D Amplifiers) عبر 9 وحدات تدريبية، 4 أدوات هندسية، و5 مختبرات محاكاة.">
+    <meta name="keywords" content="صيانة مسجل السيارة, إصلاح مضخم الصوت, Car Amplifier Repair, TDA7388, TDA7850, TL494, IRS2092, Protection Mode, Android Head Unit, Car Audio">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="هيثم زيدان - أكاديمية هندسة صيانة مسجلات السيارات ومضخمات الصوت">
+    <meta name="theme-color" content="#0284c7">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Bootstrap 5 RTL CSS -->
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- بيانات منظمة لمحركات البحث (JSON-LD Schema.org Course) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "المنهاج الهندسي الشامل لصيانة مسجل السيارة ومضخم الصوت",
+      "description": "دورة تدريبية عملية ونظرية شاملة في تشخيص الأعطال وصيانة مسجلات السيارات ومضخمات الصوت عبر 9 وحدات تدريبية وأدوات هندسية ومختبرات محاكاة.",
+      "inLanguage": "ar",
+      "provider": {
+        "@type": "Organization",
+        "name": "أكاديمية صيانة مسجل السيارة ومضخم الصوت"
+      },
+      "educationalLevel": "Beginner to Professional",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online"
+      }
+    }
+    </script>
+
+    <!-- ربط ملف Manifest ديناميكي لدعم التثبيت كتطبيق ويب تقدمي (PWA) -->
+    <link id="pwa-manifest" rel="manifest" href="">
+    <script>
+        (function() {
+            const manifestObj = {
+                name: "أكاديمية صيانة مسجل السيارة ومضخم الصوت",
+                short_name: "صيانة الصوتيات",
+                description: "المنهاج الهندسي الشامل لصيانة مسجلات السيارات ومضخمات الصوت",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#020617",
+                theme_color: "#0284c7",
+                dir: "rtl",
+                lang: "ar",
+                icons: [
+                    { src: "https://placehold.co/192x192/0284c7/ffffff?text=CAR+AUDIO", sizes: "192x192", type: "image/png" },
+                    { src: "https://placehold.co/512x512/0284c7/ffffff?text=CAR+AUDIO", sizes: "512x512", type: "image/png" }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+            document.getElementById('pwa-manifest').setAttribute('href', URL.createObjectURL(blob));
+
+            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+                const swCode = `
+                    const CACHE_NAME = 'caraudio-academy-v2';
+                    self.addEventListener('install', e => { self.skipWaiting(); });
+                    self.addEventListener('activate', e => { e.waitUntil(clients.claim()); });
+                    self.addEventListener('fetch', e => {
+                        if (e.request.method !== 'GET') return;
+                        e.respondWith(
+                            caches.open(CACHE_NAME).then(cache =>
+                                fetch(e.request).then(res => {
+                                    if (res && res.status === 200) cache.put(e.request, res.clone());
+                                    return res;
+                                }).catch(() => cache.match(e.request))
+                            )
+                        );
+                    });
+                `;
+                try {
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+                } catch (err) {}
+            }
+        })();
+    </script>
+
+    <!-- تحميل خط Tajawal العربي العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'] },
+                    colors: {
+                        brand: { 50: '#f0f9ff', 100: '#e0f2fe', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1' },
+                        tech: { 800: '#1e293b', 900: '#0f172a', 950: '#020617' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        .dark ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #334155; }
+        ::-webkit-scrollbar-thumb:hover { background: #0ea5e9; }
+
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(14, 165, 233, 0.4); }
+            50% { border-color: rgba(14, 165, 233, 1); }
+        }
+        .active-stage { animation: pulse-border 2s infinite; }
+
+        .support-section {
+            background: linear-gradient(to left, #eff6ff, #eef2ff, #f8fafc);
+            border-top: 1px solid #e2e8f0;
+        }
+        .dark .support-section {
+            background: linear-gradient(to left, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.8));
+            border-top: 1px solid #1e293b;
+        }
+        .support-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(191, 219, 254, 0.8);
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.05);
+        }
+        .dark .support-card {
+            background-color: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+        }
+        .support-heart-icon {
+            width: 48px; height: 48px; border-radius: 1rem;
+            background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+            color: #ffffff; display: flex; align-items: center; justify-content: center;
+            font-size: 1.25rem; flex-shrink: 0; box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+        }
+        .btn-patreon {
+            background: linear-gradient(to left, #ff424d, #e63946);
+            color: #ffffff !important; border: none; border-radius: 1rem;
+            padding: 0.85rem 1.5rem; font-weight: 700; display: inline-flex;
+            align-items: center; gap: 0.75rem; text-decoration: none;
+            box-shadow: 0 8px 20px -4px rgba(225, 29, 72, 0.3); transition: all 0.2s ease; flex-shrink: 0;
+        }
+        .btn-patreon:hover {
+            background: linear-gradient(to left, #e63946, #d62839);
+            transform: translateY(-2px); box-shadow: 0 12px 24px -4px rgba(225, 29, 72, 0.4);
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-printable, #certificate-printable * { visibility: visible; }
+            #certificate-printable {
+                position: fixed; left: 0; top: 0; width: 100%; height: 100%;
+                background: #ffffff !important; color: #0f172a !important;
+                padding: 2rem; border: 8px double #0284c7 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-tech-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-500 selection:text-white transition-colors duration-300">
+
+    <!-- حاوية الإشعارات المخصصة -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+    <!-- نافذة تعليمات التثبيت -->
+    <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-lg shadow-md">📲</span>
+                    <div>
+                        <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">تثبيت التطبيق على جهازك</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">يعمل دون إنترنت داخل الورشة كبرنامج مستقل</p>
+                    </div>
+                </div>
+                <button onclick="closeInstallModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white">✕</button>
+            </div>
+            <div class="py-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <p class="font-bold text-slate-900 dark:text-white mb-1">🤖 أندرويد (Chrome / Edge):</p>
+                    <p class="text-xs">اضغط على القائمة <strong>(⋮)</strong> بالأعلى ثم اختر <strong>"تثبيت التطبيق"</strong>.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <p class="font-bold text-slate-900 dark:text-white mb-1">🍎 آيفون وآيباد (Safari):</p>
+                    <p class="text-xs">اضغط على زر المشاركة <strong>(Share)</strong> ثم <strong>"إضافة إلى الصفحة الرئيسية"</strong>.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <p class="font-bold text-slate-900 dark:text-white mb-1">💻 الحاسوب (Chrome / Edge):</p>
+                    <p class="text-xs">انقر على أيقونة التثبيت في شريط العنوان لتشغيله كبرنامج سطح مكتب.</p>
+                </div>
+            </div>
+            <button onclick="closeInstallModal()" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition">فهمت، إغلاق</button>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي الموحد -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-tech-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-600 hover:text-white transition shrink-0" aria-label="فتح القائمة">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-bold shadow-md shrink-0">🔊</span>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight"> أكاديمية المعرفة</h1>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium"> صيانة مسجل السيارة ومضخم الصوت</p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="shareApp()" class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm font-bold transition">
+                    <i class="fa-solid fa-share-nodes text-sky-600 dark:text-sky-400"></i>
+                    <span class="hidden sm:inline">مشاركة</span>
+                </button>
+                <button onclick="installApp()" class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-l from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold transition shadow-md">
+                    <i class="fa-solid fa-download"></i>
+                    <span class="hidden md:inline">تثبيت</span>
+                </button>
+                <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:bg-sky-600 hover:text-white border border-slate-200/80 dark:border-slate-700 transition" title="تبديل المظهر">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mt-2">
+        <a href="https://electronics.haythamzeidan.workers.dev/" class="btn btn-sm btn-outline-info back-home-link d-inline-flex align-items-center gap-2 fw-semibold">
+            <i class="bi bi-arrow-right-circle-fill fs-6"></i>
+            <span>العودة إلى الصفحة الرئيسية</span>
+        </a>
+    </div>
+
+    <div class="flex min-h-screen">
+        <!-- الغطاء الخلفي للقائمة الجانبية على الهواتف -->
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden lg:hidden" onclick="closeMobileMenu()"></div>
+
+        <!-- الشريط الجانبي للتنقل وتتبع التقدم -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 lg:top-[65px] right-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-65px)] w-80 bg-white dark:bg-tech-900 border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between transform translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-xl lg:shadow-none">
+            <div class="p-4 overflow-y-auto flex-1 space-y-5">
+                <div class="flex lg:hidden items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                    <span class="font-extrabold text-base">القائمة الرئيسية</span>
+                    <button onclick="closeMobileMenu()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>
+                </div>
+
+                <!-- بطاقة نسبة الإنجاز -->
+                <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/80">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400">نسبة إنجاز المنهاج الشامل</span>
+                        <span id="progress-percentage" class="text-sm font-extrabold text-sky-600 dark:text-sky-400">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-sky-500 to-indigo-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <p id="progress-text" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2">أكمل الوحدات الـ 9 والحالات والاختبار للحصول على الشهادة.</p>
+                </div>
+
+                <!-- 1. الوحدات التدريبية (9 وحدات) -->
+                <div>
+                    <p class="px-3 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">📚 الوحدات التدريبية (9 وحدات)</p>
+                    <nav id="nav-units-list" class="space-y-1"></nav>
+                </div>
+
+                <!-- 2. الأدوات والحاسبات الهندسية -->
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <p class="px-3 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">🧰 الأدوات والحاسبات الهندسية</p>
+                    <nav id="nav-tools-list" class="space-y-1"></nav>
+                </div>
+
+                <!-- 3. المختبرات التفاعلية (5 مختبرات) -->
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <p class="px-3 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">🔬 المختبرات التفاعلية (5 مختبرات)</p>
+                    <nav id="nav-labs-list" class="space-y-1"></nav>
+                </div>
+
+                <!-- 4. التقييم والشهادة -->
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+                    <button onclick="navigateTo('quiz')" id="nav-btn-quiz" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 transition">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-500 text-white flex items-center justify-center text-xs">✓</span>
+                        <span>الاختبار الشامل (12 سؤالاً)</span>
+                    </button>
+                    <button onclick="navigateTo('certificate')" id="nav-btn-certificate" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-indigo-700 dark:text-indigo-400 bg-indigo-50/70 dark:bg-indigo-500/10 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition">
+                        <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs">🎓</span>
+                        <span>شهادة الإتمام وملخص الإنجاز</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-3 border-t border-slate-100 dark:border-slate-800 text-center">
+                <button onclick="resetProgress()" class="text-xs text-slate-400 hover:text-rose-500 transition">إعادة تعيين سجل التقدم بالكامل</button>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-10 max-w-6xl mx-auto">
+
+            <!-- حاوية عرض الوحدات التدريبية -->
+            <div id="dynamic-unit-container"></div>
+
+            <!-- ================= قسم الأدوات والحاسبات الهندسية ================= -->
+            <!-- الأداة 1: حاسبة قدرة المضخم وممانعة السماعات ومقطع الكابلات -->
+            <section id="section-tool-ampcalc" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 text-xs font-bold">أداة هندسية 01</span>
+                    <h2 class="text-2xl font-extrabold mt-2">حاسبة ممانعة السماعات وقدرة المضخم ومقطع الكابلات (Speaker & Wire Gauge Calculator)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">احسب الممانعة المكافئة للسماعات (توالي/توازي)، التيار المسحوب من بطارية السيارة 13.8V، ومقطع سلك الباور (AWG) والفيوز المناسب.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="text-xs font-bold block mb-1">عدد السماعات / الصب ووفر</label>
+                                    <input type="number" id="calc-spk-count" value="2" min="1" max="8" oninput="calculateAmpHelper()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 font-bold text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold block mb-1">ممانعة السماعة الواحدة (Ω)</label>
+                                    <select id="calc-spk-ohm" onchange="calculateAmpHelper()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 font-bold text-sm">
+                                        <option value="2">2 Ω (Dual Voice Coil)</option>
+                                        <option value="4" selected>4 Ω (القياسية للسيارات)</option>
+                                        <option value="8">8 Ω</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="text-xs font-bold block mb-1">طريقة توصيل السماعات</label>
+                                    <select id="calc-spk-conn" onchange="calculateAmpHelper()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 font-bold text-sm">
+                                        <option value="parallel">توازي (Parallel)</option>
+                                        <option value="series">توالي (Series)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold block mb-1">فئة المضخم (Amplifier Class)</label>
+                                    <select id="calc-amp-class" onchange="calculateAmpHelper()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 font-bold text-sm">
+                                        <option value="0.55">Class AB (كفاءة ~55%)</option>
+                                        <option value="0.82" selected>Class D (كفاءة ~82%)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-slate-200 dark:border-slate-700">
+                                <label class="text-xs font-bold block mb-1">القدرة الفعلية الكلية للمضخم (Total RMS Watts)</label>
+                                <input type="number" id="calc-rms-watts" value="600" step="50" min="50" max="5000" oninput="calculateAmpHelper()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 font-bold text-sm">
+                            </div>
+                        </div>
+
+                        <div id="amp-calc-results" class="bg-slate-900 text-white p-6 rounded-2xl flex flex-col justify-between space-y-4"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الأداة 2: مرجع أطراف ISO / Quadlock وخطوط الجهد -->
+            <section id="section-tool-iso" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400 text-xs font-bold">أداة هندسية 02</span>
+                    <h2 class="text-2xl font-extrabold mt-2">مرجع فيشة ISO القياسية وخطوط الجهد والممانعات (ISO 10487 & Rails)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">الدليل السريع لألوان وأطراف فيشة الباور (Block A) والسماعات (Block B) والجهود الداخلية في المسجل والمضخم.</p>
+                    <div id="iso-reference-table" class="overflow-x-auto"></div>
+                </div>
+            </section>
+
+            <!-- الأداة 3: قاموس أكواد الحماية ومخططات أطراف الآيسيهات -->
+            <section id="section-tool-pinouts" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400 text-xs font-bold">أداة هندسية 03</span>
+                            <h2 class="text-2xl font-extrabold mt-2">قاموس أكواد الحماية ومخططات أطراف الآيسيهات (IC Pinouts & Error Codes)</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">بحث سريع لأكواد أعطال المسجلات (Pioneer / Kenwood / Sony) وأطراف TDA7388, TL494, IRS2092.</p>
+                        </div>
+                        <input type="text" id="code-search-input" oninput="renderAudioCodes()" placeholder="ابحث: Pioneer أو TDA7388 أو AMP ERR..." class="w-full sm:w-64 px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    </div>
+                    <div id="audio-codes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8"></div>
+
+                    <!-- مخطط أطراف TDA7388/TDA7850 و TL494/IRS2092 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-6 border-t border-slate-100 dark:border-slate-800">
+                        <div class="p-5 rounded-2xl bg-slate-900 text-white">
+                            <h3 class="font-bold text-sky-400 mb-3">🔌 أطراف آيسي الصوت الشهير TDA7388 / TDA7850 (25-Pin)</h3>
+                            <div class="space-y-2 text-xs font-mono">
+                                <div class="flex justify-between p-2 rounded bg-slate-800"><span class="text-amber-400 font-bold">Pin 6 & 20</span><span>VCC1 / VCC2 — تغذية الموجب الرئيسية (+12V إلى +14.4V)</span></div>
+                                <div class="flex justify-between p-2 rounded bg-slate-800"><span class="text-emerald-400 font-bold">Pin 4 (ST-BY)</span><span>إشارة الاستعداد (يجب أن تكون > 3.5V للتشغيل)</span></div>
+                                <div class="flex justify-between p-2 rounded bg-slate-800"><span class="text-sky-400 font-bold">Pin 22 (MUTE)</span><span>كتم الصوت (يجب أن تكون > 3.5V لإلغاء الكتم)</span></div>
+                                <div class="flex justify-between p-2 rounded bg-slate-800"><span class="text-rose-400 font-bold">Pin 10 (SVR)</span><span>مكثف مرشح منتصف الجهد (~6V DC — 47µF)</span></div>
+                                <div class="flex justify-between p-2 rounded bg-slate-800"><span class="text-slate-300 font-bold">Pins 3,5,7,9,17,19,21,23</span><span>مخارج السماعات الأربعة (BTL — نصف VCC ≈ 6V DC)</span></div>
+                            </div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-900 text-white">
+                            <h3 class="font-bold text-emerald-400 mb-3">⚡ أطراف متحكم رفع الجهد TL494 / KA7500 (16-Pin)</h3>
+                            <div class="space-y-2 text-xs font-mono">
+                                <div class="flex justify-between p-2 rounded bg-slate-800"><span class="text-sky-400 font-bold">Pin 12 (VCC)</span><span>تغذية الآيسي (+12V قادمة عبر ترانزستور إشارة REM)</span></div>
+                                <div class="flex justify-between p-2 rounded bg-slate-800"><span class="text-amber-400 font-bold">Pin 14 (VREF)</span><span>الجهد المرجعي المنظم (+5.0V DC بدقة عالية)</span></div>
+                                <div class="flex justify-between p-2 rounded bg-slate-800"><span class="text-emerald-400 font-bold">Pin 5 & 6 (CT/RT)</span><span>مكثف ومقاومة التردد (تردد التقطيع 25kHz–45kHz)</span></div>
+                                <div class="flex justify-between p-2 rounded bg-slate-800"><span class="text-purple-400 font-bold">Pin 9 & 10 (E1/E2)</span><span>مخارج نبضات PWM لقيادة بوابات موسفتات الرفع</span></div>
+                                <div class="flex justify-between p-2 rounded bg-slate-800"><span class="text-rose-400 font-bold">Pin 4 (DTC)</span><span>التحكم بالوقت الميت وإيقاف التشغيل عند الحماية (>3.5V يوقف الخرج)</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الأداة 4: مفكرة قياسات الورشة وتوليد التقرير الفني -->
+            <section id="section-tool-benchlog" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold">أداة هندسية 04</span>
+                    <h2 class="text-2xl font-extrabold mt-2">مفكرة قياسات الورشة وتقرير الصيانة للعميل (Bench Measurement Log)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">سجّل بيانات الجهاز وقراءات الفولتية على الباور سبلاي في الورشة قبل وبعد الإصلاح، ثم انسخ التقرير الفني الجاهز للعميل.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+                        <input type="text" id="log-model" placeholder="موديل الجهاز (مثل: Pioneer DEH-S5250BT أو Kenwood 1000W)" class="px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        <input type="text" id="log-board" placeholder="رقم الآيسي / البوردة (مثل: TDA7850 / QNP3140)" class="px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        <input type="text" id="log-symptom" placeholder="الشكوى الأساسية (مثل: لمبة Protection حمراء أو صوت مكتوم)" class="px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <span class="text-[11px] text-slate-400 block mb-1">تيار السحب في وضع السكون</span>
+                            <input type="text" id="log-v-idle" value="0.45 A @ 13.8V" class="w-full bg-transparent font-mono font-bold text-sm focus:outline-none">
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <span class="text-[11px] text-slate-400 block mb-1">جهود التغذية الداخلية</span>
+                            <input type="text" id="log-v-rails" value="+32V / -32V | 5V / 3.3V" class="w-full bg-transparent font-mono font-bold text-sm focus:outline-none">
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <span class="text-[11px] text-slate-400 block mb-1">إشارة ST-BY / MUTE / REM</span>
+                            <input type="text" id="log-v-ctrl" value="STBY 4.8V | MUTE 4.9V" class="w-full bg-transparent font-mono font-bold text-sm focus:outline-none">
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <span class="text-[11px] text-slate-400 block mb-1">انحراف DC Offset للخرج</span>
+                            <input type="text" id="log-v-offset" value="0.01 V (سليم)" class="w-full bg-transparent font-mono font-bold text-sm focus:outline-none">
+                        </div>
+                    </div>
+
+                    <textarea id="log-actions" rows="3" placeholder="الإجراءات المنفذة وقطع الغيار المستبدلة (مثل: استبدال آيسي الصوت TDA7388 الأصلي مع وضع معجون حراري جديد وفحص ممانعة مخارج السماعات)..." class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm mb-4"></textarea>
+
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="generateBenchReport()" class="px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition">توليد ونسخ التقرير الفني 📋</button>
+                        <button onclick="saveBenchLogEntry()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">حفظ في سجل الورشة 💾</button>
+                    </div>
+
+                    <div id="saved-logs-container" class="mt-6 space-y-2"></div>
+                </div>
+            </section>
+
+            <!-- ================= قسم المختبرات التفاعلية (5 مختبرات) ================= -->
+            <!-- المختبر 1: محاكي فحص مخارج الصوت وجهود DC Offset وإشارة التمكين -->
+            <section id="section-lab-audiotester" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 text-xs font-bold">مختبر 01</span>
+                            <h2 class="text-2xl font-extrabold mt-2">محاكي فحص مخارج الصوت (BTL / Dual Rail) وجهود ST-BY و MUTE</h2>
+                        </div>
+                        <div class="flex bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl shrink-0">
+                            <button onclick="switchTesterMode('headunit')" id="mode-btn-headunit" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow transition">📻 آيسي مسجل السيارة (BTL)</button>
+                            <button onclick="switchTesterMode('amplifier')" id="mode-btn-amplifier" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition">🔊 مضخم الصوت (±V Rail)</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- لوحة التحكم بالمسجل -->
+                        <div id="controls-headunit" class="space-y-4 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1">
+                                    <span>🔋 جهد البطارية (VCC)</span>
+                                    <span id="hu-vcc-val" class="text-sky-600 dark:text-sky-400">13.8 V</span>
+                                </div>
+                                <input type="range" id="hu-vcc-slider" min="10" max="15.5" step="0.2" value="13.8" class="w-full accent-sky-600 cursor-pointer" oninput="updateTesterSimulation()">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <label class="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                                    <span class="text-xs font-bold">ST-BY (5V)</span>
+                                    <input type="checkbox" id="hu-stby-check" checked onchange="updateTesterSimulation()" class="w-4 h-4 accent-emerald-600">
+                                </label>
+                                <label class="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                                    <span class="text-xs font-bold">MUTE (5V)</span>
+                                    <input type="checkbox" id="hu-mute-check" checked onchange="updateTesterSimulation()" class="w-4 h-4 accent-emerald-600">
+                                </label>
+                            </div>
+                            <div>
+                                <label class="text-sm font-bold block mb-2">🛠️ حالة آيسي الصوت (TDA7388)</label>
+                                <select id="hu-fault-select" onchange="updateTesterSimulation()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                                    <option value="normal">سليم بالكامل (Normal BTL)</option>
+                                    <option value="short_vcc">قصر داخلي مع VCC في القناة الأمامية (13.8V على الخرج!)</option>
+                                    <option value="short_gnd">تلامس سلك السماعة مع هيكل السيارة (GND Short)</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">جهد طرف السماعة (+)</span>
+                                    <span id="stat-hu-outp" class="text-base font-extrabold text-amber-500">6.90 V</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">فرق الجهد (DC Offset)</span>
+                                    <span id="stat-hu-diff" class="text-base font-extrabold text-emerald-500">0.00 V</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- لوحة التحكم بالمضخم -->
+                        <div id="controls-amplifier" class="hidden space-y-4 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1"><span>⚡ جهد الرفع المزدوج (±V Rail)</span><span id="amp-rail-val" class="text-emerald-500">±35.0 V</span></div>
+                                <input type="range" id="amp-rail-slider" min="0" max="60" step="5" value="35" class="w-full accent-emerald-500" oninput="updateTesterSimulation()">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1"><span>⚠️ انحراف الخرج (DC Offset)</span><span id="amp-offset-val" class="text-sky-500">0.02 V</span></div>
+                                <input type="range" id="amp-offset-slider" min="0" max="15" step="0.5" value="0" class="w-full accent-rose-500" oninput="updateTesterSimulation()">
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs">
+                                <span class="font-bold text-purple-500 block mb-1">🔍 تشخيص دائرة الحماية:</span>
+                                <p id="amp-diag-text" class="text-slate-600 dark:text-slate-300"></p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-2 bg-slate-900 rounded-2xl p-4 flex flex-col justify-between border border-slate-800">
+                            <div class="flex items-center justify-between mb-2 px-2">
+                                <span id="canvas-header-title" class="text-xs font-bold text-sky-400">محاكاة إشارة الصوت والجهد المستمر على أطراف السماعات</span>
+                                <span class="text-[11px] text-slate-400">راسم إشارة افتراضي</span>
+                            </div>
+                            <div class="relative w-full h-72 sm:h-80"><canvas id="testerCanvas" class="w-full h-full rounded-xl"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- المختبر 2: المخطط الداخلي التفاعلي لمسجل السيارة ومضخم الصوت -->
+            <section id="section-lab-diagram" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400 text-xs font-bold">مختبر 02</span>
+                    <h2 class="text-2xl font-extrabold mt-2">المخطط الصندوقي التفاعلي لمسجل السيارة ومضخم الصوت</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">انقر على أي مرحلة لاستعراض مكوناتها، الفولتيات القياسية، وأشهر الأعطال في الورشة.</p>
+
+                    <div class="bg-slate-900 rounded-3xl p-6 mb-6 overflow-x-auto">
+                        <div class="min-w-[680px] flex flex-col gap-6">
+                            <div class="grid grid-cols-5 gap-3 items-center text-center">
+                                <button onclick="selectStage('power_in')" id="stage-btn-power_in" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-sky-500/50 text-white transition"><div class="text-2xl mb-1">🔋</div><div class="font-bold text-sm">1. مدخل التغذية والحماية</div><div class="text-[11px] text-amber-400">B+ / ACC / REM / Choke</div></button>
+                                <div class="text-amber-400 font-bold text-xl">←</div>
+                                <button onclick="selectStage('smps_reg')" id="stage-btn-smps_reg" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 text-white transition"><div class="text-2xl mb-1">⚡</div><div class="font-bold text-sm">2. منظمات الجهد و SMPS</div><div class="text-[11px] text-emerald-400">5V/3.3V & ±35V Boost</div></button>
+                                <div class="text-emerald-400 font-bold text-xl">←</div>
+                                <button onclick="selectStage('mcu_dsp')" id="stage-btn-mcu_dsp" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 text-white transition"><div class="text-2xl mb-1">🧠</div><div class="font-bold text-sm">3. المعالج والشاشة</div><div class="text-[11px] text-sky-400">MCU / Android SoC</div></button>
+                            </div>
+                            <div class="grid grid-cols-5 gap-3 items-center text-center pt-2 border-t border-slate-800">
+                                <button onclick="selectStage('protection')" id="stage-btn-protection" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 text-white transition"><div class="text-2xl mb-1">🛡️</div><div class="font-bold text-sm">6. دائرة الحماية</div><div class="text-[11px] text-rose-400">Protect / DC Offset</div></button>
+                                <div class="text-rose-400 font-bold text-xl">↔</div>
+                                <button onclick="selectStage('power_amp')" id="stage-btn-power_amp" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 text-white transition"><div class="text-2xl mb-1">🔥</div><div class="font-bold text-sm">5. مرحلة التضخيم النهائي</div><div class="text-[11px] text-amber-300">TDA / Class AB & D</div></button>
+                                <div class="text-sky-400 font-bold text-xl">←</div>
+                                <button onclick="selectStage('preamp')" id="stage-btn-preamp" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 text-white transition"><div class="text-2xl mb-1">🎛️</div><div class="font-bold text-sm">4. التضخيم المسبق DSP</div><div class="text-[11px] text-purple-400">TDA7419 / Op-Amps</div></button>
+                            </div>
+                            <div class="grid grid-cols-5 gap-3 items-center text-center pt-2 border-t border-slate-800">
+                                <div class="col-span-2 text-right text-xs text-slate-400 pr-2">إخراج القدرة الصوتية نحو الأحمال:</div>
+                                <div class="text-purple-400 font-bold text-xl">↓</div>
+                                <button onclick="selectStage('speakers')" id="stage-btn-speakers" class="col-span-2 stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 text-white transition"><div class="text-2xl mb-1">🔊</div><div class="font-bold text-sm">7. السماعات والصب ووفر (Speakers & Subwoofers 2Ω–4Ω)</div></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="stage-details-panel" class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"></div>
+                </div>
+            </section>
+
+            <!-- المختبر 3: مختبر تتبع مسار الباور وإشارة Remote بالملتيميتر -->
+            <section id="section-lab-powerseq" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold">مختبر 03</span>
+                            <h2 class="text-2xl font-extrabold mt-2">مختبر تتبع مسار الباور وإشارة Remote بالملتيميتر</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">اختر سيناريو العطل، ثم انقر على نقاط القياس (TP1 إلى TP6) لقراءة الفولتية واكتشاف المرحلة المعطوبة.</p>
+                        </div>
+                        <select id="power-scenario-select" onchange="resetPowerProbe()" class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                            <option value="healthy">الحالة 0: مسجل ومضخم سليم بالكامل (للمقارنة)</option>
+                            <option value="no_acc">الحالة 1: المسجل لا يعمل نهائياً (انقطاع خط ACC)</option>
+                            <option value="no_sound_ic">الحالة 2: شاشة المسجل تعمل ولا يوجد صوت (خلل ST-BY/MUTE)</option>
+                            <option value="amp_no_rem">الحالة 3: مضخم الصوت الخارجي لا يضيء (فقدان إشارة REM)</option>
+                            <option value="amp_no_boost">الحالة 4: مضخم الصوت يضيء أخضر بدون صوت (توقف TL494/SMPS)</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="bg-slate-900 rounded-3xl p-6 text-white flex flex-col justify-between border-2 border-slate-700">
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                                    <span>DIGITAL MULTIMETER</span>
+                                    <span id="probe-gnd-ref" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">المرجع: ---</span>
+                                </div>
+                                <div class="bg-emerald-950/80 border border-emerald-500/40 rounded-2xl p-5 text-center mb-4">
+                                    <span id="multimeter-display" class="font-mono text-3xl sm:text-4xl font-extrabold text-emerald-400 tracking-wider">0.00 V</span>
+                                    <span id="multimeter-point-name" class="block text-xs text-emerald-200/80 mt-2">اختر نقطة فحص من المخطط</span>
+                                </div>
+                            </div>
+                            <div id="power-probe-hint" class="p-4 rounded-2xl bg-slate-800 text-xs text-slate-300 leading-relaxed">
+                                انقر على أي نقطة قياس (TP1 – TP6) لوضع مجس الفحص الأحمر وقراءة الجهد الفعلي.
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3" id="power-test-points"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- المختبر 4: مختبر تشخيص وضع الحماية في المضخم (Protection Mode Isolation Lab) -->
+            <section id="section-lab-protect" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400 text-xs font-bold">مختبر 04</span>
+                    <h2 class="text-2xl font-extrabold mt-2">مختبر عزل وتشخيص لمبة الحماية الحمراء في مضخم الصوت (Protection Mode Lab)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">طبّق المنهجية الهندسية لعزل سبب إضاءة لمبة Protect الحمراء: افصل أسلاك السماعات و RCA أولاً، ثم افحص دائرة رفع الجهد SMPS، ثم ترانزستورات الخرج.</p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="space-y-4 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <div>
+                                <label class="text-xs font-bold block mb-1.5">1. اختر سيناريو العطل داخل المضخم:</label>
+                                <select id="prot-fault-type" onchange="resetProtectLab()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                                    <option value="external_short">قصر خارجي في سلك الصب ووفر داخل السيارة</option>
+                                    <option value="output_transistor">تلف ترانزستورات القدرة في القناة CH1 (قصر B-C-E)</option>
+                                    <option value="smps_mosfet">قصر في موسفتات دائرة الرفع SMPS (IRFZ44N)</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-700">
+                                <span class="text-xs font-bold block">2. خطوات العزل في الورشة:</span>
+                                <label class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                                    <span class="text-xs font-bold">فصل أسلاك السماعات و RCA بالكامل</span>
+                                    <input type="checkbox" id="prot-disconnect-spk" onchange="renderProtectLab()" class="w-4 h-4 accent-sky-600">
+                                </label>
+                                <label class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                                    <span class="text-xs font-bold">فصل تغذية ±V عن مرحلة القدرة (عزل SMPS)</span>
+                                    <input type="checkbox" id="prot-isolate-rail" onchange="renderProtectLab()" class="w-4 h-4 accent-sky-600">
+                                </label>
+                                <label class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                                    <span class="text-xs font-bold">استبدال القطعة التالفة المكتشفة</span>
+                                    <input type="checkbox" id="prot-replace-part" onchange="renderProtectLab()" class="w-4 h-4 accent-emerald-600">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-2 bg-slate-900 rounded-2xl p-6 text-white flex flex-col justify-between">
+                            <div id="prot-visual-panel" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center p-5 rounded-2xl bg-slate-950 border border-slate-800"></div>
+                            <div id="prot-feedback-box" class="mt-4 p-4 rounded-2xl bg-slate-800 text-xs leading-relaxed"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- المختبر 5: حالات واقعية من الورشة + مشخّص الأعطال -->
+            <section id="section-lab-cases" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 text-xs font-bold">مختبر 05 — حالات الورشة التفاعلية</span>
+                    <h2 class="text-2xl font-extrabold mt-2">محاكي الحالات العملية من الورشة (Guided Workshop Case Studies)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">تدرب على اتخاذ قرارات الفحص الهندسي خطوة بخطوة في 5 حالات واقعية لصيانة المسجلات ومضخمات الصوت.</p>
+                    <div id="workshop-cases-container" class="space-y-5"></div>
+                </div>
+
+                <!-- مشخّص الأعطال السريع -->
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl font-extrabold">دليل البحث السريع في الأعطال الشائعة</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">ابحث بالعرض للوصول الفوري لخطوات الفحص</p>
+                        </div>
+                        <input type="text" id="fault-search" oninput="filterFaults()" placeholder="ابحث مثل: صفير أو حمراء أو أندرويد..." class="w-full md:w-72 px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    </div>
+                    <div id="faults-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </section>
+
+            <!-- ================= الاختبار التقييمي الشامل (12 سؤالاً) ================= -->
+            <section id="section-quiz" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold">التقييم النهائي الشامل</span>
+                            <h2 class="text-2xl font-extrabold mt-2">اختبار الكفاءة الهندسية في صيانة مسجل السيارة ومضخم الصوت (12 سؤالاً)</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">يتطلب اجتياز الاختبار تحقيق نسبة 75% فأكثر لتفعيل شهادة الإتمام الرسمية.</p>
+                        </div>
+                        <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 transition self-start">إعادة الاختبار</button>
+                    </div>
+                    <div id="quiz-container" class="space-y-5"></div>
+                    <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div id="quiz-result-box" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-sm"></div>
+                        <button onclick="submitQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-lg transition mr-auto">تصحيح الاختبار وعرض النتيجة</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= صفحة شهادة الإتمام وملخص الإنجاز ================= -->
+            <section id="section-certificate" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-400 text-xs font-bold">التوثيق والشهادة</span>
+                    <h2 class="text-2xl font-extrabold mt-2">شهادة إتمام المنهاج الهندسي لصيانة مسجل السيارة ومضخم الصوت</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">أدخل اسمك الكامل كما ترغب أن يظهر في الشهادة، ثم اطبعها أو احفظها بصيغة PDF.</p>
+
+                    <div class="flex flex-col sm:flex-row gap-3 mb-6">
+                        <input type="text" id="cert-student-name" placeholder="اكتب اسمك الكامل هنا..." oninput="updateCertificatePreview()" class="flex-1 px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
+                        <button onclick="window.print()" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-print"></i>
+                            <span>طباعة الشهادة / حفظ PDF</span>
+                        </button>
+                    </div>
+
+                    <div id="certificate-printable" class="rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-slate-50 via-white to-sky-50 dark:from-slate-900 dark:via-tech-900 dark:to-slate-900 border-4 border-double border-sky-600/60 text-center space-y-5">
+                        <div class="text-4xl">🎓</div>
+                        <p class="text-xs font-extrabold uppercase tracking-widest text-sky-600 dark:text-sky-400">أكاديمية هندسة صيانة مسجلات السيارات ومضخمات الصوت</p>
+                        <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">شهادة إتمام وتأهيل مهني</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">تشهد الأكاديمية بأن المتدرب / المهندس:</p>
+                        <p id="cert-name-display" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-sky-400 border-b-2 border-slate-300 dark:border-slate-700 inline-block px-8 pb-2">المتدرب المتميز</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                            قد أتم بنجاح متطلبات المنهاج التفاعلي الشامل في <strong>تشخيص وصيانة مسجلات السيارات (1-DIN / 2-DIN / Android Head Units) ومضخمات الصوت (Class AB & Class D Amplifiers)</strong>، بما في ذلك دوائر التغذية SMPS، آيسيهات القدرة الصوتية، ودوائر الحماية والمختبرات التطبيقية.
+                        </p>
+                        <div class="pt-4 flex flex-wrap items-center justify-around gap-4 text-xs text-slate-500 dark:text-slate-400">
+                            <div>حالة الإنجاز: <strong id="cert-status-badge" class="text-emerald-600">قيد الاستكمال</strong></div>
+                            <div>التاريخ: <strong id="cert-date-display"></strong></div>
+                            <div>المشرف الأكاديمي: <strong>هيثم زيدان</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم الدعم / Patreon -->
+            <section class="support-section py-4 mt-10 rounded-3xl px-4">
+                <div class="max-w-5xl mx-auto">
+                    <div class="support-card p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-right gap-3.5">
+                            <div class="support-heart-icon"><i class="fa-solid fa-heart"></i></div>
+                            <div>
+                                <p class="font-bold text-slate-800 dark:text-slate-100 mb-0 leading-relaxed text-sm sm:text-base">
+                                    إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد من المحتوى المجاني:
+                                </p>
+                            </div>
+                        </div>
+                        <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                            <i class="fa-brands fa-patreon text-lg"></i>
+                            <span>ادعم المحتوى على Patreon</span>
+                            <i class="fa-solid fa-arrow-up-left-from-square text-xs opacity-75"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- تذييل التطبيق -->
+            <footer class="mt-8 pt-6 pb-6 border-t border-slate-200 dark:border-slate-800">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-5">
+                    <div class="flex items-center gap-3.5 text-center md:text-right">
+                        <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 items-center justify-center text-xl shrink-0">🔊</div>
+                        <div>
+                            <p class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">جميع الحقوق محفوظة © 2026 — تصميم وتطوير هيثم زيدان</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                المنهاج التدريبي التفاعلي المفتوح لتأهيل مهندسي وفنيي صيانة مسجلات السيارات ومضخمات الصوت.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-sky-600 text-white font-bold text-sm transition shadow-md shrink-0">
+                        <i class="fa-brands fa-github text-lg"></i>
+                        <span>تابعني على GitHub</span>
+                    </a>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. قاعدة البيانات المركزية (APP_DATA) — صيانة مسجل السيارة ومضخم الصوت
+        // =========================================================================
+        const APP_DATA = {
+            units: [
+                {
+                    id: 'unit1', num: '01', shortTitle: 'السلامة وبنية أنظمة صوت السيارة',
+                    badge: 'الوحدة التدريبية الأولى',
+                    title: 'السلامة الكهربائية في المركبات وبنية أنظمة الصوت (12V / 24V)',
+                    subtitle: 'التعامل الآمن مع تيارات البطارية العالية، الفرق بين أنظمة 12V و 24V، قواعد التأريض، وتجهيز طاولة الفحص في الورشة.',
+                    gradient: 'from-sky-600 to-indigo-700',
+                    blocks: [
+                        {
+                            heading: '1.1 السلامة الكهربائية وتجهيز طاولة الورشة (Bench Power Supply)',
+                            cards: [
+                                { title: '🔋 تيار البطاريات والفيوزات الرئيسية', color: 'rose', text: 'بطارية السيارة قادرة على تفريغ مئات الأمبيرات لحظياً! افصل القطب السالب للبطارية قبل فك المضخم، وضع فيوز الحماية على بُعد لا يتجاوز 30 سم من البطارية.' },
+                                { title: '⚡ الفرق بين أنظمة 12V (السيارات) و 24V (الشاحنات)', color: 'amber', text: 'تعمل سيارات الركاب بجهد 12V–14.4V، بينما تعمل الشاحنات بجهد 24V–28.8V. توصيل مسجل 12V مباشرة على 24V يتلف آيسي الصوت ومكثفات الدخل فوراً.' },
+                                { title: '🔌 مصدر تغذية الورشة (Current-Limited PSU)', color: 'sky', text: 'اختبر المسجلات والمضخمات على مصدر 13.8V DC مزود بمحدد تيار (5A للمسجل، 15A-30A للمضخم) لحماية الدوائر من الانفجار عند وجود قصر داخلي.' }
+                            ]
+                        },
+                        {
+                            heading: '1.2 المكونات الأساسية لمنظومة الصوت في المركبة',
+                            cards: [
+                                { title: '1. وحدة الرأس (Head Unit / Car Stereo)', color: 'slate', text: 'تضم مستقبل الراديو FM/AM، مشغل الوسائط أو نظام Android، معالج الصوت DSP، ومضخم داخلي بقدرة ~4×20W RMS.' },
+                                { title: '2. مضخم الصوت الخارجي (External Amplifier)', color: 'sky', text: 'يستقبل إشارة منخفضة المستوى (RCA Pre-Out) ويرفع جهد البطارية داخلياً لتغذية السماعات الاحترافية والصب ووفر.' },
+                                { title: '3. كابلات الإشارة والتأريض (RCA & Chassis GND)', color: 'emerald', text: 'يجب أن يكون سلك الأرضي للمضخم قصيراً (< 60 سم) وبنفس سماكة سلك الموجب، ومثبتاً على معدن الشاسيه النظيف.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 01 والانتقال للثانية', nextId: 'unit2', labLabel: 'جرّب محاكي مخارج الصوت ←', labId: 'lab-audiotester' }
+                },
+                {
+                    id: 'unit2', num: '02', shortTitle: 'دوائر التغذية والحماية في المسجل',
+                    badge: 'الوحدة التدريبية الثانية',
+                    title: 'دوائر التغذية والحماية في مسجل السيارة (B+, ACC, ILL & Regulators)',
+                    subtitle: 'فهم خطوط الباور في فيشة المسجل، الحماية من عكس القطبية وارتفاع الجهد، ومنظمات الجهد الداخلية.',
+                    gradient: 'from-amber-500 to-orange-600',
+                    blocks: [
+                        {
+                            heading: '2.1 خطوط الدخل الرئيسية والحماية الأولية',
+                            cards: [
+                                { title: 'خط B+ (Yellow - 12V الدائم)', color: 'amber', text: 'يغذي آيسي الصوت الرئيسي وذاكرة حفظ القنوات والساعة باستمرار حتى عند إطفاء المحرك.' },
+                                { title: 'خط ACC (Red - 12V السويتش)', color: 'sky', text: 'إشارة منطقية تخبر المعالج الرئيسي (MCU) بتشغيل المسجل عند إدارة مفتاح السيارة. غيابه يمنع الإقلاع رغم سلامة B+.' },
+                                { title: 'حماية عكس القطبية (Protection Diode & Choke)', color: 'rose', text: 'يوجد دايود حماية عكسي (مثل 1N5404 / P600) على التوازي بعد الفيوز؛ عند عكس الأقطاب يقصر الدايود ليحرق الفيوز ويحمي البوردة.' }
+                            ]
+                        },
+                        {
+                            heading: '2.2 منظمات الجهد الداخلية في المسجل',
+                            cards: [
+                                { title: 'منظم 5V_STBY الدائم', color: 'emerald', text: 'يغذي معالج التحكم (MCU) ومستقبل الأشعة تحت الحمراء IR وذاكرة EEPROM.' },
+                                { title: 'منظمات 8V / 9V و 3.3V', color: 'sky', text: 'يغذي 8V/9V دائرة التونر ومعالج الصوت المسبق، بينما يغذي 3.3V المعالج وشاشات العرض ومنافذ USB.' },
+                                { title: 'خط ILL (Orange) و ANT/REM (Blue)', color: 'purple', text: 'ILL يخفض سطوع الشاشة عند تشغيل أضواء السيارة، و REM يخرج +12V لتشغيل المضخم الخارجي.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 02 والانتقال للثالثة', nextId: 'unit3', labLabel: 'مختبر تتبع الباور و Remote ←', labId: 'lab-powerseq' }
+                },
+                {
+                    id: 'unit3', num: '03', shortTitle: 'التضخيم المسبق ومعالجة الإشارة',
+                    badge: 'الوحدة التدريبية الثالثة',
+                    title: 'مراحل التضخيم المسبق ومعالجة الإشارة (Pre-Amp, DSP & Tuner)',
+                    subtitle: 'تتبع مسار الإشارة الصوتية من الراديو والبلوتوث إلى معالج الصوت الرقمي (TDA7419 / PT2313) ومخارج RCA.',
+                    gradient: 'from-emerald-600 to-teal-700',
+                    blocks: [
+                        {
+                            heading: '3.1 معالجات الصوت والتحكم بالنغمة (Audio Processors)',
+                            cards: [
+                                { title: 'آيسيهات التحكم بالصوت (PT2313 / TDA7419)', color: 'sky', text: 'تستقبل مصادر الصوت (Radio, AUX, BT) وتتحكم بمستوى الصوت (Volume) والـ Bass/Treble والتوزيع (Balance/Fader) عبر ناقل I2C.' },
+                                { title: 'مكثفات الربط (Coupling Capacitors)', color: 'amber', text: 'مكثفات سيراميكية أو إلكتروليتية صغيرة (1µF–10µF) تنقل إشارة AC الصوتية وتمنع تسرب جهد DC بين المراحل.' },
+                                { title: 'مضخمات العمليات لمخارج RCA (Op-Amps 4558 / NJM4580)', color: 'emerald', text: 'ترفع مستوى الإشارة المرسلة عبر كابلات RCA إلى 2V–5V RMS لتغذية المضخم الخارجي بنقاء عالٍ.' }
+                            ]
+                        },
+                        {
+                            heading: '3.2 تشخيص أعطال فقدان الصوت أو التشويه في المرحلة المسبقة',
+                            cards: [
+                                { title: 'حقن وتتبع الإشارة (Signal Tracing)', color: 'purple', text: 'باستخدام مكبر اختبار صغير أو راسم الإشارة، نفحص وجود الصوت عند مداخل ومخارج آيسي TDA7419 لعزل العطل عن آيسي القدرة.' },
+                                { title: 'أعطال التونر والبلوتوث (FM/AM & BT Module)', color: 'rose', text: 'فقدان استقبال الراديو سببه غالباً تلف تيونر TEF6686 أو انقطاع تغذية 3.3V/8V عنه، بينما اختفاء البلوتوث يرتبط بوحدة BT الملحومة.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 03 والانتقال للرابعة', nextId: 'unit4', labLabel: 'مرجع فيشة ISO وخطوط الجهد ←', labId: 'tool-iso' }
+                },
+                {
+                    id: 'unit4', num: '04', shortTitle: 'دوائر إخراج الصوت في المسجلات',
+                    badge: 'الوحدة التدريبية الرابعة',
+                    title: 'دوائر إخراج الصوت في مسجلات السيارات (Audio Power ICs & BTL)',
+                    subtitle: 'فهم بنية التوصيل الجسري BTL، فحص أشهر آيسيهات الصوت (TDA7388, TDA7850, PA2030A)، وإشارات ST-BY و MUTE.',
+                    gradient: 'from-purple-600 to-violet-700',
+                    blocks: [
+                        {
+                            heading: '4.1 مبدأ التوصيل الجسري (Bridge-Tied Load - BTL)',
+                            cards: [
+                                { title: 'لماذا يوجد جهد ~6.5V DC على طرفي السماعة؟', color: 'sky', text: 'لأن المسجل يعمل بجهد أحادي 13.8V، يخرج كل طرف من طرفي السماعة (+ و -) جهد منتصف التغذية (~6.9V DC) فيكون فرق الجهد بينهما 0V DC.' },
+                                { title: 'تحذير قاتل: لا توصل طرف السماعة بالأرضي!', color: 'rose', text: 'تلامس أي سلك سماعة مع هيكل السيارة (GND) يقصر نصف مرحلة الإخراج فوراً ويحرق آيسي الصوت أو يفعّل وضع الحماية.' },
+                                { title: 'الفرق بين TDA7388 و TDA7850 (MOSFET)', color: 'emerald', text: 'TDA7850 يعتمد على ترانزستورات MOSFET ويعطي نقاءً وقدرة أعلى مع تحمل ممانعة 2Ω، وهو بديل ترقية ممتاز لـ TDA7388.' }
+                            ]
+                        },
+                        {
+                            heading: '4.2 شروط عمل آيسي الصوت (Checklist)',
+                            cards: [
+                                { title: '1. تغذية VCC (Pins 6 & 20) + المشتت الحراري', color: 'amber', text: 'يجب وصول 12V–14.4V مستقرة مع تثبيت الآيسي بإحكام على المشتت الخلفي باستخدام معجون حراري عالي الجودة.' },
+                                { title: '2. إشارتا ST-BY (Pin 4) و MUTE (Pin 22)', color: 'sky', text: 'إذا كان أحد الطرفين أقل من 3.5V (بسبب قصر ترانزستور الكتم أو أمر من المعالج)، سيبقى الآيسي صامتاً تماماً رغم سلامته!' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 04 والانتقال للخامسة', nextId: 'unit5', labLabel: 'قاموس الأكواد وأطراف الآيسيهات ←', labId: 'tool-pinouts' }
+                },
+                {
+                    id: 'unit5', num: '05', shortTitle: 'شاشات مسجلات الأندرويد واللمس',
+                    badge: 'الوحدة التدريبية الخامسة',
+                    title: 'صيانة مسجلات الأندرويد (Android Head Units: IPS, Touch & eMMC)',
+                    subtitle: 'تشخيص أعطال شاشات اللمس السعوية، دوائر الإضاءة الخلفية للشاشة، التوقف على الشعار، وإعدادات MCU.',
+                    gradient: 'from-slate-800 to-slate-900',
+                    blocks: [
+                        {
+                            heading: '5.1 أعطال الشاشة واللمس والإضاءة الخلفية',
+                            cards: [
+                                { title: 'صوت يعمل وشاشة سوداء (Backlight Boost)', color: 'amber', text: 'تعمل شاشات 7-10 بوصة بدائرة رفع جهد LED (18V–27V DC). تلف دايود الشوتكي SS34 أو ملف الرفع يطفئ إضاءة الشاشة.' },
+                                { title: 'تعطل اللمس أو انعكاس المحاور (Touch Digitizer)', color: 'sky', text: 'افحص فلاتة اللمس ذات 6 أطراف (I2C: SDA, SCL, INT, RST, 3.3V, GND). ويمكن معايرة اللمس من الإعدادات السرية (Factory Settings).' },
+                                { title: 'بروتوكول CAN-Bus وأزرار المقود (SWC)', color: 'emerald', text: 'فهم صندوق CAN-Bus Decoder وأطراف Key1 / Key2 المسؤولة عن ربط أزرار عجلة القيادة ومعلومات التكييف والأبواب.' }
+                            ]
+                        },
+                        {
+                            heading: '5.2 أعطال السوفتوير وذاكرة eMMC والـ MCU',
+                            cards: [
+                                { title: 'التوقف على شعار السيارة (Bootloop)', color: 'rose', text: 'يُعالج بتمرير ملف التحديث (update.zip) عبر منفذ USB باستخدام نقطة Test Point للدخول إلى وضع Recovery، أو برمجة eMMC عبر ISP.' },
+                                { title: 'توافق ملف الـ MCU مع اللوحة', color: 'purple', text: 'مسجل الأندرويد يحتوي على نظامين: معالج الأندرويد (SoC) ومعالج التحكم بالسيارة (MCU مثل STM32). تحديث MCU خاطئ يوقف الصوت والأزرار.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 05 والانتقال للسادسة', nextId: 'unit6', labLabel: 'حالات الورشة التفاعلية ←', labId: 'lab-cases' }
+                },
+                {
+                    id: 'unit6', num: '06', shortTitle: 'مضخمات الصوت ودوائر رفع الجهد',
+                    badge: 'الوحدة التدريبية السادسة — مضخمات الصوت',
+                    title: 'مضخمات الصوت الخارجية ودوائر رفع الجهد (SMPS DC-DC Boost)',
+                    subtitle: 'كيف يحول المضخم جهد البطارية 12V إلى جهد مزدوج مرتفع (±30V إلى ±85V) لتوليد مئات الواط.',
+                    gradient: 'from-cyan-600 to-blue-800',
+                    blocks: [
+                        {
+                            heading: '6.1 تشريح دائرة التغذية في مضخم السيارة (Car Amp SMPS)',
+                            cards: [
+                                { title: 'متحكم النبضات TL494 / SG3525', color: 'sky', text: 'يولد إشارتي PWM متناوبتين بتردد 25kHz–45kHz عند وصول إشارة +12V على طرف REM، ليقود بوابات ترانزستورات الرفع.' },
+                                { title: 'موسفتات التقطيع والمحول الحلقي (Toroidal Transformer)', color: 'amber', text: 'مصفوفة من موسفتات N-Channel عالية التيار (مثل IRFZ44N / IRF3205) تقطع تيار البطارية عبر المحول الحلقي لرفع الجهد.' },
+                                { title: 'التوحيد السريع والمكثفات المزدوجة (±V Rail)', color: 'emerald', text: 'دايودات مزدوجة سريعة (MUR1620 / F12C20) تحول النبضات إلى جهد مستمر موجب وسالب متماثل تماماً (مثل +40V و -40V).' }
+                            ]
+                        },
+                        {
+                            heading: '6.2 أعطال دائرة رفع الجهد وطريقة فحصها بأمان',
+                            cards: [
+                                { title: 'انفجار موسفتات الرفع ومقاومات البوابة', color: 'rose', text: 'عند احتراق موسفتات الرفع، يجب دائماً فحص واستبدال مقاومات البوابة (10Ω–47Ω) وترانزستورات القيادة (Driver Transistors) قبل تشغيل البوردة.' },
+                                { title: 'الفحص بدون موسفتات القدرة (Gate Signal Check)', color: 'purple', text: 'ارفع موسفتات التقطيع، شغّل المضخم على باور سبلاي بمحدد تيار، وقس جهد البوابات (يجب أن يكون ~4.5V–5.5V AC/DC متساوياً على الجانبين).' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 06 والانتقال للسابعة', nextId: 'unit7', labLabel: 'حاسبة المضخم ومقطع الكابلات ←', labId: 'tool-ampcalc' }
+                },
+                {
+                    id: 'unit7', num: '07', shortTitle: 'مضخمات Class AB و Class D',
+                    badge: 'الوحدة التدريبية السابعة — مضخمات الصوت',
+                    title: 'مراحل القدرة في مضخمات Class AB و Class D الرقمية',
+                    subtitle: 'الفرق الهندسي بين التضخيم الخطي (Class AB) والتضخيم النبضي عالي الكفاءة (Class D)، وضبط تيار التحيز.',
+                    gradient: 'from-fuchsia-600 to-purple-800',
+                    blocks: [
+                        {
+                            heading: '7.1 مضخمات Class AB (الجودة الصوتية العالية)',
+                            cards: [
+                                { title: 'الزوج المتكامل (Complementary Pair NPN & PNP)', color: 'sky', text: 'تستخدم ترانزستورات ثنائية القطب متقابلة (مثل TIP35C/TIP36C أو 2SC5200/2SA1943) لتكبير نصف الموجة الموجب والنصف السالب.' },
+                                { title: 'دائرة التحيز الحراري (Bias & VBE Multiplier)', color: 'amber', text: 'ترانزستور صغير مثبت على المشتت يضبط تيار السكون (~15mA–30mA) لمنع تشويه العبور (Crossover Distortion) ومنع الانفلات الحراري.' },
+                                { title: 'مقاومات الباعث البيضاء (Emitter Resistors 0.1Ω–0.22Ω / 5W)', color: 'emerald', text: 'توازن التيار بين الترانزستورات الموازية وتُعد أفضل نقطة لقياس انحراف DC Offset وتيار السكون.' }
+                            ]
+                        },
+                        {
+                            heading: '7.2 مضخمات Class D (مضخمات الصب ووفر والقدرات العالية)',
+                            cards: [
+                                { title: 'متحكمات Class D الشهيرة (IRS2092 / IR2110)', color: 'purple', text: 'تحول الإشارة الصوتية إلى نبضات PWM عالية التردد (200kHz–400kHz) وتقود موسفتات سريعة (IRFB4227 / IRFP250).' },
+                                { title: 'مرشح الخرج (LC Output Filter)', color: 'rose', text: 'ملف حلقي ومكثف بوليستر في الخرج لإزالة تردد التقطيع العالي وإخراج موجة صوتية نقية للصب ووفر. تلف المكثف يسبب حرارة شديدة وتوقفاً.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 07 والانتقال للثامنة', nextId: 'unit8', labLabel: 'المخطط الداخلي التفاعلي ←', labId: 'lab-diagram' }
+                },
+                {
+                    id: 'unit8', num: '08', shortTitle: 'دوائر الحماية (Protection Mode)',
+                    badge: 'الوحدة التدريبية الثامنة — التشخيص المتقدم',
+                    title: 'دوائر الحماية (Protection Mode / Red Light) وتشخيص القصر',
+                    subtitle: 'فهم أسباب تحول لمبة المضخم من الأخضر إلى الأحمر، ومنهجية عزل المرحلة المتضررة دون إتلاف قطع جديدة.',
+                    gradient: 'from-indigo-600 to-slate-800',
+                    blocks: [
+                        {
+                            heading: '8.1 مستشعرات دائرة الحماية في مضخم الصوت',
+                            cards: [
+                                { title: '1. حماية انحراف الجهد المستمر (DC Offset Protection)', color: 'rose', text: 'إذا تلف ترانزستور خرج، يظهر جهد ±V على طرف السماعة؛ تكتشفه دائرة الحماية فوراً وتوقف TL494 لحماية ملف السماعة من الاحتراق.' },
+                                { title: '2. حماية التيار الزائد والقصر (Over-Current / Short)', color: 'amber', text: 'تراقب الهبوط على مقاومات الباعث أو تيار الدخل؛ تلامس أسلاك السماعات أو انخفاض الممانعة لأقل من الحد المسموح يفعّل الحماية.' },
+                                { title: '3. الحماية الحرارية (Thermal NTC Sensor)', color: 'sky', text: 'مقاومة حرارية NTC مثبتة على المشتت تفصل المضخم عند تجاوز الحرارة 80°C–85°C. تلفها يبقي المضخم في وضع Protection حتى وهو بارد!' }
+                            ]
+                        },
+                        {
+                            heading: '8.2 بروتوكول عزل لمبة الحماية في 3 خطوات',
+                            cards: [
+                                { title: 'الخطوة الأولى: العزل الخارجي', color: 'emerald', text: 'افصل جميع أسلاك السماعات وكابلات RCA؛ إذا انطفأت اللمبة الحمراء فالعطل في أسلاك السيارة أو ملف سماعة محروق.' },
+                                { title: 'الخطوة الثانية: فصل ±V عن مرحلة القدرة', color: 'purple', text: 'ارفع مقاومات أو جمبرات تغذية ±V الذاهبة لمرحلة الصوت؛ إذا عاد المضخم للون الأخضر واستقرت ±V، فالعطل في ترانزستورات الخرج وليس في SMPS.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 08 والانتقال للتاسعة', nextId: 'unit9', labLabel: 'مختبر عزل لمبة الحماية ←', labId: 'lab-protect' }
+                },
+                {
+                    id: 'unit9', num: '09', shortTitle: 'إزالة ضجيج الدينمو وتسعير الورشة',
+                    badge: 'الوحدة التدريبية التاسعة — الاحتراف المهني',
+                    title: 'التركيب الاحترافي، إزالة ضجيج الدينمو (Ground Loop)، وإدارة الورشة',
+                    subtitle: 'علاج صوت الصفير المتغير مع سرعة المحرك (Alternator Whine)، ضبط Gain، وحساب تكلفة الصيانة للعميل.',
+                    gradient: 'from-teal-600 to-emerald-800',
+                    blocks: [
+                        {
+                            heading: '9.1 تشخيص وعلاج ضجيج الدينمو والحلقات الأرضية (Ground Loop)',
+                            cards: [
+                                { title: 'فيوز أرضي RCA في مسجلات Pioneer', color: 'rose', text: 'فصل أو توصيل كابل RCA أثناء تشغيل الجهاز يحرق فيوز SMD الأرضي (Pico Fuse) داخل المسجل، مما يسبب صفير الدينمو الشهير!' },
+                                { title: 'توحيد نقطة التأريض وفصل المسارات', color: 'sky', text: 'مدّد كابلات باور المضخم في جانب من السيارة وكابلات الإشارة RCA في الجانب المقابل لمنع التداخل الكهرومغناطيسي.' },
+                                { title: 'ضبط كسب الدخل (Gain / Level Matching)', color: 'amber', text: 'مفتاح Gain ليس للتحكم بمستوى الصوت، بل لمواءمة جهد خرج المسجل (2V–4V) ومنع التشويه القاتل (Clipping).' }
+                            ]
+                        },
+                        {
+                            heading: '9.2 إدارة الورشة والتسعير الفني وضمان الجودة',
+                            cards: [
+                                { title: 'اختبار التحمل الحراري (Burn-in Test)', color: 'emerald', text: 'شغّل المسجل أو المضخم بعد الإصلاح على حمل مقاومي أو سماعات اختبار لمدة 30 دقيقة للتأكد من استقرار الحرارة والتيار.' },
+                                { title: 'توثيق القياسات وتسليم التقرير للعميل', color: 'purple', text: 'استخدم أداة مفكرة الورشة لتسليم العميل تقريراً واضحاً يوضح القطع المستبدلة ونصائح الاستخدام السليم.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 09 والانتقال للاختبار الشامل', nextId: 'quiz', labLabel: 'مفكرة وتقرير الورشة ←', labId: 'tool-benchlog' }
+                }
+            ],
+
+            toolsMeta: [
+                { id: 'tool-ampcalc', icon: '🧮', color: 'amber', title: 'حاسبة المضخم والكابلات' },
+                { id: 'tool-iso', icon: '📊', color: 'sky', title: 'مرجع فيشة ISO وخطوط الجهد' },
+                { id: 'tool-pinouts', icon: '📟', color: 'purple', title: 'قاموس الأكواد وأطراف الآيسيهات' },
+                { id: 'tool-benchlog', icon: '📝', color: 'emerald', title: 'مفكرة وتقرير الورشة' }
+            ],
+
+            labsMeta: [
+                { id: 'lab-audiotester', icon: '📻', color: 'amber', title: '01. محاكي مخارج الصوت و DC' },
+                { id: 'lab-diagram', icon: '🔌', color: 'sky', title: '02. المخطط الداخلي التفاعلي' },
+                { id: 'lab-powerseq', icon: '⚡', color: 'emerald', title: '03. تتبع الباور و Remote' },
+                { id: 'lab-protect', icon: '🛡️', color: 'purple', title: '04. عزل لمبة الحماية الحمراء' },
+                { id: 'lab-cases', icon: '🛠️', color: 'rose', title: '05. حالات الورشة والمشخّص' }
+            ],
+
+            isoReference: [
+                { pin: 'ISO A4 — Yellow (B+)', function: 'تغذية الباور الدائمة (+12V Battery)', norm: '12.0V – 14.4V DC دائم', symptom: 'فقدان الذاكرة بعد إطفاء السيارة أو عدم العمل' },
+                { pin: 'ISO A7 — Red (ACC)', function: 'إشارة تشغيل السويتش (+12V Ignition)', norm: '12V عند تشغيل المفتاح / 0V عند الإطفاء', symptom: 'المسجل لا يقلع نهائياً رغم سلامة الفيوز' },
+                { pin: 'ISO A8 — Black (GND)', function: 'الأرضي المشترك للهيكل (Chassis Ground)', norm: 'مقاومة < 0.2 Ω مع هيكل السيارة', symptom: 'انطفاء متكرر أو ضجيج عالٍ في الصوت' },
+                { pin: 'ISO A5 — Blue / White (REM)', function: 'مخرج تشغيل المضخم الخارجي (Remote)', norm: '+11.5V إلى +13.5V عند تشغيل المسجل', symptom: 'المضخم الخارجي لا يضيء نهائياً' },
+                { pin: 'BTL Speaker Outputs (Block B)', function: 'أطراف السماعات (FL, FR, RL, RR)', norm: '~6.5V DC لكل طرف (فرق 0.0V بين + و -)', symptom: 'ظهور 12V على طرف واحد = تلف آيسي الصوت' },
+                { pin: 'Amp Dual Rail (±V SMPS)', function: 'تغذية مرحلة القدرة في المضخم الخارجي', norm: '+25V إلى +75V متماثلة مع -25V إلى -75V', symptom: 'إضاءة لمبة الحماية الحمراء أو غياب الصوت' }
+            ],
+
+            audioCodes: [
+                { brand: 'Pioneer Head Units', code: 'AMP ERR / ERROR-19', meaning: 'تفعيل حماية آيسي الصوت بسبب قصر في أسلاك السماعات أو تلف آيسي PA2030A/TDA7388.' },
+                { brand: 'Kenwood / JVC', code: 'PROTECT / MISWIRING', meaning: 'تلامس أحد أسلاك السماعات مع هيكل السيارة (GND) أو هبوط ممانعة السماعة لأقل من 2Ω.' },
+                { brand: 'Sony Car Audio', code: 'FAILURE / OFFSET', meaning: 'وجود جهد مستمر (DC Offset) على مخرج الصوت أو تلف ترانزستور كتم الصوت.' },
+                { brand: 'Car Amplifiers (General)', code: 'Red Protect LED (فوري)', meaning: 'قصر في موسفتات الرفع SMPS أو ترانزستورات الخرج، أو تلامس أسلاك السماعات.' },
+                { brand: 'Car Amplifiers (General)', code: 'Red Protect LED (عند رفع الصوت)', meaning: 'هبوط جهد البطارية لأقل من 10.5V بسبب سلك باور نحيف أو أرضي ضعيف.' },
+                { brand: 'Android Head Units', code: 'No Sound after MCU Update', meaning: 'اختيار نوع آيسي الصوت الخاطئ داخل قائمة المصنع (Factory Settings -> Audio IC).' }
+            ],
+
+            powerScenarios: {
+                healthy: {
+                    hint: 'المنظومة سليمة 100%: تصل 12V على B+ و ACC، ويخرج المسجل +12V على خط REM لتفعيل دائرة TL494 ورفع الجهد إلى ±35V.',
+                    points: [
+                        { id: 'TP1', name: 'خط الباور الدائم (B+ Yellow)', ref: 'Chassis GND', val: '13.80 V DC', status: 'ok', note: 'تغذية البطارية واصلة إلى فيوز المسجل و VCC آيسي الصوت.' },
+                        { id: 'TP2', name: 'خط السويتش (ACC Red)', ref: 'Chassis GND', val: '13.65 V DC', status: 'ok', note: 'إشارة التشغيل واصلة لمعالج التحكم MCU.' },
+                        { id: 'TP3', name: 'منظم المعالج (5V / 3.3V)', ref: 'Board GND', val: '5.01 V DC', status: 'ok', note: 'تغذية المعالج والشاشة مستقرة.' },
+                        { id: 'TP4', name: 'أطراف تمكين الصوت (ST-BY / MUTE)', ref: 'Board GND', val: '4.85 V DC', status: 'ok', note: 'آيسي الصوت مفعّل وجاهز للتكبير.' },
+                        { id: 'TP5', name: 'إشارة تشغيل المضخم (REM Blue)', ref: 'Chassis GND', val: '12.40 V DC', status: 'ok', note: 'المسجل يرسل أمر التشغيل إلى مضخم الصوت الخارجي.' },
+                        { id: 'TP6', name: 'مكثفات خرج SMPS في المضخم (±V)', ref: 'Amp GND', val: '+35.2V / -35.1V', status: 'ok', note: 'دائرة TL494 تعمل بنجاح والجهد المزدوج متماثل.' }
+                    ]
+                },
+                no_acc: {
+                    hint: 'التشخيص: جهد B+ موجود (13.8V) لكن خط ACC = 0V؛ المسجل لن يقلع حتى تصل 12V إلى خط ACC أو تُفحص مقاومات استشعار ACC.',
+                    points: [
+                        { id: 'TP1', name: 'خط الباور الدائم (B+ Yellow)', ref: 'Chassis GND', val: '13.80 V DC', status: 'ok', note: 'جهد البطارية الدائم موجود.' },
+                        { id: 'TP2', name: 'خط السويتش (ACC Red)', ref: 'Chassis GND', val: '0.00 V DC', status: 'fault', note: 'عطل! انقطاع خط ACC (افحص فيوز السويتش أو ترانزستور استشعار ACC داخل المسجل).' },
+                        { id: 'TP3', name: 'منظم المعالج (5V / 3.3V)', ref: 'Board GND', val: '5.00 V (Standby)', status: 'ok', note: 'جهد الاستعداد سليم لكن المعالج ينتظر إشارة ACC.' },
+                        { id: 'TP4', name: 'أطراف تمكين الصوت (ST-BY / MUTE)', ref: 'Board GND', val: '0.00 V DC', status: 'warn', note: 'متوقف لعدم إقلاع المسجل.' },
+                        { id: 'TP5', name: 'إشارة تشغيل المضخم (REM Blue)', ref: 'Chassis GND', val: '0.00 V DC', status: 'warn', note: 'متوقف.' },
+                        { id: 'TP6', name: 'مكثفات خرج SMPS في المضخم (±V)', ref: 'Amp GND', val: '0.00 V DC', status: 'warn', note: 'المضخم في وضع الإيقاف.' }
+                    ]
+                },
+                no_sound_ic: {
+                    hint: 'التشخيص: المسجل يقلع والشاشة تعمل، لكن طرف MUTE = 0.1V بسبب قصر ترانزستور الكتم أو أمر حماية، مما يكتم آيسي الصوت تماماً.',
+                    points: [
+                        { id: 'TP1', name: 'خط الباور الدائم (B+ Yellow)', ref: 'Chassis GND', val: '13.80 V DC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP2', name: 'خط السويتش (ACC Red)', ref: 'Chassis GND', val: '13.70 V DC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP3', name: 'منظم المعالج (5V / 3.3V)', ref: 'Board GND', val: '5.02 V DC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP4', name: 'أطراف تمكين الصوت (ST-BY / MUTE)', ref: 'Board GND', val: '0.12 V DC', status: 'fault', note: 'عطل! هبوط جهد MUTE/ST-BY (افحص ترانزستور الكتم أو وجود قصر في آيسي الصوت).' },
+                        { id: 'TP5', name: 'إشارة تشغيل المضخم (REM Blue)', ref: 'Chassis GND', val: '12.30 V DC', status: 'ok', note: 'واصل.' },
+                        { id: 'TP6', name: 'مكثفات خرج SMPS في المضخم (±V)', ref: 'Amp GND', val: '+35.0V / -35.0V', status: 'ok', note: 'سليم.' }
+                    ]
+                },
+                amp_no_rem: {
+                    hint: 'التشخيص: المسجل يعمل بكفاءة، لكن إشارة REM عند مضخم الصوت تساوي 0V بسبب قطع السلك الأزرق أو تلف ترانزستور خرج REM في المسجل.',
+                    points: [
+                        { id: 'TP1', name: 'خط الباور الدائم (B+ Yellow)', ref: 'Chassis GND', val: '13.80 V DC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP2', name: 'خط السويتش (ACC Red)', ref: 'Chassis GND', val: '13.70 V DC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP3', name: 'منظم المعالج (5V / 3.3V)', ref: 'Board GND', val: '5.00 V DC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP4', name: 'أطراف تمكين الصوت (ST-BY / MUTE)', ref: 'Board GND', val: '4.90 V DC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP5', name: 'إشارة تشغيل المضخم (REM Blue)', ref: 'Chassis GND', val: '0.00 V DC', status: 'fault', note: 'عطل! انقطاع إشارة Remote (افحص السلك الأزرق الممتد للمضخم وترانزستور REM).' },
+                        { id: 'TP6', name: 'مكثفات خرج SMPS في المضخم (±V)', ref: 'Amp GND', val: '0.00 V DC', status: 'warn', note: 'متحكم TL494 لا يتلقى أمر التشغيل من REM.' }
+                    ]
+                },
+                amp_no_boost: {
+                    hint: 'التشخيص: إشارة REM واصلة للمضخم (12.4V) واللمبة الخضراء مضيئة، لكن جهد المكثفات ±V = 0V؛ العطل في دائرة رفع الجهد TL494 أو موسفتات التقطيع.',
+                    points: [
+                        { id: 'TP1', name: 'خط الباور الدائم (B+ Yellow)', ref: 'Chassis GND', val: '13.80 V DC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP2', name: 'خط السويتش (ACC Red)', ref: 'Chassis GND', val: '13.70 V DC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP3', name: 'منظم المعالج (5V / 3.3V)', ref: 'Board GND', val: '5.01 V DC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP4', name: 'أطراف تمكين الصوت (ST-BY / MUTE)', ref: 'Board GND', val: '4.88 V DC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP5', name: 'إشارة تشغيل المضخم (REM Blue)', ref: 'Chassis GND', val: '12.40 V DC', status: 'ok', note: 'إشارة REM تصل إلى المضخم بنجاح.' },
+                        { id: 'TP6', name: 'مكثفات خرج SMPS في المضخم (±V)', ref: 'Amp GND', val: '0.00 V DC', status: 'fault', note: 'عطل! فشل دائرة الرفع (افحص Pin 12/14 في TL494 وموسفتات الرفع ودايودات التوحيد السريعة).' }
+                    ]
+                }
+            },
+
+            workshopCases: [
+                {
+                    id: 'case1',
+                    title: 'الحالة 01: مسجل سيارة Pioneer — يعمل طبيعياً ثم يكتب AMP ERR ويكتم الصوت',
+                    scenario: 'أحضر العميل مسجل سيارة يعمل عند خفض الصوت، ولكن بمجرد رفع الصوت يظهر تحذير AMP ERR وتختفي الإشارة الصوتية.',
+                    question: 'ما هو الفحص العملي الأول الذي يجب تنفيذه في السيارة قبل فك المسجل؟',
+                    options: [
+                        'تحديث سوفتوير الشاشة عبر USB',
+                        'فحص ممانعة أسلاك السماعات الأربعة بالملتيميتر والتأكد من عدم تلامس أي طرف مع هيكل السيارة (GND) أو هبوط الممانعة لأقل من 4Ω',
+                        'استبدال كابل الهوائي (Antenna)'
+                    ],
+                    correct: 1,
+                    explanation: 'ممتاز! رسالة AMP ERR تعني اكتشاف قصر أو حمل زائد على مخارج آيسي الصوت؛ فحص أسلاك السماعات أولاً يمنع حرق الآيسي الجديد.'
+                },
+                {
+                    id: 'case2',
+                    title: 'الحالة 02: مضخم صوت 4 قنوات — لمبة الحماية الحمراء (Protect) مضيئة باستمرار',
+                    scenario: 'عند توصيل المضخم على باور سبلاي الورشة دون أي سماعات أو كابلات RCA، تضيء لمبة Protect الحمراء فوراً ويبدأ مصدر التغذية بسحب تيار مرتفع.',
+                    question: 'ما هي الخطوة الهندسية الصحيحة لعزل سبب العطل دون إتلاف قطع جديدة؟',
+                    options: [
+                        'تركيب فيوز بقيمة 60A وتشغيل المضخم بالقوة',
+                        'فحص موسفتات دائرة الرفع SMPS وترانزستورات القدرة في قنوات الخرج على وضع الدايود، وفصل تغذية ±V عن مرحلة الصوت لتحديد القسم المتضرر',
+                        'تغيير مفتاح فلتر الترددات LPF/HPF'
+                    ],
+                    correct: 1,
+                    explanation: 'صحيح! استمرار الحماية مع فصل السماعات وارتفاع التيار يدل على قصر داخلي في موسفتات الرفع أو ترانزستورات الخرج، وعزل ±V يفصل بين المرحلتين بدقة.'
+                },
+                {
+                    id: 'case3',
+                    title: 'الحالة 03: صوت صفير مزعج يرتفع مع دعسة البنزين (Alternator Whine) بعد تركيب مضخم',
+                    scenario: 'بعد قيام العميل بفصل وتوصيل كابلات RCA والمضخم يعمل، ظهر صوت صفير حاد يتغير تردده مع عدد لفات محرك السيارة (RPM).',
+                    question: 'ما السبب الأشهر لهذا العطل في مسجلات Pioneer وكيف يُعالج؟',
+                    options: [
+                        'احتراق فيوز أرضي مخارج RCA (Pico Fuse) داخل المسجل؛ يُعالج باستبدال الفيوز أو تأريض الغلاف الخارجي لفيشة RCA بهيكل المسجل',
+                        'تلف ملف الصب ووفر',
+                        'ضعف بطارية الريموت كنترول'
+                    ],
+                    correct: 0,
+                    explanation: 'رائع! التوصيل الساخن لكابلات RCA يحرق فيوز الأرضي الداخلي الدقيق، فيبحث التيار المرجعي عن مسار عبر شاسيه السيارة مسبباً صفير الدينمو.'
+                },
+                {
+                    id: 'case4',
+                    title: 'الحالة 04: مسجل أندرويد 9 بوصة — الشاشة سوداء تماماً مع سماع صوت أزرار اللمس والراديو',
+                    scenario: 'المسجل يقلع ويصدر صوت الراديو ويستجيب للمس، وعند تسليط ضوء كشاف على الشاشة تظهر الأيقونات بوضوح في الخلفية.',
+                    question: 'أين ينحصر العطل وما هي القطع الواجب فحصها؟',
+                    options: [
+                        'تلف شريحة الذاكرة eMMC',
+                        'خلل في دائرة رفع جهد الإضاءة الخلفية للشاشة (LCD Backlight Boost: ملف الرفع، دايود الشوتكي SS34، أو مسطر ليدات الشاشة)',
+                        'تلف آيسي الصوت TDA7388'
+                    ],
+                    correct: 1,
+                    explanation: 'بالضبط! ظهور الصورة تحت ضوء الكشاف يؤكد سلامة المعالج والشاشة، ويحصر الخلل في دائرة تغذية إضاءة الشاشة الخلفية.'
+                },
+                {
+                    id: 'case5',
+                    title: 'الحالة 05: مضخم صوت Class D للصب ووفر — يعمل بصوت مشوه جداً ويسخن خلال ثوانٍ',
+                    scenario: 'تم استبدال موسفتات الخرج في مضخم Class D، فعمل الجهاز دون حماية ولكن الصوت مشوه وملف الخرج الحلقي (Output Inductor) يسخن بشدة.',
+                    question: 'ما هو العنصر الحرج في مرحلة خرج Class D الذي يجب فحصه واستبداله؟',
+                    options: [
+                        'مكثف مرشح الخرج البوليستر (LC Filter Capacitor) الموصول على التوازي بعد الملف الحلقي، ومقاومات بوابات الموسفتات',
+                        'مقبس إدخال الـ AUX',
+                        'مقاومة لمبة البيان الخضراء'
+                    ],
+                    correct: 0,
+                    explanation: 'ممتاز! في مضخمات Class D، قصر أو جفاف مكثف مرشح الخرج يمرر تردد التقطيع العالي (300kHz) ويسبب سخونة فورية وتشويهاً.'
+                }
+            ],
+
+            faults: [
+                { code: 'Dead / No Power', name: 'مسجل السيارة لا يعمل نهائياً (ميت)', category: 'power', severity: 'حرج', causes: 'احتراق الفيوز الخلفي، تلف دايود الحماية العكسية بسبب عكس الأقطاب، أو انقطاع خط ACC.', steps: ['افحص الفيوز ودايود الحماية العكسي بعد المدخل مباشرة.', 'تأكد من وصول 12V على كل من B+ (الأصفر) و ACC (الأحمر).', 'قس خرج منظم 5V_STBY المغذي للمعالج MCU.'] },
+                { code: 'No Sound / Muted', name: 'المسجل يعمل والشاشة مضيئة ولا يوجد صوت', category: 'audio', severity: 'شائع جداً', causes: 'تلف آيسي الصوت TDA7388، هبوط جهد ST-BY/MUTE لأقل من 3.5V، أو تلامس سلك سماعة بالأرضي.', steps: ['قس جهد أطراف السماعات (يجب أن يكون ~6.5V DC متساوياً).', 'قس طرفي ST-BY و MUTE على آيسي الصوت (> 3.5V).', 'افصل فيشة السماعات للتأكد من عدم وجود قصر خارجي.'] },
+                { code: 'Protect Red LED', name: 'إضاءة لمبة الحماية الحمراء في مضخم الصوت', category: 'amp', severity: 'عالي', causes: 'قصر في موسفتات الرفع SMPS، تلف ترانزستورات الخرج، أو قصر في أسلاك السماعات.', steps: ['افصل أسلاك السماعات و RCA أولاً للتأكد.', 'افحص موسفتات الرفع ودايودات التوحيد السريعة.', 'اعزل تغذية ±V عن مرحلة القدرة لتحديد القسم التالف.'] },
+                { code: 'Alternator Whine', name: 'صوت صفير يتغير مع سرعة المحرك (دعسة البنزين)', category: 'noise', severity: 'متوسط', causes: 'احتراق فيوز أرضي RCA داخل المسجل أو ضعف تأريض المضخم على شاسيه السيارة.', steps: ['اختبر توصيل جسم فيشة RCA بهيكل المسجل بسلك صغير.', 'نظّف نقطة تأريض المضخم وثبّت السلك بإحكام.', 'افصل كابلات RCA عن كابلات الباور.'] },
+                { code: 'Android Bootloop', name: 'مسجل أندرويد متوقف على شعار البداية', category: 'android', severity: 'عالي', causes: 'تلف ملفات النظام في ذاكرة eMMC أو هبوط أحد منظمات Buck (1.8V / 3.3V).', steps: ['قس استقرار منظمات الجهد على بوردة الأندرويد.', 'مرر ملف التحديث عبر USB باستخدام وضع Recovery.', 'برمج شريحة eMMC عبر توصيل ISP عند الحاجة.'] },
+                { code: 'Backlight Out', name: 'شاشة مسجل الأندرويد سوداء مع وجود صوت', category: 'android', severity: 'متوسط', causes: 'تلف دايود أو ملف دائرة رفع إضاءة الشاشة (18V-27V) أو تلف فلاتة الشاشة.', steps: ['سلط ضوء كشاف للتأكد من وجود البيانات على الشاشة.', 'افحص جهد الخرج على طرفي تغذية الليدات في فلاتة الشاشة.'] }
+            ],
+
+            quiz: [
+                { q: '1. ما الوظيفة الأساسية لخط ACC (السلك الأحمر) في فيشة مسجل السيارة؟', options: ['تغذية آيسي الصوت بالقدرة الرئيسية', 'إرسال إشارة تشغيل للمعالج MCU عند إدارة مفتاح السيارة', 'توصيل الأرضي بالهيكل', 'تشغيل الراديو فقط'], answer: 1, explanation: 'خط ACC يعطي أمر التشغيل المنطقي للمسجل عند تشغيل السويتش، بينما B+ يوفر الطاقة الدائمة.' },
+                { q: '2. عند عكس قطبية البطارية عن طريق الخطأ، أي مكون يحترق أولاً لحماية بوردة المسجل؟', options: ['معالج الصوت DSP', 'دايود الحماية العكسية الموصول على التوازي والفيوز الرئيسي', 'شاشة اللمس', 'مكثفات الخرج'], answer: 1, explanation: 'دايود الحماية العكسي يقصر الدائرة عند عكس القطبية ليحرق الفيوز فوراً ويمنع وصول الجهد العكسي للدوائر الحساسة.' },
+                { q: '3. لماذا نقيس جهداً مستمراً يقارب 6.5V DC على كل طرف من طرفي السماعة بالنسبة للأرضي في مسجل يعمل بـ 13.8V؟', options: ['بسبب تلف آيسي الصوت', 'لأن مرحلة الإخراج تعمل بتوصيل جسري (BTL) عند منتصف جهد التغذية (VCC/2)', 'بسبب تسرب تيار متردد', 'لأن البطارية ضعيفة'], answer: 1, explanation: 'في نظام BTL يكون كلا الطرفين عند VCC/2 (~6.9V) في حالة السكون، فيكون فرق الجهد بينهما 0V DC.' },
+                { q: '4. ما الشرط الكهربائي على طرفي ST-BY و MUTE في آيسي TDA7388 لكي يخرج الصوت؟', options: ['أن يكون جهدهما 0V', 'أن يكون جهدهما أعلى من 3.5V (عادة ~4.8V)', 'أن يكون جهدهما سالب -5V', 'أن يوصلا بالأرضي مباشرة'], answer: 1, explanation: 'هبوط جهد ST-BY أو MUTE لأقل من 3.5V يضع الآيسي في وضع السكون أو الكتم التام.' },
+                { q: '5. ما وظيفة الآيسي TL494 أو SG3525 داخل مضخم الصوت الخارجي للسيارة؟', options: ['فك تشفير البلوتوث', 'توليد نبضات PWM لقيادة موسفتات دائرة رفع الجهد وتحويل 12V إلى ±V', 'التحكم بسطوع الشاشة', 'تخفيض صوت الراديو'], answer: 1, explanation: 'يقوم TL494 بتقطيع جهد البطارية عبر المحول الحلقي لرفع الجهد إلى ±30V أو أكثر لتغذية مرحلة القدرة.' },
+                { q: '6. عند توصيل سماعتين ممانعة كل منهما 4Ω على التوازي (Parallel) في قناة واحدة، كم تصبح الممانعة المكافئة؟', options: ['8 Ω', '4 Ω', '2 Ω', '1 Ω'], answer: 2, explanation: 'في التوصيل على التوازي لسماعتين متماثلتين تُقسم الممانعة على 2 (4Ω ÷ 2 = 2Ω).' },
+                { q: '7. ما الإجراء الأول والأكثر أماناً لتشخيص مضخم صوت مضيء بلمبة الحماية الحمراء (Protect)؟', options: ['زيادة قيمة الفيوز الرئيسي', 'فصل جميع أسلاك السماعات وكابلات RCA ومراقبة هل تنطفئ اللمبة الحمراء أم لا', 'تغيير المحول الحلقي فوراً', 'رش منظف على الترانزستورات'], answer: 1, explanation: 'فصل الأحمال الخارجية يحدد فوراً ما إذا كان القصر في أسلاك السيارة/السماعات أم داخل المضخم نفسه.' },
+                { q: '8. ما السبب الأكثر شيوعاً لظهور صوت صفير يتغير مع دعسة البنزين بعد فك وتركيب كابلات RCA؟', options: ['احتراق فيوز أرضي RCA (Pico Fuse) داخل المسجل', 'تلف بطارية السيارة', 'انخفاض صوت الصب ووفر', 'تفعيل وضع الراديو AM'], answer: 0, explanation: 'التوصيل الساخن لكابل RCA يتلف فيوز الأرضي الدقيق في المسجل فيدخل ضجيج الدينمو إلى مسار الإشارة.' },
+                { q: '9. ما وظيفة مقاومة NTC المثبتة على جسم المشتت الحراري في مضخم الصوت؟', options: ['تنظيم صوت الباس', 'استشعار ارتفاع الحرارة وتفعيل وضع الحماية (Thermal Protection) عند السخونة الزائدة', 'رفع جهد البطارية', 'تصفية إشارة الراديو'], answer: 1, explanation: 'تراقب مقاومة NTC حرارة المشتت وتفصل المضخم لحماية ترانزستورات القدرة من الانصهار.' },
+                { q: '10. ما الميزة الرئيسية لمضخمات Class D مقارنة بمضخمات Class AB في السيارات؟', options: ['كفاءة طاقة عالية جداً (تصل إلى 85%) وحجم أصغر وحرارة أقل، مما يجعلها مثالية للصب ووفر', 'لا تحتاج إلى كهرباء', 'تعمل بدون ترانزستورات', 'لا تحتاج إلى تأريض'], answer: 0, explanation: 'تعتمد Class D على التبديل النبضي السريع PWM مما يقلل الطاقة المبددة كحرارة بشكل هائل.' },
+                { q: '11. في مسجلات الأندرويد، أي معالج يتحكم بإشارات ACC وأزرار المقود وتفعيل آيسي الصوت؟', options: ['معالج الواي فاي', 'معالج التحكم الدقيق MCU (مثل STM32)', 'شريحة الذاكرة RAM', 'عدسة الكاميرا'], answer: 1, explanation: 'مسجل الأندرويد يجمع بين نظام Android ومعالج MCU الذي يدير الطاقة والراديو والصوت وأزرار السيارة.' },
+                { q: '12. أين يجب تركيب فيوز الحماية الرئيسي لسلك باور مضخم الصوت القادم من بطارية السيارة؟', options: ['داخل صندوق السيارة بجوار المضخم', 'على مسافة قريبة جداً من قطب البطارية الموجب (أقل من 30 سم)', 'على سلك الأرضي', 'على سلك السماعة'], answer: 1, explanation: 'وضع الفيوز قرب البطارية يحمي كامل طول الكابل الممتد عبر هيكل السيارة من الاحتراق عند حدوث تلامس.' }
+            ]
+        };
+
+        // =========================================================================
+        // 2. إدارة الحالة والتنقل (State & Navigation)
+        // =========================================================================
+        let state = {
+            currentSection: 'unit1',
+            completedUnits: JSON.parse(localStorage.getItem('caraudio_v2_units') || '[]'),
+            completedCases: JSON.parse(localStorage.getItem('caraudio_v2_cases') || '[]'),
+            quizPassed: JSON.parse(localStorage.getItem('caraudio_v2_quiz') || 'false'),
+            darkMode: localStorage.getItem('caraudio_dark_mode') === 'true',
+            benchLogs: JSON.parse(localStorage.getItem('caraudio_v2_logs') || '[]')
+        };
+
+        function initApp() {
+            if (state.darkMode) document.documentElement.classList.add('dark');
+            renderNavigation();
+            updateProgressUI();
+            navigateTo(state.currentSection);
+
+            calculateAmpHelper();
+            renderIsoTable();
+            renderAudioCodes();
+            renderSavedLogs();
+            selectStage('power_in');
+            resetPowerProbe();
+            resetProtectLab();
+            renderWorkshopCases();
+            renderFaults(APP_DATA.faults);
+            renderQuiz();
+            updateCertificatePreview();
+        }
+
+        function toggleTheme() {
+            state.darkMode = !state.darkMode;
+            localStorage.setItem('caraudio_dark_mode', state.darkMode);
+            document.documentElement.classList.toggle('dark', state.darkMode);
+            if (state.currentSection === 'lab-audiotester') updateTesterSimulation();
+        }
+
+        function renderNavigation() {
+            document.getElementById('nav-units-list').innerHTML = APP_DATA.units.map(u => {
+                const done = state.completedUnits.includes(u.id);
+                const active = state.currentSection === u.id;
+                return `
+                    <button onclick="navigateTo('${u.id}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-right text-xs sm:text-sm transition ${
+                        active ? 'bg-sky-600 text-white font-bold shadow-md' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium'
+                    }">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-extrabold shrink-0 ${
+                                active ? 'bg-white/20 text-white' : done ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
+                            }">${done ? '✓' : u.num}</span>
+                            <span class="truncate">${u.shortTitle}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('nav-tools-list').innerHTML = APP_DATA.toolsMeta.map(t => {
+                const active = state.currentSection === t.id;
+                return `
+                    <button onclick="navigateTo('${t.id}')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-right text-xs font-bold transition ${
+                        active ? 'bg-sky-600 text-white shadow' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }">
+                        <span>${t.icon}</span><span class="truncate">${t.title}</span>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('nav-labs-list').innerHTML = APP_DATA.labsMeta.map(l => {
+                const active = state.currentSection === l.id;
+                return `
+                    <button onclick="navigateTo('${l.id}')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-right text-xs font-bold transition ${
+                        active ? 'bg-indigo-600 text-white shadow' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }">
+                        <span>${l.icon}</span><span class="truncate">${l.title}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function navigateTo(sectionId) {
+            state.currentSection = sectionId;
+            document.querySelectorAll('.course-section').forEach(sec => sec.classList.add('hidden'));
+            const unitContainer = document.getElementById('dynamic-unit-container');
+
+            const unitObj = APP_DATA.units.find(u => u.id === sectionId);
+            if (unitObj) {
+                unitContainer.classList.remove('hidden');
+                renderUnitContent(unitObj);
+            } else {
+                unitContainer.classList.add('hidden');
+                const target = document.getElementById('section-' + sectionId);
+                if (target) target.classList.remove('hidden');
+            }
+
+            renderNavigation();
+            closeMobileMenu();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (sectionId === 'lab-audiotester') setTimeout(updateTesterSimulation, 50);
+            if (sectionId === 'certificate') updateCertificatePreview();
+        }
+
+        function renderUnitContent(u) {
+            const colorMap = {
+                rose: 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200/70 dark:border-rose-800/50 text-rose-700 dark:text-rose-400',
+                amber: 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-200/70 dark:border-amber-800/50 text-amber-700 dark:text-amber-400',
+                sky: 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-200/70 dark:border-sky-800/50 text-sky-700 dark:text-sky-400',
+                emerald: 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200/70 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-400',
+                purple: 'bg-purple-50/70 dark:bg-purple-950/30 border-purple-200/70 dark:border-purple-800/50 text-purple-700 dark:text-purple-400',
+                slate: 'bg-slate-100/70 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200'
+            };
+
+            const isDone = state.completedUnits.includes(u.id);
+            document.getElementById('dynamic-unit-container').innerHTML = `
+                <div class="space-y-7">
+                    <div class="bg-gradient-to-l ${u.gradient} rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold">${u.badge}</span>
+                                ${isDone ? '<span class="px-3 py-1 rounded-full bg-emerald-400/30 text-white text-xs font-bold">✓ مكتملة</span>' : ''}
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">${u.title}</h2>
+                            <p class="text-white/90 text-sm sm:text-base max-w-3xl leading-relaxed">${u.subtitle}</p>
+                        </div>
+                    </div>
+
+                    ${u.blocks.map(b => `
+                        <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                            <h3 class="text-lg sm:text-xl font-bold mb-4 text-slate-900 dark:text-white">${b.heading}</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-${Math.min(b.cards.length, 3)} gap-4">
+                                ${b.cards.map(c => {
+                                    const style = colorMap[c.color] || colorMap.sky;
+                                    const titleColor = style.split(' ').slice(-2).join(' ');
+                                    const boxStyle = style.split(' ').slice(0, -2).join(' ');
+                                    return `
+                                        <div class="p-4 rounded-2xl border ${boxStyle}">
+                                            <h4 class="font-bold text-sm sm:text-base mb-2 ${titleColor}">${c.title}</h4>
+                                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${c.text}</p>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+
+                    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                        <button onclick="navigateTo('${u.nextAction.labId}')" class="px-5 py-3 rounded-2xl bg-slate-200/80 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-sm hover:bg-sky-100 dark:hover:bg-slate-700 transition">
+                            ${u.nextAction.labLabel}
+                        </button>
+                        <button onclick="completeUnit('${u.id}', '${u.nextAction.nextId}')" class="px-6 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm shadow-lg transition flex items-center gap-2">
+                            <span>${u.nextAction.label}</span>
+                            <span>←</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function completeUnit(unitId, nextId) {
+            if (!state.completedUnits.includes(unitId)) {
+                state.completedUnits.push(unitId);
+                localStorage.setItem('caraudio_v2_units', JSON.stringify(state.completedUnits));
+                showToast('أحسنت! تم تسجيل إتمام الوحدة بنجاح 🎉', 'success');
+            }
+            updateProgressUI();
+            if (nextId) navigateTo(nextId);
+        }
+
+        function updateProgressUI() {
+            const total = APP_DATA.units.length + 2;
+            const casesDone = state.completedCases.length >= 3 ? 1 : 0;
+            const done = state.completedUnits.length + casesDone + (state.quizPassed ? 1 : 0);
+            const pct = Math.min(100, Math.round((done / total) * 100));
+
+            document.getElementById('progress-percentage').textContent = pct + '%';
+            document.getElementById('progress-bar').style.width = pct + '%';
+            document.getElementById('progress-text').textContent = `أنجزت ${state.completedUnits.length}/9 وحدات | ${state.completedCases.length}/5 حالات | الاختبار: ${state.quizPassed ? 'ناجح ✓' : 'قيد الإنجاز'}`;
+        }
+
+        function resetProgress() {
+            state.completedUnits = [];
+            state.completedCases = [];
+            state.quizPassed = false;
+            localStorage.removeItem('caraudio_v2_units');
+            localStorage.removeItem('caraudio_v2_cases');
+            localStorage.removeItem('caraudio_v2_quiz');
+            updateProgressUI();
+            navigateTo('unit1');
+            renderWorkshopCases();
+            resetQuiz();
+            showToast('تمت إعادة تعيين سجل التقدم بالكامل.', 'info');
+        }
+
+        // =========================================================================
+        // 3. منطق الأدوات الهندسية الأربع
+        // =========================================================================
+        function calculateAmpHelper() {
+            const count = Math.max(1, parseInt(document.getElementById('calc-spk-count').value) || 1);
+            const ohm = parseFloat(document.getElementById('calc-spk-ohm').value) || 4;
+            const conn = document.getElementById('calc-spk-conn').value;
+            const eff = parseFloat(document.getElementById('calc-amp-class').value) || 0.82;
+            const rms = Math.max(50, parseFloat(document.getElementById('calc-rms-watts').value) || 600);
+
+            const totalOhm = conn === 'parallel' ? (ohm / count) : (ohm * count);
+            const maxCurrent = (rms / (13.8 * eff)).toFixed(1);
+            const recFuse = Math.ceil((parseFloat(maxCurrent) * 1.15) / 10) * 10;
+
+            let awg = '8 AWG (8.3 mm²)';
+            if (maxCurrent > 120) awg = '0 AWG (53.5 mm²)';
+            else if (maxCurrent > 80) awg = '2 AWG (33.6 mm²)';
+            else if (maxCurrent > 50) awg = '4 AWG (21.2 mm²)';
+
+            const ohmWarning = totalOhm < 1 ? '⚠️ خطر! ممانعة منخفضة جداً تسبب حماية فورية!' : totalOhm === 1 ? '1 Ω (مناسب لمضخمات Monoblock المستقرة على 1 أوم)' : 'ممانعة آمنة ومستقرة لمعظم المضخمات ✓';
+
+            document.getElementById('amp-calc-results').innerHTML = `
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-slate-800"><span class="text-[11px] text-slate-400 block">الممانعة النهائية للحمل</span><span class="text-xl font-extrabold text-sky-400">${totalOhm.toFixed(2)} Ω</span></div>
+                    <div class="p-3.5 rounded-xl bg-slate-800"><span class="text-[11px] text-slate-400 block">أقصى تيار مسحوب (13.8V)</span><span class="text-xl font-extrabold text-amber-400">${maxCurrent} A</span></div>
+                    <div class="p-3.5 rounded-xl bg-slate-800"><span class="text-[11px] text-slate-400 block">مقطع سلك الباور المطلوب</span><span class="text-base font-extrabold text-emerald-400">${awg}</span></div>
+                    <div class="p-3.5 rounded-xl bg-slate-800"><span class="text-[11px] text-slate-400 block">فيوز الحماية المقترح</span><span class="text-xl font-extrabold text-rose-400">${recFuse} A</span></div>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed bg-slate-800/80 p-3.5 rounded-xl">
+                    💡 <strong>التقييم الهندسي:</strong> ${ohmWarning} — احرص على استخدام كابلات نحاس نقي (OFC) وليس ألمنيوم مطلي بالنحاس (CCA).
+                </p>
+            `;
+        }
+
+        function renderIsoTable() {
+            document.getElementById('iso-reference-table').innerHTML = `
+                <table class="w-full text-sm text-right border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                            <th class="p-3.5 rounded-r-xl font-bold">الطرف / الخط (Pin / Rail)</th>
+                            <th class="p-3.5 font-bold">الوظيفة الهندسية</th>
+                            <th class="p-3.5 font-bold">القراءة القياسية</th>
+                            <th class="p-3.5 rounded-l-xl font-bold">أثر غيابه أو خلله</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                        ${APP_DATA.isoReference.map(r => `
+                            <tr>
+                                <td class="p-3.5 font-mono font-bold text-sky-600 dark:text-sky-400">${r.pin}</td>
+                                <td class="p-3.5 text-slate-600 dark:text-slate-300">${r.function}</td>
+                                <td class="p-3.5 font-mono font-bold text-emerald-600 dark:text-emerald-400">${r.norm}</td>
+                                <td class="p-3.5 text-rose-500 text-xs font-bold">${r.symptom}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function renderAudioCodes() {
+            const q = (document.getElementById('code-search-input')?.value || '').trim().toLowerCase();
+            const list = APP_DATA.audioCodes.filter(c =>
+                c.brand.toLowerCase().includes(q) || c.code.toLowerCase().includes(q) || c.meaning.toLowerCase().includes(q)
+            );
+            document.getElementById('audio-codes-grid').innerHTML = list.map(c => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-extrabold text-sm text-slate-900 dark:text-white">${c.brand}</span>
+                        <span class="px-2.5 py-0.5 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-bold">${c.code}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${c.meaning}</p>
+                </div>
+            `).join('');
+        }
+
+        function buildBenchReportText() {
+            const model = document.getElementById('log-model').value || 'غير محدد';
+            const board = document.getElementById('log-board').value || 'غير محدد';
+            const symptom = document.getElementById('log-symptom').value || 'غير محدد';
+            const idle = document.getElementById('log-v-idle').value;
+            const rails = document.getElementById('log-v-rails').value;
+            const ctrl = document.getElementById('log-v-ctrl').value;
+            const offset = document.getElementById('log-v-offset').value;
+            const actions = document.getElementById('log-actions').value || 'تم الفحص والاختبار الشامل في الورشة.';
+
+            return `📋 تقرير فحص وصيانة مسجل سيارة / مضخم صوت
+• الموديل: ${model}
+• الآيسي / البوردة: ${board}
+• العطل: ${symptom}
+• القياسات بعد الصيانة: Idle=${idle} | Rails=${rails} | Ctrl=${ctrl} | DC Offset=${offset}
+• الإجراءات المنفذة: ${actions}
+• ملاحظة فنية: يُنصح بفحص أسلاك السماعات والتأريض داخل السيارة قبل التركيب النهائي.`;
+        }
+
+        function generateBenchReport() {
+            copyLinkFallback(buildBenchReportText());
+            showToast('تم توليد التقرير الفني ونسخه إلى الحافظة 📋', 'success');
+        }
+
+        function saveBenchLogEntry() {
+            const entry = {
+                date: new Date().toLocaleDateString('ar-EG'),
+                model: document.getElementById('log-model').value || 'مسجل / مضخم سيارة',
+                text: buildBenchReportText()
+            };
+            state.benchLogs.unshift(entry);
+            localStorage.setItem('caraudio_v2_logs', JSON.stringify(state.benchLogs));
+            renderSavedLogs();
+            showToast('تم حفظ سجل الجهاز في أرشيف الورشة 💾', 'success');
+        }
+
+        function renderSavedLogs() {
+            const box = document.getElementById('saved-logs-container');
+            if (!state.benchLogs.length) { box.innerHTML = ''; return; }
+            box.innerHTML = `<h4 class="text-xs font-bold text-slate-400 pt-3">السجلات المحفوظة (${state.benchLogs.length}):</h4>` +
+                state.benchLogs.slice(0, 5).map((l, idx) => `
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+                        <div class="text-xs"><strong class="text-sky-600 dark:text-sky-400">${l.model}</strong> <span class="text-slate-400">(${l.date})</span></div>
+                        <button onclick="copyLinkFallback(state.benchLogs[${idx}].text); showToast('تم نسخ السجل', 'info')" class="px-3 py-1 rounded-xl bg-sky-600 text-white text-xs font-bold">نسخ التقرير</button>
+                    </div>
+                `).join('');
+        }
+
+        // =========================================================================
+        // 4. منطق المختبرات التفاعلية الخمسة
+        // =========================================================================
+        let testerMode = 'headunit';
+
+        function switchTesterMode(mode) {
+            testerMode = mode;
+            document.getElementById('mode-btn-headunit').className = mode === 'headunit' ? 'px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow transition' : 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+            document.getElementById('mode-btn-amplifier').className = mode === 'amplifier' ? 'px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow transition' : 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+            document.getElementById('controls-headunit').classList.toggle('hidden', mode !== 'headunit');
+            document.getElementById('controls-amplifier').classList.toggle('hidden', mode !== 'amplifier');
+            document.getElementById('canvas-header-title').textContent = mode === 'headunit' ? 'محاكاة إشارة الصوت والجهد المستمر BTL على أطراف السماعات' : 'محاكاة جهد التغذية المزدوج ±V وحماية DC Offset في المضخم';
+            updateTesterSimulation();
+        }
+
+        function updateTesterSimulation() {
+            const canvas = document.getElementById('testerCanvas');
+            if (!canvas) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width * window.devicePixelRatio;
+            canvas.height = rect.height * window.devicePixelRatio;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            const w = rect.width, h = rect.height;
+            ctx.clearRect(0, 0, w, h);
+
+            ctx.fillStyle = '#020617'; ctx.fillRect(0, 0, w, h);
+            // رسم شبكة راسم الإشارة
+            ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
+            for (let x = 0; x < w; x += 35) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+            for (let y = 0; y < h; y += 35) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+            if (testerMode === 'headunit') {
+                const vcc = parseFloat(document.getElementById('hu-vcc-slider').value);
+                const stby = document.getElementById('hu-stby-check').checked;
+                const mute = document.getElementById('hu-mute-check').checked;
+                const fault = document.getElementById('hu-fault-select').value;
+                document.getElementById('hu-vcc-val').textContent = `${vcc.toFixed(1)} V`;
+
+                let outP = vcc / 2, diffV = 0, waveAmp = (stby && mute) ? 45 : 0;
+                if (fault === 'short_vcc') { outP = vcc; diffV = vcc / 2; waveAmp = 0; }
+                else if (fault === 'short_gnd') { outP = 0; diffV = vcc / 2; waveAmp = 0; }
+
+                document.getElementById('stat-hu-outp').textContent = outP.toFixed(2) + ' V';
+                document.getElementById('stat-hu-diff').textContent = diffV.toFixed(2) + ' V';
+                document.getElementById('stat-hu-diff').className = `text-base font-extrabold ${diffV > 0.5 ? 'text-rose-500' : 'text-emerald-500'}`;
+
+                const midY = h / 2 + 15;
+                ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                for (let x = 20; x < w - 20; x++) {
+                    const y = midY - Math.sin((x - 20) * 0.045) * waveAmp;
+                    if (x === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                ctx.fillStyle = '#0f172a'; ctx.fillRect(15, 12, w - 30, 44);
+                ctx.fillStyle = fault !== 'normal' ? '#f43f5e' : (!stby || !mute) ? '#fbbf24' : '#34d399';
+                ctx.font = 'bold 13px Tajawal';
+                const statusMsg = fault === 'short_vcc' ? '⚠️ خطر! قصر VCC على طرف السماعة (+13.8V DC) — يحرق السماعة فوراً!'
+                    : fault === 'short_gnd' ? '⚠️ قصر سلك السماعة مع الهيكل (GND) — تفعيل حماية الآيسي!'
+                    : (!stby || !mute) ? '🔇 الآيسي في وضع الاستعداد أو الكتم (ST-BY / MUTE < 3.5V) — جهد السكون VCC/2 سليم'
+                    : `✓ إشارة صوتية نقية (BTL) — جهد السكون VCC/2 = ${(vcc / 2).toFixed(2)}V و DC Offset = 0.00V`;
+                ctx.fillText(statusMsg, 28, 39);
+            } else {
+                const rail = parseFloat(document.getElementById('amp-rail-slider').value);
+                const offset = parseFloat(document.getElementById('amp-offset-slider').value);
+                document.getElementById('amp-rail-val').textContent = `±${rail.toFixed(1)} V`;
+                document.getElementById('amp-offset-val').textContent = `${offset.toFixed(2)} V`;
+
+                const diagEl = document.getElementById('amp-diag-text');
+                const protectTriggered = offset >= 1.5 || rail === 0;
+                if (rail === 0) diagEl.textContent = '⚠️ جهد الرفع ±V = 0V: دائرة SMPS متوقفة (افحص REM و TL494 وموسفتات الرفع).';
+                else if (offset >= 1.5) diagEl.textContent = `🚨 انحراف DC Offset = ${offset}V! دائرة الحماية فصلت الريليه وأضاءت اللمبة الحمراء لحماية الصب ووفر.`;
+                else diagEl.textContent = `✓ جهد التغذية ±${rail}V مستقر و DC Offset آمن (< 0.05V) — اللمبة الخضراء مضيئة.`;
+
+                const midY = h / 2 + 15 - (offset * 5);
+                const amp = protectTriggered ? 0 : (rail * 1.1);
+                ctx.strokeStyle = protectTriggered ? '#f43f5e' : '#34d399'; ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                for (let x = 20; x < w - 20; x++) {
+                    const y = midY - Math.sin((x - 20) * 0.04) * amp;
+                    if (x === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                ctx.fillStyle = '#0f172a'; ctx.fillRect(15, 12, w - 30, 44);
+                ctx.fillStyle = protectTriggered ? '#f43f5e' : '#34d399';
+                ctx.font = 'bold 13px Tajawal';
+                ctx.fillText(protectTriggered ? '🔴 وضع الحماية مفعّل (PROTECTION MODE ACTIVE)' : `🟢 خرج المضخم نشط ونقي على تغذية ±${rail}V`, 28, 39);
+            }
+        }
+
+        // المختبر 02: المخطط الداخلي
+        const audioStages = {
+            power_in: { title: '1. مدخل التغذية والحماية الأولية (B+ / ACC / REM)', voltage: '12.0V – 14.4V DC', components: 'فيوز الحماية، ملف كبت التداخل (Choke)، مكثف التنعيم الكبير، ودايود الحماية العكسية.', faults: 'احتراق الفيوز والدايود بسبب عكس أقطاب البطارية، أو انقطاع خط ACC.', tip: 'عند استبدال دايود الحماية العكسية، تأكد من عدم وجود قصر مستمر على خط B+ قبل وضع فيوز جديد.' },
+            smps_reg: { title: '2. منظمات الجهد ورافع الجهد SMPS', voltage: '5V, 3.3V, 8V | ±25V إلى ±75V', components: 'منظمات خطية ونبضية في المسجل، ومتحكم TL494/SG3525 مع موسفتات الرفع والمحول الحلقي في المضخم.', faults: 'غياب جهد 5V_STBY أو احتراق موسفتات الرفع ومقاومات البوابة.', tip: 'قس جهد Pin 14 في TL494 للتأكد من وجود الجهد المرجعي 5.0V بدقة.' },
+            mcu_dsp: { title: '3. المعالج الرئيسي والشاشة (MCU & Android SoC)', voltage: '3.3V / 1.8V / 1.1V Core', components: 'معالج التحكم STM32، شاشة العرض LCD/IPS، ذاكرة EEPROM/eMMC، ووحدة البلوتوث.', faults: 'التوقف على شعار الإقلاع، تعطل اللمس، أو فقدان حفظ القنوات.', tip: 'فصل تغذية الباور الكاملة (Hard Reset) أو تحديث ملف MCU يحل الكثير من أعطال التهنيج.' },
+            preamp: { title: '4. مرحلة التضخيم المسبق ومعالجة الصوت (Pre-Amp & DSP)', voltage: '8V / 9V DC | 2V–4V RCA', components: 'آيسي TDA7419 / PT2313، ومضخمات العمليات 4558 / NJM4580 لمخارج RCA.', faults: 'صوت ضعيف جداً أو مشوه في قناة واحدة، أو صفير الدينمو بسبب فيوز أرضي RCA.', tip: 'استخدم راسم الإشارة أو سماعة اختبار لمقارنة الإشارة قبل وبعد آيسي التحكم بالصوت.' },
+            power_amp: { title: '5. مرحلة التضخيم النهائي (Audio Power IC / Class AB & D)', voltage: '13.8V BTL أو ±35V–±75V', components: 'TDA7388 / TDA7850 في المسجلات، وترانزستورات TIP35C/36C أو موسفتات Class D مع IRS2092 في المضخمات.', faults: 'قصر داخلي يؤدي لظهور جهد DC على السماعة أو إضاءة لمبة الحماية الحمراء.', tip: 'نظّف سطح المشتت الحراري جيداً وضع معجوناً حرارياً جديداً عند تركيب الآيسي الجديد.' },
+            protection: { title: '6. دائرة الحماية والمراقبة (Protection Circuit)', voltage: '0V (Normal) / 5V (Protect)', components: 'مقارنات كشف DC Offset، مقاومات استشعار التيار، ومقاومة الحرارة NTC.', faults: 'إضاءة لمبة Protect الحمراء حتى والمضخم بارد بسبب تلف مقاومة NTC أو انحراف DC.', tip: 'لا تقم أبداً بإلغاء دائرة الحماية؛ فهي تحمي سماعات العميل من الاحتراق.' },
+            speakers: { title: '7. السماعات والصب ووفر (Speakers & Subwoofers)', voltage: '2Ω – 4Ω AC Audio Signal', components: 'سماعات الأبواب (Coaxial/Component) والصب ووفر أحادي أو مزدوج الملف.', faults: 'احتكاك ملف السماعة (Voice Coil Rub) أو قصر الملف وتلامسه مع هيكل السيارة.', tip: 'قس مقاومة السماعة بالملتيميتر: سماعة 4Ω تقيس فعلياً حوالي 3.2Ω إلى 3.8Ω DC.' }
+        };
+
+        function selectStage(stageKey) {
+            document.querySelectorAll('.stage-card').forEach(btn => btn.classList.remove('border-sky-400', 'bg-slate-700', 'active-stage'));
+            const activeBtn = document.getElementById('stage-btn-' + stageKey);
+            if (activeBtn) activeBtn.classList.add('border-sky-400', 'bg-slate-700', 'active-stage');
+            const d = audioStages[stageKey];
+            document.getElementById('stage-details-panel').innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-700">
+                        <h3 class="text-lg font-extrabold">${d.title}</h3>
+                        <span class="px-3 py-1 rounded-xl bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 text-xs font-bold font-mono">${d.voltage}</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div class="p-4 rounded-2xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700"><strong class="text-sky-500 block mb-1">🔧 المكونات:</strong>${d.components}</div>
+                        <div class="p-4 rounded-2xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700"><strong class="text-rose-500 block mb-1">⚠️ الأعطال:</strong>${d.faults}</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs"><strong>💡 نصيحة الورشة:</strong> ${d.tip}</div>
+                </div>
+            `;
+        }
+
+        // المختبر 03: تتبع مسار الباور وإشارة Remote
+        function resetPowerProbe() {
+            const scKey = document.getElementById('power-scenario-select').value;
+            const sc = APP_DATA.powerScenarios[scKey];
+            document.getElementById('multimeter-display').textContent = '--- V';
+            document.getElementById('multimeter-point-name').textContent = 'اختر نقطة قياس من القائمة';
+            document.getElementById('probe-gnd-ref').textContent = 'المرجع: ---';
+            document.getElementById('power-probe-hint').innerHTML = `<strong>دليل السيناريو:</strong> انقر على نقاط الفحص (TP1 – TP6) لتتبع الجهد واكتشاف مكان الخلل.`;
+
+            document.getElementById('power-test-points').innerHTML = sc.points.map((p, idx) => `
+                <button onclick="measurePowerPoint(${idx})" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-right transition flex items-center justify-between gap-3">
+                    <div>
+                        <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-sky-400 font-mono text-xs font-extrabold">${p.id}</span>
+                        <h4 class="font-bold text-sm mt-1 text-slate-900 dark:text-white">${p.name}</h4>
+                        <span class="text-[11px] text-slate-400">مرجع الأرضي: ${p.ref}</span>
+                    </div>
+                    <span class="text-lg">📍</span>
+                </button>
+            `).join('');
+        }
+
+        function measurePowerPoint(idx) {
+            const scKey = document.getElementById('power-scenario-select').value;
+            const sc = APP_DATA.powerScenarios[scKey];
+            const p = sc.points[idx];
+            const disp = document.getElementById('multimeter-display');
+            disp.textContent = p.val;
+            disp.className = `font-mono text-2xl sm:text-3xl font-extrabold tracking-wider ${p.status === 'fault' ? 'text-rose-400' : p.status === 'warn' ? 'text-amber-400' : 'text-emerald-400'}`;
+            document.getElementById('multimeter-point-name').textContent = `${p.id}: ${p.name}`;
+            document.getElementById('probe-gnd-ref').textContent = `المرجع: ${p.ref}`;
+            document.getElementById('power-probe-hint').innerHTML = `<strong class="text-sky-400 block mb-1">قراءة النقطة ${p.id}:</strong>${p.note}<hr class="my-2 border-slate-700"><span class="text-emerald-300">${sc.hint}</span>`;
+        }
+
+        // المختبر 04: مختبر عزل لمبة الحماية الحمراء
+        function resetProtectLab() {
+            document.getElementById('prot-disconnect-spk').checked = false;
+            document.getElementById('prot-isolate-rail').checked = false;
+            document.getElementById('prot-replace-part').checked = false;
+            renderProtectLab();
+        }
+
+        function renderProtectLab() {
+            const fault = document.getElementById('prot-fault-type').value;
+            const discSpk = document.getElementById('prot-disconnect-spk').checked;
+            const isoRail = document.getElementById('prot-isolate-rail').checked;
+            const repPart = document.getElementById('prot-replace-part').checked;
+
+            let isProtectOn = true;
+            let currentDraw = '14.5 A (قصر!)';
+            let railVoltage = '0.0 V (محمي)';
+
+            if (repPart) {
+                isProtectOn = false;
+                currentDraw = '0.65 A (طبيعي)';
+                railVoltage = '+38.0V / -38.0V';
+            } else if (fault === 'external_short' && discSpk) {
+                isProtectOn = false;
+                currentDraw = '0.65 A (طبيعي)';
+                railVoltage = '+38.0V / -38.0V';
+            } else if (fault === 'output_transistor' && isoRail) {
+                isProtectOn = false;
+                currentDraw = '0.55 A (SMPS سليم)';
+                railVoltage = '+38.0V / -38.0V';
+            }
+
+            document.getElementById('prot-visual-panel').innerHTML = `
+                <div class="text-center p-4 rounded-2xl bg-slate-900 border border-slate-800">
+                    <div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center text-xl shadow-lg ${isProtectOn ? 'bg-rose-600 animate-pulse' : 'bg-emerald-500'}">
+                        ${isProtectOn ? '🔴' : '🟢'}
+                    </div>
+                    <span class="block text-xs font-extrabold mt-2 ${isProtectOn ? 'text-rose-400' : 'text-emerald-400'}">
+                        ${isProtectOn ? 'PROTECT (لمبة حمراء)' : 'POWER (لمبة خضراء)'}
+                    </span>
+                </div>
+                <div class="text-center p-4 rounded-2xl bg-slate-900 border border-slate-800">
+                    <span class="text-[11px] text-slate-400 block">سحب تيار الورشة (13.8V)</span>
+                    <span class="font-mono text-lg font-extrabold ${isProtectOn ? 'text-rose-400' : 'text-sky-400'}">${currentDraw}</span>
+                </div>
+                <div class="text-center p-4 rounded-2xl bg-slate-900 border border-slate-800">
+                    <span class="text-[11px] text-slate-400 block">جهد المكثفات ±V</span>
+                    <span class="font-mono text-sm font-extrabold text-amber-400">${railVoltage}</span>
+                </div>
+            `;
+
+            const fb = document.getElementById('prot-feedback-box');
+            if (repPart) {
+                fb.innerHTML = '🏆 <strong class="text-emerald-400">تم الإصلاح بنجاح!</strong> عاد المضخم للون الأخضر واستقر جهد ±38V وتيار السكون.';
+            } else if (fault === 'external_short' && discSpk) {
+                fb.innerHTML = '🔍 <strong class="text-sky-400">تشخيص ناجح!</strong> بمجرد فصل أسلاك السماعات و RCA اختفت اللمبة الحمراء! هذا يثبت أن المضخم سليم والعطل في سلك السماعة أو الصب ووفر داخل السيارة.';
+            } else if (fault === 'output_transistor' && isoRail) {
+                fb.innerHTML = '🔍 <strong class="text-sky-400">عزل احترافي ناجح!</strong> بعد فصل ±V عن مرحلة الصوت، عملت دائرة SMPS وأخرجت ±38V بلون أخضر. العطل محصور 100% في ترانزستورات القدرة لمرحلة الصوت.';
+            } else if (fault === 'smps_mosfet' && isoRail) {
+                fb.innerHTML = '⚠️ <strong class="text-amber-400">اللمبة الحمراء ما زالت مضيئة!</strong> حتى بعد عزل مرحلة الصوت بقي القصر قائماً، مما يؤكد أن العطل داخل دائرة رفع الجهد SMPS (موسفتات التقطيع أو دايودات التوحيد السريعة).';
+            } else {
+                fb.innerHTML = '⚠️ <strong class="text-rose-400">المضخم في وضع الحماية:</strong> ابدأ دائماً بفصل أسلاك السماعات و RCA أولاً، ثم انتقل لعزل تغذية ±V عن مرحلة القدرة.';
+            }
+        }
+
+        // المختبر 05: حالات الورشة والمشخص
+        function renderWorkshopCases() {
+            document.getElementById('workshop-cases-container').innerHTML = APP_DATA.workshopCases.map((c, idx) => {
+                const solved = state.completedCases.includes(c.id);
+                return `
+                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="font-extrabold text-base text-slate-900 dark:text-white">${c.title}</h3>
+                            ${solved ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold">✓ محلولة</span>' : ''}
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${c.scenario}</p>
+                        <p class="text-xs font-bold text-sky-600 dark:text-sky-400">${c.question}</p>
+                        <div class="grid grid-cols-1 gap-2">
+                            ${c.options.map((opt, oIdx) => `
+                                <button onclick="checkWorkshopCase(${idx}, ${oIdx})" class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-right text-xs sm:text-sm transition">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div id="case-fb-${idx}" class="hidden p-3.5 rounded-xl text-xs leading-relaxed"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function checkWorkshopCase(caseIdx, optIdx) {
+            const c = APP_DATA.workshopCases[caseIdx];
+            const fb = document.getElementById(`case-fb-${caseIdx}`);
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-300', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+            if (optIdx === c.correct) {
+                fb.classList.add('bg-emerald-100', 'text-emerald-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-300');
+                fb.innerHTML = `<strong>✓ قرار هندسي صائب!</strong> ${c.explanation}`;
+                if (!state.completedCases.includes(c.id)) {
+                    state.completedCases.push(c.id);
+                    localStorage.setItem('caraudio_v2_cases', JSON.stringify(state.completedCases));
+                    updateProgressUI();
+                }
+            } else {
+                fb.classList.add('bg-rose-100', 'text-rose-800', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+                fb.innerHTML = `<strong>✗ خطوة غير دقيقة.</strong> فكّر في عزل السبب بأقل مخاطرة وأسرع قياس كهربائي.`;
+            }
+        }
+
+        function filterFaults() {
+            const q = (document.getElementById('fault-search')?.value || '').trim().toLowerCase();
+            renderFaults(APP_DATA.faults.filter(f => f.code.toLowerCase().includes(q) || f.name.toLowerCase().includes(q) || f.causes.toLowerCase().includes(q)));
+        }
+
+        function renderFaults(list) {
+            document.getElementById('faults-grid').innerHTML = list.map(f => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-rose-500 text-white font-mono font-bold text-xs">${f.code}</span>
+                        <span class="text-xs text-slate-400">الأولوية: ${f.severity}</span>
+                    </div>
+                    <h4 class="font-bold text-sm mb-1">${f.name}</h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 mb-2"><strong>السبب:</strong> ${f.causes}</p>
+                    <ul class="text-xs text-slate-500 dark:text-slate-400 list-disc list-inside space-y-1">${f.steps.map(s => `<li>${s}</li>`).join('')}</ul>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 5. الاختبار التقييمي (12 سؤالاً) والشهادة
+        // =========================================================================
+        function renderQuiz() {
+            document.getElementById('quiz-container').innerHTML = APP_DATA.quiz.map((item, qIdx) => `
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                    <h4 class="font-bold text-sm sm:text-base mb-3">${item.q}</h4>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-sky-500 transition">
+                                <input type="radio" name="quiz-q-${qIdx}" value="${oIdx}" class="w-4 h-4 accent-sky-600">
+                                <span class="text-xs sm:text-sm">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="q-feedback-${qIdx}" class="hidden mt-3 p-3 rounded-xl text-xs"></div>
+                </div>
+            `).join('');
+        }
+
+        function submitQuiz() {
+            let score = 0, answered = 0;
+            APP_DATA.quiz.forEach((item, qIdx) => {
+                const sel = document.querySelector(`input[name="quiz-q-${qIdx}"]:checked`);
+                const fb = document.getElementById(`q-feedback-${qIdx}`);
+                fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-300', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+                if (sel) {
+                    answered++;
+                    if (parseInt(sel.value) === item.answer) {
+                        score++;
+                        fb.classList.add('bg-emerald-100', 'text-emerald-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-300');
+                        fb.innerHTML = `<strong>✓ إجابة صحيحة!</strong> ${item.explanation}`;
+                    } else {
+                        fb.classList.add('bg-rose-100', 'text-rose-800', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+                        fb.innerHTML = `<strong>✗ خطأ.</strong> الصحيح: <em>${item.options[item.answer]}</em> — ${item.explanation}`;
+                    }
+                }
+            });
+
+            if (answered < APP_DATA.quiz.length) {
+                showToast('يرجى الإجابة على جميع الأسئلة الـ 12 أولاً.', 'warning');
+                return;
+            }
+            const pct = Math.round((score / APP_DATA.quiz.length) * 100);
+            const res = document.getElementById('quiz-result-box');
+            res.classList.remove('hidden');
+            res.innerHTML = `النتيجة: ${score} من ${APP_DATA.quiz.length} (${pct}%) — ${pct >= 75 ? 'ممتاز! اجتزت الاختبار بنجاح 🏆' : 'راجع الوحدات وأعد المحاولة.'}`;
+            if (pct >= 75) {
+                state.quizPassed = true;
+                localStorage.setItem('caraudio_v2_quiz', 'true');
+                updateProgressUI();
+                updateCertificatePreview();
+                showToast('مبارك! تم تفعيل شهادة الإتمام بنجاح 🎓', 'success');
+            }
+        }
+
+        function resetQuiz() {
+            renderQuiz();
+            document.getElementById('quiz-result-box').classList.add('hidden');
+        }
+
+        function updateCertificatePreview() {
+            const nameInput = document.getElementById('cert-student-name')?.value.trim();
+            document.getElementById('cert-name-display').textContent = nameInput || 'المتدرب المتميز';
+            document.getElementById('cert-date-display').textContent = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+            const badge = document.getElementById('cert-status-badge');
+            if (state.quizPassed && state.completedUnits.length >= 9) {
+                badge.textContent = 'معتمد ومكتمل 100% ✓';
+                badge.className = 'text-emerald-600 font-extrabold';
+            } else {
+                badge.textContent = `مكتمل (${state.completedUnits.length}/9 وحدات | الاختبار: ${state.quizPassed ? 'ناجح' : 'مطلوب'})`;
+                badge.className = 'text-amber-600 font-bold';
+            }
+        }
+
+        // =========================================================================
+        // 6. المشاركة والتثبيت والإشعارات والقائمة الجانبية
+        // =========================================================================
+        let deferredInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+
+        async function shareApp() {
+            const data = { title: 'أكاديمية صيانة مسجل السيارة ومضخم الصوت', text: 'منصة تفاعلية شاملة لصيانة مسجلات السيارات ومضخمات الصوت (9 وحدات + 4 أدوات + 5 مختبرات).', url: window.location.href };
+            if (navigator.share) { try { await navigator.share(data); } catch (e) {} }
+            else { copyLinkFallback(data.url); showToast('تم نسخ رابط المنصة إلى الحافظة 📋', 'success'); }
+        }
+
+        function copyLinkFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        async function installApp() {
+            if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; }
+            else { document.getElementById('install-modal').classList.remove('hidden'); document.getElementById('install-modal').classList.add('flex'); }
+        }
+        function closeInstallModal() { document.getElementById('install-modal').classList.add('hidden'); document.getElementById('install-modal').classList.remove('flex'); }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.remove('translate-x-full');
+            document.getElementById('sidebar-backdrop').classList.remove('hidden');
+        });
+        function closeMobileMenu() {
+            document.getElementById('sidebar').classList.add('translate-x-full');
+            document.getElementById('sidebar-backdrop').classList.add('hidden');
+        }
+
+        function showToast(msg, type = 'info') {
+            const c = document.getElementById('toast-container');
+            const t = document.createElement('div');
+            const colors = { success: 'bg-emerald-600 text-white', warning: 'bg-amber-500 text-white', info: 'bg-slate-800 text-white' };
+            t.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-bold transition-all duration-300`;
+            t.textContent = msg; c.appendChild(t);
+            setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 3200);
+        }
+
+        window.addEventListener('resize', () => { if (state.currentSection === 'lab-audiotester') updateTesterSimulation(); });
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>

@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية صيانة أفران المايكرويف | المنهاج التفاعلي الشامل</title>
+    <meta name="theme-color" content="#0284c7">
+    <!-- وسوم مشاركة وسائل التواصل الاجتماعي (Open Graph) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أكاديمية صيانة أفران المايكرويف">
+<meta property="og:title" content="أكاديمية صيانة أفران المايكرويف | المنهاج التفاعلي الشامل">
+<meta property="og:description" content="أتقن فحص وتشخيص وإصلاح أفران المايكرويف المنزلية والإلكترونية والإنفرتر عبر وحدات تدريبية تفاعلية، محاكي فحص المغنترون ودائرة الجهد العالي، مشخّص الأعطال الذكي، واختبار الكفاءة الشامل.">
+<meta property="og:image" content="https://placehold.co/1200x630/0f172a/38bdf8?text=Microwave+Maintenance+Academy">
+<meta property="og:image:alt" content="منهاج دورة صيانة أفران المايكرويف">
+
+<!-- وسوم تويتر (Twitter Cards) -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="أكاديمية صيانة أفران المايكرويف | المنهاج التفاعلي الشامل">
+<meta name="twitter:description" content="دليلك التفاعلي الشامل لصيانة أفران المايكرويف ودوائر الجهد العالي واللوحات الإلكترونية مع أدوات تشخيص ومختبر محاكاة.">
+<meta name="twitter:image" content="https://placehold.co/1200x630/0f172a/38bdf8?text=Microwave+Maintenance+Academy">
+
+<!-- بيانات منظمة لمحركات البحث (JSON-LD Schema.org Course) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "المنهاج التفاعلي الشامل لصيانة أفران المايكرويف",
+  "description": "دورة تدريبية عملية ونظرية شاملة في تشخيص الأعطال وصيانة أفران المايكرويف ودوائر الجهد العالي، المغنترون، المحول، المكثف، مفاتيح الأمان، واللوحات الإلكترونية.",
+  "inLanguage": "ar",
+  "provider": {
+    "@type": "Organization",
+    "name": "أكاديمية صيانة أفران المايكرويف"
+  },
+  "educationalLevel": "Intermediate to Advanced",
+  "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "online"
+  }
+}
+</script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        tech: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(2, 132, 199, 0.45);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(2, 132, 199, 0.75);
+        }
+        .stage-card.active-stage {
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.45), 0 12px 25px -5px rgba(2, 132, 199, 0.35);
+            transform: translateY(-2px);
+        }
+        .support-section {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(99, 102, 241, 0.08));
+            border: 1px solid rgba(14, 165, 233, 0.22);
+        }
+        .support-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 22px;
+            box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.15);
+        }
+        .dark .support-card {
+            background: rgba(15, 23, 42, 0.85);
+            border-color: rgba(51, 65, 85, 0.7);
+        }
+        .support-heart-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.12);
+            flex-shrink: 0;
+        }
+        .btn-patreon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.35rem;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 0.875rem;
+            color: #ffffff;
+            background: linear-gradient(135deg, #f96854, #e11d48);
+            box-shadow: 0 8px 20px -6px rgba(225, 29, 72, 0.5);
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+        .btn-patreon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -6px rgba(225, 29, 72, 0.65);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-tech-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- حاوية الإشعارات العائمة -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2"></div>
+
+    <!-- نافذة تعليمات تثبيت التطبيق -->
+    <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-tech-900 rounded-3xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">📲 تثبيت التطبيق على جهازك</h3>
+                <button onclick="closeInstallModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-rose-500 font-bold">✕</button>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                يمكنك إضافة هذه الأكاديمية التفاعلية إلى الشاشة الرئيسية للوصول السريع إليها كـ تطبيق مستقل:
+            </p>
+            <div class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <p><strong>• أندرويد (Chrome / Samsung Internet):</strong> افتح قائمة المتصفح (⋮) ثم اختر <strong>"إضافة إلى الشاشة الرئيسية"</strong> أو <strong>"تثبيت التطبيق"</strong>.</p>
+                <p><strong>• آيفون / آيباد (Safari):</strong> اضغط على زر المشاركة (مربع وبداخله سهم للأعلى) ثم اختر <strong>"إضافة إلى الشاشة الرئيسية"</strong>.</p>
+                <p><strong>• الحاسوب (Chrome / Edge):</strong> اضغط على أيقونة التثبيت في شريط العنوان أو من قائمة المتصفح.</p>
+            </div>
+            <button onclick="closeInstallModal()" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition">
+                فهمت، شكراً لك
+            </button>
+        </div>
+    </div>
+
+    <!-- شريط التنقل العلوي -->
+    <header class="sticky top-0 z-40 bg-white/85 dark:bg-tech-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-500 hover:text-white transition shrink-0" aria-label="فتح القائمة">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+                <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="navigateTo('unit1')">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-sky-500/25 shrink-0">
+                        📡
+                    </div>
+                    <div class="truncate">
+                        <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">أكاديمية المعرفة</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">صيانة وتشخيص اعطال 
+المايكرويف</p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button onclick="installApp()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-sky-50 dark:bg-sky-500/15 hover:bg-sky-100 dark:hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-500/30 transition text-xs font-bold flex items-center gap-1.5" title="تثبيت التطبيق">
+                    <span>📲</span>
+                    <span class="hidden md:inline">تثبيت التطبيق</span>
+                </button>
+
+                <button onclick="shareApp()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white text-slate-700 dark:text-slate-200 transition text-xs font-bold flex items-center gap-1.5" title="مشاركة التطبيق">
+                    <span>🔗</span>
+                    <span class="hidden md:inline">مشاركة</span>
+                </button>
+
+                <button onclick="navigateTo('quiz')" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white font-bold text-xs transition">
+                    <span>📝</span>
+                    <span>الاختبار الشامل</span>
+                </button>
+
+                <button id="theme-toggle" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:scale-105 transition" title="تبديل الوضع الليلي/النهاري">
+                    <span id="theme-icon-sun" class="hidden dark:inline">☀️</span>
+                    <span id="theme-icon-moon" class="inline dark:hidden">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+<div class="container">
+<a href="https://electronics.haythamzeidan.workers.dev/" class="btn btn-sm btn-outline-info back-home-link d-inline-flex align-items-center gap-2 fw-semibold">
+<i class="bi bi-arrow-right-circle-fill fs-6"></i>
+<span>العودة إلى الصفحة الرئيسية</span>
+</a>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-7">
+    <!-- القائمة الجانبية -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 right-0 z-40 w-80 max-w-[85vw] lg:w-72 bg-white dark:bg-tech-900 lg:bg-transparent lg:dark:bg-transparent border-l lg:border-none border-slate-200 dark:border-slate-800 p-4 lg:p-0 transform translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out overflow-y-auto overflow-x-hidden shrink-0">
+        <div class="bg-white dark:bg-tech-900 rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6">
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400">نسبة إتمام المنهاج</span>
+                    <span id="progress-percentage" class="text-xs font-extrabold text-sky-600 dark:text-sky-400">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <p id="progress-text" class="text-[11px] leading-relaxed text-slate-400 mt-2">ابدأ بالوحدة الأولى لبناء أساسك العملي.</p>
+            </div>
+
+            <div>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3 px-2">الوحدات التدريبية</h3>
+                <nav id="nav-list" class="space-y-1.5"></nav>
+            </div>
+
+            <div>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3 px-2">أقسام متخصصة</h3>
+                <div class="space-y-1.5">
+                    <button onclick="navigateTo('spec-coldtest')" class="w-full flex items-start gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-cyan-50 dark:hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400 transition text-right">
+                        <span class="shrink-0 mt-0.5">🔬</span>
+                        <span class="min-w-0 flex-1 leading-relaxed break-words">بروتوكول الفحص البارد والدايود</span>
+                    </button>
+                    <button onclick="navigateTo('spec-voltage-interlock')" class="w-full flex items-start gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-teal-500/10 hover:text-teal-600 dark:hover:text-teal-400 transition text-right">
+                        <span class="shrink-0 mt-0.5">🔌</span>
+                        <span class="min-w-0 flex-1 leading-relaxed break-words">قياس الجهود ومفاتيح الباب</span>
+                    </button>
+                    <button onclick="navigateTo('spec-comparison')" class="w-full flex items-start gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-400 transition text-right">
+                        <span class="shrink-0 mt-0.5">⚖️</span>
+                        <span class="min-w-0 flex-1 leading-relaxed break-words">مقارنة المحول والإنفرتر</span>
+                    </button>
+                    <button onclick="navigateTo('spec-matrix')" class="w-full flex items-start gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-violet-50 dark:hover:bg-violet-500/10 hover:text-violet-600 dark:hover:text-violet-400 transition text-right">
+                        <span class="shrink-0 mt-0.5">🧩</span>
+                        <span class="min-w-0 flex-1 leading-relaxed break-words">مصفوفة الأعطال المركبة</span>
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3 px-2">المختبرات التفاعلية</h3>
+                <div class="space-y-1.5">
+                    <button onclick="navigateTo('lab-tester')" class="w-full flex items-start gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-500/10 hover:text-sky-600 dark:hover:text-sky-400 transition text-right">
+                        <span class="shrink-0 mt-0.5">⚡</span>
+                        <span class="min-w-0 flex-1 leading-relaxed break-words">محاكي فحص الماجنترون والتسخين</span>
+                    </button>
+                    <button onclick="navigateTo('lab-diagram')" class="w-full flex items-start gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-500/10 hover:text-sky-600 dark:hover:text-sky-400 transition text-right">
+                        <span class="shrink-0 mt-0.5">🗺️</span>
+                        <span class="min-w-0 flex-1 leading-relaxed break-words">المخطط التفاعلي للمراحل</span>
+                    </button>
+                    <button onclick="navigateTo('lab-faults')" class="w-full flex items-start gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-500/10 hover:text-sky-600 dark:hover:text-sky-400 transition text-right">
+                        <span class="shrink-0 mt-0.5">🩺</span>
+                        <span class="min-w-0 flex-1 leading-relaxed break-words">مشخّص الأعطال والحلول</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
+                <button onclick="resetProgress()" class="w-full py-2.5 px-3 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition">
+                    إعادة ضبط التقدم
+                </button>
+            </div>
+        </div>
+    </aside>
+
+ 
+        <div id="sidebar-backdrop" onclick="closeMobileMenu()" class="fixed inset-0 z-30 bg-slate-950/50 backdrop-blur-xs hidden lg:hidden"></div>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="flex-1 min-w-0 space-y-8">
+
+            <!-- ================= الوحدة 1 ================= -->
+            <section id="section-unit1" class="course-section space-y-8">
+                <div class="bg-gradient-to-l from-sky-600 via-blue-700 to-indigo-800 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-sky-600/15 relative overflow-hidden">
+                    <div class="relative z-10 max-w-2xl">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-bold mb-3">الوحدة التدريبية الأولى</span>
+                        <h1 class="text-2xl sm:text-4xl font-black mb-3 leading-tight">السلامة من الجهد العالي ومبدأ التسخين بالموجات</h1>
+                        <p class="text-sky-100 text-sm sm:text-base leading-relaxed mb-6">
+                            ابدأ رحلتك في صيانة أفران المايكرويف بفهم آلية تسخين الغذاء بتردد 2.45 GHz، وإتقان إجراءات الأمان وتفريغ مكثف الجهد العالي قبل لمس أي مكون داخلي.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="navigateTo('lab-tester')" class="px-5 py-2.5 rounded-2xl bg-white text-slate-900 font-extrabold text-sm hover:bg-sky-50 transition shadow-md">
+                                جرّب محاكي الفحص الآن ⚡
+                            </button>
+                            <button onclick="completeUnit('unit1', 'unit2')" class="px-5 py-2.5 rounded-2xl bg-sky-500/30 hover:bg-sky-500/40 border border-white/25 text-white font-bold text-sm transition">
+                                إتمام الوحدة والانتقال للثانية ←
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-rose-50 dark:bg-rose-950/25 border-2 border-rose-500/40 rounded-3xl p-6">
+                    <div class="flex items-start gap-3.5">
+                        <span class="text-2xl shrink-0">⚠️</span>
+                        <div class="space-y-2 text-sm">
+                            <h2 class="text-lg font-extrabold text-rose-700 dark:text-rose-400">تحذير سلامة إلزامي — الجهد العالي والمكثف</h2>
+                            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                                تحتوي دوائر الجهد العالي في أفران المايكرويف التقليدية على جهود قد تصل إلى عدة آلاف من الفولتات، ويظل <strong>مكثف الجهد العالي (HV Capacitor)</strong> محتفظاً بشحنة خطيرة حتى بعد فصل كابل الكهرباء. يُمنع منعاً باتاً فحص أو لمس أطراف الجهد العالي دون فصل التيار وتفريغ المكثف بأداة معزولة مخصصة.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <h3 class="text-lg font-bold mb-3 text-sky-600 dark:text-sky-400">1.1 كيف يسخّن المايكرويف الطعام؟</h3>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2.5 leading-relaxed">
+                            <li><strong>• الموجات الكهرومغناطيسية (2.45 GHz):</strong> يولّد صمام الماجنترون موجات دقيقة تنتقل عبر دليل الموجات (Waveguide) إلى الحجرة المعدنية.</li>
+                            <li><strong>• الاهتزاز الجزيئي (Dielectric Heating):</strong> تتفاعل الموجات مع الجزيئات القطبية—وأبرزها الماء—فتجعلها تتذبذب وتحتك مولدةً حرارة داخل الغذاء.</li>
+                            <li><strong>• التوصيل الحراري داخل الطعام:</strong> تنتقل الحرارة من المناطق الغنية بالرطوبة إلى بقية أجزاء الطعام عبر التوصيل الحراري العادي.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <h3 class="text-lg font-bold mb-3 text-emerald-600 dark:text-emerald-400">1.2 قواعد السلامة الأساسية في الورشة</h3>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2.5 leading-relaxed">
+                            <li><strong>• فصل الطاقة والتفريغ:</strong> افصل القابس دائماً وفرّغ مكثف الجهد العالي قبل البدء بأي فحص أو فك.</li>
+                            <li><strong>• تجنب تشغيل الفرن فارغاً:</strong> عدم وجود حمل يمتص الموجات قد يرفع الضغط الحراري على الماجنترون ومكونات الدائرة.</li>
+                            <li><strong>• فحص التسرب وسلامة الباب:</strong> يُمنع تشغيل فرن يعاني من اعوجاج في الباب أو تلف في الأقفال أو الشبك المعدني الواقي.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="navigateTo('spec-coldtest')" class="px-5 py-3 rounded-2xl bg-cyan-100 dark:bg-cyan-500/20 text-cyan-800 dark:text-cyan-300 font-bold text-sm hover:bg-cyan-200 transition">
+                        الانتقال لبروتوكول الفحص البارد ←
+                    </button>
+                    <button onclick="completeUnit('unit1', 'unit2')" class="px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-lg shadow-sky-500/25 transition flex items-center gap-2">
+                        <span>إتمام الوحدة الأولى والانتقال للثانية</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= الوحدة 2 ================= -->
+            <section id="section-unit2" class="course-section hidden space-y-8">
+                <div class="bg-gradient-to-l from-indigo-600 to-purple-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">الوحدة التدريبية الثانية</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">الماجنترون، محول الجهد العالي، ومضاعف الجهد</h2>
+                    <p class="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed">تعرف على قلب توليد الموجات الدقيقة ومكونات دائرة الجهد العالي التقليدية وكيفية فحصها بدقة بالأومميتر.</p>
+                </div>
+
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold mb-4">2.1 مكونات دائرة توليد الموجات التقليدية</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-sky-600 dark:text-sky-400 mb-1">صمام الماجنترون (Magnetron)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يحوّل الطاقة الكهربائية عالية الجهد إلى موجات بتردد 2.45 GHz بمساعدة المجال المغناطيسي والتجاويف الرنانة.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-indigo-600 dark:text-indigo-400 mb-1">محول الجهد العالي (HV Transformer)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يرفع جهد الشبكة إلى جهد عالٍ ثانوي لتغذية دائرة الماجنترون، مع ملف منخفض الجهد لتسخين الفتيل.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-amber-600 dark:text-amber-400 mb-1">مكثف الجهد العالي (HV Capacitor)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يعمل ضمن دائرة مضاعفة الجهد ويحتوي غالباً على مقاومة تفريغ داخلية (لكنها لا تغني عن التفريغ اليدوي الآمن).</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-rose-600 dark:text-rose-400 mb-1">دايود الجهد العالي (HV Diode)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يقوّم الجهد المتردد العالي ضمن دائرة المضاعف؛ تلفه أو قصره يسبب ضعف التسخين أو احتراق الفيوز.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold mb-4">2.2 القياسات العملية للماجنترون ومكونات الجهد العالي</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                                    <th class="p-3.5 rounded-r-xl font-bold">العنصر / نقطة القياس</th>
+                                    <th class="p-3.5 font-bold">طريقة الفحص</th>
+                                    <th class="p-3.5 rounded-l-xl font-bold">النتيجة السليمة ودلالة العطل</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-sky-600 dark:text-sky-400">فتيل الماجنترون (F - FA)</td>
+                                    <td class="p-3.5">قياس المقاومة / الاستمرارية بالأومميتر (بعد فصل الأسلاك)</td>
+                                    <td class="p-3.5">قيمة منخفضة جداً (أقل من 1Ω عادةً). قراءة OL تعني قطع الفتيل وعدم توليد الموجات.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-rose-600 dark:text-rose-400">عزل الماجنترون نحو الجسم</td>
+                                    <td class="p-3.5">قياس المقاومة بين طرف الفتيل وهيكل الماجنترون</td>
+                                    <td class="p-3.5">دائرة مفتوحة (OL)؛ أي توصيل أو مقاومة منخفضة يعني تفويتاً أرضياً خطيراً يتطلب الاستبدال.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-amber-600 dark:text-amber-400">مكثف الجهد العالي</td>
+                                    <td class="p-3.5">تفريغ آمن ثم فحص العزل للجسم وقياس السعة</td>
+                                    <td class="p-3.5">عدم وجود توصيل مع الهيكل وسعة قريبة من القيمة المكتوبة عليه؛ أي قصر يحرق الفيوز فوراً.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="navigateTo('spec-comparison')" class="px-5 py-3 rounded-2xl bg-indigo-100 dark:bg-indigo-500/20 text-indigo-800 dark:text-indigo-300 font-bold text-sm hover:bg-indigo-200 transition">
+                        مقارنة المحول والإنفرتر ←
+                    </button>
+                    <button onclick="completeUnit('unit2', 'unit3')" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-lg shadow-indigo-500/25 transition flex items-center gap-2">
+                        <span>إتمام الوحدة الثانية والانتقال للثالثة</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= الوحدة 3 ================= -->
+            <section id="section-unit3" class="course-section hidden space-y-8">
+                <div class="bg-gradient-to-l from-emerald-600 to-teal-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">الوحدة التدريبية الثالثة</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">مفاتيح الباب، الفيوزات، الحماية الحرارية، والحركة</h2>
+                    <p class="text-emerald-100 text-sm sm:text-base max-w-2xl leading-relaxed">إتقان فحص دوائر الأمان الميكانيكية والكهربائية التي تمنع تسرب الموجات وتضمن استقرار التشغيل والتبريد.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <h3 class="text-lg font-bold mb-3 text-emerald-600 dark:text-emerald-400">3.1 منظومة مفاتيح الباب (Door Interlock Switches)</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+                            تعتمد معظم أفران المايكرويف على مجموعة مفاتيح صغيرة (عادةً مفتاح أساسي Primary، ومفتاح ثانوي Secondary، ومفتاح مراقبة Monitor) لضمان إيقاف التسخين فوراً عند فتح الباب:
+                        </p>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc list-inside">
+                            <li><strong>عدم التشغيل عند إغلاق الباب:</strong> غالباً يشير إلى عطل في مفتاح أو خلل في اللسان الميكانيكي للباب.</li>
+                            <li><strong>احتراق الفيوز عند فتح أو إغلاق الباب:</strong> قد ينتج عن عدم تزامن المفاتيح أو خلل في مفتاح المراقبة.</li>
+                            <li><strong>الفحص العملي:</strong> افصل الكهرباء وفرّغ المكثف ثم اختبر استمرارية كل مفتاح عند الضغط اليدوي على ذراعه.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <h3 class="text-lg font-bold mb-3 text-sky-600 dark:text-sky-400">3.2 الفيوزات، الثرموستات الحراري، والحركة</h3>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2.5 leading-relaxed">
+                            <li><strong>• الفيوز الرئيسي وفيوز الجهد العالي:</strong> يحميان الدائرة من زيادة التيار؛ يجب استبدالهما بقيم متطابقة بعد معرفة سبب الاحتراق.</li>
+                            <li><strong>• الثرموستات الحراري (Thermal Cutout):</strong> يفصل دائرة التسخين أو التغذية عند ارتفاع الحرارة غير الطبيعي لحماية المكونات.</li>
+                            <li><strong>• مروحة التبريد ومحرك الصحن الدوار:</strong> المروحة تبرد الماجنترون والجهد العالي، والصحن الدوار يوزع الطاقة لتقليل البقع الساخنة والباردة.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="navigateTo('spec-voltage-interlock')" class="px-5 py-3 rounded-2xl bg-teal-100 dark:bg-teal-500/20 text-teal-800 dark:text-teal-300 font-bold text-sm hover:bg-teal-200 transition">
+                        قياس الجهود ومفاتيح الباب بالترتيب العملي ←
+                    </button>
+                    <button onclick="completeUnit('unit3', 'unit4')" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-lg shadow-emerald-500/25 transition flex items-center gap-2">
+                        <span>إتمام الوحدة الثالثة والانتقال للرابعة</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= الوحدة 4 ================= -->
+            <section id="section-unit4" class="course-section hidden space-y-8">
+                <div class="bg-gradient-to-l from-purple-600 to-fuchsia-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">الوحدة التدريبية الرابعة</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">لوحة التحكم، الإنفرتر، الشواء، والحمل الحراري</h2>
+                    <p class="text-purple-100 text-sm sm:text-base max-w-2xl leading-relaxed">تشخيص لوحات التحكم الإلكترونية، أنظمة الإنفرتر الحديثة، وسخانات الشواء والحمل الحراري في الأفران متعددة الأوضاع.</p>
+                </div>
+
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold mb-3">4.1 لوحة التحكم (PCB) وأنظمة الإنفرتر</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                        تتحكم لوحة التحكم في المؤقت، مستويات القدرة، والريليهات، بينما تستبدل أنظمة <strong>الإنفرتر (Inverter)</strong> المحول التقليدي الثقيل بدائرة قدرة إلكترونية عالية التردد توفر تحكماً أنعم في القدرة ووزناً أخف. عند التشخيص، افحص جهود تغذية اللوحة، نقاط لحام الريليهات، وحالة التهوية حول وحدة الإنفرتر.
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold mb-3">4.2 عناصر الشواء والحمل الحراري (Grill & Convection)</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                        في الأفران المدمجة أو متعددة الوظائف، تعتمد أوضاع الشواء (Grill) والخبز بالحمل الحراري (Convection) على التسخين الحراري المقاوم وتوزيع الهواء الساخن:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800">
+                            <h4 class="font-bold text-amber-700 dark:text-amber-400 mb-1">سخان الشواء والحمل الحراري (Heater)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يُفحص بالأومميتر للتأكد من استمرارية الملف (مقاومة محدودة حسب القدرة، عادةً عشرات الأوم) وعدم وجود قصر مع الهيكل المعدني (OL).</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-sky-50/60 dark:bg-sky-950/20 border border-sky-200 dark:border-sky-800">
+                            <h4 class="font-bold text-sky-700 dark:text-sky-400 mb-1">مروحة الحمل الحراري (Convection Fan)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">تدور خلف جدار الحجرة الخلفي لتوزيع الحرارة بالتساوي؛ توقفها أو احتكاكها يسبب عدم انتظام التحمير أو ارتفاعاً موضعياً للحرارة.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800">
+                            <h4 class="font-bold text-emerald-700 dark:text-emerald-400 mb-1">حساس الحرارة والحد الحراري</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يراقب حرارة الحجرة في أوضاع الخبز والشواء؛ أي قطع أو انحراف كبير في مقاومته قد يمنع بدء التسخين الحراري أو يظهر كود خطأ.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold mb-4">4.3 أشهر الأعطال والرموز الشائعة في أفران المايكرويف الذكية</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-5 rounded-2xl bg-cyan-50/50 dark:bg-cyan-950/20 border border-cyan-200 dark:border-cyan-800">
+                            <h4 class="font-bold text-cyan-800 dark:text-cyan-400 mb-3">أخطاء الحساسات واللوحة (Sensor / Keypad / Door)</h4>
+                            <ul class="text-sm text-slate-700 dark:text-slate-300 space-y-2 list-disc list-inside">
+                                <li><strong>أكواد خطأ الحساس الحراري (مثل E1 / SE / F1):</strong> قطع أو قصر في حساس الحرارة أو تلف فيشته.</li>
+                                <li><strong>عدم الاستجابة للأزرار أو تعليق الأزرار:</strong> رطوبة في لوحة اللمس أو تلف مسارات الغشاء المرن.</li>
+                                <li><strong>إغلاق الباب دون بدء التشغيل:</strong> خلل في مفتاح الباب الثانوي أو عدم ضبط لسان الباب الميكانيكي.</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800">
+                            <h4 class="font-bold text-amber-800 dark:text-amber-400 mb-3">أخطاء الإنفرتر والحماية (Inverter / Overheat / HV)</h4>
+                            <ul class="text-sm text-slate-700 dark:text-slate-300 space-y-2 list-disc list-inside">
+                                <li><strong>أكواد خطأ الإنفرتر أو الجهد (مثل H97 / H98 / PF):</strong> خلل في وحدة الإنفرتر، ارتفاع حرارة، أو انقطاع/ذبذبة في جهد التغذية.</li>
+                                <li><strong>فصل التسخين بعد دقائق:</strong> ارتفاع حرارة الماجنترون بسبب ضعف التهوية أو انسداد فتحات المروحة.</li>
+                                <li><strong>شرر أو صوت قوس كهربائي داخل الحجرة:</strong> احتراق غطاء المايكا أو وجود بقايا طعام متفحمة أو أوانٍ معدنية.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="navigateTo('spec-matrix')" class="px-5 py-3 rounded-2xl bg-purple-100 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 font-bold text-sm hover:bg-purple-200 transition">
+                        الانتقال لمصفوفة الأعطال المركبة ←
+                    </button>
+                    <button onclick="completeUnit('unit4', 'unit5')" class="px-6 py-3 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-bold shadow-lg shadow-purple-500/25 transition flex items-center gap-2">
+                        <span>إتمام الوحدة الرابعة والانتقال للخامسة</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= الوحدة 5 ================= -->
+            <section id="section-unit5" class="course-section hidden space-y-8">
+                <div class="bg-gradient-to-l from-slate-800 to-slate-900 dark:from-sky-600 dark:to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">الوحدة التدريبية الخامسة</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">اختبار التسخين، فحص الأمان والتهوية، ومشروع التخرج</h2>
+                    <p class="text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed">إتقان إجراءات التسليم الآمن للفرن: حساب كفاءة التسخين، فحص إحكام الباب وعدم وجود شرر، وتوثيق التقرير الفني.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <h3 class="text-lg font-bold mb-3 text-sky-600 dark:text-sky-400">5.1 اختبار الأداء الحراري والتشغيل الآمن</h3>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2.5 leading-relaxed">
+                            <li><strong>• اختبار تسخين الماء القياسي:</strong> ضع كمية محددة من الماء (مثل 250 مل أو 500 مل في وعاء زجاجي آمن للمايكرويف) وشغّل الفرن على أقصى قدرة لمدة دقيقة واحدة، ثم قِس ارتفاع درجة الحرارة للتحقق من أداء الماجنترون/الإنفرتر.</li>
+                            <li><strong>• فحص صوت وحركة المكونات:</strong> راقب دوران الصحن الدوار، عمل مروحة التبريد، وإنارة الحجرة، واستمع لأي طنين غير طبيعي أو اهتزاز زائد.</li>
+                            <li><strong>• استبدال غطاء المايكا عند الضرورة:</strong> إذا كان غطاء المايكا متفحماً أو مثقوباً أو مبللاً، نظّف المنطقة جيداً واستبدله بقطعة جديدة مطابقة للمقاس والشكل.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <h3 class="text-lg font-bold mb-3 text-emerald-600 dark:text-emerald-400">5.2 فحص السلامة النهائية قبل تسليم الجهاز</h3>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2.5 leading-relaxed">
+                            <li><strong>• التحقق من مفاتيح الباب:</strong> تأكد من توقف التشغيل فوراً بمجرد فتح الباب وأن الجهاز لا يعمل والباب مفتوح نهائياً.</li>
+                            <li><strong>• فحص التأريض والفيوزات:</strong> تأكد من سلامة سلك التأريض الأرضي (Earth) وأن الفيوزات المركبة تطابق القيمة والتيار والجهد الموصى بهما من الشركة المصنعة.</li>
+                            <li><strong>• إرشادات الاستخدام للعميل:</strong> نبه العميل إلى ترك مسافة تهوية مناسبة حول الفرن، وتجنب الأواني المعدنية، وعدم تشغيل الفرن فارغاً.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border-2 border-sky-500/40 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-10 h-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-xl font-bold">🎓</span>
+                        <div>
+                            <h3 class="text-xl font-bold">5.3 متطلبات مشروع التخرج العملي (Capstone Project)</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">التقييم العملي النهائي لاجتياز دورة صيانة أفران المايكرويف بنجاح</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-sky-600 block mb-1">1. السلامة والتفريغ</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">فصل الطاقة وتفريغ مكثف الجهد العالي وفق إجراءات الأمان قبل بدء أي قياس.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-sky-600 block mb-1">2. التشخيص والقياس</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">فحص الماجنترون، الفيوزات، مفاتيح الباب، والمكثف/الإنفرتر وتحديد العطل بدقة.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-sky-600 block mb-1">3. الإصلاح والاختبار</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">استبدال القطعة التالفة أو معالجة غطاء المايكا وإجراء اختبار تسخين آمن بالماء.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-sky-600 block mb-1">4. التقرير الفني</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">توثيق القراءات، التحقق من عدم وجود تسرب أو شرر، وتقديم إرشادات الوقاية.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="completeUnit('unit5', 'quiz')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-l from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2 mr-auto">
+                        <span>إتمام جميع الوحدات والانتقال للاختبار الشامل</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= القسم المتخصص 1 ================= -->
+            <section id="section-spec-coldtest" class="course-section hidden space-y-6">
+                <div class="bg-gradient-to-l from-cyan-600 to-sky-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-cyan-500/15">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">قسم متخصص — التشخيص الأولي</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">بروتوكول الفحص البارد (Cold Testing) قبل إيصال الطاقة</h2>
+                    <p class="text-cyan-100 text-sm sm:text-base max-w-2xl leading-relaxed">منهجية الفحص غير الموصول بالطاقة باستخدام الملتيميتر (Continuity، Diode، Resistance) لتحديد القصر أو القطع بأقل مخاطرة.</p>
+                </div>
+
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-5 rounded-2xl bg-cyan-50/60 dark:bg-cyan-950/25 border border-cyan-200 dark:border-cyan-800">
+                            <span class="text-xs font-extrabold text-cyan-700 dark:text-cyan-300">المرحلة 1 — Continuity</span>
+                            <h3 class="font-bold text-base mt-1 mb-2">فحص الاستمرارية ومسارات الأمان</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">فحص الفيوز الرئيسي، فيوز الجهد العالي، الثرموستات الحراري (TCO)، وفتيل الماجنترون. غياب الاستمرارية في عنصر توالي يعني مساراً مفتوحاً يمنع التشغيل أو التسخين.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-200 dark:border-indigo-800">
+                            <span class="text-xs font-extrabold text-indigo-700 dark:text-indigo-300">المرحلة 2 — Diode & HV Diode</span>
+                            <h3 class="font-bold text-base mt-1 mb-2">فحص ثنائيات التقويم والجهد العالي</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">دايود الجهد العالي يتكون غالباً من عدة وصلات متسلسلة؛ قد لا يظهر هبوط جهد واضح على وضع الدايود العادي بملتيميتر منخفض الجهد، لذا يُفحص من حيث عدم وجود قصر كامل في الاتجاهين أو يُختبر بمصدر فحص مناسب.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800">
+                            <span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">المرحلة 3 — Insulation & NTC</span>
+                            <h3 class="font-bold text-base mt-1 mb-2">فحص العزل الأرضي وحساسات الحرارة</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">قياس مقاومة العزل بين أطراف القدرة/الماجنترون/السخانات وهيكل الفرن (OL)، وقياس مقاومة حساس الحرارة (NTC) ومراقبة تغيرها مع دفء اليد.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                        <h4 class="font-bold text-base mb-3">ترتيب الفحص البارد الموصى به في الورشة:</h4>
+                        <ol class="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside leading-relaxed">
+                            <li>فصل القابس وتفريغ مكثف الجهد العالي بالكامل عبر مقاومة تفريغ معزولة.</li>
+                            <li>فحص الفيوز الرئيسي وفيوز الجهد العالي وحالة مفاتيح الباب الثلاثة.</li>
+                            <li>فحص مكثف الجهد العالي من حيث عدم وجود قصر مع الهيكل وقياس سعته الفعلية.</li>
+                            <li>فحص فتيل الماجنترون، عزله نحو الجسم، ومقاومة ملفات المحول أو سخانات الشواء/الحمل الحراري.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= القسم المتخصص الجديد ================= -->
+            <section id="section-spec-voltage-interlock" class="course-section hidden space-y-6">
+                <div class="bg-gradient-to-l from-teal-600 to-emerald-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-teal-500/15">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">قسم متخصص — التسلسل العملي للقياس</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">قياس جهود التغذية ومفاتيح الباب بالترتيب العملي</h2>
+                    <p class="text-teal-100 text-sm sm:text-base max-w-2xl leading-relaxed">خطوات عملية متدرجة للتحقق من سلامة مفاتيح الباب الثلاثة وجهود التغذية المنخفضة والعالية بأمان لتجنب القصر أو الصدمات الكهربائية.</p>
+                </div>
+
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-6">
+                    <h3 class="text-xl font-bold">الترتيب العملي لفحص مفاتيح الباب (Door Interlock Sequence)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <span class="font-extrabold text-teal-600 dark:text-teal-400 block mb-1">الخطوة 1: فصل الطاقة والتفريغ</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">افصل كابل الكهرباء وتأكد من تفريغ مكثف الجهد العالي قبل لمس أي موصل أو مفتاح باب.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <span class="font-extrabold text-teal-600 dark:text-teal-400 block mb-1">الخطوة 2: فحص الحالة الميكانيكية</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">افحص أذرع الباب، الخطاطيف، واللسان البلاستيكي للتأكد من عدم وجود تآكل أو التواء يمنع ضغط المفاتيح في مكانها الصحيح.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <span class="font-extrabold text-teal-600 dark:text-teal-400 block mb-1">الخطوة 3: اختبار الاستمرارية (Continuity)</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">افصل أطراف كل مفتاح وقِس الاستمرارية عند فتح الباب وعند إغلاقه (مع الضغط اليدوي على ذراع التشغيل) للتأكد من تطابق حالة NO/NC.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <span class="font-extrabold text-teal-600 dark:text-teal-400 block mb-1">الخطوة 4: التحقق من التزامن</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">تأكد أن مفتاح المراقبة (Monitor) لا يغلق قبل فتح المفتاح الأساسي/الثانوي لتفادي حدوث قصر يحرق الفيوز.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-xl font-bold pt-2">الترتيب العملي لقياس جهود التغذية (Power Supply & Control Voltages)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                                    <th class="p-3.5 rounded-r-xl font-bold">الترتيب</th>
+                                    <th class="p-3.5 font-bold">نقطة القياس</th>
+                                    <th class="p-3.5 font-bold">القيمة المتوقعة تقريباً</th>
+                                    <th class="p-3.5 rounded-l-xl font-bold">دلالة القياس واحتياط السلامة</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-teal-600 dark:text-teal-400">1</td>
+                                    <td class="p-3.5 font-bold">دخل الشبكة بعد الفيوز الرئيسي</td>
+                                    <td class="p-3.5 font-mono text-emerald-600 dark:text-emerald-400">220V–240V AC</td>
+                                    <td class="p-3.5 text-slate-600 dark:text-slate-300">التأكد من وصول جهد الشبكة وسلامة كابل الطاقة والفيوز الرئيسي.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-teal-600 dark:text-teal-400">2</td>
+                                    <td class="p-3.5 font-bold">خرج تغذية لوحة التحكم (PCB)</td>
+                                    <td class="p-3.5 font-mono text-sky-600 dark:text-sky-400">+5V DC و +12V/+24V DC</td>
+                                    <td class="p-3.5 text-slate-600 dark:text-slate-300">غيابها يسبب انطفاء الشاشة أو عدم استجابة الأزرار والريليهات.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-teal-600 dark:text-teal-400">3</td>
+                                    <td class="p-3.5 font-bold">إشارة ملف الريليه أثناء وضع التسخين</td>
+                                    <td class="p-3.5 font-mono text-amber-600 dark:text-amber-400">جهد القيادة (12V/24V DC)</td>
+                                    <td class="p-3.5 text-slate-600 dark:text-slate-300">وجود الجهد دون توصيل نقاط الريليه يعني تلف نقاط التلامس الداخلية.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-rose-600 dark:text-rose-400">4</td>
+                                    <td class="p-3.5 font-bold">الجهد العالي / الفتيل (حذر قصوى)</td>
+                                    <td class="p-3.5 font-mono text-rose-500">2kV–4kV DC / فتيل ~3.3V AC</td>
+                                    <td class="p-3.5 text-rose-500">يُفضّل الاعتماد على الفحص البارد أولاً؛ القياس المباشر للجهد العالي يتطلب أدوات ومعايير سلامة عالية الجهد.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= القسم المتخصص 2 ================= -->
+            <section id="section-spec-comparison" class="course-section hidden space-y-6">
+                <div class="bg-gradient-to-l from-indigo-600 to-blue-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-indigo-500/15">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">قسم متخصص — مقارنة معمارية</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">مقارنة عملية: أفران المحول التقليدي مقابل أفران الإنفرتر</h2>
+                    <p class="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed">فروق التصميم، طريقة التحكم بالقدرة، الوزن والتهوية، ونقاط التشخيص الحرجة لكل نوع أثناء الصيانة.</p>
+                </div>
+
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                                    <th class="p-3.5 rounded-r-xl font-bold">وجه المقارنة</th>
+                                    <th class="p-3.5 font-bold">محول الجهد العالي التقليدي (Transformer)</th>
+                                    <th class="p-3.5 rounded-l-xl font-bold">نظام الإنفرتر الإلكتروني (Inverter)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-sky-600 dark:text-sky-400">توليد الجهد العالي</td>
+                                    <td class="p-3.5">محول حديدي ثقيل + مكثف + دايود جهد عالٍ (مضاعف جهد).</td>
+                                    <td class="p-3.5">لوحة إنفرتر إلكترونية عالية التردد (IGBT/MOSFET) مع محول مدمج أخف.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-indigo-600 dark:text-indigo-400">تنظيم قدرة التسخين</td>
+                                    <td class="p-3.5">تشغيل وفصل دوري للقدرة الكاملة (Duty Cycle) عبر الريليه.</td>
+                                    <td class="p-3.5">تحكم مستمر ومتدرج بالقدرة لتسخين أكثر نعومة وتجانساً.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-amber-600 dark:text-amber-400">الوزن والحجم</td>
+                                    <td class="p-3.5">أثقل وزناً بسبب قلب المحول الفولاذي ومكثف الجهد العالي.</td>
+                                    <td class="p-3.5">أخف وزناً وأكثر إحكاماً في التصميم الداخلي.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-rose-600 dark:text-rose-400">أبرز نقاط الأعطال</td>
+                                    <td class="p-3.5">الفيوزات، مفاتيح الباب، مكثف/دايود الجهد العالي، أو الماجنترون.</td>
+                                    <td class="p-3.5">مفاتيح القدرة في لوحة الإنفرتر، الحرارة والتهوية، أو الماجنترون.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= القسم المتخصص 3 ================= -->
+            <section id="section-spec-matrix" class="course-section hidden space-y-6">
+                <div class="bg-gradient-to-l from-violet-600 to-fuchsia-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-violet-500/15">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">قسم متخصص — تشخيص الحالات المركبة</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">مصفوفة الأعطال المركبة (Cross-Symptom Diagnostic Matrix)</h2>
+                    <p class="text-violet-100 text-sm sm:text-base max-w-2xl leading-relaxed">عندما تظهر أكثر من علامة في الوقت نفسه، تساعد هذه المصفوفة على فرز السبب الجذري دون استبدال قطع سليمة عشوائياً.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-2">
+                        <span class="text-xs font-extrabold text-rose-600 dark:text-rose-400">حالة مركبة 1</span>
+                        <h3 class="font-bold text-base">طنين أو صوت تشغيل عادي + دوران الصحن والمروحة + برودة الطعام</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong>المسار المرجح:</strong> دائرة توليد الموجات (الماجنترون، مكثف/دايود الجهد العالي، محول الجهد العالي، أو لوحة الإنفرتر وريليه القيادة). ابدأ بفحص الفتيل والعزل والمكثف والفيوزات بعد التفريغ.</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-2">
+                        <span class="text-xs font-extrabold text-amber-600 dark:text-amber-400">حالة مركبة 2</span>
+                        <h3 class="font-bold text-base">احتراق الفيوز فور توصيل الطاقة أو فتح/إغلاق الباب</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong>المسار المرجح:</strong> قصر في مكثف الجهد العالي نحو الجسم، خلل في مفتاح المراقبة أو توقيت مفاتيح الباب، أو قصر في مرحلة القدرة بالإنفرتر/المحول.</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-2">
+                        <span class="text-xs font-extrabold text-sky-600 dark:text-sky-400">حالة مركبة 3</span>
+                        <h3 class="font-bold text-base">تسخين ضعيف أو غير متجانس + بقعة داكنة أو شرر قرب جدار الحجرة</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong>المسار المرجح:</strong> تلف أو احتراق غطاء المايكا، تراكم بقايا متفحمة، أو ضعف كفاءة الماجنترون/مغناطيساته. عالج المايكا والحجرة أولاً ثم تحقق من كفاءة التسخين بالماء.</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-2">
+                        <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">حالة مركبة 4</span>
+                        <h3 class="font-bold text-base">توقف التسخين بعد عدة دقائق مع استمرار المروحة أو عودة العمل لاحقاً</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong>المسار المرجح:</strong> حماية حرارية (Thermal Cutout أو حماية الإنفرتر) بسبب ضعف تدفق الهواء، انسداد فتحات التهوية، أو توقف/بطء مروحة التبريد.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= المختبر 1 ================= -->
+            <section id="section-lab-tester" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 text-xs font-bold">مختبر المحاكاة التفاعلي</span>
+                            <h2 class="text-2xl font-extrabold mt-2">محاكي فحص فتيل الماجنترون وحالة دائرة الجهد والتسخين</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">بدّل بين وضع فحص فتيل الماجنترون والعزل بالأوم أو وضع محاكاة قدرة التسخين وارتفاع حرارة الماء.</p>
+                        </div>
+                        <div class="flex bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl shrink-0">
+                            <button onclick="switchTesterMode('comp')" id="mode-btn-comp" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow transition">
+                                ⚡ فحص الماجنترون (Filament & GND)
+                            </button>
+                            <button onclick="switchTesterMode('gas')" id="mode-btn-gas" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition">
+                                🔥 قدرة التسخين وحرارة الماء
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div id="controls-comp" class="space-y-5 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-2">
+                                    <span>🔌 مقاومة فتيل الماجنترون (F - FA)</span>
+                                    <span id="comp-r-val" class="text-sky-600 dark:text-sky-400">0.4 Ω</span>
+                                </div>
+                                <input type="range" id="comp-r-slider" min="0.1" max="2.5" step="0.1" value="0.4" class="w-full accent-sky-600 cursor-pointer" oninput="updateTesterSimulation()">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-2">
+                                    <span>⚡ تيار الفتيل المرجعي (Filament I)</span>
+                                    <span id="comp-s-val" class="text-amber-600 dark:text-amber-400">10.0 A</span>
+                                </div>
+                                <input type="range" id="comp-s-slider" min="5" max="15" step="0.5" value="10" class="w-full accent-amber-500 cursor-pointer" oninput="updateTesterSimulation()">
+                            </div>
+
+                            <div>
+                                <label class="text-sm font-bold block mb-2">🛠️ محاكاة حالة الماجنترون</label>
+                                <select id="comp-fault-select" onchange="updateTesterSimulation()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                                    <option value="normal">سليم بالكامل (Normal Filament & Insulation)</option>
+                                    <option value="open">الفتيل مقطوع / مفتوح (Open Filament)</option>
+                                    <option value="short">قصر في الفتيل (Low Resistance Fault)</option>
+                                    <option value="ground">تفويت أرضي مع الجسم (Grounded to Body)</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 pt-1">
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">قراءة الفتيل (F - FA)</span>
+                                    <span id="stat-comp-rs" class="text-lg font-extrabold text-amber-600 dark:text-amber-400">0.4 Ω</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">عزل الجسم (Body)</span>
+                                    <span id="stat-comp-gnd" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">OL (سليم)</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">جهد الفتيل التقديري</span>
+                                    <span id="stat-comp-amp" class="text-lg font-extrabold text-sky-600 dark:text-sky-400">4.0 V</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">التشخيص الفني</span>
+                                    <span id="stat-comp-status" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">ماجنترون سليم ✓</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="controls-gas" class="hidden space-y-5 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1">
+                                    <span>⏱️ زمن التشغيل (بالثواني)</span>
+                                    <span id="gas-temp-val" class="text-sky-600 dark:text-sky-400">60 ثانية</span>
+                                </div>
+                                <input type="range" id="gas-temp-slider" min="15" max="120" step="5" value="60" class="w-full accent-sky-600 cursor-pointer" oninput="updateTesterSimulation()">
+                            </div>
+
+                            <div>
+                                <label class="text-sm font-bold block mb-2">📡 نظام توليد القدرة</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="setGasType('Transformer')" id="gas-btn-r600a" class="py-2.5 rounded-xl text-xs font-bold bg-sky-600 text-white border border-sky-600">محول تقليدي (900W)</button>
+                                    <button onclick="setGasType('Inverter')" id="gas-btn-r134a" class="py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-tech-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">إنفرتر (1000W)</button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">ارتفاع حرارة 250 مل ماء</span>
+                                    <span id="stat-ntc-ohm" class="text-lg font-extrabold text-purple-600 dark:text-purple-400">+45.4 °C</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">الطاقة المسلّمة</span>
+                                    <span id="stat-gas-psi" class="text-lg font-extrabold text-amber-600 dark:text-amber-400">47.5 kJ</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs leading-relaxed">
+                                <span class="font-bold text-emerald-600 dark:text-emerald-400 block mb-1">📊 القراءة الهندسية الحية:</span>
+                                <p id="gas-diag-text" class="text-slate-600 dark:text-slate-300">عند تشغيل الفرن لمدة 60 ثانية بكفاءة تقنية نموذجية يرتفع حرارة 250 مل من الماء بنحو 45.4°C.</p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-2 bg-slate-900 rounded-2xl p-4 flex flex-col justify-between border border-slate-800">
+                            <div class="flex items-center justify-between mb-2 px-2">
+                                <span id="canvas-header-title" class="text-xs font-bold text-sky-400">محاكاة فحص فتيل الماجنترون وعزله بالأومميتر</span>
+                                <span class="text-[11px] text-slate-400">محاكاة فورية تفاعلية</span>
+                            </div>
+                            <div class="relative w-full h-72 sm:h-80">
+                                <canvas id="testerCanvas" class="w-full h-full rounded-xl"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= المختبر 2 ================= -->
+            <section id="section-lab-diagram" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400 text-xs font-bold">التشريح الوظيفي للمايكرويف</span>
+                    <h2 class="text-2xl font-extrabold mt-2">المخطط الصندوقي التفاعلي لفرن المايكرويف (Microwave Block Diagram)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">انقر على أي وحدة داخل الفرن لاستعراض مكوناتها، القياسات والجهود القياسية، وأشهر أعطالها العملية.</p>
+
+                    <div class="bg-slate-900 rounded-3xl p-6 mb-6 overflow-x-auto">
+                        <div class="min-w-[680px] flex flex-col gap-6">
+                            <div class="grid grid-cols-5 gap-3 items-center text-center">
+                                <button onclick="selectStage('power_prot')" id="stage-btn-power_prot" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-sky-500/50 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">🔌</div>
+                                    <div class="font-bold text-sm">1. الطاقة والفيوزات</div>
+                                    <div class="text-[11px] text-teal-400 mt-1">220V AC / Mains & HV Fuse</div>
+                                </button>
+                                <div class="text-teal-400 font-bold text-xl">→</div>
+                                <button onclick="selectStage('interlock')" id="stage-btn-interlock" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">🚪</div>
+                                    <div class="font-bold text-sm">2. مفاتيح الباب</div>
+                                    <div class="text-[11px] text-amber-400 mt-1">Primary / Secondary / Monitor</div>
+                                </button>
+                                <div class="text-amber-400 font-bold text-xl">→</div>
+                                <button onclick="selectStage('pcb_control')" id="stage-btn-pcb_control" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">🧠</div>
+                                    <div class="font-bold text-sm">3. لوحة التحكم</div>
+                                    <div class="text-[11px] text-sky-400 mt-1">MCU / Relays / Keypad</div>
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-5 gap-3 items-center text-center pt-2 border-t border-slate-800">
+                                <button onclick="selectStage('cavity')" id="stage-btn-cavity" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">🍽️</div>
+                                    <div class="font-bold text-sm">6. الحجرة والمايكا</div>
+                                    <div class="text-[11px] text-emerald-400 mt-1">Waveguide / Mica / Turntable</div>
+                                </button>
+                                <div class="text-emerald-400 font-bold text-xl">←</div>
+                                <button onclick="selectStage('magnetron')" id="stage-btn-magnetron" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">📡</div>
+                                    <div class="font-bold text-sm">5. الماجنترون</div>
+                                    <div class="text-[11px] text-rose-400 mt-1">2.45 GHz RF Generator</div>
+                                </button>
+                                <div class="text-rose-400 font-bold text-xl">←</div>
+                                <button onclick="selectStage('hv_section')" id="stage-btn-hv_section" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">⚡</div>
+                                    <div class="font-bold text-sm">4. الجهد العالي / الإنفرتر</div>
+                                    <div class="text-[11px] text-purple-400 mt-1">HV Trafo / Cap / Diode / Inv</div>
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-5 gap-3 items-center text-center pt-2 border-t border-slate-800">
+                                <div class="col-span-2 text-right text-xs text-slate-400 pr-2">
+                                    تبريد المكونات وتدوير الصحن والحماية الحرارية:
+                                </div>
+                                <div class="text-cyan-400 font-bold text-xl">↓</div>
+                                <button onclick="selectStage('cooling_motion')" id="stage-btn-cooling_motion" class="col-span-2 stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">🌀</div>
+                                    <div class="font-bold text-sm">7. مروحة التبريد، الصحن الدوار، والثرموستات الحراري</div>
+                                    <div class="text-[11px] text-cyan-400 mt-1">Cooling Fan / Turntable Motor / TCO</div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="stage-details-panel" class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 transition-all"></div>
+                </div>
+            </section>
+
+            <!-- ================= المختبر 3 ================= -->
+            <section id="section-lab-faults" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 text-xs font-bold">دليل ورشة الصيانة</span>
+                            <h2 class="text-2xl font-extrabold mt-2">مشخّص أعطال أفران المايكرويف (Microwave Troubleshooter)</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">ابحث بأعراض العطل للوصول إلى الجزء المتضرر، القياسات المطلوبة، وخطوات الإصلاح الآمنة.</p>
+                        </div>
+                        <div class="w-full md:w-72">
+                            <input type="text" id="fault-search" oninput="filterFaults()" placeholder="ابحث مثل: لا يسخن أو ضعف أو شواء أو فيوز..." class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-sky-500">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 mb-6" id="fault-filters">
+                        <button onclick="setFaultCategory('all', this)" class="fault-cat-btn active px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white">جميع الأعطال</button>
+                        <button onclick="setFaultCategory('heating', this)" class="fault-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">التسخين والماجنترون</button>
+                        <button onclick="setFaultCategory('safety', this)" class="fault-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">الفيوزات ومفاتيح الباب</button>
+                        <button onclick="setFaultCategory('control', this)" class="fault-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">اللوحة والشواء والحمل</button>
+                        <button onclick="setFaultCategory('motion', this)" class="fault-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">الحركة والشرر</button>
+                    </div>
+
+                    <div id="faults-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+                </div>
+            </section>
+
+            <!-- ================= الاختبار التقييمي الشامل ================= -->
+            <section id="section-quiz" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold">التقييم النهائي</span>
+                            <h2 class="text-2xl font-extrabold mt-2">اختبار الكفاءة في صيانة أفران المايكرويف</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">أجب عن الأسئلة العشرة التالية لقياس مدى إتقانك للمهارات النظرية والعملية.</p>
+                        </div>
+                        <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition self-start">
+                            إعادة الاختبار
+                        </button>
+                    </div>
+
+                    <div id="quiz-container" class="space-y-6"></div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div id="quiz-result-box" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-sm"></div>
+                        <button onclick="submitQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-lg shadow-emerald-500/25 transition mr-auto">
+                            تصحيح الاختبار وعرض النتيجة
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم الدعم / Patreon -->
+            <section class="support-section py-4 mt-10 rounded-3xl px-4">
+                <div class="max-w-5xl mx-auto">
+                    <div class="support-card p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-right gap-3.5">
+                            <div class="support-heart-icon">♥</div>
+                            <div>
+                                <p class="font-bold text-slate-800 dark:text-slate-100 mb-0 leading-relaxed text-sm sm:text-base">
+                                    إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد من المحتوى المجاني:
+                                </p>
+                            </div>
+                        </div>
+
+                        <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                            <span>ادعم المحتوى على Patreon</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- تذييل التطبيق -->
+            <footer class="mt-8 pt-6 pb-6 border-t border-slate-200 dark:border-slate-800">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-5">
+                    <div class="flex items-center gap-3.5 text-center md:text-right">
+                        <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 items-center justify-center text-xl shrink-0">
+                            📡
+                        </div>
+                        <div>
+                            <p class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">
+                                جميع الحقوق محفوظة © 2026 — تصميم وتطوير هيثم زيدان
+                            </p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                المنهاج التدريبي التفاعلي المفتوح لتأهيل مهندسي وفنيي صيانة أفران المايكرويف.
+                            </p>
+                        </div>
+                    </div>
+
+                    <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-sky-600 text-white font-bold text-sm transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 shrink-0">
+                        <svg class="w-5 h-5 fill-current text-white transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                        </svg>
+                        <span>تابعني على GitHub</span>
+                    </a>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        let deferredInstallPrompt = null;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            showToast('تم تثبيت التطبيق على جهازك بنجاح! 🎉', 'success');
+        });
+
+        async function shareApp() {
+            const shareData = {
+                title: 'أكاديمية صيانة أفران المايكرويف | المنهاج التفاعلي الشامل',
+                text: 'اكتشف المنهاج التفاعلي الشامل لتعلم صيانة وإصلاح أفران المايكرويف التقليدية والإنفرتر والشواء مع محاكي الفحص ومشخّص الأعطال الذكي.',
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                    showToast('تمت مشاركة المنهاج بنجاح!', 'success');
+                } catch (err) {
+                    if (err.name !== 'AbortError') {
+                        copyLinkFallback(shareData.url);
+                    }
+                }
+            } else {
+                copyLinkFallback(shareData.url);
+            }
+        }
+
+        function copyLinkFallback(url) {
+            const textArea = document.createElement('textarea');
+            textArea.value = url;
+            textArea.style.position = 'fixed';
+            textArea.style.opacity = '0';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ رابط التطبيق إلى الحافظة لمشاركته 📋', 'success');
+            } catch (err) {
+                showToast('تعذر نسخ الرابط تلقائياً، يمكنك نسخه من شريط العنوان.', 'warning');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        async function installApp() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    showToast('جارٍ تثبيت التطبيق على جهازك...', 'success');
+                }
+                deferredInstallPrompt = null;
+            } else {
+                openInstallModal();
+            }
+        }
+
+        function openInstallModal() {
+            const modal = document.getElementById('install-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInstallModal() {
+            const modal = document.getElementById('install-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        const unitsMeta = [
+            { id: 'unit1', num: '01', title: 'السلامة ومبدأ التسخين بالموجات' },
+            { id: 'unit2', num: '02', title: 'الماجنترون ومضاعف الجهد' },
+            { id: 'unit3', num: '03', title: 'مفاتيح الباب والحماية والحركة' },
+            { id: 'unit4', num: '04', title: 'اللوحة والإنفرتر والشواء والحمل' },
+            { id: 'unit5', num: '05', title: 'اختبار التسخين ومشروع التخرج' },
+        ];
+
+        let state = {
+            currentSection: 'unit1',
+            completedUnits: JSON.parse(localStorage.getItem('microwave_completed_units') || '[]'),
+            quizPassed: JSON.parse(localStorage.getItem('microwave_quiz_passed') || 'false'),
+            darkMode: localStorage.getItem('microwave_dark_mode') === 'true'
+        };
+
+        const microwaveStages = {
+            power_prot: {
+                title: '1. مصدر الطاقة والفيوزات (AC Input, Mains Fuse & HV Fuse)',
+                voltage: '220V–240V AC | فيوز الجهد العالي غالباً 5kV (0.7A–0.9A)',
+                components: 'كابل الطاقة، الفيوز الرئيسي، فيوز الجهد العالي (HV Fuse)، وفلاتر التداخل الكهرومغناطيسي (EMI Filter).',
+                faults: 'انقطاع كامل للتيار عن الفرن أو احتراق الفيوز فوراً عند التشغيل بسبب قصر في مكثف الجهد العالي أو مفتاح المراقبة أو لوحة الإنفرتر.',
+                tip: 'لا تستبدل فيوز الجهد العالي بفيوز زجاجي عادي منخفض الجهد؛ يجب استخدام فيوز مخصص للجهد العالي بنفس القيمة المحددة.'
+            },
+            interlock: {
+                title: '2. منظومة مفاتيح الباب (Door Interlock Switches)',
+                voltage: '220V AC / إشارات تحكم حسب التصميم',
+                components: 'المفتاح الأساسي (Primary)، المفتاح الثانوي (Secondary)، ومفتاح المراقبة (Monitor Switch) مع أذرع الإغلاق الميكانيكية.',
+                faults: 'عدم بدء التشغيل رغم إغلاق الباب أو احتراق الفيوز عند فتح/إغلاق الباب نتيجة اختلال توقيت المفاتيح أو تآكل لسان الباب.',
+                tip: 'عند استبدال أي مفتاح باب، اختبر فتح وإغلاق الباب عدة مرات وتأكد من تزامن عمل المفاتيح الثلاثة تماماً.'
+            },
+            pcb_control: {
+                title: '3. لوحة التحكم الإلكترونية (Main Control PCB & Keypad)',
+                voltage: 'تغذية المنطق: +5V DC و +12V/+24V DC | قيادة الريليهات',
+                components: 'المتحكم الدقيق (MCU)، شاشة العرض، لوحة الأزرار، وريليهات تشغيل الماجنترون أو الإنفرتر أو الشواء.',
+                faults: 'تعليق بعض الأزرار، عدم إرسال إشارة لريليه التسخين، أو ضعف/انقطاع جهود التغذية المستقرة على الكارتة.',
+                tip: 'تحقق من وصول جهد القيادة إلى ملف الريليه ومن سلامة نقاط التلامس قبل الحكم على تلف اللوحة بالكامل.'
+            },
+            hv_section: {
+                title: '4. دائرة الجهد العالي أو وحدة الإنفرتر (HV Transformer / Cap / Diode / Inverter)',
+                voltage: 'جهد عالٍ خطير (2000V–4000V DC في الأنظمة التقليدية) أو تحويل عالي التردد في الإنفرتر',
+                components: 'في الأنظمة التقليدية: محول الجهد العالي، مكثف الجهد العالي، ودايود الجهد العالي. وفي الإنفرتر: لوحة الإنفرتر الإلكترونية.',
+                faults: 'عدم التسخين مع سماع صوت الطنين أو دوران الصحن والمروحة، أو ارتفاع ضوضاء/سخونة غير طبيعية في وحدة القدرة.',
+                tip: 'فرّغ مكثف الجهد العالي دائماً قبل لمس أي طرف في دائرة الجهد العالي حتى بعد فصل الكهرباء.'
+            },
+            magnetron: {
+                title: '5. صمام الماجنترون (Magnetron Tube - 2.45 GHz)',
+                voltage: 'فتيل منخفض المقاومة (< 1Ω) + جهد تشغيل عالٍ ومجال مغناطيسي',
+                components: 'الفتيل (Filament)، المهبط/المصعد، التجاويف الرنانة، المغناطيسات الدائمة، وهوائي إخراج الموجات.',
+                faults: 'عدم التسخين، ضعف التسخين، تفويت أرضي نحو الهيكل، أو تشقق المغناطيسات.',
+                tip: 'افحص دائماً مقاومة الفتيل والعزل نحو الجسم بالأومميتر؛ وجود توصيل بين الفتيل والجسم يعني استبدال الماجنترون.'
+            },
+            cavity: {
+                title: '6. حجرة التسخين، دليل الموجات، وغطاء المايكا (Cavity, Waveguide & Mica)',
+                voltage: 'موجات مايكرويف 2.45 GHz (بدون جهد شبكي مباشر داخل الحجرة)',
+                components: 'تجويف الفرن المعدني، ممر دليل الموجات (Waveguide)، غطاء المايكا (Mica Sheet)، والصحن الزجاجي وحلقة البكرات.',
+                faults: 'ظهور شرار أو قوس كهربائي أو احتراق موضعي بسبب تلف غطاء المايكا، تراكم الدهون المتفحمة، أو استخدام أوانٍ معدنية.',
+                tip: 'حافظ على نظافة غطاء المايكا والصحن الدوار باستمرار؛ فبقايا الطعام المحترقة تمتص الموجات وتسبب شراراً.'
+            },
+            cooling_motion: {
+                title: '7. التبريد، الصحن الدوار، والحماية الحرارية (Fan, Turntable & TCO)',
+                voltage: '220V AC أو جهد محرك/مروحة حسب التصميم',
+                components: 'مروحة تبريد الماجنترون والجهد العالي، محرك الصحن الدوار (Turntable Motor)، والثرموستات الحراري (Thermal Cutout).',
+                faults: 'توقف دوران الصحن أو ضعف التبريد أو فصل التسخين مؤقتاً عند ارتفاع الحرارة.',
+                tip: 'تأكد من خلو فتحات التهوية الخلفية والجانبية ومن دوران مروحة التبريد بقوة لحماية الماجنترون والإنفرتر.'
+            }
+        };
+
+        const faultDatabase = [
+            {
+                code: 'No Heat / Fan OK',
+                name: 'الفرن يعمل والمروحة والصحن يدوران ولكن لا يوجد تسخين نهائياً',
+                category: 'heating',
+                severity: 'شائع جداً',
+                causes: 'تلف الماجنترون (قطع الفتيل أو تفويت أرضي)، تلف دايود أو مكثف الجهد العالي، تلف محول الجهد العالي أو لوحة الإنفرتر، أو عدم وصول إشارة التشغيل لريليه التسخين.',
+                steps: [
+                    'افصل الكهرباء وفرّغ مكثف الجهد العالي بأمان تام.',
+                    'قس فتيل الماجنترون (< 1Ω) وعزله نحو الجسم (OL)، وافحص الفيوزات والريليهات.',
+                    'في موديلات الإنفرتر، افحص تغذية لوحة الإنفرتر وسلامة مكونات القدرة والماجنترون.'
+                ]
+            },
+            {
+                code: 'Weak Heating',
+                name: 'ضعف التسخين أو طول وقت الطهي مقارنة بالمعتاد',
+                category: 'heating',
+                severity: 'متوسط',
+                causes: 'انخفاض جهد الشبكة المنزلية، ضعف أو تلف مكونات مضاعف الجهد (المكثف أو الدايود)، ضعف الماجنترون أو تشقق مغناطيساته، أو اتساخ غطاء المايكا.',
+                steps: [
+                    'تحقق من استقرار جهد الشبكة الكهربائية وتأثيره على قدرة التسخين.',
+                    'افحص سعة مكثف الجهد العالي وسلامة الدايود والماجنترون وحالة المغناطيسات.',
+                    'نظّف أو استبدل غطاء المايكا وأجرِ اختبار تسخين كوب ماء لمدة دقيقة.'
+                ]
+            },
+            {
+                code: 'Blows Fuse',
+                name: 'احتراق الفيوز فوراً عند تشغيل الفرن أو إغلاق الباب',
+                category: 'safety',
+                severity: 'حرج',
+                causes: 'قصر في مكثف الجهد العالي نحو الجسم، خلل في مفتاح المراقبة (Monitor Switch) أو توقيت مفاتيح الباب، أو قصر في لوحة الإنفرتر/المحول.',
+                steps: [
+                    'افصل الطاقة وفرّغ المكثف ثم افحص مكثف الجهد العالي نحو الجسم.',
+                    'افحص مفاتيح الباب الثلاثة (Primary / Secondary / Monitor) وتأكد من سلامة آلية القفل.',
+                    'استبدل الفيوز بنفس القيمة والمواصفات بعد إصلاح سبب القصر.'
+                ]
+            },
+            {
+                code: 'Grill / Convection Off',
+                name: 'تعطل وضع الشواء (Grill) أو الحمل الحراري (Convection)',
+                category: 'control',
+                severity: 'متوسط',
+                causes: 'احتراق سخان الشواء أو الحمل الحراري، تلف ريليه السخان على الكارتة، أو خلل في حساس الحرارة/مروحة الحمل الحراري.',
+                steps: [
+                    'قس مقاومة سخان الشواء/الحمل الحراري وتأكد من عدم وجود قطع أو قصر نحو الهيكل.',
+                    'افحص ريليه القيادة الخاص بالسخان وتأكد من وصول الجهد إليه عند تفعيل الوضع.',
+                    'تحقق من دوران مروحة الحمل الحراري وسلامة حساس الحرارة.'
+                ]
+            },
+            {
+                code: 'Sparking / Arcing',
+                name: 'حدوث شرار أو وميض كهربائي داخل حجرة الفرن أثناء التشغيل',
+                category: 'motion',
+                severity: 'عالي',
+                causes: 'وجود معدن أو فويل ألمنيوم داخل الحجرة، أو احتراق/اتساخ غطاء المايكا، أو تقشر الطلاء الداخلي في منطقة دخول الموجات.',
+                steps: [
+                    'أوقف التشغيل فوراً وافصل الكهرباء وأزل أي جسم معدني من داخل الحجرة.',
+                    'افحص غطاء المايكا (Mica Sheet)؛ إذا كان محترقاً أو متفحماً فاستبدله بآخر جديد.',
+                    'نظّف بقايا الطعام والدهون المحترقة من داخل الحجرة وحلقة الصحن الدوار.'
+                ]
+            },
+            {
+                code: 'Dead Display',
+                name: 'الشاشة مطفأة تماماً والفرن لا يستجيب لأي زر',
+                category: 'safety',
+                severity: 'متوسط',
+                causes: 'انقطاع التيار في كابل الطاقة أو الفيوز الرئيسي، أو تعطل مصدر تغذية الكارتة (+5V / +12V)، أو تلف لوحة التحكم/مفتاح الباب.',
+                steps: [
+                    'تأكد من سلامة المقبس الكهربائي والفيوز الرئيسي للفرن.',
+                    'افحص جهود خرج دائرة التغذية على لوحة التحكم الإلكترونية.',
+                    'تحقق من سلامة الكابل الشريطي الواصل بين لوحة الأزرار واللوحة الرئيسية.'
+                ]
+            },
+            {
+                code: 'Turntable Stuck',
+                name: 'توقف الصحن الدوار عن الدوران أو صدور صوت تروس منه',
+                category: 'motion',
+                severity: 'منخفض',
+                causes: 'خروج الصحن أو حلقة البكرات عن مسارها، أو تلف تروس/ملف محرك الصحن الدوار، أو عدم وصول الجهد للمحرك.',
+                steps: [
+                    'تأكد من استقرار الصحن الزجاجي على محور الدوران وحركة البكرات بسلاسة.',
+                    'قس مقاومة ملف محرك الصحن الدوار وافحص وصول الجهد إليه أثناء التشغيل.',
+                    'استبدل محرك الصحن الدوار إذا كان ملفه مقطوعاً أو تروسه متآكلة.'
+                ]
+            },
+            {
+                code: 'Stops Mid-Cycle',
+                name: 'توقف التسخين فجأة بعد دقائق ثم عودته بعد فترة تبريد',
+                category: 'control',
+                severity: 'متوسط',
+                causes: 'فصل الثرموستات الحراري (TCO) أو حماية الإنفرتر بسبب ارتفاع الحرارة نتيجة ضعف مروحة التبريد أو انسداد فتحات التهوية.',
+                steps: [
+                    'تحقق من دوران مروحة التبريد ونظافة فتحات التهوية حول الفرن.',
+                    'تأكد من عدم وضع الفرن في مكان مغلق أو ملاصق للجدار دون تهوية كافية.',
+                    'افحص الثرموستات الحراري ومقاومة التلامس في نقاط توصيله.'
+                ]
+            }
+        ];
+
+        const quizQuestions = [
+            {
+                q: '1. ما الإجراء الإلزامي للسلامة قبل فحص أو لمس مكونات دائرة الجهد العالي في فرن المايكرويف؟',
+                options: [
+                    'الاكتفاء بإطفاء الشاشة من لوحة الأزرار',
+                    'فصل قابس الكهرباء وتفريغ مكثف الجهد العالي بأمان عبر أداة معزولة مناسبة',
+                    'رش الماء لتبريد المحول قبل الفحص',
+                    'تشغيل الفرن والباب مفتوح لمراقبة الشرارة'
+                ],
+                answer: 1,
+                explanation: 'يحتفظ مكثف الجهد العالي بشحنة عالية الجهد حتى بعد فصل الكهرباء، لذلك يجب تفريغه بأمان قبل أي فحص أو صيانة.'
+            },
+            {
+                q: '2. عند فحص فتيل الماجنترون (Filament) بالأومميتر، ما القراءة السليمة المتوقعة بين طرفيه؟',
+                options: [
+                    'مقاومة عالية جداً (عدة ميجا أوم)',
+                    'مقاومة منخفضة جداً وتقارب أقل من 1 أوم (توصيل مستمر)',
+                    'دائرة مفتوحة تماماً (OL)',
+                    '10 كيلوأوم'
+                ],
+                answer: 1,
+                explanation: 'فتيل الماجنترون عبارة عن موصل سميك قصير ليحمل تيار التسخين، لذا تكون مقاومته منخفضة جداً (أقل من 1Ω عادةً).'
+            },
+            {
+                q: '3. كيف تفحص العزل الكهربائي للماجنترون باستخدام الأومميتر؟',
+                options: [
+                    'القياس بين طرفي الفتيل فقط',
+                    'القياس بين طرف الفتيل وهيكل الماجنترون المعدني ويجب أن يكون مفتوحاً (OL / دون توصيل)',
+                    'توصيل 220V مباشرة بين الفتيل والهيكل',
+                    'قياس الجهد المتردد على الهيكل'
+                ],
+                answer: 1,
+                explanation: 'يجب أن يكون الفتيل معزولاً تماماً عن جسم الماجنترون؛ أي توصيل أو قراءة منخفضة تعني وجود قصر أو تفويت خطير.'
+            },
+            {
+                q: '4. ما وظيفة مفتاح المراقبة (Monitor Switch) في منظومة مفاتيح باب المايكرويف؟',
+                options: [
+                    'زيادة سرعة دوران الصحن الزجاجي',
+                    'توفير حماية إضافية بحيث يؤدي خلل إغلاق الباب إلى فصل الحماية ومنع استمرار التسخين والباب مفتوح',
+                    'إضاءة المصباح الداخلي فقط',
+                    'ضبط مؤقت الطهي'
+                ],
+                answer: 1,
+                explanation: 'تعمل مفاتيح الأمان (Interlock) معاً لمنع توليد الموجات أثناء فتح الباب وتأمين الدائرة ضد أخطاء الإغلاق.'
+            },
+            {
+                q: '5. ما التردد القياسي الذي تعمل به أفران المايكرويف المنزلية لتسخين الطعام؟',
+                options: [
+                    '50 هرتز (50 Hz)',
+                    '2.45 جيجاهرتز (2.45 GHz)',
+                    '100 كيلو هرتز (100 kHz)',
+                    '900 ميجاهرتز فقط'
+                ],
+                answer: 1,
+                explanation: 'تولد أنابيب الماجنترون في الأفران المنزلية موجات كهرومغناطيسية عند تردد 2.45 GHz لتحريك جزيئات الماء والدهون.'
+            },
+            {
+                q: '6. ما السبب الشائع لحدوث شرار أو قوس كهربائي داخل حجرة الفرن أثناء التشغيل؟',
+                options: [
+                    'انخفاض جهد الشبكة المنزلية بمقدار 5 فولت',
+                    'وجود جسم معدني، أو تلف/اتساخ غطاء المايكا، أو بقايا طعام متفحمة داخل الحجرة',
+                    'توقف مروحة التبريد فقط',
+                    'برمجة المؤقت على دقيقة واحدة'
+                ],
+                answer: 1,
+                explanation: 'المعادن أو الأسطح المتفحمة أو غطاء المايكا التالف/المتسخ تسبب تركيزاً للمجال وشراراً داخل حجرة التسخين.'
+            },
+            {
+                q: '7. ما ميزة أفران المايكرويف بنظام الإنفرتر (Inverter) مقارنة بالمحول التقليدي؟',
+                options: [
+                    'لا تحتاج إلى أي حماية حرارية',
+                    'تتحكم بالقدرة بشكل أكثر سلاسة واستمرارية عبر تحويل عالي التردد مع وزن أخف غالباً',
+                    'تعمل بدون كهرباء',
+                    'تستخدم غاز تبريد داخل الحجرة'
+                ],
+                answer: 1,
+                explanation: 'تستخدم أنظمة الإنفرتر دوائر إلكترونية عالية التردد لتنظيم القدرة بشكل أنعم وأكثر دقة مقارنة بالتشغيل والفصل الدوري للمحول التقليدي.'
+            },
+            {
+                q: '8. لماذا يُعد غطاء المايكا (Mica Sheet) مهماً داخل حجرة المايكرويف؟',
+                options: [
+                    'لتبريد الطعام بالهواء البارد',
+                    'لحماية ممر دليل الموجات من رذاذ الطعام والدهون مع السماح بمرور موجات المايكرويف',
+                    'لتدوير الصحن الزجاجي',
+                    'لتوليد الجهد العالي'
+                ],
+                answer: 1,
+                explanation: 'يسمح غطاء المايكا بمرور الموجات إلى الحجرة بينما يحمي فتحة دليل الموجات من الرطوبة والدهون المتطايرة.'
+            },
+            {
+                q: '9. كيف تتحقق من سلامة سخان الشواء (Grill Heater) في فرن مايكرويف متعدد الأوضاع؟',
+                options: [
+                    'بقياس مقاومته بالأومميتر والتأكد من استمراريته وعدم وجود توصيل مع الهيكل المعدني',
+                    'بقياس جهد الشبكة على أطرافه وهو مفصول عن الدائرة',
+                    'بضبط المؤقت على أدنى درجة فقط',
+                    'بإزالة مروحة التبريد'
+                ],
+                answer: 0,
+                explanation: 'يُفحص السخان الحراري بالأومميتر للتأكد من عدم انقطاع ملفه ومن عزله الكامل عن الهيكل المعدني.'
+            },
+            {
+                q: '10. ما الإجراء الصحيح عند استبدال فيوز دائرة الجهد العالي في فرن المايكرويف؟',
+                options: [
+                    'استبداله بفيوز منخفض الجهد متوفر في الدرج',
+                    'استبداله بفيوز جهد عالٍ مطابق للقدرة والتيار والجهد المحدد وفحص سبب احتراقه أولاً',
+                    'توصيل سلك نحاسي مباشر مكان الفيوز',
+                    'ترك الدائرة بدون فيوز مؤقتاً'
+                ],
+                answer: 1,
+                explanation: 'فيوز الجهد العالي مصمم لمواصفات عزل وتيار محددة لحماية الدائرة، ويجب تشخيص سبب القصر قبل إعادة التشغيل.'
+            }
+        ];
+
+        function initApp() {
+            if (state.darkMode) {
+                document.documentElement.classList.add('dark');
+            }
+            renderSidebar();
+            updateProgressUI();
+            navigateTo(state.currentSection);
+            selectStage('power_prot');
+            renderFaults(faultDatabase);
+            renderQuiz();
+        }
+
+        function toggleTheme() {
+            state.darkMode = !state.darkMode;
+            localStorage.setItem('microwave_dark_mode', state.darkMode);
+            document.documentElement.classList.toggle('dark', state.darkMode);
+            if (state.currentSection === 'lab-tester') {
+                updateTesterSimulation();
+            }
+        }
+
+        function renderSidebar() {
+    const navList = document.getElementById('nav-list');
+    navList.innerHTML = unitsMeta.map(unit => {
+        const isCompleted = state.completedUnits.includes(unit.id);
+        const isActive = state.currentSection === unit.id;
+        return `
+            <button onclick="navigateTo('${unit.id}')" class="w-full flex items-start justify-between px-3.5 py-3 rounded-2xl text-right text-sm transition ${
+                isActive
+                ? 'bg-sky-600 text-white font-bold shadow-md shadow-sky-500/20'
+                : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium'
+            }">
+                <div class="flex items-start gap-3 min-w-0 flex-1">
+                    <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${
+                        isActive
+                        ? 'bg-white/20 text-white'
+                        : isCompleted
+                            ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
+                    }">${isCompleted ? '✓' : unit.num}</span>
+                    <span class="min-w-0 flex-1 leading-snug break-words">${unit.title}</span>
+                </div>
+            </button>
+        `;
+    }).join('');
+}
+
+        function navigateTo(sectionId) {
+            state.currentSection = sectionId;
+            document.querySelectorAll('.course-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById('section-' + sectionId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+            renderSidebar();
+            closeMobileMenu();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (sectionId === 'lab-tester') {
+                setTimeout(updateTesterSimulation, 50);
+            }
+        }
+
+        function completeUnit(unitId, nextSectionId) {
+            if (!state.completedUnits.includes(unitId)) {
+                state.completedUnits.push(unitId);
+                localStorage.setItem('microwave_completed_units', JSON.stringify(state.completedUnits));
+                showToast('أحسنت! تم تسجيل إتمام الوحدة بنجاح 🎉', 'success');
+            }
+            updateProgressUI();
+            if (nextSectionId) {
+                navigateTo(nextSectionId);
+            }
+        }
+
+        function updateProgressUI() {
+            const totalSteps = unitsMeta.length + 1;
+            const doneSteps = state.completedUnits.length + (state.quizPassed ? 1 : 0);
+            const percent = Math.round((doneSteps / totalSteps) * 100);
+
+            document.getElementById('progress-percentage').textContent = percent + '%';
+            document.getElementById('progress-bar').style.width = percent + '%';
+
+            const textEl = document.getElementById('progress-text');
+            if (percent === 100) {
+                textEl.textContent = 'مبارك! لقد أتممت المنهاج التدريبي والاختبار بنجاح.';
+            } else {
+                textEl.textContent = `أنجزت ${state.completedUnits.length} من 5 وحدات ${state.quizPassed ? '+ اجتياز الاختبار' : ''}`;
+            }
+        }
+
+        function resetProgress() {
+            state.completedUnits = [];
+            state.quizPassed = false;
+            localStorage.removeItem('microwave_completed_units');
+            localStorage.removeItem('microwave_quiz_passed');
+            renderSidebar();
+            updateProgressUI();
+            resetQuiz();
+            showToast('تمت إعادة تعيين سجل التقدم.', 'info');
+        }
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.remove('translate-x-full');
+            backdrop.classList.remove('hidden');
+        });
+
+        function closeMobileMenu() {
+            sidebar.classList.add('translate-x-full');
+            backdrop.classList.add('hidden');
+        }
+
+        let testerMode = 'comp';
+        let selectedSystemType = 'Transformer';
+
+        function switchTesterMode(mode) {
+            testerMode = mode;
+            const btnComp = document.getElementById('mode-btn-comp');
+            const btnGas = document.getElementById('mode-btn-gas');
+            const ctrlComp = document.getElementById('controls-comp');
+            const ctrlGas = document.getElementById('controls-gas');
+            const titleEl = document.getElementById('canvas-header-title');
+
+            if (mode === 'comp') {
+                btnComp.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow transition';
+                btnGas.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+                ctrlComp.classList.remove('hidden');
+                ctrlGas.classList.add('hidden');
+                titleEl.textContent = 'محاكاة فحص فتيل الماجنترون وعزله بالأومميتر';
+            } else {
+                btnGas.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow transition';
+                btnComp.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+                ctrlGas.classList.remove('hidden');
+                ctrlComp.classList.add('hidden');
+                titleEl.textContent = 'محاكاة قدرة التسخين وارتفاع حرارة الماء';
+            }
+            updateTesterSimulation();
+        }
+
+        function setGasType(sysType) {
+            selectedSystemType = sysType;
+            const b1 = document.getElementById('gas-btn-r600a');
+            const b2 = document.getElementById('gas-btn-r134a');
+            if (sysType === 'Transformer') {
+                b1.className = 'py-2.5 rounded-xl text-xs font-bold bg-sky-600 text-white border border-sky-600';
+                b2.className = 'py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-tech-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+            } else {
+                b2.className = 'py-2.5 rounded-xl text-xs font-bold bg-sky-600 text-white border border-sky-600';
+                b1.className = 'py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-tech-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+            }
+            updateTesterSimulation();
+        }
+
+        function updateTesterSimulation() {
+            const canvas = document.getElementById('testerCanvas');
+            if (!canvas) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            canvas.width = rect.width * window.devicePixelRatio;
+            canvas.height = rect.height * window.devicePixelRatio;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+
+            const w = rect.width;
+            const h = rect.height;
+            ctx.clearRect(0, 0, w, h);
+
+            if (testerMode === 'comp') {
+                const rVal = parseFloat(document.getElementById('comp-r-slider').value);
+                const iVal = parseFloat(document.getElementById('comp-s-slider').value);
+                const fault = document.getElementById('comp-fault-select').value;
+
+                document.getElementById('comp-r-val').textContent = `${rVal.toFixed(1)} Ω`;
+                document.getElementById('comp-s-val').textContent = `${iVal.toFixed(1)} A`;
+
+                let ohmDisplay = `${rVal.toFixed(1)} Ω`;
+                let gndDisplay = 'OL (سليم)';
+                let voltDisplay = (rVal * iVal).toFixed(1) + ' V';
+                let statusText = 'ماجنترون سليم ✓';
+                let statusColor = 'text-emerald-600 dark:text-emerald-400';
+
+                if (fault === 'open') {
+                    ohmDisplay = 'OL (مفتوح)';
+                    voltDisplay = '0.0 V';
+                    statusText = 'قطع في الفتيل ✗';
+                    statusColor = 'text-rose-500';
+                } else if (fault === 'short') {
+                    ohmDisplay = '0.0 Ω (قصر)';
+                    voltDisplay = 'Low / Trip';
+                    statusText = 'قصر في الفتيل ⚠️';
+                    statusColor = 'text-amber-500';
+                } else if (fault === 'ground') {
+                    gndDisplay = '0.5 Ω (تفويت!)';
+                    voltDisplay = 'Fault / Trip';
+                    statusText = 'تفويت أرضي خطير ✗';
+                    statusColor = 'text-rose-500';
+                }
+
+                document.getElementById('stat-comp-rs').textContent = ohmDisplay;
+                document.getElementById('stat-comp-gnd').textContent = gndDisplay;
+                document.getElementById('stat-comp-amp').textContent = voltDisplay;
+                const statusEl = document.getElementById('stat-comp-status');
+                statusEl.textContent = statusText;
+                statusEl.className = `text-xs font-extrabold ${statusColor}`;
+
+                ctx.fillStyle = '#0f172a';
+                ctx.strokeStyle = '#334155';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(20, 15, w - 40, 56, 12);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#38bdf8';
+                ctx.font = 'bold 13px Tajawal';
+                ctx.fillText('قراءة جهاز الأومميتر (Multimeter Ohm / Continuity):', 35, 38);
+
+                ctx.fillStyle = fault === 'normal' ? '#34d399' : '#f43f5e';
+                ctx.font = 'bold 17px monospace';
+                ctx.fillText(`F-FA: ${ohmDisplay}   |   Body: ${gndDisplay}`, 35, 60);
+
+                const cx = w / 2;
+                const cy = h / 2 + 32;
+
+                ctx.fillStyle = '#1e293b';
+                ctx.strokeStyle = fault === 'ground' ? '#f43f5e' : '#475569';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.roundRect(cx - 95, cy - 55, 190, 110, 18);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = 'bold 12px Tajawal';
+                ctx.textAlign = 'center';
+                ctx.fillText('MAGNETRON HOUSING', cx, cy - 32);
+
+                const pF = { x: cx - 35, y: cy + 12 };
+                const pFA = { x: cx + 35, y: cy + 12 };
+
+                ctx.strokeStyle = fault === 'open' ? '#ef4444' : fault === 'short' ? '#f59e0b' : '#38bdf8';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(pF.x, pF.y);
+                ctx.lineTo(pFA.x, pFA.y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#fbbf24';
+                ctx.font = 'bold 12px monospace';
+                ctx.fillText(fault === 'open' ? 'OPEN (OL)' : `${rVal.toFixed(1)} Ω`, cx, cy - 6);
+
+                [{ pos: pF, label: 'F', color: '#f43f5e' }, { pos: pFA, label: 'FA', color: '#38bdf8' }].forEach(p => {
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.pos.x, p.pos.y, 14, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = 'bold 11px monospace';
+                    ctx.fillText(p.label, p.pos.x, p.pos.y + 4);
+                });
+                ctx.textAlign = 'right';
+            } else {
+                const sec = parseInt(document.getElementById('gas-temp-slider').value);
+                document.getElementById('gas-temp-val').textContent = `${sec} ثانية`;
+
+                const powerW = selectedSystemType === 'Transformer' ? 900 : 1000;
+                const eff = selectedSystemType === 'Transformer' ? 0.88 : 0.92;
+                const energyKJ = (powerW * sec * eff) / 1000;
+                const deltaTempC = (energyKJ * 1000) / (250 * 4.184);
+
+                document.getElementById('stat-ntc-ohm').textContent = `+${deltaTempC.toFixed(1)} °C`;
+                document.getElementById('stat-gas-psi').textContent = `${energyKJ.toFixed(1)} kJ`;
+
+                const diagEl = document.getElementById('gas-diag-text');
+                diagEl.textContent = `بنظام ${selectedSystemType === 'Transformer' ? 'المحول التقليدي' : 'الإنفرتر'} لمدة ${sec} ثانية، تصل الطاقة الحرارية الفعالة إلى ${energyKJ.toFixed(1)} kJ لترفع حرارة 250 مل ماء بنحو +${deltaTempC.toFixed(1)}°C.`;
+
+                const gaugeX = w * 0.32;
+                const gaugeY = h * 0.54;
+                const radius = Math.min(w * 0.22, h * 0.34);
+
+                ctx.fillStyle = '#0f172a';
+                ctx.strokeStyle = '#0284c7';
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.arc(gaugeX, gaugeY, radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(gaugeX, gaugeY, radius - 14, Math.PI * 0.75, Math.PI * 2.25);
+                ctx.stroke();
+
+                const normTemp = Math.max(0, Math.min(1, deltaTempC / 80));
+                const angle = Math.PI * 0.75 + normTemp * (Math.PI * 1.5);
+                ctx.strokeStyle = '#f97316';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(gaugeX, gaugeY);
+                ctx.lineTo(gaugeX + Math.cos(angle) * (radius - 20), gaugeY + Math.sin(angle) * (radius - 20));
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 12px Tajawal';
+                ctx.textAlign = 'center';
+                ctx.fillText('ارتفاع حرارة الماء', gaugeX, gaugeY + radius + 22);
+                ctx.fillStyle = '#fbbf24';
+                ctx.font = 'bold 14px monospace';
+                ctx.fillText(`+${deltaTempC.toFixed(1)}°C`, gaugeX, gaugeY + 28);
+
+                const barX = w * 0.65;
+                const barY = h * 0.22;
+                const barW = w * 0.24;
+                const barH = h * 0.58;
+
+                ctx.fillStyle = '#1e293b';
+                ctx.strokeStyle = '#475569';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(barX, barY, barW, barH, 12);
+                ctx.fill();
+                ctx.stroke();
+
+                const fillRatio = Math.min(1, energyKJ / 110);
+                const fillH = (barH - 12) * fillRatio;
+                ctx.fillStyle = '#0ea5e9';
+                ctx.beginPath();
+                ctx.roundRect(barX + 6, barY + barH - 6 - fillH, barW - 12, fillH, 8);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 12px Tajawal';
+                ctx.fillText('الطاقة المسلّمة (kJ)', barX + barW / 2, barY + barH + 22);
+                ctx.fillStyle = '#38bdf8';
+                ctx.font = 'bold 14px monospace';
+                ctx.fillText(`${energyKJ.toFixed(1)} kJ`, barX + barW / 2, barY - 10);
+                ctx.textAlign = 'right';
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            if (state.currentSection === 'lab-tester') updateTesterSimulation();
+        });
+
+        function selectStage(stageKey) {
+            document.querySelectorAll('.stage-card').forEach(btn => {
+                btn.classList.remove('border-sky-400', 'bg-slate-700', 'active-stage');
+                btn.classList.add('border-slate-700');
+            });
+            const activeBtn = document.getElementById('stage-btn-' + stageKey);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-slate-700');
+                activeBtn.classList.add('border-sky-400', 'bg-slate-700', 'active-stage');
+            }
+
+            const data = microwaveStages[stageKey];
+            const panel = document.getElementById('stage-details-panel');
+            panel.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-700">
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">${data.title}</h3>
+                        <span class="px-3 py-1 rounded-xl bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 text-xs font-bold font-mono">${data.voltage}</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                            <span class="font-bold text-sky-600 dark:text-sky-400 block mb-1">🔧 المكونات الرئيسية في هذه المرحلة:</span>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">${data.components}</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                            <span class="font-bold text-rose-600 dark:text-rose-400 block mb-1">⚠️ أشهر الأعطال في هذه المرحلة:</span>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">${data.faults}</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-900 dark:text-emerald-200">
+                        <strong>💡 نصيحة الخبير الميدانية:</strong> ${data.tip}
+                    </div>
+                </div>
+            `;
+        }
+
+        let currentFaultCategory = 'all';
+
+        function setFaultCategory(cat, btnEl) {
+            currentFaultCategory = cat;
+            document.querySelectorAll('.fault-cat-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+            });
+            if (btnEl) {
+                btnEl.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+                btnEl.classList.add('bg-sky-600', 'text-white');
+            }
+            filterFaults();
+        }
+
+        function filterFaults() {
+            const query = document.getElementById('fault-search').value.trim().toLowerCase();
+            const filtered = faultDatabase.filter(item => {
+                const matchCat = currentFaultCategory === 'all' || item.category === currentFaultCategory;
+                const matchText = item.code.toLowerCase().includes(query) ||
+                                  item.name.toLowerCase().includes(query) ||
+                                  item.causes.toLowerCase().includes(query);
+                return matchCat && matchText;
+            });
+            renderFaults(filtered);
+        }
+
+        function renderFaults(list) {
+            const grid = document.getElementById('faults-grid');
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400">لا توجد نتائج مطابقة لبحثك. جرّب كلمة أخرى مثل "تسخين" أو "ضعف" أو "شواء" أو "فيوز".</div>`;
+                return;
+            }
+            grid.innerHTML = list.map(f => `
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-xl bg-rose-500 text-white font-mono font-extrabold text-xs">${f.code}</span>
+                            <span class="text-xs font-bold text-slate-400">الأولوية: ${f.severity}</span>
+                        </div>
+                        <h4 class="font-bold text-base text-slate-900 dark:text-white mb-2">${f.name}</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3"><strong>السبب المحتمل:</strong> ${f.causes}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-200 dark:border-slate-700">
+                        <span class="text-xs font-bold text-sky-600 dark:text-sky-400 block mb-1.5">خطوات الفحص والإصلاح:</span>
+                        <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside">
+                            ${f.steps.map(s => `<li>${s}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizQuestions.map((item, qIdx) => `
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700" id="q-block-${qIdx}">
+                    <h4 class="font-bold text-base mb-3 text-slate-900 dark:text-white">${item.q}</h4>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-sky-500 transition">
+                                <input type="radio" name="quiz-q-${qIdx}" value="${oIdx}" class="w-4 h-4 accent-sky-600">
+                                <span class="text-sm">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="q-feedback-${qIdx}" class="hidden mt-3 p-3 rounded-xl text-xs leading-relaxed"></div>
+                </div>
+            `).join('');
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            let answeredCount = 0;
+
+            quizQuestions.forEach((item, qIdx) => {
+                const selected = document.querySelector(`input[name="quiz-q-${qIdx}"]:checked`);
+                const feedback = document.getElementById(`q-feedback-${qIdx}`);
+                feedback.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-300', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+
+                if (selected) {
+                    answeredCount++;
+                    const val = parseInt(selected.value);
+                    if (val === item.answer) {
+                        score++;
+                        feedback.classList.add('bg-emerald-100', 'text-emerald-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-300');
+                        feedback.innerHTML = `<strong>✓ إجابة صحيحة!</strong> ${item.explanation}`;
+                    } else {
+                        feedback.classList.add('bg-rose-100', 'text-rose-800', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+                        feedback.innerHTML = `<strong>✗ إجابة غير صحيحة.</strong> الإجابة الصحيحة هي: <em>${item.options[item.answer]}</em>.<br>${item.explanation}`;
+                    }
+                } else {
+                    feedback.classList.add('bg-rose-100', 'text-rose-800', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+                    feedback.innerHTML = `يرجى اختيار إجابة لهذا السؤال. التوضيح: ${item.explanation}`;
+                }
+            });
+
+            if (answeredCount < quizQuestions.length) {
+                showToast('يرجى الإجابة على جميع الأسئلة قبل عرض النتيجة النهائية.', 'warning');
+                return;
+            }
+
+            const resultBox = document.getElementById('quiz-result-box');
+            resultBox.classList.remove('hidden');
+            const percent = Math.round((score / quizQuestions.length) * 100);
+            resultBox.innerHTML = `النتيجة النهائية: ${score} من ${quizQuestions.length} (${percent}%) — ${percent >= 75 ? 'ممتاز! لقد اجتزت الاختبار بنجاح 🏆' : 'يُنصح بمراجعة الوحدات وإعادة المحاولة.'}`;
+
+            if (percent >= 75) {
+                state.quizPassed = true;
+                localStorage.setItem('microwave_quiz_passed', 'true');
+                updateProgressUI();
+                showToast('مبارك! اجتزت اختبار الكفاءة بنجاح 🏆', 'success');
+            }
+        }
+
+        function resetQuiz() {
+            renderQuiz();
+            document.getElementById('quiz-result-box').classList.add('hidden');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                warning: 'bg-amber-500 text-white',
+                info: 'bg-slate-800 text-white'
+            };
+            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-lg text-sm font-bold transition-all duration-300 transform translate-y-2 opacity-0`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>

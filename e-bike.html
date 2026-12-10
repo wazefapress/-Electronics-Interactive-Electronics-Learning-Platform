@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية صيانة الدراجات الكهربائية | المنهاج التفاعلي الشامل</title>
+    <meta name="theme-color" content="#0284c7">
+    <!-- وسوم مشاركة وسائل التواصل الاجتماعي (Open Graph) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:site_name" content="أكاديمية صيانة الدراجات الكهربائية">
+    <meta property="og:title" content="أكاديمية صيانة الدراجات الكهربائية | المنهاج التفاعلي الشامل">
+    <meta property="og:description" content="أتقن فحص وتشخيص وإصلاح الدراجات الكهربائية (E-Bikes)، بطاريات الليثيوم وأنظمة BMS، محركات BLDC وحساسات هول، ووحدات التحكم عبر مختبرات تفاعلية ومشخّص أعطال ذكي.">
+    <meta property="og:image" content="https://placehold.co/1200x630/0f172a/38bdf8?text=E-Bike+Maintenance+Academy">
+    <meta property="og:image:alt" content="منهاج دورة صيانة الدراجات الكهربائية">
+
+    <!-- وسوم تويتر (Twitter Cards) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="أكاديمية صيانة الدراجات الكهربائية | المنهاج التفاعلي الشامل">
+    <meta name="twitter:description" content="دليلك التفاعلي الشامل لصيانة الدراجات الكهربائية وبطاريات الليثيوم ومحركات BLDC ووحدات التحكم مع أدوات تشخيص ومختبر محاكاة.">
+    <meta name="twitter:image" content="https://placehold.co/1200x630/0f172a/38bdf8?text=E-Bike+Maintenance+Academy">
+
+    <!-- بيانات منظمة لمحركات البحث (JSON-LD Schema.org Course) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "المنهاج التفاعلي الشامل لصيانة الدراجات الكهربائية",
+      "description": "دورة تدريبية عملية ونظرية شاملة في تشخيص الأعطال وصيانة الدراجات الكهربائية، بطاريات الليثيوم، نظام إدارة البطارية BMS، محركات BLDC، حساسات هول، ووحدات التحكم Controller.",
+      "inLanguage": "ar",
+      "provider": {
+        "@type": "Organization",
+        "name": "أكاديمية صيانة الدراجات الكهربائية"
+      },
+      "educationalLevel": "Intermediate to Advanced",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online"
+      }
+    }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Bootstrap 5 CSS -->
+
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        tech: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(2, 132, 199, 0.45);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(2, 132, 199, 0.75);
+        }
+        .stage-card.active-stage {
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.45), 0 12px 25px -5px rgba(2, 132, 199, 0.35);
+            transform: translateY(-2px);
+        }
+        .support-section {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(99, 102, 241, 0.08));
+            border: 1px solid rgba(14, 165, 233, 0.22);
+        }
+        .support-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 22px;
+            box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.15);
+        }
+        .dark .support-card {
+            background: rgba(15, 23, 42, 0.85);
+            border-color: rgba(51, 65, 85, 0.7);
+        }
+        .support-heart-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.12);
+            flex-shrink: 0;
+        }
+        .btn-patreon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.35rem;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 0.875rem;
+            color: #ffffff;
+            background: linear-gradient(135deg, #f96854, #e11d48);
+            box-shadow: 0 8px 20px -6px rgba(225, 29, 72, 0.5);
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+        .btn-patreon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -6px rgba(225, 29, 72, 0.65);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-tech-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- حاوية الإشعارات العائمة -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2"></div>
+
+    <!-- نافذة تعليمات تثبيت التطبيق -->
+    <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-tech-900 rounded-3xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">📲 تثبيت التطبيق على جهازك</h3>
+                <button onclick="closeInstallModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-rose-500 font-bold">✕</button>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                يمكنك إضافة هذه الأكاديمية التفاعلية إلى الشاشة الرئيسية للوصول السريع إليها كـ تطبيق مستقل:
+            </p>
+            <div class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <p><strong>• أندرويد (Chrome / Samsung Internet):</strong> افتح قائمة المتصفح (⋮) ثم اختر <strong>"إضافة إلى الشاشة الرئيسية"</strong> أو <strong>"تثبيت التطبيق"</strong>.</p>
+                <p><strong>• آيفون / آيباد (Safari):</strong> اضغط على زر المشاركة (مربع وبداخله سهم للأعلى) ثم اختر <strong>"إضافة إلى الشاشة الرئيسية"</strong>.</p>
+                <p><strong>• الحاسوب (Chrome / Edge):</strong> اضغط على أيقونة التثبيت في شريط العنوان أو من قائمة المتصفح.</p>
+            </div>
+            <button onclick="closeInstallModal()" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition">
+                فهمت، شكراً لك
+            </button>
+        </div>
+    </div>
+
+    <!-- شريط التنقل العلوي -->
+    <header class="sticky top-0 z-40 bg-white/85 dark:bg-tech-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-500 hover:text-white transition shrink-0" aria-label="فتح القائمة">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+                <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="navigateTo('unit1')">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-sky-500/25 shrink-0">
+                        🚲
+                    </div>
+                    <div class="truncate">
+                        <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">أكاديمية المعرفة</h1>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">صيانة وتشخيص أعطال الدراجة الكهربائية</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button onclick="installApp()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-sky-50 dark:bg-sky-500/15 hover:bg-sky-100 dark:hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-500/30 transition text-xs font-bold flex items-center gap-1.5" title="تثبيت التطبيق">
+                    <span>📲</span>
+                    <span class="hidden md:inline">تثبيت التطبيق</span>
+                </button>
+
+                <button onclick="shareApp()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white text-slate-700 dark:text-slate-200 transition text-xs font-bold flex items-center gap-1.5" title="مشاركة التطبيق">
+                    <span>🔗</span>
+                    <span class="hidden md:inline">مشاركة</span>
+                </button>
+
+                <button onclick="navigateTo('quiz')" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white font-bold text-xs transition">
+                    <span>📝</span>
+                    <span>الاختبار الشامل</span>
+                </button>
+
+                <button id="theme-toggle" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:scale-105 transition" title="تبديل الوضع الليلي/النهاري">
+                    <span id="theme-icon-sun" class="hidden dark:inline">☀️</span>
+                    <span id="theme-icon-moon" class="inline dark:hidden">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mt-3">
+        <a href="https://electronics.haythamzeidan.workers.dev/" class="btn btn-sm btn-outline-info back-home-link d-inline-flex align-items-center gap-2 fw-semibold">
+            <i class="bi bi-arrow-right-circle-fill fs-6"></i>
+            <span>العودة إلى الصفحة الرئيسية</span>
+        </a>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-7">
+        <!-- القائمة الجانبية -->
+        <aside id="sidebar" class="fixed lg:static inset-y-0 right-0 z-40 w-80 max-w-[85vw] lg:w-72 bg-white dark:bg-tech-900 lg:bg-transparent lg:dark:bg-transparent border-l lg:border-none border-slate-200 dark:border-slate-800 p-4 lg:p-0 transform translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out overflow-y-auto overflow-x-hidden shrink-0">
+            <div class="bg-white dark:bg-tech-900 rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400">نسبة إتمام المنهاج</span>
+                        <span id="progress-percentage" class="text-xs font-extrabold text-sky-600 dark:text-sky-400">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <p id="progress-text" class="text-[11px] leading-relaxed text-slate-400 mt-2">ابدأ بالوحدة الأولى لبناء أساسك العملي.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3 px-2">الوحدات التدريبية</h3>
+                    <nav id="nav-list" class="space-y-1.5"></nav>
+                </div>
+
+                <div>
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3 px-2">أقسام متخصصة</h3>
+                    <div class="space-y-1.5">
+                        <button onclick="navigateTo('spec-coldtest')" class="w-full flex items-start gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-cyan-50 dark:hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400 transition text-right">
+                            <span class="shrink-0 mt-0.5">🔬</span>
+                            <span class="min-w-0 flex-1 leading-relaxed break-words">بروتوكول الفحص البارد والموسفتات</span>
+                        </button>
+                        <button onclick="navigateTo('spec-voltage-interlock')" class="w-full flex items-start gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-teal-500/10 hover:text-teal-600 dark:hover:text-teal-400 transition text-right">
+                            <span class="shrink-0 mt-0.5">🔌</span>
+                            <span class="min-w-0 flex-1 leading-relaxed break-words">قياس الجهود ومفاتيح القطع بالترتيب</span>
+                        </button>
+                        <button onclick="navigateTo('spec-comparison')" class="w-full flex items-start gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-400 transition text-right">
+                            <span class="shrink-0 mt-0.5">⚖️</span>
+                            <span class="min-w-0 flex-1 leading-relaxed break-words">مقارنة المحركات وأنظمة التحكم</span>
+                        </button>
+                        <button onclick="navigateTo('spec-matrix')" class="w-full flex items-start gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-violet-50 dark:hover:bg-violet-500/10 hover:text-violet-600 dark:hover:text-violet-400 transition text-right">
+                            <span class="shrink-0 mt-0.5">🧩</span>
+                            <span class="min-w-0 flex-1 leading-relaxed break-words">مصفوفة الأعطال المركبة</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3 px-2">المختبرات التفاعلية</h3>
+                    <div class="space-y-1.5">
+                        <button onclick="navigateTo('lab-tester')" class="w-full flex items-start gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-500/10 hover:text-sky-600 dark:hover:text-sky-400 transition text-right">
+                            <span class="shrink-0 mt-0.5">⚡</span>
+                            <span class="min-w-0 flex-1 leading-relaxed break-words">محاكي فحص المحرك والبطارية</span>
+                        </button>
+                        <button onclick="navigateTo('lab-diagram')" class="w-full flex items-start gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-500/10 hover:text-sky-600 dark:hover:text-sky-400 transition text-right">
+                            <span class="shrink-0 mt-0.5">🗺️</span>
+                            <span class="min-w-0 flex-1 leading-relaxed break-words">المخطط التفاعلي للدراجة</span>
+                        </button>
+                        <button onclick="navigateTo('lab-faults')" class="w-full flex items-start gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-500/10 hover:text-sky-600 dark:hover:text-sky-400 transition text-right">
+                            <span class="shrink-0 mt-0.5">🩺</span>
+                            <span class="min-w-0 flex-1 leading-relaxed break-words">مشخّص الأعطال والحلول</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <button onclick="resetProgress()" class="w-full py-2.5 px-3 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition">
+                        إعادة ضبط التقدم
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <div id="sidebar-backdrop" onclick="closeMobileMenu()" class="fixed inset-0 z-30 bg-slate-950/50 backdrop-blur-xs hidden lg:hidden"></div>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="flex-1 min-w-0 space-y-8">
+
+            <!-- ================= الوحدة 1 ================= -->
+            <section id="section-unit1" class="course-section space-y-8">
+                <div class="bg-gradient-to-l from-sky-600 via-blue-700 to-indigo-800 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-sky-600/15 relative overflow-hidden">
+                    <div class="relative z-10 max-w-2xl">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-bold mb-3">الوحدة التدريبية الأولى</span>
+                        <h1 class="text-2xl sm:text-4xl font-black mb-3 leading-tight">السلامة الكهربائية ومعمارية الدراجة الكهربائية</h1>
+                        <p class="text-sky-100 text-sm sm:text-base leading-relaxed mb-6">
+                            ابدأ رحلتك في صيانة الدراجات الكهربائية (E-Bikes) بفهم منظومة الدفع الكهربائي المتكاملة (البطارية، وحدة التحكم، ومحرك BLDC)، وإتقان قواعد السلامة التعاملية مع بطاريات الليثيوم عالية التيار.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="navigateTo('lab-tester')" class="px-5 py-2.5 rounded-2xl bg-white text-slate-900 font-extrabold text-sm hover:bg-sky-50 transition shadow-md">
+                                جرّب محاكي الفحص الآن ⚡
+                            </button>
+                            <button onclick="completeUnit('unit1', 'unit2')" class="px-5 py-2.5 rounded-2xl bg-sky-500/30 hover:bg-sky-500/40 border border-white/25 text-white font-bold text-sm transition">
+                                إتمام الوحدة والانتقال للثانية ←
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-rose-50 dark:bg-rose-950/25 border-2 border-rose-500/40 rounded-3xl p-6">
+                    <div class="flex items-start gap-3.5">
+                        <span class="text-2xl shrink-0">⚠️</span>
+                        <div class="space-y-2 text-sm">
+                            <h2 class="text-lg font-extrabold text-rose-700 dark:text-rose-400">تحذير سلامة إلزامي — بطاريات الليثيوم والمكثفات</h2>
+                            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                                تخزّن بطاريات الليثيوم (36V / 48V / 52V) طاقة كيميائية وكهربائية هائلة قادرة على تفريغ تيارات لحظية تتجاوز مئات الأمبيرات عند حدوث قصر (Short Circuit)، مما قد يؤدي إلى حريق أو <strong>انفلات حراري (Thermal Runaway)</strong>. كما تحتفظ مكثفات التنعيم داخل وحدة التحكم (Controller) بشحنة كهربائية بعد فصل البطارية، لذا يجب فصل البطارية وتفريغ مكثفات الكونترولر عبر مقاومة مناسبة قبل أي صيانة.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <h3 class="text-lg font-bold mb-3 text-sky-600 dark:text-sky-400">1.1 مكونات معمارية الدراجة الكهربائية (E-Bike Architecture)</h3>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2.5 leading-relaxed">
+                            <li><strong>• حزمة بطارية الليثيوم (Li-ion Battery Pack):</strong> مصدر الطاقة الأساسي (36V، 48V، أو 52V) المزودة بلوحة إدارة وحماية BMS.</li>
+                            <li><strong>• وحدة التحكم (Motor Controller):</strong> العقل الإلكتروني الذي يحوّل التيار المستمر (DC) إلى نبضات ثلاثية الطور (3-Phase) للتحكم في سرعة وعزم المحرك.</li>
+                            <li><strong>• محرك عديم الفرش (BLDC Motor):</strong> محرك عالي الكفاءة (في الصرة Hub أو وسطي Mid-Drive) مزود بحساسات هول لتحديد موضع الدوار.</li>
+                            <li><strong>• مدخلات القيادة (PAS & Throttle):</strong> مستشعر حركة البدال ومقبض السرعة لإرسال أوامر العزم إلى وحدة التحكم.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <h3 class="text-lg font-bold mb-3 text-emerald-600 dark:text-emerald-400">1.2 قواعد السلامة الأساسية في الورشة</h3>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2.5 leading-relaxed">
+                            <li><strong>• فصل البطارية وتفريغ المكثفات:</strong> افصل قابس البطارية الرئيسي ثم انتظر أو فرّغ مكثفات وحدة التحكم قبل فك أي أسلاك.</li>
+                            <li><strong>• استخدام أدوات معزولة:</strong> يُمنع استخدام مفكات أو أدوات معدنية مكشوفة قرب أقطاب البطارية أو شرائح النيكل.</li>
+                            <li><strong>• رفع العجلة الدافعة أثناء الاختبار:</strong> تأكد دائماً من رفع العجلة الموصولة بالمحرك عن الأرض قبل تشغيل النظام أو اختبار المقبض.</li>
+                            <li><strong>• التعامل الآمن مع الشواحن:</strong> استخدم شاحناً مطابقاً لجهد البطارية الكلي (مثل 42V لبطارية 36V، و 54.6V لبطارية 48V).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="navigateTo('spec-coldtest')" class="px-5 py-3 rounded-2xl bg-cyan-100 dark:bg-cyan-500/20 text-cyan-800 dark:text-cyan-300 font-bold text-sm hover:bg-cyan-200 transition">
+                        الانتقال لبروتوكول الفحص البارد ←
+                    </button>
+                    <button onclick="completeUnit('unit1', 'unit2')" class="px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-lg shadow-sky-500/25 transition flex items-center gap-2">
+                        <span>إتمام الوحدة الأولى والانتقال للثانية</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= الوحدة 2 ================= -->
+            <section id="section-unit2" class="course-section hidden space-y-8">
+                <div class="bg-gradient-to-l from-indigo-600 to-purple-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">الوحدة التدريبية الثانية</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">بطاريات الليثيوم وأنظمة إدارة البطارية (BMS)</h2>
+                    <p class="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed">فهم تكوين خلايا الليثيوم 18650 و 21700 (التوصيل على التوالي والتوازي)، وظائف لوحة BMS، قياس جهود المجموعات، وإيقاظ البطارية المحمية.</p>
+                </div>
+
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold mb-4">2.1 بنية حزمة البطارية ووظائف نظام BMS</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-sky-600 dark:text-sky-400 mb-1">التوالي والتوازي (S & P)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">التوصيل على التوالي (Series) يضاعف الجهد (مثل 13S = 48V)، والتوازي (Parallel) يزيد السعة بالأمبير-ساعة (Ah) والتيار المسموح.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-indigo-600 dark:text-indigo-400 mb-1">الحماية من الشحن والتفريغ</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">تقطع لوحة BMS الدائرة تلقائياً إذا ارتفع جهد أي خلية عن ~4.25V أثناء الشحن أو هبط دون ~2.8V–3.0V أثناء التفريغ.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-amber-600 dark:text-amber-400 mb-1">موازنة الخلايا (Cell Balancing)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">تُفرّغ الشحنة الزائدة من المجموعات الأعلى جهداً في نهاية الشحن لتتساوى جميع المجموعات وتُستغل السعة الكاملة.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-rose-600 dark:text-rose-400 mb-1">حساس الحرارة (NTC Sensor)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يراقب حرارة الخلايا لمنع الشحن تحت الصفر المئوي أو التفريغ عند السخونة المفرطة، وقطع الحساس يوقف عمل البطارية.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <h3 class="text-xl font-bold">2.2 جدول الجهود القياسية لبطاريات الليثيوم (Li-ion 3.6V/3.7V Nominal)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                                    <th class="p-3.5 rounded-r-xl font-bold">النظام / التكوين</th>
+                                    <th class="p-3.5 font-bold">الجهد الاسمي</th>
+                                    <th class="p-3.5 font-bold">جهد الشحن الكامل (100%)</th>
+                                    <th class="p-3.5 rounded-l-xl font-bold">جهد القطع الأدنى (0%)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-sky-600 dark:text-sky-400">خلية مفردة (1S)</td>
+                                    <td class="p-3.5 font-mono">3.6V – 3.7V</td>
+                                    <td class="p-3.5 font-mono text-emerald-600 dark:text-emerald-400">4.20V</td>
+                                    <td class="p-3.5 font-mono text-rose-500">3.00V (القطع عند ~2.8V)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-indigo-600 dark:text-indigo-400">حزمة 36V (10S)</td>
+                                    <td class="p-3.5 font-mono">36.0V – 37.0V</td>
+                                    <td class="p-3.5 font-mono text-emerald-600 dark:text-emerald-400">42.0V</td>
+                                    <td class="p-3.5 font-mono text-rose-500">30.0V</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-amber-600 dark:text-amber-400">حزمة 48V (13S)</td>
+                                    <td class="p-3.5 font-mono">46.8V – 48.1V</td>
+                                    <td class="p-3.5 font-mono text-emerald-600 dark:text-emerald-400">54.6V</td>
+                                    <td class="p-3.5 font-mono text-rose-500">39.0V</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-purple-600 dark:text-purple-400">حزمة 52V (14S)</td>
+                                    <td class="p-3.5 font-mono">50.4V – 51.8V</td>
+                                    <td class="p-3.5 font-mono text-emerald-600 dark:text-emerald-400">58.8V</td>
+                                    <td class="p-3.5 font-mono text-rose-500">42.0V</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <strong class="text-sky-700 dark:text-sky-300 block mb-1">💡 طريقة تشخيص وإيقاظ نظام BMS المحمي (Sleep / Protection Mode):</strong>
+                        إذا قرأت جهداً طبيعياً عند أطراف الخلايا الرئيسية (B+ و B-) ولكن الخرج النهائي للبطارية (P+ و P-) يعطي 0V أو جهداً وهمياً، فغالباً ما تكون لوحة BMS في وضع الحماية. افحص جهود الموازنة (B1 إلى B13) للتأكد من عدم هبوط مجموعة واحدة دون 2.8V؛ وإذا كانت متوازنة، يمكن إيقاظ الـ BMS بتوصيل الشاحن الأصلي لبضع ثوانٍ أو إعادة توصيل فيشة أسلاك الموازنة بالترتيب.
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="navigateTo('spec-comparison')" class="px-5 py-3 rounded-2xl bg-indigo-100 dark:bg-indigo-500/20 text-indigo-800 dark:text-indigo-300 font-bold text-sm hover:bg-indigo-200 transition">
+                        مقارنة المحركات وأنظمة التحكم ←
+                    </button>
+                    <button onclick="completeUnit('unit2', 'unit3')" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-lg shadow-indigo-500/25 transition flex items-center gap-2">
+                        <span>إتمام الوحدة الثانية والانتقال للثالثة</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= الوحدة 3 ================= -->
+            <section id="section-unit3" class="course-section hidden space-y-8">
+                <div class="bg-gradient-to-l from-emerald-600 to-teal-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">الوحدة التدريبية الثالثة</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">المحرك عديم الفرش (BLDC) وحساسات هول (Hall Sensors)</h2>
+                    <p class="text-emerald-100 text-sm sm:text-base max-w-2xl leading-relaxed">إتقان فحص ملفات الطور الثلاثة (U, V, W) وحساسات هول الثلاثة في محركات الصرة (Hub) والمحركات الوسطية (Mid-Drive).</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <h3 class="text-lg font-bold mb-3 text-emerald-600 dark:text-emerald-400">3.1 مبدأ عمل محرك BLDC وحساسات هول</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+                            يحتوي محرك الدراجة الكهربائية على ثلاث مجموعات من الملفات النحاسية الثابتة (الأطوار الثلاثة <strong>U / V / W</strong> بألوان قياسية غالباً: أصفر، أخضر، أزرق) ومغناطيسات دائمة على الجزء الدوار:
+                        </p>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc list-inside">
+                            <li><strong>فحص ملفات الطور بالأومميتر:</strong> بعد فصل أسلاك المحرك عن وحدة التحكم، يجب أن تكون المقاومة بين كل زوجين (U-V و V-W و U-W) متماثلة ومنخفضة جداً (عادةً 0.1Ω إلى 1.5Ω حسب قدرة المحرك).</li>
+                            <li><strong>فحص العزل الأرضي:</strong> يجب أن تكون المقاومة بين أي طور وجسم المحرك المعدني (المحور) دائرة مفتوحة تماماً (OL).</li>
+                            <li><strong>حساسات هول الثلاثة (5 أسلاك دقيقة):</strong> أحمر (+5V تغذية)، أسود (GND أرضي)، وثلاثة أسلاك إشارة (أصفر، أخضر، أزرق) تتغير حالتها بين 0V و ~4.5V–5V أثناء تدوير العجلة ببطء باليد.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <h3 class="text-lg font-bold mb-3 text-sky-600 dark:text-sky-400">3.2 الفرق بين محرك الصرة (Hub) والمحرك الوسطي (Mid-Drive)</h3>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2.5 leading-relaxed">
+                            <li><strong>• محرك الصرة (Hub Motor):</strong> مدمج داخل محور العجلة الأمامية أو الخلفية؛ إما أن يكون <em>Direct Drive</em> (بدون تروس، هادئ وعمر طويل) أو <em>Geared Hub</em> (مزود بتروس كوكبية نايلون لزيادة عزم الانطلاق).</li>
+                            <li><strong>• المحرك الوسطي (Mid-Drive Motor):</strong> يثبّت في منتصف الهيكل عند البدالات وينقل الحركة عبر سلسلة الدراجة وتروسها الخلفية، مما يمنحه كفاءة أعلى في صعود المرتفعات وتوزيع وزن متوازن.</li>
+                            <li><strong>• الصيانة الميكانيكية الداخلية:</strong> فحص تروس النايلون الداخلية، تشحيمها بشحم ليثيوم/سيليكون مخصص، وفحص رولمان البلي (Bearings) ومانع تسرب الماء (Oil Seal).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="navigateTo('spec-voltage-interlock')" class="px-5 py-3 rounded-2xl bg-teal-100 dark:bg-teal-500/20 text-teal-800 dark:text-teal-300 font-bold text-sm hover:bg-teal-200 transition">
+                        قياس الجهود ومفاتيح القطع بالترتيب العملي ←
+                    </button>
+                    <button onclick="completeUnit('unit3', 'unit4')" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-lg shadow-emerald-500/25 transition flex items-center gap-2">
+                        <span>إتمام الوحدة الثالثة والانتقال للرابعة</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= الوحدة 4 ================= -->
+            <section id="section-unit4" class="course-section hidden space-y-8">
+                <div class="bg-gradient-to-l from-purple-600 to-fuchsia-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">الوحدة التدريبية الرابعة</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">وحدة التحكم (Controller)، المقبض، ومستشعر البدال PAS</h2>
+                    <p class="text-purple-100 text-sm sm:text-base max-w-2xl leading-relaxed">تشخيص موسفتات القدرة ومنظمات الجهد داخل الكونترولر، فحص إشارات مقبض السرعة ومستشعر البدال ومفاتيح الفرامل، وتفسير أكواد الأعطال.</p>
+                </div>
+
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold mb-3">4.1 تحليل وحدة التحكم (Motor Controller)</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                        تضم وحدة التحكم قنطرة ثلاثية الطور تتكون من 6 أو 9 أو 12 ترانزستور <strong>MOSFET</strong> للقدرة، إضافة إلى دائرة خفض الجهد (DC-DC Step-Down) التي تولّد جهد <strong>+12V</strong> لقيادة بوابات الموسفتات وجهد <strong>+5V</strong> لتغذية المتحكم الدقيق وحساسات هول والمقبض ومستشعر PAS. تلف أحد الموسفتات يسبب تيبّساً ومقاومة عند تدوير العجلة باليد حتى والبطارية مفصولة!
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold mb-3">4.2 فحص مدخلات القيادة والحماية (Throttle, PAS & Brake Cutoffs)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800">
+                            <h4 class="font-bold text-amber-700 dark:text-amber-400 mb-1">مقبض السرعة (Hall Throttle)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يتغذى بـ +5V؛ في وضع السكون يعطي سلك الإشارة جهداً بين <strong>0.8V و 0.9V</strong>، ويرتفع تدريجياً مع تدوير المقبض ليصل إلى <strong>3.6V – 4.2V</strong> عند أقصى سرعة.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-sky-50/60 dark:bg-sky-950/20 border border-sky-200 dark:border-sky-800">
+                            <h4 class="font-bold text-sky-700 dark:text-sky-400 mb-1">مستشعر حركة البدال (PAS Sensor)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يعتمد على قرص مغناطيسي وحساس هول؛ عند تدوير البدال للأمام يُخرج نبضات مربعة متناوبة بين 0V و 5V لتفعيل مساعدة المحرك حسب المستوى المختار.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800">
+                            <h4 class="font-bold text-emerald-700 dark:text-emerald-400 mb-1">مفاتيح قطع الفرامل (Brake Cutoffs)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">مفاتيح مغناطيسية أو ميكانيكية في مقابض الفرامل تقطع تغذية المحرك فوراً عند الضغط على الفرامل؛ تعليق أحدها يمنع دوران المحرك نهائياً.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold mb-4">4.3 أشهر أكواد الأعطال في شاشات الدراجات الكهربائية (LCD Error Codes)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-5 rounded-2xl bg-cyan-50/50 dark:bg-cyan-950/20 border border-cyan-200 dark:border-cyan-800">
+                            <h4 class="font-bold text-cyan-800 dark:text-cyan-400 mb-3">أخطاء الحساسات والمقبض (E07 / E08 / E09)</h4>
+                            <ul class="text-sm text-slate-700 dark:text-slate-300 space-y-2 list-disc list-inside">
+                                <li><strong>Error 07 (Motor Hall Fault):</strong> عطل في أحد حساسات هول داخل المحرك أو انفصال فيشة الحساسات الخماسية.</li>
+                                <li><strong>Error 08 (Throttle Fault):</strong> خروج جهد مقبض السرعة عن النطاق الطبيعي (أقل من 0.5V أو أعلى من 4.5V) أو قطع سلك الأرضي.</li>
+                                <li><strong>Error 09 / 06 (Controller / Phase Fault):</strong> خلل في وحدة التحكم، قصر في الموسفتات، أو انفصال أحد أسلاك الطور الثلاثة.</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800">
+                            <h4 class="font-bold text-amber-800 dark:text-amber-400 mb-3">أخطاء الاتصال والجهد والفرامل (E10 / E21 / E30)</h4>
+                            <ul class="text-sm text-slate-700 dark:text-slate-300 space-y-2 list-disc list-inside">
+                                <li><strong>Error 10 / 30 (Communication Fault):</strong> انقطاع الاتصال (TX/RX) بين الشاشة ووحدة التحكم بسبب رطوبة أو تلف الكابل الرئيسي.</li>
+                                <li><strong>Error 21 (Current / Over-Temp Fault):</strong> ارتفاع تيار السحب أو سخونة وحدة التحكم والبطارية تحت الحمل الثقيل.</li>
+                                <li><strong>رمز الفرامل (!) مستمر على الشاشة:</strong> تعليق حساس قطع الفرامل في أحد المقبضين، مما يوقف استجابة المحرك للأمان.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="navigateTo('spec-matrix')" class="px-5 py-3 rounded-2xl bg-purple-100 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 font-bold text-sm hover:bg-purple-200 transition">
+                        الانتقال لمصفوفة الأعطال المركبة ←
+                    </button>
+                    <button onclick="completeUnit('unit4', 'unit5')" class="px-6 py-3 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-bold shadow-lg shadow-purple-500/25 transition flex items-center gap-2">
+                        <span>إتمام الوحدة الرابعة والانتقال للخامسة</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= الوحدة 5 ================= -->
+            <section id="section-unit5" class="course-section hidden space-y-8">
+                <div class="bg-gradient-to-l from-slate-800 to-slate-900 dark:from-sky-600 dark:to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">الوحدة التدريبية الخامسة</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">الصيانة الميكانيكية، اختبار الحمل، ومشروع التخرج</h2>
+                    <p class="text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed">إتقان فحوصات الأمان الميكانيكي (الفرامل، السلسلة، العزم، الإطارات)، اختبار هبوط الجهد تحت الحمل، وتوثيق التقرير الفني.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <h3 class="text-lg font-bold mb-3 text-sky-600 dark:text-sky-400">5.1 الصيانة الميكانيكية وضبط الشاشة</h3>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2.5 leading-relaxed">
+                            <li><strong>• منظومة الفرامل (Hydraulic & Mechanical Disc Brakes):</strong> فحص سماكة تيل الفرامل، استقامة الأقراص (Rotors)، وتنسيم الزيت الهيدروليكي لضمان قدرة إيقاف تتناسب مع وزن وسرعة الدراجة الكهربائية.</li>
+                            <li><strong>• السلسلة ونظام نقل الحركة:</strong> قياس استطالة السلسلة وتنظيفها وتزييتها، وفحص تآكل التروس الخلفية خاصة في الدراجات ذات المحرك الوسطي (Mid-Drive).</li>
+                            <li><strong>• ضغط الإطارات وإحكام المحاور:</strong> ضبط ضغط الهواء الموصى به على الإطار (PSI) لتقليل مقاومة التدحرج وزيادة المدى، والتأكد من إحكام صواميل محور المحرك وحلقة مانع الدوران (Torque Arm).</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <h3 class="text-lg font-bold mb-3 text-emerald-600 dark:text-emerald-400">5.2 اختبار هبوط الجهد تحت الحمل (Voltage Sag Test)</h3>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2.5 leading-relaxed">
+                            <li><strong>• قياس الجهد قبل وأثناء التسارع:</strong> راقب جهد البطارية على الشاشة أو الملتيميتر عند السكون ثم أثناء التسارع الكامل على مرتفع خفيف.</li>
+                            <li><strong>• تفسير النتيجة:</strong> الهبوط الطبيعي للبطارية السليمة يتراوح بين <strong>1.5V و 3.5V</strong> حسب تيار السحب؛ أما الهبوط المفاجئ بأكثر من 5V–7V أو انطفاء الشاشة فيدل على ارتفاع المقاومة الداخلية أو ضعف خلايا الليثيوم.</li>
+                            <li><strong>• معايرة إعدادات الشاشة (P-Settings):</strong> التحقق من ضبط مقاس العجلة، جهد البطارية (36V/48V/52V)، وعدد مغناطيسات حساس السرعة لضمان دقة القراءات.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border-2 border-sky-500/40 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-10 h-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-xl font-bold">🎓</span>
+                        <div>
+                            <h3 class="text-xl font-bold">5.3 متطلبات مشروع التخرج العملي (Capstone Project)</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">التقييم العملي النهائي لاجتياز دورة صيانة الدراجات الكهربائية بنجاح</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-sky-600 block mb-1">1. السلامة والعزل</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">فصل البطارية وتفريغ مكثفات وحدة التحكم وفحص عدم وجود قصر في دوائر القدرة.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-sky-600 block mb-1">2. التشخيص الشامل</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">فحص جهد البطارية ومجموعات الخلايا، أطوار المحرك U-V-W، حساسات هول، والمقبض.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-sky-600 block mb-1">3. الإصلاح والمعايرة</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">استبدال المكون التالف، ضبط الفرامل والسلسلة، وإجراء اختبار هبوط الجهد تحت الحمل.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-sky-600 block mb-1">4. التقرير الفني</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">توثيق القراءات الكهربائية والميكانيكية وتقديم إرشادات شحن وتخزين البطارية للعميل.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="completeUnit('unit5', 'quiz')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-l from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2 mr-auto">
+                        <span>إتمام جميع الوحدات والانتقال للاختبار الشامل</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= القسم المتخصص 1 ================= -->
+            <section id="section-spec-coldtest" class="course-section hidden space-y-6">
+                <div class="bg-gradient-to-l from-cyan-600 to-sky-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-cyan-500/15">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">قسم متخصص — التشخيص الأولي</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">بروتوكول الفحص البارد (Cold Testing) للدراجة الكهربائية</h2>
+                    <p class="text-cyan-100 text-sm sm:text-base max-w-2xl leading-relaxed">منهجية الفحص غير الموصول بالبطارية باستخدام الملتيميتر (Continuity، Diode، Resistance) لاكتشاف قصر الموسفتات أو أطوار المحرك دون إتلاف المكونات.</p>
+                </div>
+
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-5 rounded-2xl bg-cyan-50/60 dark:bg-cyan-950/25 border border-cyan-200 dark:border-cyan-800">
+                            <span class="text-xs font-extrabold text-cyan-700 dark:text-cyan-300">المرحلة 1 — Continuity & B+/B-</span>
+                            <h3 class="font-bold text-base mt-1 mb-2">فحص دخل وحدة التحكم والفيوزات</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">بعد فصل البطارية، قِس المقاومة بين طرفي دخل وحدة التحكم (الأحمر B+ والأسود B-). في البداية يشحن الملتيميتر المكثفات فترتفع القراءة تدريجياً؛ أما استمرار الصافرة (0Ω) فيعني وجود قصر مباشر في وحدة التحكم.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-200 dark:border-indigo-800">
+                            <span class="text-xs font-extrabold text-indigo-700 dark:text-indigo-300">المرحلة 2 — MOSFETs Diode Test</span>
+                            <h3 class="font-bold text-base mt-1 mb-2">فحص قنطرة موسفتات وحدة التحكم</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">على وضع الدايود، ضع المجس الأحمر على B- والأسود على كل طور (U, V, W) ستقرأ هبوط دايود (~0.45V–0.55V). ثم ضع الأسود على B+ والأحمر على كل طور ستقرأ قيمة متماثلة. أي قراءة 0.00V تعني تلف الموسفت.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800">
+                            <span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">المرحلة 3 — Motor Phases & Isolation</span>
+                            <h3 class="font-bold text-base mt-1 mb-2">فحص أطوار المحرك والعزل الأرضي</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">قِس المقاومة بين (U-V)، (V-W)، و (U-W) بعد فصلها عن الكونترولر؛ يجب أن تكون متساوية تماماً، وأن تكون المقاومة بين أي طور وجسم المحرك المعدني مفتوحة (OL).</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                        <h4 class="font-bold text-base mb-3">ترتيب الفحص البارد الموصى به في ورشة الدراجات الكهربائية:</h4>
+                        <ol class="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-decimal list-inside leading-relaxed">
+                            <li>فصل قابس البطارية الرئيسي وإطفاء مفتاح التشغيل، وتدوير العجلة باليد لملاحظة وجود أي مقاومة أو تيبّس مغناطيسي.</li>
+                            <li>فصل أسلاك أطوار المحرك الثلاثة عن الكونترولر وتكرار تدوير العجلة: إذا زال التيبّس فالعطل في موسفتات الكونترولر، وإذا استمر فالعطل داخل المحرك أو كابله.</li>
+                            <li>فحص موسفتات وحدة التحكم على وضع الدايود، وفحص الفيوزات الداخلية والخارجية للبطارية.</li>
+                            <li>فحص سلامة الكابلات عند منطقة دخولها لمحور المحرك (Axle Exit) للتأكد من عدم تآكل العزل أو تلامس الأسلاك.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= القسم المتخصص 2 ================= -->
+            <section id="section-spec-voltage-interlock" class="course-section hidden space-y-6">
+                <div class="bg-gradient-to-l from-teal-600 to-emerald-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-teal-500/15">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">قسم متخصص — التسلسل العملي للقياس</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">قياس الجهود ومفاتيح القطع بالترتيب العملي</h2>
+                    <p class="text-teal-100 text-sm sm:text-base max-w-2xl leading-relaxed">خطوات عملية متدرجة لفحص جهد البطارية، تغذية الحساسات، إشارة مقبض السرعة، مستشعر البدال PAS، ومفاتيح قطع الفرامل بأمان.</p>
+                </div>
+
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-6">
+                    <h3 class="text-xl font-bold">الترتيب العملي لفحص منظومة الأمان ومفاتيح القطع (Brake Cutoffs & PAS)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <span class="font-extrabold text-teal-600 dark:text-teal-400 block mb-1">الخطوة 1: رفع العجلة الدافعة</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">ثبّت الدراجة على حامل الصيانة بحيث تكون العجلة المزودة بالمحرك مرتفعة وحرة الحركة قبل توصيل الطاقة.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <span class="font-extrabold text-teal-600 dark:text-teal-400 block mb-1">الخطوة 2: عزل مفاتيح الفرامل</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">إذا لم يدر المحرك، افصل فيشتي حساس الفرامل (الأمامي والخلفي) مؤقتاً؛ إذا عمل المحرك فهناك حساس فرامل معلّق.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <span class="font-extrabold text-teal-600 dark:text-teal-400 block mb-1">الخطوة 3: فحص إشارة المقبض</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">قِس الجهد بين أرضي المقبض وسلك الإشارة: يجب أن يكون ~0.8V عند السكون ويتغير بسلاسة حتى ~4.2V بدون انقطاع مفاجئ.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <span class="font-extrabold text-teal-600 dark:text-teal-400 block mb-1">الخطوة 4: فحص نبضات PAS</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">أدر البدال للأمام ببطء وقِس سلك إشارة PAS: ستلاحظ تذبذب الجهد بين 0V و ~5V مع مرور كل مغناطيس أمام الحساس.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-xl font-bold pt-2">الترتيب العملي لقياس جهود التغذية والإشارات (Live Voltage Checks)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                                    <th class="p-3.5 rounded-r-xl font-bold">الترتيب</th>
+                                    <th class="p-3.5 font-bold">نقطة القياس</th>
+                                    <th class="p-3.5 font-bold">القيمة القياسية المتوقعة</th>
+                                    <th class="p-3.5 rounded-l-xl font-bold">دلالة القياس واحتياط السلامة</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-teal-600 dark:text-teal-400">1</td>
+                                    <td class="p-3.5 font-bold">خرج البطارية الرئيسي (P+ / P-)</td>
+                                    <td class="p-3.5 font-mono text-emerald-600 dark:text-emerald-400">30V–42V (36V) | 39V–54.6V (48V)</td>
+                                    <td class="p-3.5 text-slate-600 dark:text-slate-300">التحقق من شحن البطارية وعدم دخول لوحة BMS في وضع الحماية.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-teal-600 dark:text-teal-400">2</td>
+                                    <td class="p-3.5 font-bold">خط إشعال الشاشة (Ignition / Key Lock)</td>
+                                    <td class="p-3.5 font-mono text-sky-600 dark:text-sky-400">مساوٍ لجهد البطارية الكلي</td>
+                                    <td class="p-3.5 text-slate-600 dark:text-slate-300">غيابه يعني تلف زر التشغيل في الشاشة أو قطع في كابل الشاشة.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-teal-600 dark:text-teal-400">3</td>
+                                    <td class="p-3.5 font-bold">خط تغذية الحساسات (+5V Rail)</td>
+                                    <td class="p-3.5 font-mono text-amber-600 dark:text-amber-400">+4.8V إلى +5.1V DC</td>
+                                    <td class="p-3.5 text-slate-600 dark:text-slate-300">هبوطه دون 4V يدل غالباً على قصر في أحد الحساسات الخارجية (مقبض/هول/PAS) أو تلف منظم الجهد بالكونترولر.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-rose-600 dark:text-rose-400">4</td>
+                                    <td class="p-3.5 font-bold">حساسات هول بالمحرك (Hall A/B/C)</td>
+                                    <td class="p-3.5 font-mono text-rose-500">تبديل 0V ⇄ 4.5V–5V عند التدوير</td>
+                                    <td class="p-3.5 text-slate-600 dark:text-slate-300">ثبات أي خط على 0V أو 5V باستمرار أثناء تدوير العجلة يؤكد تلف ذلك الحساس.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= القسم المتخصص 3 ================= -->
+            <section id="section-spec-comparison" class="course-section hidden space-y-6">
+                <div class="bg-gradient-to-l from-indigo-600 to-blue-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-indigo-500/15">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">قسم متخصص — مقارنة معمارية</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">مقارنة عملية: أنواع المحركات وأنظمة التحكم في الدراجات الكهربائية</h2>
+                    <p class="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed">الفروق الهندسية والعملية بين محركات الصرة والمحركات الوسطية، وبين وحدات التحكم ذات الموجة المربعة والموجة الجيبية (FOC).</p>
+                </div>
+
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-6">
+                    <h3 class="text-lg font-bold text-sky-600 dark:text-sky-400">أولاً: محرك الصرة (Hub Motor) مقابل المحرك الوسطي (Mid-Drive Motor)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                                    <th class="p-3.5 rounded-r-xl font-bold">وجه المقارنة</th>
+                                    <th class="p-3.5 font-bold">محرك الصرة (Hub Motor)</th>
+                                    <th class="p-3.5 rounded-l-xl font-bold">المحرك الوسطي (Mid-Drive Motor)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-sky-600 dark:text-sky-400">نقل القدرة والعزم</td>
+                                    <td class="p-3.5">يدفع العجلة مباشرة بنسبة تخفيض ثابتة؛ مستقل عن السلسلة وتروس السرعة.</td>
+                                    <td class="p-3.5">يستفيد من علبة تروس الدراجة، مما يوفر عزماً فائقاً في المرتفعات الشديدة.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-indigo-600 dark:text-indigo-400">توزيع الوزن والثبات</td>
+                                    <td class="p-3.5">يتركز الوزن في العجلة الأمامية أو الخلفية مما يؤثر قليلاً على توازن التعليق.</td>
+                                    <td class="p-3.5">مركز ثقل منخفض ومتوسط في منتصف الهيكل يمنح ثباتاً وتحكماً ممتازاً.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-amber-600 dark:text-amber-400">استهلاك السلسلة والتروس</td>
+                                    <td class="p-3.5">منخفض جداً؛ حتى لو انقطعت السلسلة يمكن القيادة بالمقبض الكهربائي.</td>
+                                    <td class="p-3.5">أعلى بسبب مرور عزم المحرك وعزم الراكب معاً عبر السلسلة والترس الخلفي.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-rose-600 dark:text-rose-400">أبرز نقاط الصيانة</td>
+                                    <td class="p-3.5">تلف كابل المحرك عند المحور، تآكل تروس النايلون الداخلية، أو حساسات هول.</td>
+                                    <td class="p-3.5">تآكل السلسلة والتروس، حساس العزم (Torque Sensor)، والتروس الداخلية للمخفض.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-indigo-600 dark:text-indigo-400 pt-2">ثانياً: التحكم الموجي المربع (Square Wave) مقابل الجيبي (Sine Wave / FOC)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-amber-600 dark:text-amber-400 mb-1">وحدة تحكم الموجة المربعة (Square / Trapezoidal)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">تعطي استجابة فورية وحادة عند الانطلاق، أقل تكلفة وأسهل في التوافق مع مختلف المحركات (وتعمل بعضها بدون حساسات هول Sensorless)، لكنها تصدر طنيناً مسموعاً واهتزازاً طفيفاً عند السرعات المنخفضة.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-emerald-600 dark:text-emerald-400 mb-1">وحدة تحكم الموجة الجيبية (Sine Wave / FOC)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">تولّد تياراً جيبياً ناعماً يقلل الضوضاء والحرارة ويزيد من كفاءة استهلاك البطارية، لكنها تعتمد بدقة عالية على سلامة وتطابق ترتيب أسلاك حساسات هول الثلاثة مع الأطوار.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= القسم المتخصص 4 ================= -->
+            <section id="section-spec-matrix" class="course-section hidden space-y-6">
+                <div class="bg-gradient-to-l from-violet-600 to-fuchsia-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-violet-500/15">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">قسم متخصص — تشخيص الحالات المركبة</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">مصفوفة الأعطال المركبة (Cross-Symptom Diagnostic Matrix)</h2>
+                    <p class="text-violet-100 text-sm sm:text-base max-w-2xl leading-relaxed">تحليل الأعراض المتداخلة لتحديد المكون المعطل بدقة دون استبدال بطارية أو محرك أو وحدة تحكم سليمة.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-2">
+                        <span class="text-xs font-extrabold text-rose-600 dark:text-rose-400">حالة مركبة 1</span>
+                        <h3 class="font-bold text-base">الشاشة تضيء وتعرض السرعة ولكن المحرك لا يدور بالمقبض أو البدال</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong>المسار المرجح:</strong> تعليق أحد مفاتيح قطع الفرامل (Brake Cutoff)، أو انقطاع جهد +5V المغذي للمقبض و PAS، أو انفصال فيشة المحرك الرئيسية. افصل حساسات الفرامل أولاً ثم قِس جهد +5V وإشارة المقبض (0.8V–4.2V).</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-2">
+                        <span class="text-xs font-extrabold text-amber-600 dark:text-amber-400">حالة مركبة 2</span>
+                        <h3 class="font-bold text-base">تقطيع أو اهتزاز عنيف في المحرك عند الانطلاق مع صوت طنين</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong>المسار المرجح:</strong> تلف أحد حساسات هول الثلاثة داخل المحرك، أو ارتخاء/تأكسد أحد أسلاك الطور الثلاثة (U, V, W)، أو عدم تطابق ترتيب الأسلاك بعد صيانة سابقة.</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-2">
+                        <span class="text-xs font-extrabold text-sky-600 dark:text-sky-400">حالة مركبة 3</span>
+                        <h3 class="font-bold text-base">البطارية مشحونة بالكامل لكن الدراجة تنطفئ فجأة عند التسارع القوي</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong>المسار المرجح:</strong> هبوط جهد حاد (Voltage Sag) بسبب تقادم الخلايا أو عدم توازن مجموعة واحدة فتقوم لوحة BMS بقطع الخرج لحماية الخلية الأضعف، أو ارتخاء في موصلات البطارية (XT60 / XT90).</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-2">
+                        <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">حالة مركبة 4</span>
+                        <h3 class="font-bold text-base">البطارية تعمل على الدراجة ولكنها لا تقبل الشحن (لمبة الشاحن تبقى خضراء)</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong>المسار المرجح:</strong> احتراق فيوز منفذ الشحن، قطع في كابل الشاحن أو مقبس الشحن، أو تفعيل حماية الشحن في BMS بسبب ارتفاع جهد إحدى المجموعات عن 4.25V أو قطع حساس الحرارة NTC.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= المختبر 1 ================= -->
+            <section id="section-lab-tester" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 text-xs font-bold">مختبر المحاكاة التفاعلي</span>
+                            <h2 class="text-2xl font-extrabold mt-2">محاكي فحص أطوار محرك BLDC وهبوط جهد البطارية تحت الحمل</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">بدّل بين وضع فحص أطوار المحرك وحساسات هول بالأوم والجهد، أو وضع محاكاة أداء البطارية وهبوط الجهد تحت الحمل.</p>
+                        </div>
+                        <div class="flex bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl shrink-0">
+                            <button onclick="switchTesterMode('comp')" id="mode-btn-comp" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow transition">
+                                ⚡ فحص المحرك (BLDC & Hall)
+                            </button>
+                            <button onclick="switchTesterMode('gas')" id="mode-btn-gas" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition">
+                                🔋 هبوط جهد البطارية (Sag)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div id="controls-comp" class="space-y-5 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-2">
+                                    <span>🔌 مقاومة الطور المرجعية (U-V / V-W)</span>
+                                    <span id="comp-r-val" class="text-sky-600 dark:text-sky-400">0.5 Ω</span>
+                                </div>
+                                <input type="range" id="comp-r-slider" min="0.1" max="2.5" step="0.1" value="0.5" class="w-full accent-sky-600 cursor-pointer" oninput="updateTesterSimulation()">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-2">
+                                    <span>⚡ تيار الطور المرجعي (Phase Current)</span>
+                                    <span id="comp-s-val" class="text-amber-600 dark:text-amber-400">12.0 A</span>
+                                </div>
+                                <input type="range" id="comp-s-slider" min="5" max="30" step="1" value="12" class="w-full accent-amber-500 cursor-pointer" oninput="updateTesterSimulation()">
+                            </div>
+
+                            <div>
+                                <label class="text-sm font-bold block mb-2">🛠️ محاكاة حالة المحرك وحساسات هول</label>
+                                <select id="comp-fault-select" onchange="updateTesterSimulation()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                                    <option value="normal">سليم بالكامل (Balanced Phases & Hall OK)</option>
+                                    <option value="open">قطع في أحد الأطوار (Open Phase W)</option>
+                                    <option value="short">قصر بين الأطوار (Phase-to-Phase Short)</option>
+                                    <option value="ground">عطل حساس هول (Hall Sensor B Stuck)</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 pt-1">
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">مقاومة الأطوار (U-V-W)</span>
+                                    <span id="stat-comp-rs" class="text-lg font-extrabold text-amber-600 dark:text-amber-400">0.5 Ω</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">إشارة حساسات هول</span>
+                                    <span id="stat-comp-gnd" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">5.0V Pulse</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">هبوط الجهد بالطور</span>
+                                    <span id="stat-comp-amp" class="text-lg font-extrabold text-sky-600 dark:text-sky-400">6.0 V</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">التشخيص الفني</span>
+                                    <span id="stat-comp-status" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">محرك سليم ✓</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="controls-gas" class="hidden space-y-5 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1">
+                                    <span>⚡ تيار السحب تحت الحمل (Load Amps)</span>
+                                    <span id="gas-temp-val" class="text-sky-600 dark:text-sky-400">15 A</span>
+                                </div>
+                                <input type="range" id="gas-temp-slider" min="5" max="35" step="1" value="15" class="w-full accent-sky-600 cursor-pointer" oninput="updateTesterSimulation()">
+                            </div>
+
+                            <div>
+                                <label class="text-sm font-bold block mb-2">🔋 نوع حزمة بطارية الليثيوم</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="setGasType('36V')" id="gas-btn-r600a" class="py-2.5 rounded-xl text-xs font-bold bg-sky-600 text-white border border-sky-600">بطارية 36V (10S)</button>
+                                    <button onclick="setGasType('48V')" id="gas-btn-r134a" class="py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-tech-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">بطارية 48V (13S)</button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">الجهد الفعلي تحت الحمل</span>
+                                    <span id="stat-ntc-ohm" class="text-lg font-extrabold text-purple-600 dark:text-purple-400">39.8 V</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">القدرة الكهربائية</span>
+                                    <span id="stat-gas-psi" class="text-lg font-extrabold text-amber-600 dark:text-amber-400">597 W</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs leading-relaxed">
+                                <span class="font-bold text-emerald-600 dark:text-emerald-400 block mb-1">📊 القراءة الهندسية الحية:</span>
+                                <p id="gas-diag-text" class="text-slate-600 dark:text-slate-300">عند سحب 15A من بطارية 36V (10S) مشحونة بالكامل، يهبط الجهد بمقدار 2.25V ليصل إلى 39.8V بقدرة 597W.</p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-2 bg-slate-900 rounded-2xl p-4 flex flex-col justify-between border border-slate-800">
+                            <div class="flex items-center justify-between mb-2 px-2">
+                                <span id="canvas-header-title" class="text-xs font-bold text-sky-400">محاكاة فحص أطوار محرك BLDC (U-V-W) وحساسات هول</span>
+                                <span class="text-[11px] text-slate-400">محاكاة فورية تفاعلية</span>
+                            </div>
+                            <div class="relative w-full h-72 sm:h-80">
+                                <canvas id="testerCanvas" class="w-full h-full rounded-xl"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= المختبر 2 ================= -->
+            <section id="section-lab-diagram" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400 text-xs font-bold">التشريح الوظيفي للدراجة الكهربائية</span>
+                    <h2 class="text-2xl font-extrabold mt-2">المخطط الصندوقي التفاعلي للدراجة الكهربائية (E-Bike Block Diagram)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">انقر على أي وحدة داخل الدراجة لاستعراض مكوناتها، القياسات والجهود القياسية، وأشهر أعطالها العملية.</p>
+
+                    <div class="bg-slate-900 rounded-3xl p-6 mb-6 overflow-x-auto">
+                        <div class="min-w-[680px] flex flex-col gap-6">
+                            <div class="grid grid-cols-5 gap-3 items-center text-center">
+                                <button onclick="selectStage('battery_pack')" id="stage-btn-battery_pack" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-sky-500/50 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">🔋</div>
+                                    <div class="font-bold text-sm">1. بطارية الليثيوم والشاحن</div>
+                                    <div class="text-[11px] text-teal-400 mt-1">36V / 48V / 52V Li-ion</div>
+                                </button>
+                                <div class="text-teal-400 font-bold text-xl">→</div>
+                                <button onclick="selectStage('bms_unit')" id="stage-btn-bms_unit" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">🛡️</div>
+                                    <div class="font-bold text-sm">2. نظام إدارة البطارية BMS</div>
+                                    <div class="text-[11px] text-amber-400 mt-1">Protection / Balancing / NTC</div>
+                                </button>
+                                <div class="text-amber-400 font-bold text-xl">→</div>
+                                <button onclick="selectStage('display_ignition')" id="stage-btn-display_ignition" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">📟</div>
+                                    <div class="font-bold text-sm">3. الشاشة ومفتاح التشغيل</div>
+                                    <div class="text-[11px] text-sky-400 mt-1">LCD / Ignition / UART</div>
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-5 gap-3 items-center text-center pt-2 border-t border-slate-800">
+                                <button onclick="selectStage('driving_inputs')" id="stage-btn-driving_inputs" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">🕹️</div>
+                                    <div class="font-bold text-sm">6. مدخلات القيادة والحماية</div>
+                                    <div class="text-[11px] text-emerald-400 mt-1">Throttle / PAS / Brake Cutoffs</div>
+                                </button>
+                                <div class="text-emerald-400 font-bold text-xl">→</div>
+                                <button onclick="selectStage('controller_unit')" id="stage-btn-controller_unit" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">🧠</div>
+                                    <div class="font-bold text-sm">4. وحدة التحكم Controller</div>
+                                    <div class="text-[11px] text-rose-400 mt-1">MOSFETs / +5V / 3-Phase Driver</div>
+                                </button>
+                                <div class="text-rose-400 font-bold text-xl">→</div>
+                                <button onclick="selectStage('bldc_motor')" id="stage-btn-bldc_motor" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">⚙️</div>
+                                    <div class="font-bold text-sm">5. محرك BLDC وحساسات هول</div>
+                                    <div class="text-[11px] text-purple-400 mt-1">U-V-W Phases / Hall A-B-C</div>
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-5 gap-3 items-center text-center pt-2 border-t border-slate-800">
+                                <div class="col-span-2 text-right text-xs text-slate-400 pr-2">
+                                    نقل الحركة والإيقاف الآمن على الطريق:
+                                </div>
+                                <div class="text-cyan-400 font-bold text-xl">↓</div>
+                                <button onclick="selectStage('drivetrain_brakes')" id="stage-btn-drivetrain_brakes" class="col-span-2 stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">🚲</div>
+                                    <div class="font-bold text-sm">7. منظومة النقل والفرامل الميكانيكية</div>
+                                    <div class="text-[11px] text-cyan-400 mt-1">Chain / Gears / Hydraulic Disc Brakes</div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="stage-details-panel" class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 transition-all"></div>
+                </div>
+            </section>
+
+            <!-- ================= المختبر 3 ================= -->
+            <section id="section-lab-faults" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 text-xs font-bold">دليل ورشة الصيانة</span>
+                            <h2 class="text-2xl font-extrabold mt-2">مشخّص أعطال الدراجة الكهربائية (E-Bike Troubleshooter)</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">ابحث بأعراض العطل للوصول إلى الجزء المتضرر، القياسات المطلوبة، وخطوات الإصلاح الآمنة.</p>
+                        </div>
+                        <div class="w-full md:w-72">
+                            <input type="text" id="fault-search" oninput="filterFaults()" placeholder="ابحث مثل: لا يدور أو تقطيع أو شحن أو فرامل..." class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-sky-500">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 mb-6" id="fault-filters">
+                        <button onclick="setFaultCategory('all', this)" class="fault-cat-btn active px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white">جميع الأعطال</button>
+                        <button onclick="setFaultCategory('battery', this)" class="fault-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">البطارية والشحن</button>
+                        <button onclick="setFaultCategory('motor', this)" class="fault-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">المحرك ووحدة التحكم</button>
+                        <button onclick="setFaultCategory('sensors', this)" class="fault-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">الحساسات والشاشة</button>
+                        <button onclick="setFaultCategory('mechanics', this)" class="fault-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">الميكانيكا والفرامل</button>
+                    </div>
+
+                    <div id="faults-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+                </div>
+            </section>
+
+            <!-- ================= الاختبار التقييمي الشامل ================= -->
+            <section id="section-quiz" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold">التقييم النهائي</span>
+                            <h2 class="text-2xl font-extrabold mt-2">اختبار الكفاءة في صيانة الدراجات الكهربائية</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">أجب عن الأسئلة العشرة التالية لقياس مدى إتقانك للمهارات النظرية والعملية.</p>
+                        </div>
+                        <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition self-start">
+                            إعادة الاختبار
+                        </button>
+                    </div>
+
+                    <div id="quiz-container" class="space-y-6"></div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div id="quiz-result-box" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-sm"></div>
+                        <button onclick="submitQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-lg shadow-emerald-500/25 transition mr-auto">
+                            تصحيح الاختبار وعرض النتيجة
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم الدعم / Patreon -->
+            <section class="support-section py-4 mt-10 rounded-3xl px-4">
+                <div class="max-w-5xl mx-auto">
+                    <div class="support-card p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-right gap-3.5">
+                            <div class="support-heart-icon">♥</div>
+                            <div>
+                                <p class="font-bold text-slate-800 dark:text-slate-100 mb-0 leading-relaxed text-sm sm:text-base">
+                                    إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد من المحتوى المجاني:
+                                </p>
+                            </div>
+                        </div>
+
+                        <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                            <span>ادعم المحتوى على Patreon</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- تذييل التطبيق -->
+            <footer class="mt-8 pt-6 pb-6 border-t border-slate-200 dark:border-slate-800">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-5">
+                    <div class="flex items-center gap-3.5 text-center md:text-right">
+                        <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 items-center justify-center text-xl shrink-0">
+                            🚲
+                        </div>
+                        <div>
+                            <p class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">
+                                جميع الحقوق محفوظة © 2026 — تصميم وتطوير هيثم زيدان
+                            </p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                المنهاج التدريبي التفاعلي المفتوح لتأهيل مهندسي وفنيي صيانة الدراجات الكهربائية.
+                            </p>
+                        </div>
+                    </div>
+
+                    <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-sky-600 text-white font-bold text-sm transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 shrink-0">
+                        <svg class="w-5 h-5 fill-current text-white transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                        </svg>
+                        <span>تابعني على GitHub</span>
+                    </a>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        let deferredInstallPrompt = null;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            showToast('تم تثبيت التطبيق على جهازك بنجاح! 🎉', 'success');
+        });
+
+        async function shareApp() {
+            const shareData = {
+                title: 'أكاديمية صيانة الدراجات الكهربائية | المنهاج التفاعلي الشامل',
+                text: 'اكتشف المنهاج التفاعلي الشامل لتعلم صيانة وإصلاح الدراجات الكهربائية، بطاريات الليثيوم وأنظمة BMS، محركات BLDC وحساسات هول، ووحدات التحكم مع محاكي الفحص ومشخّص الأعطال الذكي.',
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                    showToast('تمت مشاركة المنهاج بنجاح!', 'success');
+                } catch (err) {
+                    if (err.name !== 'AbortError') {
+                        copyLinkFallback(shareData.url);
+                    }
+                }
+            } else {
+                copyLinkFallback(shareData.url);
+            }
+        }
+
+        function copyLinkFallback(url) {
+            const textArea = document.createElement('textarea');
+            textArea.value = url;
+            textArea.style.position = 'fixed';
+            textArea.style.opacity = '0';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ رابط التطبيق إلى الحافظة لمشاركته 📋', 'success');
+            } catch (err) {
+                showToast('تعذر نسخ الرابط تلقائياً، يمكنك نسخه من شريط العنوان.', 'warning');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        async function installApp() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    showToast('جارٍ تثبيت التطبيق على جهازك...', 'success');
+                }
+                deferredInstallPrompt = null;
+            } else {
+                openInstallModal();
+            }
+        }
+
+        function openInstallModal() {
+            const modal = document.getElementById('install-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInstallModal() {
+            const modal = document.getElementById('install-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        const unitsMeta = [
+            { id: 'unit1', num: '01', title: 'السلامة ومعمارية الدراجة الكهربائية' },
+            { id: 'unit2', num: '02', title: 'بطاريات الليثيوم وأنظمة BMS' },
+            { id: 'unit3', num: '03', title: 'محرك BLDC وحساسات هول' },
+            { id: 'unit4', num: '04', title: 'وحدة التحكم والمقبض و PAS' },
+            { id: 'unit5', num: '05', title: 'الميكانيكا واختبار الحمل والتخرج' },
+        ];
+
+        let state = {
+            currentSection: 'unit1',
+            completedUnits: JSON.parse(localStorage.getItem('ebike_completed_units') || '[]'),
+            quizPassed: JSON.parse(localStorage.getItem('ebike_quiz_passed') || 'false'),
+            darkMode: localStorage.getItem('ebike_dark_mode') === 'true'
+        };
+
+        const ebikeStages = {
+            battery_pack: {
+                title: '1. حزمة بطارية الليثيوم والشاحن (Li-ion Pack & Charger)',
+                voltage: '36V (42V Full) | 48V (54.6V Full) | 52V (58.8V Full)',
+                components: 'خلايا ليثيوم أيون 18650 أو 21700 ملحومة بشرائح النيكل، موصلات التفريغ (XT60/XT90)، منفذ الشحن، وفيوز الحماية.',
+                faults: 'انخفاض السعة والمدى، هبوط الجهد الحاد تحت الحمل (Voltage Sag)، أو احتراق فيوز منفذ الشحن.',
+                tip: 'افحص دائماً توازن الجهود بين مجموعات الخلايا؛ هبوط مجموعة واحدة فقط عن البقية كفيل بإيقاف البطارية كاملة.'
+            },
+            bms_unit: {
+                title: '2. نظام إدارة البطارية (Battery Management System - BMS)',
+                voltage: 'مراقبة كل خلية (3.0V – 4.2V) + حساس حرارة NTC',
+                components: 'متحكم الموازنة، ترانزستورات MOSFET للشحن والتفريغ، مقاومات الموازنة، وأسلاك استشعار المجموعات (Balance Leads).',
+                faults: 'دخول اللوحة في وضع الحماية (0V على الخرج)، تلف موسفتات التفريغ، أو قطع في حساس الحرارة NTC يمنع الشحن.',
+                tip: 'عند استبدال لوحة BMS، وصل سلك الأرضي الرئيسي B- أولاً، ثم ركّب فيشة أسلاك الموازنة بعد فحص ترتيب جهودها بالملتيميتر.'
+            },
+            display_ignition: {
+                title: '3. شاشة العرض ومفتاح التشغيل (LCD Display & Ignition Switch)',
+                voltage: 'تغذية من جهد البطارية الرئيسي + اتصال بيانات رقمي (UART / CAN)',
+                components: 'شاشة LCD/LED، أزرار التحكم بمستوى المساعدة (PAS Levels)، دائرة إرجاع جهد الإشعال (Key Lock Wire)، وخطوط الاتصال TX/RX.',
+                faults: 'عدم إقلاع الشاشة، ظهور أكواد خطأ الاتصال (Error 10 / 30)، أو قراءة غير دقيقة للسرعة ونسبة البطارية.',
+                tip: 'تأكد من أن جهد الشاشة في الإعدادات (P-Settings) يطابق جهد البطارية الفعلي حتى لا يظهر مؤشر البطارية فارغاً أو ممتلئاً باستمرار.'
+            },
+            controller_unit: {
+                title: '4. وحدة التحكم بالمحرك (BLDC Motor Controller)',
+                voltage: 'دخل 36V–52V DC | تغذية داخلية +12V و +5V | خرج نبضات 3-Phase',
+                components: 'مكثفات التنعيم الكبيرة، 6 إلى 12 موسفت قدرة، دائرة خفض الجهد (Step-Down)، والمعالج الدقيق (MCU).',
+                faults: 'قصر في موسفتات القدرة (مما يسبب تيبّس العجلة عند تدويرها باليد)، أو اختفاء جهد +5V المغذي للحساسات.',
+                tip: 'افصل أسلاك الطور الثلاثة عن وحدة التحكم وأدر العجلة باليد؛ إذا أصبحت حرة الدوران فالعطل قطعاً في موسفتات وحدة التحكم.'
+            },
+            bldc_motor: {
+                title: '5. المحرك عديم الفرش وحساسات هول (BLDC Motor & Hall Sensors)',
+                voltage: 'ملفات الطور U-V-W (< 1.5Ω) | حساسات هول +5V و إشارة 0V/5V',
+                components: 'الجزء الثابت (Stator) ذو الملفات النحاسية الثلاثة، المغناطيسات الدائمة، 3 حساسات هول، والتروس الكوكبية (في محركات Geared).',
+                faults: 'تلف أحد حساسات هول (Error 07)، تآكل التروس الكوكبية، دخول الماء والرطوبة، أو تقطع الأسلاك عند مخرج المحور.',
+                tip: 'تأكد من توجيه فتحة دخول الكابل في محور المحرك للأسفل مع عمل انحناءة (Drip Loop) لمنع تسرب مياه الأمطار إلى داخل المحرك.'
+            },
+            driving_inputs: {
+                title: '6. مدخلات القيادة وحساسات الأمان (Throttle, PAS & Brake Cutoffs)',
+                voltage: 'مقبض السرعة: 0.8V–4.2V | PAS: نبضات 0V–5V | الفرامل: إشارة قطع',
+                components: 'مقبض السرعة (Thumb/Twist Throttle)، قرص وحساس حركة البدال (PAS)، ومفاتيح قطع الفرامل في المقبضين.',
+                faults: 'تعليق حساس الفرامل مما يمنع دوران المحرك، تلف حساس هول داخل المقبض (Error 08)، أو انحراف قرص مغناطيسات PAS.',
+                tip: 'عند توقف المحرك فجأة بدون كود خطأ واضح، افصل فيشتي حساس الفرامل أولاً كأسرع خطوة استكشاف للأعطال.'
+            },
+            drivetrain_brakes: {
+                title: '7. منظومة النقل والفرامل الميكانيكية (Drivetrain & Disc Brakes)',
+                voltage: 'منظومة ميكانيكية وهيدروليكية (بدون جهد كهربائي)',
+                components: 'السلسلة، التروس الخلفية، أقراص وتيل الفرامل الهيدروليكية/الميكانيكية، وحلقة تثبيت العزم (Torque Arm).',
+                faults: 'استطالة السلسلة وانزلاقها تحت العزم، تآكل تيل الفرامل أو وجود هواء في الزيت، أو ارتخاء صواميل المحور.',
+                tip: 'في المحركات القوية (750W فأكثر)، تركيب ذراع تثبيت العزم (Torque Arm) ضروري لمنع دوران المحور وكسر هيكل الدراجة.'
+            }
+        };
+
+        const faultDatabase = [
+            {
+                code: 'No Motor / LCD OK',
+                name: 'الشاشة تعمل وتضيء بشكل طبيعي ولكن المحرك لا يستجيب للمقبض أو البدال',
+                category: 'sensors',
+                severity: 'شائع جداً',
+                causes: 'تعليق حساس قطع الفرامل (Brake Cutoff)، انقطاع جهد +5V المغذي للمقبض و PAS، انفصال فيشة المحرك، أو تلف مقبض السرعة.',
+                steps: [
+                    'ارفع العجلة الدافعة عن الأرض وافصل فيشتي حساس الفرامل مؤقتاً للتجربة.',
+                    'قِس جهد التغذية +5V عند فيشة مقبض السرعة، وتأكد من تغير سلك الإشارة بين 0.8V و 4.2V.',
+                    'تحقق من إحكام توصيل فيشة المحرك الرئيسية (الأسهم المتقابلة في الكابل المقاوم للماء).'
+                ]
+            },
+            {
+                code: 'Voltage Sag / Cutout',
+                name: 'انطفاء مفاجئ للدراجة عند التسارع القوي أو صعود المرتفعات رغم امتلاء البطارية',
+                category: 'battery',
+                severity: 'حرج',
+                causes: 'هبوط جهد حاد (Voltage Sag) بسبب ضعف أو عدم توازن إحدى مجموعات خلايا الليثيوم، مما يدفع لوحة BMS لقطع الخرج فوراً لحماية الخلايا.',
+                steps: [
+                    'قِس جهد البطارية الكلي قبل التسارع وأثناء السحب تحت الحمل لملاحظة مقدار الهبوط.',
+                    'افحص جهود مجموعات الخلايا عبر أسلاك الموازنة لتحديد المجموعة الأضعف.',
+                    'نظّف وشدّ نقاط تلامس قاعدة البطارية وموصلات القدرة (XT60 / XT90).'
+                ]
+            },
+            {
+                code: 'Motor Stutter / E07',
+                name: 'اهتزاز وتقطيع المحرك عند الانطلاق مع صوت طنين أو ظهور كود Error 07',
+                category: 'motor',
+                severity: 'عالي',
+                causes: 'تلف أحد حساسات هول الثلاثة داخل المحرك، قطع في أحد أسلاك الإشارة الدقيقة، أو ارتخاء أحد أطوار المحرك (U, V, W).',
+                steps: [
+                    'قِس جهد إشارة حساسات هول الثلاثة (أصفر، أخضر، أزرق) أثناء تدوير العجلة ببطء باليد (يجب أن تتبدل بين 0V و 5V).',
+                    'افحص استمرارية أسلاك الطور الثلاثة وتأكد من عدم وجود تأكسد في الأطراف.',
+                    'استبدل حساس هول التالف أو كابل المحرك إذا كان متضرراً عند مخرج المحور.'
+                ]
+            },
+            {
+                code: 'Stiff Wheel / MOS',
+                name: 'تيبّس ومقاومة ثقيلة عند تدوير العجلة باليد حتى والبطارية مفصولة',
+                category: 'motor',
+                severity: 'حرج',
+                causes: 'قصر في موسفتات القدرة داخل وحدة التحكم (Controller) أو تلامس أسلاك الطور الثلاثة ببعضها نتيجة ذوبان العزل.',
+                steps: [
+                    'افصل البطارية تماماً ثم افصل أسلاك الطور الثلاثة (U, V, W) عن وحدة التحكم.',
+                    'أدر العجلة باليد: إذا أصبحت حرة الحركة فالموسفتات داخل وحدة التحكم تالفة ويجب استبدال الكونترولر أو إصلاحه.',
+                    'إذا بقيت العجلة متيبسة، افحص كابل المحرك أو ملفاته الداخلية من القصر.'
+                ]
+            },
+            {
+                code: 'Not Charging',
+                name: 'البطارية لا تقبل الشحن ومؤشر الشاحن يبقى أخضر عند التوصيل',
+                category: 'battery',
+                severity: 'متوسط',
+                causes: 'احتراق فيوز منفذ الشحن، قطع في كابل الشاحن، أو تفعيل حماية الشحن في BMS بسبب ارتفاع جهد خلية أو تلف حساس الحرارة NTC.',
+                steps: [
+                    'قِس جهد خرج الشاحن بالملتيميتر للتأكد من إخراجه الجهد الصحيح (مثلاً 42V أو 54.6V).',
+                    'افحص فيوز دائرة الشحن ومقبس الشحن داخل البطارية.',
+                    'افحص جهود خلايا البطارية وحالة حساس الحرارة NTC على لوحة BMS.'
+                ]
+            },
+            {
+                code: 'No Power / E10',
+                name: 'الشاشة لا تضيء نهائياً أو يظهر خطأ اتصال (Error 10 / Error 30)',
+                category: 'sensors',
+                severity: 'متوسط',
+                causes: 'انقطاع تغذية البطارية، تلف زر التشغيل في الشاشة، رطوبة في الفيش المقاومة للماء، أو انقطاع خط الاتصال TX/RX مع الكونترولر.',
+                steps: [
+                    'تأكد من خروج الجهد الكلي من البطارية عند أطراف التفريغ.',
+                    'افحص فيشة الشاشة وجففها ونظفها بمنظف إلكترونيات إذا تعرضت للرطوبة.',
+                    'تحقق من وصول جهد البطارية إلى الشاشة وعودة جهد الإشعال (Ignition) إلى وحدة التحكم.'
+                ]
+            },
+            {
+                code: 'Grinding Noise',
+                name: 'صوت احتكاك تروس داخل محرك الصرة (Geared Hub) أثناء الدوران',
+                category: 'mechanics',
+                severity: 'متوسط',
+                causes: 'تآكل أو تكسر أسنان التروس الكوكبية المصنوعة من النايلون، جفاف الشحم الداخلي، أو تلف رولمان البلي (Bearings).',
+                steps: [
+                    'افتح غطاء محرك الصرة بعد فصل الكابل وفحص التروس الكوكبية الثلاثة والترس الحلقي.',
+                    'استبدل مجموعة التروس الكوكبية المتآكلة وشحّمها بشحم مخصص للتروس البلاستيكية/المعدنية.',
+                    'تحقق من سلامة رولمان البلي ومانع تسرب الماء قبل إغلاق المحرك.'
+                ]
+            },
+            {
+                code: 'Weak Braking / Rub',
+                name: 'ضعف استجابة الفرامل أو سماع صوت احتكاك مستمر في قرص الفرامل',
+                category: 'mechanics',
+                severity: 'عالي',
+                causes: 'تآكل تيل الفرامل، اعوجاج القرص المعدني (Rotor)، وجود هواء في دائرة الفرامل الهيدروليكية، أو عدم محاذاة الكاليبر.',
+                steps: [
+                    'افحص سماكة تيل الفرامل واستبدله إذا قل عن 1.5 مم، ونظّف القرص بكحول الإيزوبروبيل.',
+                    'أعد محاذاة حامل الفرامل (Caliper) وعدّل أي انحناء بسيط في القرص.',
+                    'أجرِ عملية تنسيم الزيت (Brake Bleeding) إذا كان مقبض الفرامل الهيدروليكية إسفنجياً.'
+                ]
+            }
+        ];
+
+        const quizQuestions = [
+            {
+                q: '1. ما الإجراء الإلزامي للسلامة قبل فك أو فحص أسلاك وحدة التحكم (Controller) في الدراجة الكهربائية؟',
+                options: [
+                    'الاكتفاء بإطفاء الشاشة من زر التشغيل',
+                    'فصل البطارية الرئيسية وتفريغ مكثفات وحدة التحكم ورفع العجلة الدافعة عن الأرض',
+                    'توصيل الشاحن أثناء الفك',
+                    'الضغط على مقبض السرعة لتفريغ الشحنة'
+                ],
+                answer: 1,
+                explanation: 'تحتفظ مكثفات وحدة التحكم بشحنة كهربائية بعد فصل البطارية، كما يجب فصل البطارية ورفع العجلة لتجنب أي قصر أو دوران مفاجئ.'
+            },
+            {
+                q: '2. ما هو جهد الشحن الكامل (100%) القياسي لحزمة بطارية ليثيوم أيون 48V (تكوين 13S)؟',
+                options: [
+                    '42.0 فولت',
+                    '48.0 فولت',
+                    '54.6 فولت',
+                    '58.8 فولت'
+                ],
+                answer: 2,
+                explanation: 'تتكون بطارية 48V القياسية من 13 مجموعة على التوالي (13S)، وجهد الشحن الكامل لكل خلية هو 4.2V، أي 13 × 4.2 = 54.6V.'
+            },
+            {
+                q: '3. عند تدوير عجلة الدراجة الكهربائية باليد (والبطارية مفصولة) وملاحظة تيبّس ومقاومة مغناطيسية ثقيلة تزول فور فصل أسلاك المحرك عن وحدة التحكم، فما السبب المرجح؟',
+                options: [
+                    'انخفاض ضغط الإطار الخلفي',
+                    'قصر في موسفتات القدرة داخل وحدة التحكم (Controller)',
+                    'تلف حساس قطع الفرامل',
+                    'انتهاء شحن بطارية الشاشة'
+                ],
+                answer: 1,
+                explanation: 'تلف وقصر موسفتات القدرة في وحدة التحكم يؤدي إلى قصر أطوار المحرك الثلاثة معاً، مما يولّد مقاومة كبح مغناطيسية قوية عند تدوير العجلة.'
+            },
+            {
+                q: '4. ما نطاق الجهد الطبيعي لسلك الإشارة في مقبض السرعة (Hall Throttle) السليم من وضع السكون إلى أقصى سرعة؟',
+                options: [
+                    'من 0V إلى 12V',
+                    'من حوالي 0.8V في السكون إلى حوالي 3.6V–4.2V عند أقصى تدوير',
+                    'ثابت دائماً عند 5.0V',
+                    'جهد متردد 220V AC'
+                ],
+                answer: 1,
+                explanation: 'يعطي مقبض السرعة المزود بحساس هول ~0.8V في وضع عدم الضغط ويرتفع تدريجياً حتى ~4.2V لإبلاغ وحدة التحكم بالسرعة المطلوبة.'
+            },
+            {
+                q: '5. كيف تتحقق من سلامة حساسات هول الثلاثة (Hall Sensors) داخل محرك BLDC؟',
+                options: [
+                    'بقياس مقاومة الأطوار الثلاثة فقط',
+                    'بقياس جهد أسلاك الإشارة الثلاثة أثناء تدوير العجلة ببطء وملاحظة تبديلها بين 0V و ~5V',
+                    'بتوصيل 48V مباشرة على أسلاك الحساسات',
+                    'بفحص ضغط السلسلة'
+                ],
+                answer: 1,
+                explanation: 'تتغذى حساسات هول بـ +5V، وعند مرور أقطاب المغناطيس أمامها أثناء تدوير العجلة يتبدل خرج كل حساس بانتظام بين 0V و ~5V.'
+            },
+            {
+                q: '6. ما الوظيفة الأساسية لمفاتيح قطع الفرامل (Brake Cutoff Sensors) في الدراجة الكهربائية؟',
+                options: [
+                    'شحن البطارية أثناء النزول من المرتفعات فقط',
+                    'إرسال إشارة فورية لوحدة التحكم لقطع الطاقة عن المحرك بمجرد الضغط على مقبض الفرامل',
+                    'زيادة عزم المحرك عند المنعطفات',
+                    'تغيير إعدادات الشاشة تلقائياً'
+                ],
+                answer: 1,
+                explanation: 'تضمن مفاتيح قطع الفرامل إيقاف دفع المحرك فوراً عند الفرملة لزيادة الأمان وتقليل مسافة التوقف.'
+            },
+            {
+                q: '7. ما المقصود بظاهرة هبوط الجهد (Voltage Sag) غير الطبيعي في بطارية الدراجة الكهربائية؟',
+                options: [
+                    'ارتفاع جهد البطارية عند تشغيل المصباح',
+                    'انخفاض حاد ومفاجئ في جهد البطارية تحت الحمل الثقيل بسبب ارتفاع المقاومة الداخلية أو ضعف الخلايا',
+                    'توقف عداد السرعة عن العمل فقط',
+                    'زيادة سعة البطارية مع الوقت'
+                ],
+                answer: 1,
+                explanation: 'الهبوط الحاد للجهد عند التسارع يدل على تقادم الخلايا أو عدم توازنها، وقد يؤدي إلى قطع لوحة BMS للتيار لحماية الخلية الأضعف.'
+            },
+            {
+                q: '8. ما الميزة الرئيسية للمحرك الوسطي (Mid-Drive Motor) مقارنة بمحرك الصرة (Hub Motor)؟',
+                options: [
+                    'لا يحتاج إلى سلسلة أو تروس نهائياً',
+                    'يستفيد من تروس نقل الحركة بالدراجة مما يمنح كفاءة وعزماً أعلى في صعود المرتفعات وتوزيع وزن متوازن',
+                    'يعمل بدون بطارية ليثيوم',
+                    'لا يحتوي على أي حساسات إلكترونية'
+                ],
+                answer: 1,
+                explanation: 'ينقل المحرك الوسطي قدرته عبر سلسلة وتروس الدراجة، مما يسمح للمحرك بالعمل ضمن نطاق سرعته الأمثل عند صعود المرتفعات.'
+            },
+            {
+                q: '9. ماذا يحدث إذا تعرض أحد أسلاك حساس الحرارة (NTC) داخل حزمة بطارية الليثيوم للقطع؟',
+                options: [
+                    'تزداد سرعة الدراجة للضعف',
+                    'تمنع لوحة BMS عملية الشحن (وأحياناً التفريغ) كإجراء حماية حراري',
+                    'يتحول جهد البطارية من 36V إلى 52V',
+                    'لا يؤثر على عمل البطارية إطلاقاً'
+                ],
+                answer: 1,
+                explanation: 'تعتمد لوحة BMS على مقاومة حساس NTC لمراقبة حرارة الخلايا؛ وأي قطع أو قصر فيه يُقرأ كحرارة خطيرة فيتم إيقاف الشحن.'
+            },
+            {
+                q: '10. ما الفائدة من تركيب ذراع تثبيت العزم (Torque Arm) على محور محرك الصرة عالي القدرة؟',
+                options: [
+                    'تبريد الشاحن أثناء الشحن السريع',
+                    'منع دوران محور المحرك داخل شوكة أو هيكل الدراجة تحت العزم العالي وحماية الأسلاك من الالتواء والقطع',
+                    'تقليل استهلاك تيل الفرامل الخلفية',
+                    'زيادة جهد البطارية بمقدار 5 فولت'
+                ],
+                answer: 1,
+                explanation: 'ينقل ذراع تثبيت العزم رد فعل عزم الدوران بأمان إلى هيكل الدراجة ويمنع كسر نقاط تثبيت المحور أو تمزق كابل المحرك.'
+            }
+        ];
+
+        function initApp() {
+            if (state.darkMode) {
+                document.documentElement.classList.add('dark');
+            }
+            renderSidebar();
+            updateProgressUI();
+            navigateTo(state.currentSection);
+            selectStage('battery_pack');
+            renderFaults(faultDatabase);
+            renderQuiz();
+        }
+
+        function toggleTheme() {
+            state.darkMode = !state.darkMode;
+            localStorage.setItem('ebike_dark_mode', state.darkMode);
+            document.documentElement.classList.toggle('dark', state.darkMode);
+            if (state.currentSection === 'lab-tester') {
+                updateTesterSimulation();
+            }
+        }
+
+        function renderSidebar() {
+            const navList = document.getElementById('nav-list');
+            navList.innerHTML = unitsMeta.map(unit => {
+                const isCompleted = state.completedUnits.includes(unit.id);
+                const isActive = state.currentSection === unit.id;
+                return `
+                    <button onclick="navigateTo('${unit.id}')" class="w-full flex items-start justify-between px-3.5 py-3 rounded-2xl text-right text-sm transition ${
+                        isActive
+                        ? 'bg-sky-600 text-white font-bold shadow-md shadow-sky-500/20'
+                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium'
+                    }">
+                        <div class="flex items-start gap-3 min-w-0 flex-1">
+                            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${
+                                isActive
+                                ? 'bg-white/20 text-white'
+                                : isCompleted
+                                    ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400'
+                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
+                            }">${isCompleted ? '✓' : unit.num}</span>
+                            <span class="min-w-0 flex-1 leading-snug break-words">${unit.title}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function navigateTo(sectionId) {
+            state.currentSection = sectionId;
+            document.querySelectorAll('.course-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById('section-' + sectionId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+            renderSidebar();
+            closeMobileMenu();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (sectionId === 'lab-tester') {
+                setTimeout(updateTesterSimulation, 50);
+            }
+        }
+
+        function completeUnit(unitId, nextSectionId) {
+            if (!state.completedUnits.includes(unitId)) {
+                state.completedUnits.push(unitId);
+                localStorage.setItem('ebike_completed_units', JSON.stringify(state.completedUnits));
+                showToast('أحسنت! تم تسجيل إتمام الوحدة بنجاح 🎉', 'success');
+            }
+            updateProgressUI();
+            if (nextSectionId) {
+                navigateTo(nextSectionId);
+            }
+        }
+
+        function updateProgressUI() {
+            const totalSteps = unitsMeta.length + 1;
+            const doneSteps = state.completedUnits.length + (state.quizPassed ? 1 : 0);
+            const percent = Math.round((doneSteps / totalSteps) * 100);
+
+            document.getElementById('progress-percentage').textContent = percent + '%';
+            document.getElementById('progress-bar').style.width = percent + '%';
+
+            const textEl = document.getElementById('progress-text');
+            if (percent === 100) {
+                textEl.textContent = 'مبارك! لقد أتممت المنهاج التدريبي والاختبار بنجاح.';
+            } else {
+                textEl.textContent = `أنجزت ${state.completedUnits.length} من 5 وحدات ${state.quizPassed ? '+ اجتياز الاختبار' : ''}`;
+            }
+        }
+
+        function resetProgress() {
+            state.completedUnits = [];
+            state.quizPassed = false;
+            localStorage.removeItem('ebike_completed_units');
+            localStorage.removeItem('ebike_quiz_passed');
+            renderSidebar();
+            updateProgressUI();
+            resetQuiz();
+            showToast('تمت إعادة تعيين سجل التقدم.', 'info');
+        }
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.remove('translate-x-full');
+            backdrop.classList.remove('hidden');
+        });
+
+        function closeMobileMenu() {
+            sidebar.classList.add('translate-x-full');
+            backdrop.classList.add('hidden');
+        }
+
+        let testerMode = 'comp';
+        let selectedBatteryType = '36V';
+
+        function switchTesterMode(mode) {
+            testerMode = mode;
+            const btnComp = document.getElementById('mode-btn-comp');
+            const btnGas = document.getElementById('mode-btn-gas');
+            const ctrlComp = document.getElementById('controls-comp');
+            const ctrlGas = document.getElementById('controls-gas');
+            const titleEl = document.getElementById('canvas-header-title');
+
+            if (mode === 'comp') {
+                btnComp.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow transition';
+                btnGas.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+                ctrlComp.classList.remove('hidden');
+                ctrlGas.classList.add('hidden');
+                titleEl.textContent = 'محاكاة فحص أطوار محرك BLDC (U-V-W) وحساسات هول';
+            } else {
+                btnGas.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow transition';
+                btnComp.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+                ctrlGas.classList.remove('hidden');
+                ctrlComp.classList.add('hidden');
+                titleEl.textContent = 'محاكاة هبوط جهد البطارية تحت الحمل (Voltage Sag)';
+            }
+            updateTesterSimulation();
+        }
+
+        function setGasType(batType) {
+            selectedBatteryType = batType;
+            const b1 = document.getElementById('gas-btn-r600a');
+            const b2 = document.getElementById('gas-btn-r134a');
+            if (batType === '36V') {
+                b1.className = 'py-2.5 rounded-xl text-xs font-bold bg-sky-600 text-white border border-sky-600';
+                b2.className = 'py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-tech-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+            } else {
+                b2.className = 'py-2.5 rounded-xl text-xs font-bold bg-sky-600 text-white border border-sky-600';
+                b1.className = 'py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-tech-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+            }
+            updateTesterSimulation();
+        }
+
+        function updateTesterSimulation() {
+            const canvas = document.getElementById('testerCanvas');
+            if (!canvas) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            canvas.width = rect.width * window.devicePixelRatio;
+            canvas.height = rect.height * window.devicePixelRatio;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+
+            const w = rect.width;
+            const h = rect.height;
+            ctx.clearRect(0, 0, w, h);
+
+            if (testerMode === 'comp') {
+                const rVal = parseFloat(document.getElementById('comp-r-slider').value);
+                const iVal = parseFloat(document.getElementById('comp-s-slider').value);
+                const fault = document.getElementById('comp-fault-select').value;
+
+                document.getElementById('comp-r-val').textContent = `${rVal.toFixed(1)} Ω`;
+                document.getElementById('comp-s-val').textContent = `${iVal.toFixed(1)} A`;
+
+                let ohmDisplay = `${rVal.toFixed(1)} Ω`;
+                let hallDisplay = '5.0V Pulse';
+                let dropDisplay = (rVal * iVal).toFixed(1) + ' V';
+                let statusText = 'محرك سليم ✓';
+                let statusColor = 'text-emerald-600 dark:text-emerald-400';
+
+                if (fault === 'open') {
+                    ohmDisplay = 'OL (طور W)';
+                    dropDisplay = '0.0 V';
+                    statusText = 'قطع في الطور W ✗';
+                    statusColor = 'text-rose-500';
+                } else if (fault === 'short') {
+                    ohmDisplay = '0.0 Ω (قصر)';
+                    dropDisplay = 'Overcurrent';
+                    statusText = 'قصر بين الأطوار ⚠️';
+                    statusColor = 'text-amber-500';
+                } else if (fault === 'ground') {
+                    hallDisplay = 'Hall B: 0.0V';
+                    dropDisplay = 'Stutter';
+                    statusText = 'عطل حساس هول B ✗';
+                    statusColor = 'text-rose-500';
+                }
+
+                document.getElementById('stat-comp-rs').textContent = ohmDisplay;
+                document.getElementById('stat-comp-gnd').textContent = hallDisplay;
+                document.getElementById('stat-comp-amp').textContent = dropDisplay;
+                const statusEl = document.getElementById('stat-comp-status');
+                statusEl.textContent = statusText;
+                statusEl.className = `text-xs font-extrabold ${statusColor}`;
+
+                ctx.fillStyle = '#0f172a';
+                ctx.strokeStyle = '#334155';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(20, 15, w - 40, 56, 12);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#38bdf8';
+                ctx.font = 'bold 13px Tajawal';
+                ctx.fillText('قراءة جهاز الفحص (Multimeter Ohm & Hall Tester):', 35, 38);
+
+                ctx.fillStyle = fault === 'normal' ? '#34d399' : '#f43f5e';
+                ctx.font = 'bold 16px monospace';
+                ctx.fillText(`Phases: ${ohmDisplay}   |   ${hallDisplay}`, 35, 60);
+
+                const cx = w / 2;
+                const cy = h / 2 + 34;
+
+                // رسم جسم محرك BLDC الدائري
+                ctx.fillStyle = '#1e293b';
+                ctx.strokeStyle = fault === 'normal' ? '#0284c7' : '#f43f5e';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.arc(cx, cy, 68, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = 'bold 11px Tajawal';
+                ctx.textAlign = 'center';
+                ctx.fillText('BLDC STATOR', cx, cy - 42);
+
+                const pU = { x: cx - 42, y: cy + 8 };
+                const pV = { x: cx, y: cy + 28 };
+                const pW = { x: cx + 42, y: cy + 8 };
+
+                // خطوط توصيل النجمة الداخلية للمحرك
+                ctx.strokeStyle = fault === 'short' ? '#f59e0b' : '#38bdf8';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - 6);
+                ctx.lineTo(pU.x, pU.y);
+                ctx.moveTo(cx, cy - 6);
+                ctx.lineTo(pV.x, pV.y);
+                ctx.stroke();
+
+                ctx.strokeStyle = fault === 'open' ? '#ef4444' : fault === 'short' ? '#f59e0b' : '#38bdf8';
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - 6);
+                ctx.lineTo(pW.x, pW.y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#fbbf24';
+                ctx.font = 'bold 11px monospace';
+                ctx.fillText(fault === 'open' ? 'W: OPEN' : `${rVal.toFixed(1)} Ω`, cx, cy - 18);
+
+                [
+                    { pos: pU, label: 'U', color: '#facc15' },
+                    { pos: pV, label: 'V', color: '#34d399' },
+                    { pos: pW, label: 'W', color: fault === 'open' ? '#f43f5e' : '#38bdf8' }
+                ].forEach(p => {
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.pos.x, p.pos.y, 13, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = 'bold 11px monospace';
+                    ctx.fillText(p.label, p.pos.x, p.pos.y + 4);
+                });
+
+                // شريط حساسات هول أسفل المحرك
+                ctx.fillStyle = fault === 'ground' ? '#f43f5e' : '#34d399';
+                ctx.font = 'bold 11px monospace';
+                ctx.fillText(`HALL SENSORS: A[5V]  B[${fault === 'ground' ? 'ERR 0V' : '5V'}]  C[5V]`, cx, cy + 88);
+                ctx.textAlign = 'right';
+            } else {
+                const amps = parseInt(document.getElementById('gas-temp-slider').value);
+                document.getElementById('gas-temp-val').textContent = `${amps} A`;
+
+                const fullVoltage = selectedBatteryType === '36V' ? 42.0 : 54.6;
+                const internalRes = selectedBatteryType === '36V' ? 0.14 : 0.16;
+                const sagDrop = amps * internalRes;
+                const loadVoltage = Math.max(0, fullVoltage - sagDrop);
+                const powerWatts = loadVoltage * amps;
+
+                document.getElementById('stat-ntc-ohm').textContent = `${loadVoltage.toFixed(1)} V`;
+                document.getElementById('stat-gas-psi').textContent = `${Math.round(powerWatts)} W`;
+
+                const diagEl = document.getElementById('gas-diag-text');
+                diagEl.textContent = `عند سحب ${amps}A من بطارية ${selectedBatteryType} مشحونة بالكامل (${fullVoltage}V)، يهبط الجهد بمقدار ${sagDrop.toFixed(2)}V ليصل إلى ${loadVoltage.toFixed(1)}V بقدرة خرج ${Math.round(powerWatts)}W.`;
+
+                const gaugeX = w * 0.32;
+                const gaugeY = h * 0.54;
+                const radius = Math.min(w * 0.22, h * 0.34);
+
+                ctx.fillStyle = '#0f172a';
+                ctx.strokeStyle = '#0284c7';
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.arc(gaugeX, gaugeY, radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(gaugeX, gaugeY, radius - 14, Math.PI * 0.75, Math.PI * 2.25);
+                ctx.stroke();
+
+                const minV = selectedBatteryType === '36V' ? 30.0 : 39.0;
+                const normVolt = Math.max(0, Math.min(1, (loadVoltage - minV) / (fullVoltage - minV)));
+                const angle = Math.PI * 0.75 + normVolt * (Math.PI * 1.5);
+                ctx.strokeStyle = sagDrop > 4.2 ? '#f43f5e' : '#f97316';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(gaugeX, gaugeY);
+                ctx.lineTo(gaugeX + Math.cos(angle) * (radius - 20), gaugeY + Math.sin(angle) * (radius - 20));
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 12px Tajawal';
+                ctx.textAlign = 'center';
+                ctx.fillText('الجهد تحت الحمل', gaugeX, gaugeY + radius + 22);
+                ctx.fillStyle = '#fbbf24';
+                ctx.font = 'bold 14px monospace';
+                ctx.fillText(`${loadVoltage.toFixed(1)}V`, gaugeX, gaugeY + 28);
+
+                const barX = w * 0.65;
+                const barY = h * 0.22;
+                const barW = w * 0.24;
+                const barH = h * 0.58;
+
+                ctx.fillStyle = '#1e293b';
+                ctx.strokeStyle = '#475569';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(barX, barY, barW, barH, 12);
+                ctx.fill();
+                ctx.stroke();
+
+                const fillRatio = Math.min(1, powerWatts / 1800);
+                const fillH = (barH - 12) * fillRatio;
+                ctx.fillStyle = '#0ea5e9';
+                ctx.beginPath();
+                ctx.roundRect(barX + 6, barY + barH - 6 - fillH, barW - 12, fillH, 8);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 12px Tajawal';
+                ctx.fillText('القدرة الفعلية (W)', barX + barW / 2, barY + barH + 22);
+                ctx.fillStyle = '#38bdf8';
+                ctx.font = 'bold 14px monospace';
+                ctx.fillText(`${Math.round(powerWatts)} W`, barX + barW / 2, barY - 10);
+                ctx.textAlign = 'right';
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            if (state.currentSection === 'lab-tester') updateTesterSimulation();
+        });
+
+        function selectStage(stageKey) {
+            document.querySelectorAll('.stage-card').forEach(btn => {
+                btn.classList.remove('border-sky-400', 'bg-slate-700', 'active-stage');
+                btn.classList.add('border-slate-700');
+            });
+            const activeBtn = document.getElementById('stage-btn-' + stageKey);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-slate-700');
+                activeBtn.classList.add('border-sky-400', 'bg-slate-700', 'active-stage');
+            }
+
+            const data = ebikeStages[stageKey];
+            const panel = document.getElementById('stage-details-panel');
+            panel.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-700">
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">${data.title}</h3>
+                        <span class="px-3 py-1 rounded-xl bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 text-xs font-bold font-mono">${data.voltage}</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                            <span class="font-bold text-sky-600 dark:text-sky-400 block mb-1">🔧 المكونات الرئيسية في هذه المرحلة:</span>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">${data.components}</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                            <span class="font-bold text-rose-600 dark:text-rose-400 block mb-1">⚠️ أشهر الأعطال في هذه المرحلة:</span>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">${data.faults}</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-900 dark:text-emerald-200">
+                        <strong>💡 نصيحة الخبير الميدانية:</strong> ${data.tip}
+                    </div>
+                </div>
+            `;
+        }
+
+        let currentFaultCategory = 'all';
+
+        function setFaultCategory(cat, btnEl) {
+            currentFaultCategory = cat;
+            document.querySelectorAll('.fault-cat-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+            });
+            if (btnEl) {
+                btnEl.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+                btnEl.classList.add('bg-sky-600', 'text-white');
+            }
+            filterFaults();
+        }
+
+        function filterFaults() {
+            const query = document.getElementById('fault-search').value.trim().toLowerCase();
+            const filtered = faultDatabase.filter(item => {
+                const matchCat = currentFaultCategory === 'all' || item.category === currentFaultCategory;
+                const matchText = item.code.toLowerCase().includes(query) ||
+                                  item.name.toLowerCase().includes(query) ||
+                                  item.causes.toLowerCase().includes(query);
+                return matchCat && matchText;
+            });
+            renderFaults(filtered);
+        }
+
+        function renderFaults(list) {
+            const grid = document.getElementById('faults-grid');
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400">لا توجد نتائج مطابقة لبحثك. جرّب كلمة أخرى مثل "لا يدور" أو "تقطيع" أو "شحن" أو "فرامل".</div>`;
+                return;
+            }
+            grid.innerHTML = list.map(f => `
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-xl bg-rose-500 text-white font-mono font-extrabold text-xs">${f.code}</span>
+                            <span class="text-xs font-bold text-slate-400">الأولوية: ${f.severity}</span>
+                        </div>
+                        <h4 class="font-bold text-base text-slate-900 dark:text-white mb-2">${f.name}</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3"><strong>السبب المحتمل:</strong> ${f.causes}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-200 dark:border-slate-700">
+                        <span class="text-xs font-bold text-sky-600 dark:text-sky-400 block mb-1.5">خطوات الفحص والإصلاح:</span>
+                        <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside">
+                            ${f.steps.map(s => `<li>${s}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizQuestions.map((item, qIdx) => `
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700" id="q-block-${qIdx}">
+                    <h4 class="font-bold text-base mb-3 text-slate-900 dark:text-white">${item.q}</h4>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-sky-500 transition">
+                                <input type="radio" name="quiz-q-${qIdx}" value="${oIdx}" class="w-4 h-4 accent-sky-600">
+                                <span class="text-sm">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="q-feedback-${qIdx}" class="hidden mt-3 p-3 rounded-xl text-xs leading-relaxed"></div>
+                </div>
+            `).join('');
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            let answeredCount = 0;
+
+            quizQuestions.forEach((item, qIdx) => {
+                const selected = document.querySelector(`input[name="quiz-q-${qIdx}"]:checked`);
+                const feedback = document.getElementById(`q-feedback-${qIdx}`);
+                feedback.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-300', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+
+                if (selected) {
+                    answeredCount++;
+                    const val = parseInt(selected.value);
+                    if (val === item.answer) {
+                        score++;
+                        feedback.classList.add('bg-emerald-100', 'text-emerald-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-300');
+                        feedback.innerHTML = `<strong>✓ إجابة صحيحة!</strong> ${item.explanation}`;
+                    } else {
+                        feedback.classList.add('bg-rose-100', 'text-rose-800', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+                        feedback.innerHTML = `<strong>✗ إجابة غير صحيحة.</strong> الإجابة الصحيحة هي: <em>${item.options[item.answer]}</em>.<br>${item.explanation}`;
+                    }
+                } else {
+                    feedback.classList.add('bg-rose-100', 'text-rose-800', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+                    feedback.innerHTML = `يرجى اختيار إجابة لهذا السؤال. التوضيح: ${item.explanation}`;
+                }
+            });
+
+            if (answeredCount < quizQuestions.length) {
+                showToast('يرجى الإجابة على جميع الأسئلة قبل عرض النتيجة النهائية.', 'warning');
+                return;
+            }
+
+            const resultBox = document.getElementById('quiz-result-box');
+            resultBox.classList.remove('hidden');
+            const percent = Math.round((score / quizQuestions.length) * 100);
+            resultBox.innerHTML = `النتيجة النهائية: ${score} من ${quizQuestions.length} (${percent}%) — ${percent >= 75 ? 'ممتاز! لقد اجتزت الاختبار بنجاح 🏆' : 'يُنصح بمراجعة الوحدات وإعادة المحاولة.'}`;
+
+            if (percent >= 75) {
+                state.quizPassed = true;
+                localStorage.setItem('ebike_quiz_passed', 'true');
+                updateProgressUI();
+                showToast('مبارك! اجتزت اختبار الكفاءة بنجاح 🏆', 'success');
+            }
+        }
+
+        function resetQuiz() {
+            renderQuiz();
+            document.getElementById('quiz-result-box').classList.add('hidden');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                warning: 'bg-amber-500 text-white',
+                info: 'bg-slate-800 text-white'
+            };
+            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-lg text-sm font-bold transition-all duration-300 transform translate-y-2 opacity-0`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>

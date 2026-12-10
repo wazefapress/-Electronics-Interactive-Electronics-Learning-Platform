@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورشة صيانة الإلكترونيات Pro | الدليل التفاعلي الشامل</title>
+
+    <!-- أكواد تحسين محركات البحث (SEO) ووسائل التواصل الاجتماعي -->
+    <meta name="description" content="ورشة صيانة الإلكترونيات Pro: الدليل التعليمي والتفاعلي الشامل لتأسيس وتجهيز ورش صيانة الإلكترونيات، يتضمن خارطة طريق هندسية، حاسبة تكاليف ذكية، دليل معدات، وقائمة جاهزية.">
+    <meta name="keywords" content="ورشة صيانة الإلكترونيات Pro, تأسيس ورشة إلكترونيات, معدات صيانة الإلكترونيات, حاسبة تكلفة ورشة صيانة, حماية ESD, ميكروسكوب لحام, ملتيميتر">
+    <meta name="author" content="هيثم زيدان - Haytham Zeidan">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#060913">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ورشة صيانة الإلكترونيات Pro">
+
+    <!-- Open Graph / Facebook & WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ورشة صيانة الإلكترونيات Pro">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:title" content="ورشة صيانة الإلكترونيات Pro | الدليل التفاعلي لتأسيس الورش">
+    <meta property="og:description" content="خطط لتأسيس ورشة صيانة الإلكترونيات باحترافية: خارطة طريق متكاملة، حاسبة ميزانية ذكية، دليل معدات، واختبار معايير السلامة ESD.">
+    <meta property="og:image" content="https://placehold.co/1200x630/060913/06B6D4?text=Electronics+Repair+Workshop+Pro">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ورشة صيانة الإلكترونيات Pro | الدليل التفاعلي لتأسيس الورش">
+    <meta name="twitter:description" content="منصة تعليمية تفاعلية لتأسيس وتجهيز ورش صيانة الإلكترونيات من الصفر حتى الاحتراف.">
+    <meta name="twitter:image" content="https://placehold.co/1200x630/060913/06B6D4?text=Electronics+Repair+Workshop+Pro">
+
+    <!-- البيانات المنظمة (JSON-LD Schema.org) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "ورشة صيانة الإلكترونيات Pro",
+      "alternateName": "Electronics Repair Workshop Pro",
+      "description": "تطبيق ويب تعليمي وتفاعلي شامل لتأسيس وتجهيز ورش صيانة الإلكترونيات، يشمل حاسبة ميزانية، خارطة طريق، دليل أدوات، واختبار سلامة ESD.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ar",
+      "author": {
+        "@type": "Person",
+        "name": "هيثم زيدان",
+        "url": "https://github.com/wazefapress"
+      }
+    }
+    </script>
+
+    <!-- ملف PWA Manifest مدمج لدعم التثبيت -->
+    <link rel="manifest" id="pwa-manifest">
+
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خطوط عربية عصرية (Tajawal و Cairo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- مكتبة الأيقونات Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        heading: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        tech: {
+                            950: '#060913',
+                            900: '#0B1120',
+                            800: '#111827',
+                            700: '#1E293B',
+                            cyan: '#06B6D4',
+                            emerald: '#10B981',
+                            amber: '#F59E0B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تخصيص شريط التمرير والتأثيرات البصرية */
+        body {
+            background-color: #060913;
+            color: #F8FAFC;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* خلفية شبكية هندسية خفيفة */
+        .pcb-grid {
+            background-size: 32px 32px;
+            background-image: linear-gradient(to right, rgba(30, 41, 59, 0.4) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(30, 41, 59, 0.4) 1px, transparent 1px);
+        }
+
+        .glass-card {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.5);
+        }
+
+        /* إخفاء شريط التمرير الأفقي في القوائم المنسدلة للموبايل */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* تأثيرات الانتقال */
+        .tab-content {
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen pcb-grid flex flex-col font-sans selection:bg-cyan-500 selection:text-white">
+
+    <!-- رسالة تنبيه عائمة مخصصة (بديل alert) -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- نافذة تعليمات تثبيت التطبيق للمتصفحات التي لا تدعم التثبيت التلقائي (مثل iOS Safari) -->
+    <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+        <div class="glass-card max-w-md w-full rounded-2xl p-6 border border-cyan-500/40 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
+                        <i class="ph-bold ph-device-mobile-camera text-xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-white">تثبيت ورشة صيانة الإلكترونيات Pro</h3>
+                </div>
+                <button onclick="closeInstallModal()" class="text-slate-400 hover:text-white p-1">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                يمكنك تثبيت التطبيق على شاشتك الرئيسية للوصول السريع والعمل كـ تطبيق مستقل:
+            </p>
+            <div class="space-y-2.5 text-xs text-slate-300 bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+                <div class="flex items-start gap-2">
+                    <i class="ph-fill ph-apple-logo text-cyan-400 text-base mt-0.5"></i>
+                    <span><strong class="text-white">على iPhone / iPad (Safari):</strong> اضغط على أيقونة المشاركة <i class="ph-bold ph-export"></i> في الأسفل، ثم اختر <strong>"إضافة إلى الصفحة الرئيسية" (Add to Home Screen)</strong>.</span>
+                </div>
+                <div class="flex items-start gap-2 pt-2 border-t border-slate-800">
+                    <i class="ph-fill ph-desktop text-emerald-400 text-base mt-0.5"></i>
+                    <span><strong class="text-white">على الكمبيوتر أو Android (Chrome / Edge):</strong> افتح قائمة المتصفح <i class="ph-bold ph-dots-three-vertical"></i> واختر <strong>"تثبيت التطبيق" (Install App)</strong>.</span>
+                </div>
+            </div>
+            <button onclick="closeInstallModal()" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm transition">
+                فهمت، إغلاق
+            </button>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="sticky top-0 z-40 glass-card border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+                <!-- الشعار والعنوان -->
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 text-slate-950 flex-shrink-0">
+                        <i class="ph-bold ph-cpu text-2xl sm:text-3xl"></i>
+                    </div>
+                    <div class="truncate">
+                        <h1 class="font-heading font-extrabold text-base sm:text-xl text-white tracking-tight truncate">
+                            ورشة صيانة الإلكترونيات <span class="text-cyan-400">Pro</span>
+                        </h1>
+                        <p class="text-xs text-slate-400 hidden md:block">الدليل التفاعلي الشامل لتأسيس وتجهيز ورش الصيانة</p>
+                    </div>
+                </div>
+
+                <!-- أزرار الإجراءات العلوية (مشاركة، تثبيت، ومؤشر الجاهزية) -->
+                <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+                    <!-- مؤشر التقدم العام للورشة -->
+                    <div class="hidden lg:flex flex-col items-end ml-2">
+                        <span class="text-xs text-slate-400">جاهزية الورشة</span>
+                        <div class="flex items-center gap-2">
+                            <span id="header-progress-text" class="text-sm font-bold text-emerald-400">0%</span>
+                            <div class="w-24 h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="header-progress-bar" class="h-full bg-gradient-to-l from-emerald-400 to-cyan-500 transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- زر المشاركة -->
+                    <button onclick="shareApp()" title="مشاركة التطبيق" class="px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-cyan-400 border border-slate-700 hover:border-cyan-500/50 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+                        <i class="ph-bold ph-share-network text-base sm:text-lg text-cyan-400"></i>
+                        <span class="hidden sm:inline">مشاركة</span>
+                    </button>
+
+                    <!-- زر تثبيت التطبيق -->
+                    <button id="install-app-btn" onclick="installApp()" title="تثبيت التطبيق على جهازك" class="px-3 py-2 sm:px-4 sm:py-2 rounded-xl bg-gradient-to-l from-cyan-500 to-emerald-500 hover:opacity-95 text-slate-950 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-lg shadow-cyan-500/20 transition">
+                        <i class="ph-bold ph-download-simple text-base sm:text-lg"></i>
+                    
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط التنقل بين الأقسام الأربعة -->
+            <nav class="flex overflow-x-auto no-scrollbar gap-2 py-2 border-t border-slate-800/80" aria-label="الأقسام الرئيسية">
+                <button onclick="switchTab('roadmap')" id="nav-roadmap" class="nav-btn active flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-cyan-500/15 text-cyan-400 border border-cyan-500/40">
+                    <i class="ph-duotone ph-map-trifold text-lg"></i>
+                    <span>1. خارطة الطريق</span>
+                </button>
+                <button onclick="switchTab('calculator')" id="nav-calculator" class="nav-btn flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent">
+                    <i class="ph-duotone ph-calculator text-lg"></i>
+                    <span>2. حاسبة التكاليف</span>
+                </button>
+                <button onclick="switchTab('catalog')" id="nav-catalog" class="nav-btn flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent">
+                    <i class="ph-duotone ph-wrench text-lg"></i>
+                    <span>3. دليل المعدات والأدوات</span>
+                </button>
+                <button onclick="switchTab('inventory')" id="nav-inventory" class="nav-btn flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent">
+                    <i class="ph-duotone ph-archive-box text-lg"></i>
+                    <span>4. مخزون القطع وبوردات التقطيع</span>
+                </button>
+                <button onclick="switchTab('checklist')" id="nav-checklist" class="nav-btn flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent">
+                    <i class="ph-duotone ph-shield-check text-lg"></i>
+                    <span>5. الجاهزية واختبار السلامة</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+<div class="container">
+<a href="https://electronics.haythamzeidan.workers.dev/" class="btn btn-sm btn-outline-info back-home-link d-inline-flex align-items-center gap-2 fw-semibold">
+<i class="bi bi-arrow-right-circle-fill fs-6"></i>
+<span>العودة إلى الصفحة الرئيسية</span>
+</a>
+</div>
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- =========================================================
+             القسم 1: خارطة الطريق التفاعلية لتأسيس الورشة
+             ========================================================= -->
+        <section id="tab-roadmap" class="tab-content space-y-6">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 border-r-4 border-r-cyan-500">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/10 text-cyan-400 mb-2">
+                            <i class="ph-fill ph-sparkle"></i> المنهجية الهندسية للتأسيس
+                        </span>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-white">خارطة طريق تأسيس الورشة من الصفر</h2>
+                        <p class="text-slate-400 mt-1 text-sm sm:text-base max-w-3xl">
+                            اتبع المراحل الأربع المتسلسلة لبناء بيئة عمل آمنة، مريحة، ومنظمة تمنع تلف اللوحات الإلكترونية وتزيد من كفاءة التشخيص واللحام.
+                        </p>
+                    </div>
+                    <button onclick="switchTab('calculator')" class="self-start md:self-center px-5 py-3 rounded-xl bg-gradient-to-l from-cyan-500 to-emerald-500 hover:opacity-95 text-slate-950 font-extrabold text-sm flex items-center gap-2 shadow-lg shadow-cyan-500/20 transition">
+                        <span>احسب ميزانية ورشتك الآن</span>
+                        <i class="ph-bold ph-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- أزرار المراحل الأربعة -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="roadmap-steps-grid">
+                <!-- يتم توليد البطاقات ديناميكياً عبر JS -->
+            </div>
+
+            <!-- لوحة التفاصيل التفاعلية للمرحلة المختارة -->
+            <div id="roadmap-detail-panel" class="glass-card rounded-2xl p-6 sm:p-8 transition-all">
+                <!-- يتم حقن التفاصيل هنا -->
+            </div>
+        </section>
+
+        <!-- =========================================================
+             القسم 2: حاسبة تكلفة تأسيس الورشة التفاعلية
+             ========================================================= -->
+        <section id="tab-calculator" class="tab-content hidden space-y-6">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 border-r-4 border-r-emerald-500">
+                <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-white">حاسبة ميزانية تأسيس الورشة</h2>
+                <p class="text-slate-400 mt-1 text-sm sm:text-base">
+                    اختر مستوى الورشة المستهدف لتطبيق حزمة معدات مقترحة، أو قم بتخصيص الأدوات والكميات بحرية لحساب التكلفة التقديرية بالدولار الأمريكي ($).
+                </p>
+
+                <!-- أزرار اختيار المستوى الجاهز -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                    <button onclick="applyPreset('beginner')" id="preset-beginner" class="preset-btn text-right p-4 rounded-xl border border-slate-700 bg-slate-800/50 hover:border-cyan-400 transition group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-400 text-xs font-bold">المستوى الأول</span>
+                            <i class="ph-duotone ph-student text-2xl text-cyan-400"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-white group-hover:text-cyan-400">مبتدئ / هاوي</h3>
+                        <p class="text-xs text-slate-400 mt-1">مناسب للتعلم، صيانة الأجهزة البسيطة، ومشاريع الأردوينو.</p>
+                        <div class="mt-3 text-sm font-bold text-emerald-400">تقدير: ~$220 - $350</div>
+                    </button>
+
+                    <button onclick="applyPreset('intermediate')" id="preset-intermediate" class="preset-btn text-right p-4 rounded-xl border border-slate-700 bg-slate-800/50 hover:border-emerald-400 transition group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 text-xs font-bold">المستوى الثاني</span>
+                            <i class="ph-duotone ph-house-line text-2xl text-emerald-400"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-white group-hover:text-emerald-400">متوسط / ورشة منزلية</h3>
+                        <p class="text-xs text-slate-400 mt-1">لصيانة اللابتوب، الهواتف، واللوحات الدقيقة (SMD).</p>
+                        <div class="mt-3 text-sm font-bold text-emerald-400">تقدير: ~$750 - $1,100</div>
+                    </button>
+
+                    <button onclick="applyPreset('pro')" id="preset-pro" class="preset-btn text-right p-4 rounded-xl border border-slate-700 bg-slate-800/50 hover:border-amber-400 transition group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 text-xs font-bold">المستوى الثالث</span>
+                            <i class="ph-duotone ph-buildings text-2xl text-amber-400"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-white group-hover:text-amber-400">محترف / ورشة تجارية</h3>
+                        <p class="text-xs text-slate-400 mt-1">تجهيز متكامل للتشخيص المتقدم، الميكرو-سولدرينج، والعمل التجاري.</p>
+                        <div class="mt-3 text-sm font-bold text-emerald-400">تقدير: ~$1,800+</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شبكة الحاسبة: قائمة المعدات + ملخص الفاتورة -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                <!-- قائمة العناصر القابلة للتحديد -->
+                <div class="lg:col-span-2 space-y-4" id="calculator-items-list">
+                    <!-- يتم توليدها عبر JS -->
+                </div>
+
+                <!-- بطاقة ملخص التكلفة الثابتة (Sticky Summary) -->
+                <div class="glass-card rounded-2xl p-6 lg:sticky lg:top-36 border-t-4 border-t-cyan-500 space-y-5">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                        <h3 class="font-heading font-bold text-xl text-white flex items-center gap-2">
+                            <i class="ph-duotone ph-receipt text-cyan-400 text-2xl"></i>
+                            ملخص الميزانية
+                        </h3>
+                        <button onclick="resetCalculator()" class="text-xs text-rose-400 hover:text-rose-300 flex items-center gap-1">
+                            <i class="ph-bold ph-arrow-counter-clockwise"></i> تصفير
+                        </button>
+                    </div>
+
+                    <!-- توزيع التكاليف حسب الفئة -->
+                    <div id="category-breakdown" class="space-y-2.5 text-sm">
+                        <!-- يتم حقن التفصيل هنا -->
+                    </div>
+
+                    <div class="border-t border-slate-800 pt-4">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-slate-400 font-medium">عدد المعدات المختارة:</span>
+                            <span id="selected-count" class="font-bold text-white">0 قطعة</span>
+                        </div>
+                        <div class="flex items-baseline justify-between mt-3">
+                            <span class="text-base font-bold text-slate-200">التكلفة الإجمالية التقديرية:</span>
+                            <span id="total-cost" class="font-heading text-3xl font-extrabold text-emerald-400">$0</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-1">* الأسعار تقريبية لمتوسط المعدات ذات الجودة الجيدة والموثوقة عالمياً.</p>
+                    </div>
+
+                    <div class="pt-2 flex flex-col gap-2">
+                        <button onclick="copyBudgetSummary()" class="w-full py-3 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-cyan-500/20">
+                            <i class="ph-bold ph-copy"></i>
+                            <span>نسخ قائمة المشتريات للحافظة</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             القسم 3: دليل الأدوات والمعدات المصنف
+             ========================================================= -->
+        <section id="tab-catalog" class="tab-content hidden space-y-6">
+            <div class="glass-card rounded-2xl p-6 sm:p-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-white">دليل المعدات والأدوات الهندسية</h2>
+                        <p class="text-slate-400 mt-1 text-sm sm:text-base">تعرف على وظيفة كل جهاز في الورشة، المواصفات الفنية المطلوبة، ونصائح ذهبية قبل الشراء.</p>
+                    </div>
+
+                    <!-- شريط البحث -->
+                    <div class="relative w-full lg:w-80">
+                        <i class="ph-bold ph-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="catalog-search" oninput="renderCatalog()" placeholder="ابحث عن أداة (مثل: أوسيلوسكوب، فلكس)..." class="w-full bg-slate-900/90 border border-slate-700 focus:border-cyan-500 rounded-xl py-2.5 pr-10 pl-4 text-sm text-white placeholder-slate-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- أزرار تصفية التصنيفات -->
+                <div class="flex flex-wrap gap-2 mt-6" id="catalog-filters">
+                    <button onclick="setCatalogFilter('all')" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500 text-slate-950 transition" data-cat="all">الكل</button>
+                    <button onclick="setCatalogFilter('testing')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition" data-cat="testing">أدوات الفحص والقياس</button>
+                    <button onclick="setCatalogFilter('soldering')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition" data-cat="soldering">اللحام وإعادة التشكيل</button>
+                    <button onclick="setCatalogFilter('optics')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition" data-cat="optics">التكبير والأدوات اليدوية</button>
+                    <button onclick="setCatalogFilter('consumables')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition" data-cat="consumables">المواد الاستهلاكية والسلامة</button>
+                    <button onclick="setCatalogFilter('spare_storage')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition" data-cat="spare_storage">التخزين وبوردات التقطيع</button>
+                </div>
+            </div>
+
+            <!-- شبكة بطاقات المعدات -->
+            <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- يتم توليد البطاقات عبر JS -->
+            </div>
+        </section>
+
+        <!-- =========================================================
+             القسم 4: مخزون قطع الغيار وبوردات التقطيع (Donor Boards)
+             ========================================================= -->
+        <section id="tab-inventory" class="tab-content hidden space-y-6">
+            <!-- مقدمة استراتيجية حول مخزون القطع وبوردات التقطيع -->
+            <div class="glass-card rounded-2xl p-6 sm:p-8 border-r-4 border-r-amber-500">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400 mb-2">
+                            <i class="ph-fill ph-recycle"></i> التوفير الذكي والقطع النادرة
+                        </span>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-white">إدارة مخزون قطع الغيار وبوردات التقطيع</h2>
+                        <p class="text-slate-400 mt-1 text-sm sm:text-base max-w-3xl">
+                            بوردات التقطيع (Donor Boards) هي الكنز الحقيقي لأي ورشة صيانة محترفة؛ فهي توفر دوائر متكاملة (ICs) نادرة، موفتات، كونكترات، وملفات مطابقة للمخططات بتكلفة شبه معدومة وسرعة فائقة دون انتظار الشحن.
+                        </p>
+                    </div>
+                    <button onclick="copyInventoryList()" class="self-start lg:self-center px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center gap-2 shadow-lg shadow-amber-500/20 transition flex-shrink-0">
+                        <i class="ph-bold ph-export"></i>
+                        <span>تصدير جرد المخزون</span>
+                    </button>
+                </div>
+
+                <!-- 4 بطاقات تعليمية حول استراتيجية بوردات التقطيع -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
+                        <div class="w-9 h-9 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
+                            <i class="ph-duotone ph-magnifying-glass-plus text-xl"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-sm text-white">1. لماذا بوردات التقطيع؟</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">توفر قطعاً أصلية (OEM) مثل منظمات الجهد، شرائح الشحن، وسوكيتات الشاشات التي يصعب شراؤها بالقطعة المفردة.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
+                        <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                            <i class="ph-duotone ph-storefront text-xl"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-sm text-white">2. مصادر الحصول عليها</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">شراء اللوحات التالفة (كسر شاشة أو سوائل) من محلات الخردة الإلكترونية، مزادات الصيانة، أو أجهزة العملاء المهملة بموافقتهم.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
+                        <div class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                            <i class="ph-duotone ph-tag text-xl"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-sm text-white">3. التصنيف والأرشفة</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">ألصق ملصقاً برقم موديل البوردة (مثل LA-B101P) وصنفها في صناديق مرقمة لسهولة الوصول إليها عبر المخططات (Schematics).</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
+                        <div class="w-9 h-9 rounded-lg bg-rose-500/15 text-rose-400 flex items-center justify-center">
+                            <i class="ph-duotone ph-flame text-xl"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-sm text-white">4. الفك الآمن (Harvesting)</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">استخدم لاصق الكابتون لحماية القطع المجاورة، وقصدير منخفض الانصهار (138°C) لفك الكونكترات البلاستيكية دون إذابتها.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- سجل مخزون القطع وبوردات التقطيع التفاعلي -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- نموذج إضافة قطعة أو بوردة تقطيع جديدة (4 أعمدة) -->
+                <div class="lg:col-span-4 glass-card rounded-2xl p-6 space-y-4 border-t-4 border-t-cyan-500">
+                    <h3 class="font-heading font-bold text-lg text-white flex items-center gap-2">
+                        <i class="ph-duotone ph-plus-circle text-cyan-400 text-2xl"></i>
+                        إضافة للمخزون أو بوردات التقطيع
+                    </h3>
+                    <form id="inventory-form" onsubmit="addInventoryItem(event)" class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">اسم القطعة أو موديل البوردة</label>
+                            <input type="text" id="inv-name" required placeholder="مثال: بوردة لابتوب Dell LA-D801P أو آيسي شحن BQ24780" class="w-full bg-slate-900/90 border border-slate-700 focus:border-cyan-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1">التصنيف</label>
+                                <select id="inv-category" class="w-full bg-slate-900/90 border border-slate-700 focus:border-cyan-500 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none">
+                                    <option value="donor">بوردة تقطيع (Donor)</option>
+                                    <option value="ic">آيسيهات وموسفت (ICs)</option>
+                                    <option value="smd">مكثفات ومقاومات SMD</option>
+                                    <option value="connectors">سوكيتات ومنافذ شحن</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1">الكمية المتوفرة</label>
+                                <input type="number" id="inv-qty" min="1" value="1" required class="w-full bg-slate-900/90 border border-slate-700 focus:border-cyan-500 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">مكان التخزين / رقم الدرج</label>
+                            <input type="text" id="inv-location" placeholder="مثال: صندوق بوردات HP رقم 2 / درج A4" class="w-full bg-slate-900/90 border border-slate-700 focus:border-cyan-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">ملاحظات فنية (القطع السليمة عليها)</label>
+                            <input type="text" id="inv-notes" placeholder="مثال: سليمة دائرة الشحن والصوت، المعالج تالف" class="w-full bg-slate-900/90 border border-slate-700 focus:border-cyan-500 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none">
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-cyan-500 to-emerald-500 hover:opacity-95 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 transition">
+                            <i class="ph-bold ph-floppy-disk"></i>
+                            <span>حفظ في سجل المخزون</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- قائمة المخزون والبحث والتصفية (8 أعمدة) -->
+                <div class="lg:col-span-8 glass-card rounded-2xl p-6 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                        <div>
+                            <h3 class="font-heading font-bold text-lg text-white flex items-center gap-2">
+                                <i class="ph-duotone ph-database text-emerald-400 text-2xl"></i>
+                                سجل المخزون وبوردات التقطيع
+                            </h3>
+                            <p class="text-xs text-slate-400">يتم حفظ بياناتك تلقائياً في المتصفح لتتبع القطع المتوفرة.</p>
+                        </div>
+
+                        <div class="relative w-full sm:w-64">
+                            <i class="ph-bold ph-magnifying-glass absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                            <input type="text" id="inv-search" oninput="renderInventory()" placeholder="ابحث برقم الآيسي أو البوردة..." class="w-full bg-slate-900/90 border border-slate-700 focus:border-cyan-500 rounded-xl py-2 pr-9 pl-3 text-xs text-white placeholder-slate-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- أزرار تصفية المخزون -->
+                    <div class="flex flex-wrap gap-2" id="inv-filters">
+                        <button onclick="setInventoryFilter('all')" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition" data-cat="all">الكل</button>
+                        <button onclick="setInventoryFilter('donor')" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition" data-cat="donor">بوردات التقطيع</button>
+                        <button onclick="setInventoryFilter('ic')" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition" data-cat="ic">آيسيهات وموسفت</button>
+                        <button onclick="setInventoryFilter('smd')" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition" data-cat="smd">مكثفات ومقاومات SMD</button>
+                        <button onclick="setInventoryFilter('connectors')" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition" data-cat="connectors">سوكيتات ومنافذ</button>
+                    </div>
+
+                    <!-- حاوية عناصر المخزون -->
+                    <div id="inventory-list-container" class="space-y-3 max-h-[520px] overflow-y-auto pl-1">
+                        <!-- يتم توليد العناصر عبر JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- مصفوفة القطع الاستهلاكية الأساسية للورشة -->
+            <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-4">
+                <h3 class="font-heading font-bold text-xl text-white flex items-center gap-2">
+                    <i class="ph-duotone ph-squares-four text-cyan-400 text-2xl"></i>
+                    مصفوفة القطع الأساسية الواجب توفرها في كل ورشة
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                        <span class="text-xs font-bold text-cyan-400">دفاتر العناصر السلبية</span>
+                        <h4 class="font-bold text-sm text-white">مقاومات ومكثفات SMD</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">دفاتر عينات (Sample Books) بمقاسات 0402 و 0603 و 0805 لتعويض المكثفات المحترقة والمقاومات المفقودة فوراً.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                        <span class="text-xs font-bold text-emerald-400">دوائر الطاقة والحماية</span>
+                        <h4 class="font-bold text-sm text-white">منظمات الجهد والفيوزات</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">منظمات AMS1117، دايودات شوتكي (SS14/SS34)، وفيوزات حرارية ومقاومات فيوزية (0 أوم) لحماية خطوط التغذية.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                        <span class="text-xs font-bold text-amber-400">الأكثر استهلاكاً</span>
+                        <h4 class="font-bold text-sm text-white">منافذ الشحن و USB</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">تشكيلة منافذ Type-C و Micro-USB و HDMI، بالإضافة إلى أزرار الباور والـ Tactile Switches متعددة المقاسات.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                        <span class="text-xs font-bold text-rose-400">التبريد والعزل</span>
+                        <h4 class="font-bold text-sm text-white">معجون ووسادات حرارية</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">وسادات حرارية (Thermal Pads) بسماكات 0.5mm و 1.0mm و 1.5mm، ومعجون حراري عالي التوصيل للمعالجات.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             القسم 5: قائمة التحقق (Checklist) واختبار السلامة
+             ========================================================= -->
+        <section id="tab-checklist" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- العمود الأيمن: قائمة التحقق التفاعلية (7 أعمدة) -->
+                <div class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+                        <div>
+                            <h2 class="font-heading text-2xl font-extrabold text-white flex items-center gap-2">
+                                <i class="ph-duotone ph-list-checks text-emerald-400 text-3xl"></i>
+                                قائمة تحقق جاهزية الورشة
+                            </h2>
+                            <p class="text-slate-400 text-sm mt-1">حدد المهام التي أنجزتها في ورشتك (يتم حفظ تقدمك تلقائياً).</p>
+                        </div>
+                        <div class="bg-slate-900 px-4 py-2.5 rounded-xl border border-slate-800 text-center">
+                            <div id="checklist-percentage" class="font-heading text-2xl font-extrabold text-emerald-400">0%</div>
+                            <div class="text-[11px] text-slate-400">نسبة الإنجاز</div>
+                        </div>
+                    </div>
+
+                    <!-- شريط التقدم -->
+                    <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="checklist-progress-bar" class="h-full bg-gradient-to-l from-emerald-400 to-cyan-500 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+
+                    <!-- عناصر القائمة -->
+                    <div id="checklist-container" class="space-y-3">
+                        <!-- يتم توليدها عبر JS -->
+                    </div>
+
+                    <div class="pt-2 flex justify-end">
+                        <button onclick="resetChecklist()" class="text-xs text-slate-400 hover:text-rose-400 flex items-center gap-1 transition">
+                            <i class="ph-bold ph-trash"></i> إعادة تعيين القائمة
+                        </button>
+                    </div>
+                </div>
+
+                <!-- العمود الأيسر: اختبار المعرفة بأساسيات السلامة والأدوات (5 أعمدة) -->
+                <div class="lg:col-span-5 glass-card rounded-2xl p-6 sm:p-8 border-t-4 border-t-amber-500 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-bold flex items-center gap-1.5">
+                                <i class="ph-fill ph-warning-octagon"></i> اختبار الكفاءة الفنية
+                            </span>
+                            <span id="quiz-counter" class="text-xs font-bold text-slate-400">سؤال 1 من 7</span>
+                        </div>
+
+                        <h3 class="font-heading text-xl font-extrabold text-white mb-2">اختبر معلوماتك في السلامة والأدوات</h3>
+                        <p class="text-xs text-slate-400 mb-6">تأكد من إتقانك لقواعد الحماية من الكهرباء الساكنة (ESD)، والاستخدام الصحيح للمعدات وبوردات التقطيع.</p>
+
+                        <!-- حاوية السؤال -->
+                        <div id="quiz-body" class="space-y-4">
+                            <!-- يتم حقن السؤال والخيارات هنا -->
+                        </div>
+                    </div>
+
+                    <!-- أزرار التحكم بالاختبار -->
+                    <div id="quiz-footer" class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+                        <div id="quiz-score-badge" class="text-sm font-bold text-cyan-400">النتيجة: 0 / 7</div>
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" disabled class="px-5 py-2.5 rounded-xl bg-slate-800 text-slate-500 font-bold text-sm transition disabled:cursor-not-allowed">
+                            السؤال التالي
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- التذييل الاحترافي وحقوق التطوير والتصميم (Footer) -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/80 backdrop-blur-md py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <!-- هوية التطبيق -->
+                <div class="flex items-center gap-3 text-center md:text-right">
+                    <div class="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 flex-shrink-0">
+                        <i class="ph-fill ph-circuitry text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-heading font-bold text-sm text-white">
+                            ورشة صيانة الإلكترونيات <span class="text-cyan-400">Pro</span>
+                        </div>
+                        <p class="text-xs text-slate-400">المرجع الهندسي التفاعلي لتأسيس وتجهيز ورش الصيانة الاحترافية.</p>
+                    </div>
+                </div>
+
+                <!-- حقوق التطوير والتصميم ورابط GitHub -->
+                <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+                    <div class="text-xs text-slate-300 flex items-center gap-1.5 bg-slate-900/90 px-3.5 py-2 rounded-xl border border-slate-800">
+                        <i class="ph-duotone ph-code text-cyan-400 text-base"></i>
+                        <span>تطوير وتصميم:</span>
+                        <strong class="font-heading text-white font-bold">هيثم زيدان</strong>
+                    </div>
+
+                    <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" aria-label="حساب المطور على GitHub" class="group inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700 hover:border-cyan-500/60 shadow-lg hover:shadow-cyan-500/10 transition-all duration-300 text-xs font-bold">
+                        <!-- أيقونة GitHub SVG -->
+                        <svg class="w-4 h-4 fill-current text-slate-300 group-hover:text-cyan-400 transition-colors" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                        </svg>
+                        <span>GitHub / wazefapress</span>
+                        <i class="ph-bold ph-arrow-up-left text-cyan-400 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800/70 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+                <span>جميع الحقوق محفوظة &copy; 2026 ورشة صيانة الإلكترونيات Pro.</span>
+                <span>السلامة أولاً: التزم دائماً بمعايير الحماية من التفريغ الكهروستاتيكي (ESD).</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         البرمجة والبيانات التفاعلية (JavaScript)
+         ========================================================= -->
+    <script>
+        // ---------------------------------------------------------
+        // قاعدة البيانات الأساسية للتطبيق (خارطة الطريق، المعدات، المخزون، الاختبار)
+        // ---------------------------------------------------------
+        let activeRoadmapStep = 1;
+        let activeCatalogCategory = "all";
+        let activeInventoryCategory = "all";
+        let selectedEquipments = new Set(["multimeter", "soldering_station", "tweezers", "flux_solder"]);
+        let checkedItems = new Set();
+
+        const roadmapData = [
+            {
+                id: 1,
+                step: "المرحلة الأولى",
+                title: "التخطيط وتحديد التخصص",
+                icon: "ph-compass",
+                color: "cyan",
+                summary: "تحديد نوع الأجهزة المستهدفة وتخصيص مساحة العمل والميزانية الأولية.",
+                details: "ابدأ بتحديد تخصص الورشة (هواتف ذكية، لابتوب، أجهزة منزلية، أو أنظمة تحكم) لأن كل تخصص يحدد حجم الطاولة ونوعية المعدات. خصص ميزانية احتياطية بنسبة 15% للطوارئ والمواد الاستهلاكية.",
+                warning: "لا تشترِ جميع المعدات دفعة واحدة قبل تحديد تخصصك؛ ركز على الأدوات الأساسية عالية الجودة ثم توسع تدريجياً.",
+                tips: [
+                    "اختر غرفة جيدة التهوية وبعيدة عن الرطوبة والغبار المباشر.",
+                    "قسم الورشة إلى 3 مناطق: منطقة الفحص واللحام، منطقة الاستقبال، ومنطقة التخزين.",
+                    "حدد ميزانية منفصلة لشراء بوردات التقطيع والقطع الاستهلاكية الأساسية."
+                ]
+            },
+            {
+                id: 2,
+                step: "المرحلة الثانية",
+                title: "الطاولة والإضاءة والتهوية",
+                icon: "ph-lamp",
+                color: "emerald",
+                summary: "تجهيز طاولة عمل مريحة، إضاءة خالية من الظلال، وشفاط أبخرة اللحام.",
+                details: "تحتاج إلى طاولة متينة بعمق لا يقل عن 70 سم وارتفاع مريح (75-80 سم) مع كرسي طبي داعم للظهر. الإضاءة البيضاء النقية (5000K-6500K) ضرورية لرؤية المسارات الدقيقة دون إجهاد العين.",
+                warning: "أبخرة الفلكس والرصاص سامة وتسبب أمراض الجهاز التنفسي على المدى الطويل؛ لا تعمل أبداً بدون شفاط أبخرة (Fume Extractor).",
+                tips: [
+                    "استخدم مصباح ذراع مفصلي (Task Lamp) لتوجيه الضوء مباشرة على البوردة.",
+                    "وفر مشترك كهرباء مزود بقاطع حماية (Surge Protector) ومنافذ كافية.",
+                    "ضع بساط سيليكون مقاوم للحرارة على سطح الطاولة لحمايتها وتنظيم البراغي."
+                ]
+            },
+            {
+                id: 3,
+                step: "المرحلة الثالثة",
+                title: "المعدات والأدوات الأساسية",
+                icon: "ph-wrench",
+                color: "amber",
+                summary: "اقتناء أجهزة القياس، محطات اللحام، وأدوات التكبير البصري.",
+                details: "العمود الفقري للورشة هو الملتيميتر الدقيق (True RMS)، مزود الطاقة المعملي (DC Power Supply) لكشف الشورت، ومحطة لحام مزدوجة (كاوية + هوت إير) للعمل على قطع SMD.",
+                warning: "تجنب الكاويات الرخيصة غير المتحكم بحرارتها؛ فهي تسبب تلف مسارات النحاس (Pads) على اللوحات الإلكترونية.",
+                tips: [
+                    "استثمر في رؤوس كاوية أصلية (مثل T12 أو C245) لنقل حراري سريع.",
+                    "الميكروسكوب ضروري جداً لصيانة الهواتف واللابتوب الحديثة.",
+                    "احتفظ بملاقط غير ممغنطة عالية الدقة للتعامل مع المكونات الدقيقة."
+                ]
+            },
+            {
+                id: 4,
+                step: "المرحلة الرابعة",
+                title: "مخزون القطع وبوردات التقطيع",
+                icon: "ph-archive-box",
+                color: "cyan",
+                summary: "تأسيس مكتبة قطع غيار وأرشفة بوردات التقطيع (Donor Boards) لتوفير التكاليف.",
+                details: "الاعتماد على الشراء الفردي لكل قطعة يعطل العمل ويرفع التكلفة. قم ببناء مخزون من القطع الاستهلاكية (مكثفات، مقاومات، منافذ شحن) واجمع بوردات تقطيع مصنفة حسب الموديل لاستخراج الآيسيهات والكونكترات الأصلية.",
+                warning: "عند فك قطعة من بوردة تقطيع، احمِ المكونات البلاستيكية المجاورة بلاصق الكابتون (Kapton Tape) ولا ترفع حرارة الهوت إير بشكل مفرط لتجنب انتفاخ الآيسي (Popcorning).",
+                tips: [
+                    "احتفظ بدفاتر عينات (Sample Books) لمقاومات ومكثفات SMD مقاسات 0402 و 0603.",
+                    "رقم كل بوردة تقطيع وسجل القطع السليمة عليها في سجل المخزون الرقمي.",
+                    "استخدم قصدير منخفض الانصهار (138°C) لفك السوكيتات الحساسة بسهولة."
+                ]
+            },
+            {
+                id: 5,
+                step: "المرحلة الخامسة",
+                title: "السلامة المهنية والحماية (ESD)",
+                icon: "ph-shield-check",
+                color: "rose",
+                summary: "تأمين الورشة ضد التفريغ الكهروستاتيكي (ESD) ومخاطر الكهرباء والحرائق.",
+                details: "الشحنات الساكنة غير المحسوسة قد تدمر المعالجات والذواكر فوراً. يجب تأريض الطاولة وارتداء سوار المعصم المضاد للكهرباء الساكنة، مع توفير طفاية حريق مناسبة للأجهزة الكهربائية.",
+                warning: "لا تلمس لوحة إلكترونية حساسة قبل تفريغ شحنتك الساكنة، واحذر من البطاريات المنتفخة (Li-Po) القابلة للاشتعال.",
+                tips: [
+                    "استخدم بساط ESD مؤرض وسوار معصم عند التعامل مع اللوحات الأم.",
+                    "احتفظ بصندوق رملي أو وعاء معدني للتعامل الآمن مع بطاريات الليثيوم التالفة.",
+                    "وفر نظارات حماية للعينين عند قص الأرجل المعدنية أو تنظيف البوردات."
+                ]
+            }
+        ];
+
+        const equipmentList = [
+            {
+                id: "multimeter",
+                name: "ملتيميتر رقمي (True RMS)",
+                category: "testing",
+                categoryName: "أدوات الفحص والقياس",
+                price: 55,
+                icon: "ph-gauge",
+                levels: ["beginner", "intermediate", "pro"],
+                functionDesc: "قياس الجهد، التيار، المقاومة، الاستمرارية (الجرس)، والدايود والمكثفات بدقة عالية.",
+                buyingTip: "اختر جهازاً يدعم ميزة True RMS وسرعة استجابة عالية في وضع الجرس (Continuity) مثل UNI-T UT61E+ أو Fluke."
+            },
+            {
+                id: "dc_psu",
+                name: "مزود طاقة معملي (30V / 5A)",
+                category: "testing",
+                categoryName: "أدوات الفحص والقياس",
+                price: 85,
+                icon: "ph-lightning",
+                levels: ["beginner", "intermediate", "pro"],
+                functionDesc: "تغذية اللوحات بجهد وتيار محددين، ومراقبة سحب الأمبير لتشخيص الأعطال وحقن الجهد لكشف الشورت.",
+                buyingTip: "يفضل النوع الخطي أو الرقمي المزود بـ 4 خانات عرض للأمبير (0.001A) لكشف التسريبات الدقيقة جداً."
+            },
+            {
+                id: "oscilloscope",
+                name: "راسم إشارة رقمي (Oscilloscope 100MHz)",
+                category: "testing",
+                categoryName: "أدوات الفحص والقياس",
+                price: 290,
+                icon: "ph-wave-sine",
+                levels: ["pro"],
+                functionDesc: "فحص الإشارات الترددية، نبضات الكريستال، إشارات PWM، وبروتوكولات البيانات I2C/SPI.",
+                buyingTip: "نطاق 100MHz بقناتين أو أربع قنوات (مثل Rigol أو Siglent) كافٍ لمعظم أعمال صيانة اللابتوب والباور سبلاي."
+            },
+            {
+                id: "thermal_cam",
+                name: "كاميرا حرارية (Thermal Camera)",
+                category: "testing",
+                categoryName: "أدوات الفحص والقياس",
+                price: 240,
+                icon: "ph-thermometer-hot",
+                levels: ["pro"],
+                functionDesc: "تحديد المكون الذي يسخن بشكل غير طبيعي على اللوحة في ثوانٍ معدودة عند وجود قصر (Short Circuit).",
+                buyingTip: "ابحث عن دقة لا تقل عن 256x192 بكسل مع عدسة ماكرو لرؤية مكونات SMD الصغيرة بوضوح."
+            },
+            {
+                id: "soldering_station",
+                name: "محطة لحام احترافية (T12 / C245)",
+                category: "soldering",
+                categoryName: "اللحام وإعادة التشكيل",
+                price: 75,
+                icon: "ph-pen-nib",
+                levels: ["beginner", "intermediate", "pro"],
+                functionDesc: "لحام وفك المكونات الإلكترونية مع تحكم رقمي دقيق بدرجة الحرارة وتعويض حراري فوري.",
+                buyingTip: "محطات T12 أو JBC Clones (C245) تسخن في أقل من 5 ثوانٍ وتتفوق بمراحل على الكاويات التقليدية."
+            },
+            {
+                id: "hot_air",
+                name: "محطة هواء ساخن (Hot Air Rework)",
+                category: "soldering",
+                categoryName: "اللحام وإعادة التشكيل",
+                price: 110,
+                icon: "ph-wind",
+                levels: ["intermediate", "pro"],
+                functionDesc: "فك وتركيب الشرائح المتكاملة (ICs)، الكونكترات، والمكونات السطحية (SMD) وبوردات التقطيع.",
+                buyingTip: "اختر محطة مزودة بمضخة هواء داخلية هادئة (Brushless Fan في المقبض أو مضخة قوية مثل Quick 861DW)."
+            },
+            {
+                id: "fume_extractor",
+                name: "شفاط أبخرة اللحام مع فلتر كربوني",
+                category: "soldering",
+                categoryName: "اللحام وإعادة التشكيل",
+                price: 45,
+                icon: "ph-fan",
+                levels: ["beginner", "intermediate", "pro"],
+                functionDesc: "سحب وتنقية الأبخرة السامة الناتجة عن احتراق الفلكس والقصدير لحماية رئتي الفني.",
+                buyingTip: "تأكد من توفر فلاتر كربون نشط قابلة للاستبدال بسهولة في السوق المحلي."
+            },
+            {
+                id: "microscope",
+                name: "ميكروسكوب ثلاثي الأبعاد (Trinocular)",
+                category: "optics",
+                categoryName: "التكبير والأدوات اليدوية",
+                price: 260,
+                icon: "ph-microscope",
+                levels: ["intermediate", "pro"],
+                functionDesc: "تكبير بصري فائق للمسارات الدقيقة ولحام أرجل الآيسيهات تحت التكبير دون إجهاد.",
+                buyingTip: "اختر ميكروسكوب Trinocular مع عدسة 0.5X أو 0.7X لزيادة مسافة العمل (Working Distance) تحت العدسة."
+            },
+            {
+                id: "tweezers_tools",
+                name: "طقم ملاقط ومفكات دقيقة غير ممغنطة",
+                category: "optics",
+                categoryName: "التكبير والأدوات اليدوية",
+                price: 30,
+                icon: "ph-scissors",
+                levels: ["beginner", "intermediate", "pro"],
+                functionDesc: "التقاط المكونات الدقيقة وفك البراغي الحساسة دون خدش اللوحة أو إتلاف رؤوس البراغي.",
+                buyingTip: "ملاقط التيتانيوم أو الفولاذ المقاوم للصدأ (مثل 2UUL أو Qianli) تدوم طويلاً ولا تنحني أطرافها."
+            },
+            {
+                id: "organizers",
+                name: "صناديق تنظيم قطع الغيار وبوردات التقطيع",
+                category: "spare_storage",
+                categoryName: "التخزين وبوردات التقطيع",
+                price: 35,
+                icon: "ph-archive-box",
+                levels: ["beginner", "intermediate", "pro"],
+                functionDesc: "وحدات أدراج بلاستيكية مقسمة وصناديق أرشفة لحفظ الآيسيهات، البراغي، وبوردات التقطيع بشكل منظم.",
+                buyingTip: "استخدم علب ESD مضادة للكهرباء الساكنة للآيسيهات الحساسة، وصناديق شفافة مرقمة لبوردات التقطيع."
+            },
+            {
+                id: "donor_batch",
+                name: "حزمة بوردات تقطيع أولية (Donor Boards)",
+                category: "spare_storage",
+                categoryName: "التخزين وبوردات التقطيع",
+                price: 60,
+                icon: "ph-circuitry",
+                levels: ["intermediate", "pro"],
+                functionDesc: "مجموعة لوحات إلكترونية تالفة (لابتوب، هواتف، باور سبلاي) لاستخراج القطع النادرة والكونكترات.",
+                buyingTip: "ركز على شراء البوردات الشائعة في منطقتك وتأكد من خلوها من الحروق الشديدة أو التآكل."
+            },
+            {
+                id: "smd_books",
+                name: "دفاتر عينات SMD + تشكيلة قطع استهلاكية",
+                category: "spare_storage",
+                categoryName: "التخزين وبوردات التقطيع",
+                price: 45,
+                icon: "ph-book-bookmark",
+                levels: ["beginner", "intermediate", "pro"],
+                functionDesc: "دفاتر منظمة تحتوي على آلاف المقاومات والمكثفات بمقاسات 0402/0603/0805 بالإضافة لمنافذ الشحن.",
+                buyingTip: "وجود دفتر SMD يوفر عليك ساعات من البحث عن قيمة مكثف أو مقاومة مفقودة أثناء الصيانة."
+            },
+            {
+                id: "flux_solder",
+                name: "قصدير لحام + فلكس + شريط نحاس (Wick)",
+                category: "consumables",
+                categoryName: "المواد الاستهلاكية والسلامة",
+                price: 35,
+                icon: "ph-drop",
+                levels: ["beginner", "intermediate", "pro"],
+                functionDesc: "مواد أساسية لتسهيل انصهار القصدير، تنظيف الأرجل، وإزالة القصدير الزائد من البوردة.",
+                buyingTip: "استخدم قصدير 63/37، فلكس عالي الجودة (No-Clean)، وقصدير منخفض الانصهار 138°C لفك قطع بوردات التقطيع."
+            },
+            {
+                id: "esd_mat",
+                name: "بساط سيليكون + حماية ESD + كحول IPA",
+                category: "consumables",
+                categoryName: "المواد الاستهلاكية والسلامة",
+                price: 40,
+                icon: "ph-shield-warning",
+                levels: ["beginner", "intermediate", "pro"],
+                functionDesc: "حماية الطاولة من الحرارة، تفريغ الشحنات الساكنة، وتنظيف اللوحات بكحول إيزوبروبانول 99%.",
+                buyingTip: "استخدم كحول IPA بتركيز 99.9% حصراً لتنظيف اللوحات؛ لأن التركيزات الأقل تحتوي على ماء يسبب الأكسدة."
+            }
+        ];
+
+        const checklistItems = [
+            { id: "chk_1", category: "البيئة والطاولة", text: "توفير طاولة عمل متينة وكرسي مريح بوضعية صحية للظهر والرقبة." },
+            { id: "chk_2", category: "الإضاءة والتهوية", text: "تركيب إضاءة بيضاء قوية (5000K-6500K) خالية من الظلال فوق منطقة العمل." },
+            { id: "chk_3", category: "الإضاءة والتهوية", text: "تشغيل شفاط أبخرة اللحام وتوجيهه بالقرب من منطقة الكاوية والهوت إير." },
+            { id: "chk_4", category: "السلامة ESD", text: "تأمين بساط عمل مضاد للكهرباء الساكنة (ESD) وسوار معصم مؤرض." },
+            { id: "chk_5", category: "السلامة الكهربائية", text: "توصيل الأجهزة عبر مشترك مزود بقاطع حماية ضد زيادة التيار وقاطع تفاضلي." },
+            { id: "chk_6", category: "المعدات الأساسية", text: "معايرة الملتيميتر والتأكد من سلامة مجسات القياس (Probes) ومزود الطاقة." },
+            { id: "chk_7", category: "مخزون القطع", text: "تجهيز صناديق وأدراج مرقمة لفرز المقاومات والمكثفات والآيسيهات الاستهلاكية." },
+            { id: "chk_8", category: "بوردات التقطيع", text: "أرشفة وترقيم بوردات التقطيع (Donor Boards) حسب الموديل وتسجيلها في المخزون." },
+            { id: "chk_9", category: "الطوارئ", text: "توفير طفاية حريق مناسبة للأجهزة الكهربائية وحقيبة إسعافات أولية للحروق الطفيفة." }
+        ];
+
+        const quizQuestions = [
+            {
+                q: "ما هو الغرض الأساسي من ارتداء سوار المعصم المضاد للكهرباء الساكنة (ESD)؟",
+                options: [
+                    "حماية الفني من الصعق الكهربائي للتيار المتردد 220V",
+                    "تفريغ الشحنات الكهروستاتيكية من جسم الفني بأمان لمنع تلف الشرائح الحساسة",
+                    "زيادة سرعة تسخين كاوية اللحام",
+                    "تقليل حرارة اليدين أثناء العمل الطويل"
+                ],
+                correct: 1,
+                explanation: "الشحنات الساكنة غير المحسوسة قد تتلف المعالجات والذواكر، وسوار ESD يقوم بتفريغها تدريجياً وبأمان إلى الأرض."
+            },
+            {
+                q: "لماذا يُنصح باستخدام كحول الإيزوبروبانول (IPA) بتركيز 99% بدلاً من الكحول الطبي العادي (70%) لتنظيف اللوحات؟",
+                options: [
+                    "لأن تركيز 99% أرخص ثمناً",
+                    "لأن الكحول 70% يحتوي على 30% ماء مما يسبب الصدأ والأكسدة تحت الشرائح",
+                    "لأن الكحول 99% موصل جيد للكهرباء",
+                    "لا يوجد أي فرق بينهما في الصيانة"
+                ],
+                correct: 1,
+                explanation: "الماء المتبقي في الكحول المخفف يتجمع تحت الآيسيهات (BGA) ويسبب تآكل المسارات وقصر الدوائر لاحقاً."
+            },
+            {
+                q: "ما هي الفائدة الأهم لمزود الطاقة المعملي (DC Power Supply) عند تشخيص بوردة بها شورت (Short Circuit)؟",
+                options: [
+                    "شحن بطارية الهاتف بسرعة فائقة",
+                    "حقن جهد منخفض وتيار محدد لمراقبة سحب الأمبير وتحديد المكون الذي يسخن",
+                    "قياس تردد إشارات الواي فاي",
+                    "تنظيف البوردة من الأكسدة كهربائياً"
+                ],
+                correct: 1,
+                explanation: "حقن الجهد الآمن يسمح بمرور التيار في مسار القصر، مما يؤدي إلى سخونة العنصر التالف وتحديده بسهولة."
+            },
+            {
+                q: "ما هو الإجراء الصحيح عند فك كونكتر بلاستيكي أو آيسي حساس من بوردة تقطيع (Donor Board)؟",
+                options: [
+                    "رفع حرارة الهوت إير إلى 500 درجة مئوية لإزالته بسرعة",
+                    "حماية القطع المجاورة بلاصق الكابتون (Kapton Tape) وخلط الأرجل بقصدير منخفض الانصهار 138°C",
+                    "استخدام مفك معدني لرفع القطعة بالقوة قبل ذوبان القصدير",
+                    "تسخين البوردة بالماء الساخن أولاً"
+                ],
+                correct: 1,
+                explanation: "لاصق الكابتون يعزل الحرارة عن القطع المجاورة، والقصدير منخفض الانصهار يخفض درجة ذوبان اللحام ويحمي البلاستيك من الذوبان."
+            },
+            {
+                q: "لماذا يُعد تصنيف وأرشفة بوردات التقطيع (Donor Boards) برقم موديل اللوحة أمراً جوهرياً في الورشة؟",
+                options: [
+                    "لتزيين جدران الورشة فقط",
+                    "لتسهيل البحث في ملفات المخططات (Schematics & Boardview) والعثور على قطع بديلة مطابقة في ثوانٍ",
+                    "لأن قانون البلدية يشترط ترقيم الخردة",
+                    "لزيادة وزن البوردات عند بيعها"
+                ],
+                correct: 1,
+                explanation: "معرفة رقم البوردة يتيح لك فتح مخططها ومعرفة قيم المكثفات والمقاومات والآيسيهات الموجودة عليها بدقة 100%."
+            },
+            {
+                q: "ما هي الخطورة الرئيسية لأبخرة الفلكس والقصدير أثناء عملية اللحام؟",
+                options: [
+                    "تسبب تشويشاً على شاشة الميكروسكوب فقط",
+                    "تحتوي على مركبات كيميائية سامة ومهيجة تضر بالجهاز التنفسي والعينين",
+                    "تؤدي إلى انقطاع التيار الكهربائي",
+                    "تزيد من رطوبة الغرفة"
+                ],
+                correct: 1,
+                explanation: "تحتوي أبخرة اللحام على مركبات الصنوبر (Rosin) وأكاسيد ضارة، لذا يجب سحبها باستمرار عبر شفاط مزود بفلتر كربوني."
+            },
+            {
+                q: "متى يجب عليك استخدام راسم الإشارة (Oscilloscope) بدلاً من الملتيميتر العادي؟",
+                options: [
+                    "عند قياس مقاومة سلك توصيل",
+                    "عند فحص الإشارات المتغيرة بسرعة عالية مثل نبضات الكريستال وخطوط البيانات I2C/SPI",
+                    "عند قياس جهد بطارية جافة",
+                    "عند فحص استمرارية فيوز"
+                ],
+                correct: 1,
+                explanation: "الملتيميتر يعرض متوسط الجهد فقط، بينما الأوسيلوسكوب يرسم شكل الموجة وترددها وتشوهاتها عبر الزمن."
+            }
+        ];
+
+        // بيانات المخزون الافتراضية (Starter Inventory)
+        const defaultInventory = [
+            { id: "inv_1", name: "بوردة لابتوب Dell Inspiron (LA-D801P)", category: "donor", qty: 2, location: "صندوق بوردات Dell #1", notes: "سليمة دائرة الشحن BQ24780S وسوكيت الشاشة" },
+            { id: "inv_2", name: "بوردة هاتف Samsung A51 (تقطيع)", category: "donor", qty: 3, location: "درج هواتف سامسونج A", notes: "سليمة آيسيهات الصوت والشبكة وكونكترات البطارية" },
+            { id: "inv_3", name: "دفتر مكثفات ومقاومات SMD 0603", category: "smd", qty: 1, location: "الرف العلوي - يمين", notes: "يحتوي على القيم القياسية من 10 أوم حتى 1 ميجا أوم" },
+            { id: "inv_4", name: "آيسي شحن وتحكم USB-C (CD3217B12)", category: "ic", qty: 5, location: "علبة ESD رقم 3", notes: "قطع جديدة أصلية لأجهزة الماك بوك" },
+            { id: "inv_5", name: "تشكيلة منافذ شحن Type-C (16 Pin)", category: "connectors", qty: 25, location: "درج الكونكترات B2", notes: "متوافقة مع معظم الهواتف الحديثة" }
+        ];
+
+        let inventoryItems = [];
+
+        // ---------------------------------------------------------
+        // التهيئة عند تحميل الصفحة وتفعيل PWA + المشاركة
+        // ---------------------------------------------------------
+        let deferredInstallPrompt = null;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initPWA();
+
+            // استرجاع حالة قائمة التحقق من التخزين المحلي
+            try {
+                const savedChecks = localStorage.getItem("workshop_checklist_v1");
+                if (savedChecks) {
+                    checkedItems = new Set(JSON.parse(savedChecks));
+                }
+            } catch (e) {
+                console.warn("تعذر الوصول للتخزين المحلي:", e);
+            }
+
+            // استرجاع سجل المخزون وبوردات التقطيع
+            try {
+                const savedInv = localStorage.getItem("workshop_inventory_v1");
+                if (savedInv) {
+                    inventoryItems = JSON.parse(savedInv);
+                } else {
+                    inventoryItems = [...defaultInventory];
+                    saveInventory();
+                }
+            } catch (e) {
+                inventoryItems = [...defaultInventory];
+            }
+
+            renderRoadmap();
+            renderCalculator();
+            renderCatalog();
+            renderInventory();
+            renderChecklist();
+            renderQuizQuestion();
+        });
+
+        // إعداد ملف Manifest ديناميكي والتقاط حدث التثبيت PWA
+        function initPWA() {
+            const manifestData = {
+                name: "ورشة صيانة الإلكترونيات Pro",
+                short_name: "ورشة الإلكترونيات Pro",
+                description: "الدليل التفاعلي الشامل لتأسيس وتجهيز ورش صيانة الإلكترونيات",
+                start_url: window.location.href,
+                display: "standalone",
+                background_color: "#060913",
+                theme_color: "#060913",
+                dir: "rtl",
+                lang: "ar",
+                icons: [
+                    {
+                        src: "https://placehold.co/192x192/060913/06B6D4?text=PRO",
+                        sizes: "192x192",
+                        type: "image/png"
+                    },
+                    {
+                        src: "https://placehold.co/512x512/060913/06B6D4?text=PRO",
+                        sizes: "512x512",
+                        type: "image/png"
+                    }
+                ]
+            };
+
+            const manifestEl = document.getElementById("pwa-manifest");
+            if (manifestEl) {
+                const stringManifest = JSON.stringify(manifestData);
+                manifestEl.setAttribute("href", "data:application/manifest+json;charset=utf-8," + encodeURIComponent(stringManifest));
+            }
+
+            window.addEventListener("beforeinstallprompt", (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+            });
+
+            window.addEventListener("appinstalled", () => {
+                deferredInstallPrompt = null;
+                showToast("تم تثبيت تطبيق ورشة صيانة الإلكترونيات Pro بنجاح!");
+            });
+        }
+
+        // وظيفة زر تثبيت التطبيق
+        async function installApp() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === "accepted") {
+                    showToast("جاري تثبيت التطبيق على جهازك...");
+                }
+                deferredInstallPrompt = null;
+            } else {
+                // إظهار نافذة التعليمات للمتصفحات التي تتطلب التثبيت اليدوي (مثل iOS Safari)
+                const modal = document.getElementById("install-modal");
+                if (modal) {
+                    modal.classList.remove("hidden");
+                    modal.classList.add("flex");
+                }
+            }
+        }
+
+        function closeInstallModal() {
+            const modal = document.getElementById("install-modal");
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        }
+
+        // وظيفة زر مشاركة التطبيق
+        async function shareApp() {
+            const shareData = {
+                title: "ورشة صيانة الإلكترونيات Pro",
+                text: "اكتشف الدليل التفاعلي الشامل لتأسيس وتجهيز ورش صيانة الإلكترونيات (خارطة طريق، حاسبة ميزانية، ودليل معدات):",
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                    showToast("شكراً لمشاركتك التطبيق!");
+                    return;
+                } catch (err) {
+                    if (err.name === "AbortError") return;
+                }
+            }
+
+            // بديل النسخ للحافظة في حال عدم دعم Web Share API
+            const textarea = document.createElement("textarea");
+            textarea.value = `${shareData.title} - ${shareData.url}`;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                showToast("تم نسخ رابط التطبيق إلى الحافظة لمشاركته!");
+            } catch (e) {
+                showToast("تعذر نسخ الرابط تلقائياً.");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // ---------------------------------------------------------
+        // التنقل بين التبويبات الرئيسية
+        // ---------------------------------------------------------
+        function switchTab(tabId) {
+            // إخفاء جميع الأقسام
+            document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+            // إظهار القسم المطلوب
+            document.getElementById(`tab-${tabId}`).classList.remove("hidden");
+
+            // تحديث مظهر أزرار التنقل
+            document.querySelectorAll(".nav-btn").forEach(btn => {
+                btn.classList.remove("bg-cyan-500/15", "text-cyan-400", "border-cyan-500/40");
+                btn.classList.add("text-slate-400", "border-transparent");
+            });
+
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove("text-slate-400", "border-transparent");
+                activeBtn.classList.add("bg-cyan-500/15", "text-cyan-400", "border-cyan-500/40");
+            }
+        }
+
+        // ---------------------------------------------------------
+        // منطق القسم 1: خارطة الطريق
+        // ---------------------------------------------------------
+        function renderRoadmap() {
+            const grid = document.getElementById("roadmap-steps-grid");
+            grid.innerHTML = roadmapData.map(item => {
+                const isActive = item.id === activeRoadmapStep;
+                const borderClass = isActive 
+                    ? `border-${item.color}-500 bg-slate-800/90 ring-2 ring-${item.color}-500/30` 
+                    : "border-slate-800 bg-slate-900/60 hover:border-slate-700";
+                
+                return `
+                    <button onclick="selectRoadmapStep(${item.id})" class="text-right p-5 rounded-2xl border transition-all flex flex-col justify-between ${borderClass}">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-${item.color}-500/15 text-${item.color}-400">${item.step}</span>
+                                <i class="ph-duotone ${item.icon} text-2xl text-${item.color}-400"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-white">${item.title}</h3>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${item.summary}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-bold ${isActive ? 'text-cyan-400' : 'text-slate-500'}">
+                            <span>${isActive ? 'معروض حالياً' : 'عرض التفاصيل'}</span>
+                            <i class="ph-bold ph-caret-left"></i>
+                        </div>
+                    </button>
+                `;
+            }).join("");
+
+            // عرض تفاصيل المرحلة المختارة
+            const current = roadmapData.find(s => s.id === activeRoadmapStep);
+            const panel = document.getElementById("roadmap-detail-panel");
+            panel.innerHTML = `
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <div class="lg:w-3/5 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-${current.color}-500/15 text-${current.color}-400 flex items-center justify-center">
+                                <i class="ph-duotone ${current.icon} text-3xl"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-${current.color}-400">${current.step}</span>
+                                <h3 class="font-heading text-2xl font-extrabold text-white">${current.title}</h3>
+                            </div>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed text-sm sm:text-base">${current.details}</p>
+                        
+                        <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start gap-3">
+                            <i class="ph-fill ph-warning-circle text-rose-400 text-xl flex-shrink-0 mt-0.5"></i>
+                            <div class="text-xs sm:text-sm text-rose-200">
+                                <strong class="font-bold text-rose-400">تنبيه هندسي هام: </strong>${current.warning}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:w-2/5 bg-slate-900/80 rounded-xl p-5 border border-slate-800 space-y-3">
+                        <h4 class="font-heading font-bold text-base text-white flex items-center gap-2">
+                            <i class="ph-fill ph-lightbulb text-amber-400 text-lg"></i>
+                            نصائح عملية للتطبيق:
+                        </h4>
+                        <ul class="space-y-3">
+                            ${current.tips.map(tip => `
+                                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
+                                    <i class="ph-bold ph-check-circle text-emerald-400 text-base flex-shrink-0 mt-0.5"></i>
+                                    <span>${tip}</span>
+                                </li>
+                            `).join("")}
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectRoadmapStep(id) {
+            activeRoadmapStep = id;
+            renderRoadmap();
+        }
+
+        // ---------------------------------------------------------
+        // منطق القسم 2: حاسبة التكاليف التفاعلية
+        // ---------------------------------------------------------
+        function applyPreset(level) {
+            selectedEquipments.clear();
+            equipmentList.forEach(item => {
+                if (item.levels.includes(level)) {
+                    selectedEquipments.add(item.id);
+                }
+            });
+
+            // تحديث مظهر أزرار المستوى
+            document.querySelectorAll(".preset-btn").forEach(btn => {
+                btn.classList.remove("ring-2", "ring-cyan-500", "bg-slate-800");
+            });
+            const activePreset = document.getElementById(`preset-${level}`);
+            if (activePreset) {
+                activePreset.classList.add("ring-2", "ring-cyan-500", "bg-slate-800");
+            }
+
+            renderCalculator();
+            const levelNames = { beginner: "المبتدئ", intermediate: "المتوسط", pro: "المحترف" };
+            showToast(`تم تحميل حزمة المستوى ${levelNames[level]} بنجاح!`);
+        }
+
+        function toggleEquipment(id) {
+            if (selectedEquipments.has(id)) {
+                selectedEquipments.delete(id);
+            } else {
+                selectedEquipments.add(id);
+            }
+            renderCalculator();
+        }
+
+        function resetCalculator() {
+            selectedEquipments.clear();
+            document.querySelectorAll(".preset-btn").forEach(btn => {
+                btn.classList.remove("ring-2", "ring-cyan-500", "bg-slate-800");
+            });
+            renderCalculator();
+            showToast("تم تصفير حاسبة الميزانية.");
+        }
+
+        function renderCalculator() {
+            const container = document.getElementById("calculator-items-list");
+            const categories = {
+                testing: "أدوات الفحص والقياس",
+                soldering: "اللحام وإعادة التشكيل",
+                optics: "التكبير والأدوات اليدوية",
+                spare_storage: "التخزين وبوردات التقطيع",
+                consumables: "المواد الاستهلاكية والسلامة"
+            };
+
+            let html = "";
+            for (const [catKey, catTitle] of Object.entries(categories)) {
+                const items = equipmentList.filter(i => i.category === catKey);
+                html += `
+                    <div class="glass-card rounded-2xl p-5 space-y-3">
+                        <h3 class="font-heading font-bold text-base text-cyan-400 border-b border-slate-800 pb-2">${catTitle}</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            ${items.map(item => {
+                                const isSelected = selectedEquipments.has(item.id);
+                                return `
+                                    <div onclick="toggleEquipment('${item.id}')" class="cursor-pointer p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${isSelected ? 'bg-cyan-500/10 border-cyan-500/60' : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'}">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-5 h-5 rounded-md flex items-center justify-center border ${isSelected ? 'bg-cyan-500 border-cyan-500 text-slate-950' : 'border-slate-600'}">
+                                                ${isSelected ? '<i class="ph-bold ph-check text-xs"></i>' : ''}
+                                            </div>
+                                            <div>
+                                                <div class="text-sm font-bold text-white leading-snug">${item.name}</div>
+                                                <div class="text-xs text-slate-400 mt-0.5">${item.categoryName}</div>
+                                            </div>
+                                        </div>
+                                        <div class="font-heading font-extrabold text-emerald-400 text-base flex-shrink-0">$${item.price}</div>
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+
+            // حساب الإجمالي وتفصيل الفئات
+            let total = 0;
+            const catTotals = { testing: 0, soldering: 0, optics: 0, spare_storage: 0, consumables: 0 };
+
+            selectedEquipments.forEach(id => {
+                const item = equipmentList.find(i => i.id === id);
+                if (item) {
+                    total += item.price;
+                    catTotals[item.category] += item.price;
+                }
+            });
+
+            document.getElementById("selected-count").textContent = `${selectedEquipments.size} قطعة`;
+            document.getElementById("total-cost").textContent = `$${total.toLocaleString()}`;
+
+            const breakdownEl = document.getElementById("category-breakdown");
+            breakdownEl.innerHTML = Object.entries(categories).map(([key, title]) => `
+                <div class="flex items-center justify-between text-slate-300">
+                    <span class="text-xs">${title}:</span>
+                    <span class="font-bold text-slate-200">$${catTotals[key]}</span>
+                </div>
+            `).join("");
+        }
+
+        function copyBudgetSummary() {
+            if (selectedEquipments.size === 0) {
+                showToast("يرجى اختيار أداة واحدة على الأقل أولاً!");
+                return;
+            }
+            let text = "📋 قائمة تجهيز ورشة صيانة الإلكترونيات:\n\n";
+            let total = 0;
+            selectedEquipments.forEach(id => {
+                const item = equipmentList.find(i => i.id === id);
+                if (item) {
+                    text += `- ${item.name} ($${item.price})\n`;
+                    total += item.price;
+                }
+            });
+            text += `\n💰 التكلفة الإجمالية التقديرية: $${total}`;
+
+            // استخدام execCommand لضمان العمل داخل بيئات iFrame
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                showToast("تم نسخ قائمة المعدات والتكلفة إلى الحافظة!");
+            } catch (err) {
+                showToast("تعذر النسخ التلقائي.");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // ---------------------------------------------------------
+        // منطق القسم 3: دليل الأدوات والمعدات المصنف
+        // ---------------------------------------------------------
+        function setCatalogFilter(cat) {
+            activeCatalogCategory = cat;
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.remove("bg-slate-800", "text-slate-300");
+                    btn.classList.add("bg-cyan-500", "text-slate-950");
+                } else {
+                    btn.classList.remove("bg-cyan-500", "text-slate-950");
+                    btn.classList.add("bg-slate-800", "text-slate-300");
+                }
+            });
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            const query = document.getElementById("catalog-search").value.trim().toLowerCase();
+            const grid = document.getElementById("catalog-grid");
+
+            const filtered = equipmentList.filter(item => {
+                const matchesCat = activeCatalogCategory === "all" || item.category === activeCatalogCategory;
+                const matchesSearch = item.name.toLowerCase().includes(query) || 
+                                      item.functionDesc.toLowerCase().includes(query) ||
+                                      item.buyingTip.toLowerCase().includes(query);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-card rounded-2xl p-10 text-center text-slate-400">
+                        <i class="ph-duotone ph-magnifying-glass text-4xl mb-2 text-slate-500"></i>
+                        <p>لم يتم العثور على معدات مطابقة لبحثك.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between transition-all hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center flex-shrink-0">
+                                <i class="ph-duotone ${item.icon} text-2xl"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-bold border border-slate-700">
+                                ~$${item.price}
+                            </span>
+                        </div>
+
+                        <span class="text-[11px] font-bold text-emerald-400">${item.categoryName}</span>
+                        <h3 class="font-heading font-bold text-lg text-white mt-0.5 mb-2">${item.name}</h3>
+                        
+                        <div class="space-y-3 text-xs sm:text-sm text-slate-300">
+                            <p class="leading-relaxed"><strong class="text-white">الوظيفة:</strong> ${item.functionDesc}</p>
+                            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-300">
+                                <span class="text-amber-400 font-bold flex items-center gap-1 mb-1">
+                                    <i class="ph-fill ph-star"></i> نصيحة الشراء:
+                                </span>
+                                ${item.buyingTip}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">
+                            ${selectedEquipments.has(item.id) ? 'مضاف لحاسبة الميزانية' : 'غير مضاف للحاسبة'}
+                        </span>
+                        <button onclick="toggleFromCatalog('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${selectedEquipments.has(item.id) ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' : 'bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-cyan-400'}">
+                            <i class="ph-bold ${selectedEquipments.has(item.id) ? 'ph-check' : 'ph-plus'}"></i>
+                            <span>${selectedEquipments.has(item.id) ? 'في الميزانية' : 'أضف للميزانية'}</span>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function toggleFromCatalog(id) {
+            toggleEquipment(id);
+            renderCatalog();
+            const item = equipmentList.find(i => i.id === id);
+            if (selectedEquipments.has(id)) {
+                showToast(`تمت إضافة "${item.name}" إلى حاسبة الميزانية.`);
+            } else {
+                showToast(`تمت إزالة "${item.name}" من الحاسبة.`);
+            }
+        }
+
+        // ---------------------------------------------------------
+        // منطق القسم 4: سجل مخزون قطع الغيار وبوردات التقطيع
+        // ---------------------------------------------------------
+        function saveInventory() {
+            try {
+                localStorage.setItem("workshop_inventory_v1", JSON.stringify(inventoryItems));
+            } catch (e) {}
+        }
+
+        function setInventoryFilter(cat) {
+            activeInventoryCategory = cat;
+            document.querySelectorAll(".inv-filter-btn").forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.remove("bg-slate-800", "text-slate-300");
+                    btn.classList.add("bg-cyan-500", "text-slate-950");
+                } else {
+                    btn.classList.remove("bg-cyan-500", "text-slate-950");
+                    btn.classList.add("bg-slate-800", "text-slate-300");
+                }
+            });
+            renderInventory();
+        }
+
+        function addInventoryItem(e) {
+            e.preventDefault();
+            const name = document.getElementById("inv-name").value.trim();
+            const category = document.getElementById("inv-category").value;
+            const qty = parseInt(document.getElementById("inv-qty").value, 10) || 1;
+            const location = document.getElementById("inv-location").value.trim() || "غير محدد";
+            const notes = document.getElementById("inv-notes").value.trim();
+
+            if (!name) return;
+
+            inventoryItems.unshift({
+                id: "inv_" + Date.now(),
+                name,
+                category,
+                qty,
+                location,
+                notes
+            });
+
+            saveInventory();
+            renderInventory();
+            e.target.reset();
+            document.getElementById("inv-qty").value = 1;
+            showToast(`تمت إضافة "${name}" إلى سجل المخزون!`);
+        }
+
+        function updateInventoryQty(id, delta) {
+            const item = inventoryItems.find(i => i.id === id);
+            if (!item) return;
+            item.qty = Math.max(0, item.qty + delta);
+            saveInventory();
+            renderInventory();
+        }
+
+        function deleteInventoryItem(id) {
+            inventoryItems = inventoryItems.filter(i => i.id !== id);
+            saveInventory();
+            renderInventory();
+            showToast("تم حذف العنصر من سجل المخزون.");
+        }
+
+        function renderInventory() {
+            const container = document.getElementById("inventory-list-container");
+            if (!container) return;
+
+            const query = (document.getElementById("inv-search")?.value || "").trim().toLowerCase();
+            const catLabels = {
+                donor: { label: "بوردة تقطيع", color: "amber", icon: "ph-circuitry" },
+                ic: { label: "آيسي / موسفت", color: "cyan", icon: "ph-cpu" },
+                smd: { label: "مكونات SMD", color: "emerald", icon: "ph-resistor" },
+                connectors: { label: "سوكيت / منفذ", color: "rose", icon: "ph-plugs" }
+            };
+
+            const filtered = inventoryItems.filter(item => {
+                const matchCat = activeInventoryCategory === "all" || item.category === activeInventoryCategory;
+                const matchSearch = item.name.toLowerCase().includes(query) ||
+                                    item.location.toLowerCase().includes(query) ||
+                                    (item.notes && item.notes.toLowerCase().includes(query));
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="p-8 text-center text-slate-400 bg-slate-900/50 rounded-xl border border-slate-800">
+                        <i class="ph-duotone ph-archive-box text-4xl mb-2 text-slate-500"></i>
+                        <p class="text-sm">لا توجد عناصر مطابقة في المخزون حالياً.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const meta = catLabels[item.category] || catLabels.donor;
+                const isLow = item.qty === 0;
+                return `
+                    <div class="p-4 rounded-xl bg-slate-900/75 border ${isLow ? 'border-rose-500/40' : 'border-slate-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-${meta.color}-500/15 text-${meta.color}-400">
+                                    <i class="ph-bold ${meta.icon}"></i> ${meta.label}
+                                </span>
+                                <span class="text-xs text-slate-400 flex items-center gap-1">
+                                    <i class="ph-bold ph-map-pin text-cyan-400"></i> ${item.location}
+                                </span>
+                                ${isLow ? '<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 text-[10px] font-bold">نفدت الكمية</span>' : ''}
+                            </div>
+                            <h4 class="font-heading font-bold text-sm sm:text-base text-white">${item.name}</h4>
+                            ${item.notes ? `<p class="text-xs text-slate-400">${item.notes}</p>` : ''}
+                        </div>
+
+                        <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-800">
+                            <div class="flex items-center gap-1.5 bg-slate-950 px-2 py-1 rounded-lg border border-slate-800">
+                                <button onclick="updateInventoryQty('${item.id}', -1)" title="إنقاص الكمية" class="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs font-bold">-</button>
+                                <span class="w-8 text-center font-heading font-extrabold text-sm ${isLow ? 'text-rose-400' : 'text-emerald-400'}">${item.qty}</span>
+                                <button onclick="updateInventoryQty('${item.id}', 1)" title="زيادة الكمية" class="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs font-bold">+</button>
+                            </div>
+                            <button onclick="deleteInventoryItem('${item.id}')" title="حذف من السجل" class="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition">
+                                <i class="ph-bold ph-trash text-base"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function copyInventoryList() {
+            if (inventoryItems.length === 0) {
+                showToast("سجل المخزون فارغ حالياً!");
+                return;
+            }
+            let text = "📦 جرد مخزون قطع الغيار وبوردات التقطيع - ورشة صيانة الإلكترونيات Pro:\n\n";
+            inventoryItems.forEach((item, idx) => {
+                text += `${idx + 1}. ${item.name} | الكمية: ${item.qty} | المكان: ${item.location}\n`;
+                if (item.notes) text += `   ملاحظات: ${item.notes}\n`;
+            });
+
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                showToast("تم نسخ جرد المخزون وبوردات التقطيع للحافظة!");
+            } catch (e) {
+                showToast("تعذر نسخ الجرد تلقائياً.");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // ---------------------------------------------------------
+        // منطق القسم 5: قائمة التحقق والاختبار المعرفي
+        // ---------------------------------------------------------
+        function toggleChecklistItem(id) {
+            if (checkedItems.has(id)) {
+                checkedItems.delete(id);
+            } else {
+                checkedItems.add(id);
+            }
+            try {
+                localStorage.setItem("workshop_checklist_v1", JSON.stringify([...checkedItems]));
+            } catch (e) {}
+            renderChecklist();
+        }
+
+        function resetChecklist() {
+            checkedItems.clear();
+            try {
+                localStorage.removeItem("workshop_checklist_v1");
+            } catch (e) {}
+            renderChecklist();
+            showToast("تمت إعادة تعيين قائمة الجاهزية.");
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById("checklist-container");
+            container.innerHTML = checklistItems.map(item => {
+                const isChecked = checkedItems.has(item.id);
+                return `
+                    <div onclick="toggleChecklistItem('${item.id}')" class="cursor-pointer p-4 rounded-xl border transition-all flex items-center gap-3.5 ${isChecked ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'}">
+                        <div class="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0 border transition ${isChecked ? 'bg-emerald-500 border-emerald-500 text-slate-950' : 'border-slate-600'}">
+                            ${isChecked ? '<i class="ph-bold ph-check text-sm"></i>' : ''}
+                        </div>
+                        <div class="flex-grow">
+                            <span class="text-[11px] font-bold text-cyan-400 block">${item.category}</span>
+                            <span class="text-sm font-medium ${isChecked ? 'line-through text-slate-400' : 'text-slate-200'}">${item.text}</span>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            // تحديث نسب الإنجاز في الصفحة والهيدر
+            const percentage = Math.round((checkedItems.size / checklistItems.length) * 100);
+            document.getElementById("checklist-percentage").textContent = `${percentage}%`;
+            document.getElementById("checklist-progress-bar").style.width = `${percentage}%`;
+            document.getElementById("header-progress-text").textContent = `${percentage}%`;
+            document.getElementById("header-progress-bar").style.width = `${percentage}%`;
+        }
+
+        // منطق الاختبار التفاعلي (Quiz)
+        function renderQuizQuestion() {
+            const qData = quizQuestions[currentQuizIdx];
+            quizAnswered = false;
+            
+            document.getElementById("quiz-counter").textContent = `سؤال ${currentQuizIdx + 1} من ${quizQuestions.length}`;
+            document.getElementById("quiz-score-badge").textContent = `النتيجة: ${quizScore} / ${quizQuestions.length}`;
+            
+            const nextBtn = document.getElementById("quiz-next-btn");
+            nextBtn.disabled = true;
+            nextBtn.className = "px-5 py-2.5 rounded-xl bg-slate-800 text-slate-500 font-bold text-sm transition disabled:cursor-not-allowed";
+            nextBtn.textContent = currentQuizIdx === quizQuestions.length - 1 ? "عرض النتيجة النهائية" : "السؤال التالي";
+
+            const body = document.getElementById("quiz-body");
+            body.innerHTML = `
+                <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-white font-bold text-sm sm:text-base leading-relaxed">
+                    ${qData.q}
+                </div>
+                <div class="space-y-2.5" id="quiz-options">
+                    ${qData.options.map((opt, idx) => `
+                        <button onclick="selectQuizOption(${idx})" class="quiz-opt-btn w-full text-right p-3.5 rounded-xl border border-slate-700 bg-slate-800/40 hover:bg-slate-800 hover:border-cyan-500/50 text-xs sm:text-sm text-slate-200 transition flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-slate-700 text-xs font-bold flex items-center justify-center flex-shrink-0">${idx + 1}</span>
+                            <span>${opt}</span>
+                        </button>
+                    `).join("")}
+                </div>
+                <div id="quiz-feedback" class="hidden p-3.5 rounded-xl text-xs leading-relaxed"></div>
+            `;
+        }
+
+        function selectQuizOption(selectedIdx) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const qData = quizQuestions[currentQuizIdx];
+            const isCorrect = selectedIdx === qData.correct;
+            if (isCorrect) quizScore++;
+
+            document.getElementById("quiz-score-badge").textContent = `النتيجة: ${quizScore} / ${quizQuestions.length}`;
+
+            const buttons = document.querySelectorAll(".quiz-opt-btn");
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === qData.correct) {
+                    btn.classList.remove("border-slate-700", "bg-slate-800/40");
+                    btn.classList.add("border-emerald-500", "bg-emerald-500/20", "text-white", "font-bold");
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.classList.remove("border-slate-700", "bg-slate-800/40");
+                    btn.classList.add("border-rose-500", "bg-rose-500/20", "text-rose-200");
+                }
+            });
+
+            const feedback = document.getElementById("quiz-feedback");
+            feedback.classList.remove("hidden");
+            if (isCorrect) {
+                feedback.className = "p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 text-xs leading-relaxed";
+                feedback.innerHTML = `<strong class="text-emerald-400">إجابة صحيحة! </strong>${qData.explanation}`;
+            } else {
+                feedback.className = "p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs leading-relaxed";
+                feedback.innerHTML = `<strong class="text-rose-400">إجابة غير دقيقة: </strong>${qData.explanation}`;
+            }
+
+            const nextBtn = document.getElementById("quiz-next-btn");
+            nextBtn.disabled = false;
+            nextBtn.className = "px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition cursor-pointer";
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizIdx < quizQuestions.length - 1) {
+                currentQuizIdx++;
+                renderQuizQuestion();
+            } else {
+                // عرض شاشة النتيجة النهائية
+                const body = document.getElementById("quiz-body");
+                const passed = quizScore >= 4;
+                body.innerHTML = `
+                    <div class="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 text-center space-y-3">
+                        <div class="w-16 h-16 mx-auto rounded-full ${passed ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'} flex items-center justify-center">
+                            <i class="ph-duotone ${passed ? 'ph-trophy' : 'ph-book-open-text'} text-4xl"></i>
+                        </div>
+                        <h4 class="font-heading text-xl font-extrabold text-white">
+                            ${passed ? 'ممتاز! أنت مؤهل لإدارة ورشة آمنة' : 'نتيجة جيدة، راجع قواعد السلامة'}
+                        </h4>
+                        <p class="text-sm text-slate-300">حصلت على <strong class="text-cyan-400">${quizScore}</strong> من أصل <strong class="text-white">${quizQuestions.length}</strong> نقاط.</p>
+                        <button onclick="restartQuiz()" class="mt-2 px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition">
+                            إعادة الاختبار مرة أخرى
+                        </button>
+                    </div>
+                `;
+                document.getElementById("quiz-next-btn").classList.add("hidden");
+            }
+        }
+
+        function restartQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            document.getElementById("quiz-next-btn").classList.remove("hidden");
+            renderQuizQuestion();
+        }
+
+        // ---------------------------------------------------------
+        // إشعارات منبثقة احترافية (Toast Notifications)
+        // ---------------------------------------------------------
+        function showToast(message) {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            toast.className = "bg-slate-900/95 border border-cyan-500/50 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0";
+            toast.innerHTML = `
+                <i class="ph-fill ph-check-circle text-cyan-400 text-lg"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove("translate-y-2", "opacity-0");
+            });
+
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-2");
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

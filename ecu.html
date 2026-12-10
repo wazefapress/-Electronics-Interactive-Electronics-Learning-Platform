@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية المعرفة لصيانة وبرمجة كمبيوتر السيارة (ECU)</title>
+
+    <!-- كود تحسين محركات البحث (SEO) -->
+    <meta name="description" content="منصة تعليمية وتفاعلية متكاملة لصيانة وتشخيص وبرمجة وحدات التحكم الإلكترونية للسيارات (ECU) تشمل 15 وحدة، محاكيات، بطاقات تعليمية، اختبارات، وشهادة إتمام.">
+    <meta name="keywords" content="صيانة كمبيوتر السيارة, برمجة ECU, فحص بارد, SMD, Bosch, MED9.5.10, MED17, MEG17.9.12, EDC17, MG1, MD1, Denso DCM3.7, أكواد الأعطال DTC, CAN Bus">
+    <meta name="author" content="هيثم زيدان">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="canonical" href="https://ecu.haythamzeidan.workers.dev/">
+
+    <!-- كود SEO لوسائل التواصل الاجتماعي (Open Graph & Twitter Cards) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:site_name" content="أكاديمية المعرفة لصيانة وبرمجة كمبيوتر السيارة (ECU)">
+    <meta property="og:title" content="أكاديمية المعرفة لصيانة وبرمجة كمبيوتر السيارة (ECU)">
+    <meta property="og:description" content="تعلم تشخيص وصيانة وبرمجة وحدات ECU عملياً عبر 15 وحدة دراسية، رسوم ومحاكيات تفاعلية، بطاقات مراجعة، واختبارات فورية.">
+    <meta property="og:url" content="https://ecu.haythamzeidan.workers.dev/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="أكاديمية المعرفة لصيانة وبرمجة كمبيوتر السيارة (ECU)">
+    <meta name="twitter:description" content="منصة متخصصة في صيانة وتشخيص وبرمجة كمبيوتر السيارة (ECU) لوحدات Bosch و Denso وغيرها.">
+
+    <!-- بيانات منظمة JSON-LD لمحركات البحث -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "أكاديمية المعرفة لصيانة وبرمجة كمبيوتر السيارة (ECU)",
+      "description": "برنامج تدريبي تفاعلي شامل في تشخيص وصيانة وبرمجة وحدات التحكم الإلكترونية للسيارات (ECU).",
+      "inLanguage": "ar",
+      "provider": {
+        "@type": "Person",
+        "name": "هيثم زيدان",
+        "url": "https://github.com/wazefapress"
+      }
+    }
+    </script>
+
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خطوط عربية حديثة وواضحة Cairo و Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* تأثيرات تقليب البطاقات التعليمية ثلاثية الأبعاد */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+        /* تنسيقات الطباعة للشهادة */
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-modal, #certificate-modal * { visibility: visible; }
+            #certificate-modal {
+                position: fixed;
+                inset: 0;
+                background: white !important;
+                padding: 0 !important;
+            }
+            .no-print { display: none !important; }
+        }
+
+        /* تنسيق قسم الدعم وزر Patreon */
+        .support-section {
+            background: linear-gradient(to left, #eff6ff, #eef2ff, #f8fafc);
+            border-top: 1px solid #e2e8f0;
+        }
+        .dark .support-section {
+            background: linear-gradient(to left, #0f172a, #1e1b4b, #020617);
+            border-top-color: #1e293b;
+        }
+        .support-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(191, 219, 254, 0.8);
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.05);
+        }
+        .dark .support-card {
+            background-color: rgba(15, 23, 42, 0.9);
+            border-color: rgba(51, 65, 85, 0.8);
+        }
+        .support-heart-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, #fbbf24, #f97316);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
+        }
+        .btn-patreon {
+            background: linear-gradient(to left, #ff424d, #e63946);
+            color: #ffffff !important;
+            border: none;
+            border-radius: 1rem;
+            padding: 0.85rem 1.5rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            box-shadow: 0 8px 20px -4px rgba(225, 29, 72, 0.3);
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .btn-patreon:hover {
+            background: linear-gradient(to left, #e63946, #d62839);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -4px rgba(225, 29, 72, 0.4);
+        }
+        .btn-patreon i {
+            transition: transform 0.2s ease;
+        }
+        .btn-patreon:hover .fa-patreon {
+            transform: scale(1.15);
+        }
+        .btn-patreon:hover .fa-arrow-up-left-from-square {
+            transform: translate(-2px, -2px);
+        }
+        
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي الثابت (Header) -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- الشعار والعنوان -->
+            <div class="flex items-center gap-3">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-slate-700" aria-label="القائمة">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white flex items-center justify-center shadow-lg shadow-brand-600/20 shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">أكاديمية المعرفة</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">صيانة وبرمجة كمبيوتر السيارة (ECU) • 15 وحدة متكاملة</p>
+                </div>
+            </div>
+
+            <!-- شريط البحث الفوري -->
+            <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+                <input type="text" id="global-search" placeholder="ابحث في الدروس، أكواد الأعطال (P0601, U0100)، أو الآيسيهات..." class="w-full pr-10 pl-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
+                <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <div id="search-results" class="hidden absolute top-full mt-2 w-full bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 max-h-80 overflow-y-auto z-50 p-2"></div>
+            </div>
+
+            <!-- شريط التقدم والأزرار (مشاركة، تثبيت، شهادة، ثيم) -->
+            <div class="flex items-center gap-2 sm:gap-2.5 order-2 md:order-3">
+                <div class="hidden xl:flex flex-col items-end min-w-[135px]">
+                    <div class="flex items-center justify-between w-full text-xs font-bold mb-1">
+                        <span class="text-slate-600 dark:text-slate-300">التقدم العام</span>
+                        <span id="progress-text" class="text-brand-600 dark:text-brand-400">0% (0/15)</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-emerald-500 to-brand-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- زر مشاركة التطبيق -->
+                <button id="share-app-btn" onclick="shareApp()" class="px-3 py-2 rounded-xl bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/30 hover:bg-sky-500/20 text-xs font-bold flex items-center gap-1.5 transition" title="مشاركة التطبيق">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span class="hidden sm:inline">مشاركة</span>
+                </button>
+
+                <!-- زر تثبيت التطبيق -->
+                <button id="install-app-btn" onclick="installApp()" class="px-3 py-2 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20 text-xs font-bold flex items-center gap-1.5 transition" title="تثبيت التطبيق">
+                    <i class="fa-solid fa-download"></i>
+                    <span class="hidden sm:inline">تثبيت</span>
+                </button>
+
+                <button id="cert-btn" onclick="openCertificateModal()" class="px-3 py-2 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/20 text-xs font-bold flex items-center gap-1.5 transition" title="شهادة الإتمام">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                    <span class="hidden md:inline">الشهادة</span>
+                </button>
+
+                <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="تبديل الوضع الليلي/النهاري">
+                    <svg id="sun-icon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <svg id="moon-icon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+<div class="container">
+<a href="https://electronics.haythamzeidan.workers.dev/" class="btn btn-sm btn-outline-info back-home-link d-inline-flex align-items-center gap-2 fw-semibold">
+<i class="bi bi-arrow-right-circle-fill fs-6"></i>
+<span>العودة إلى الصفحة الرئيسية</span>
+</a>
+</div>
+
+    <!-- الهيكل الرئيسي للمنصة -->
+    <div class="flex-1 max-w-[1600px] w-full mx-auto flex relative">
+        
+        <!-- خلفية القائمة الجانبية للجوال -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+        <!-- القائمة الجانبية (Sidebar) -->
+        <aside id="sidebar" class="fixed lg:sticky top-[65px] right-0 z-30 w-80 h-[calc(100vh-65px)] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 overflow-y-auto transition-transform duration-300 translate-x-full lg:translate-x-0 shrink-0 flex flex-col justify-between">
+            <div class="p-4 space-y-6">
+                <!-- القسم الأول -->
+                <div>
+                    <div class="flex items-center gap-2 px-2 mb-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-600"></span>
+                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-brand-700 dark:text-brand-400">القسم الأول: الأساسيات والفحص العملي</h2>
+                    </div>
+                    <nav id="nav-part-1" class="space-y-1.5"></nav>
+                </div>
+
+                <!-- القسم الثاني -->
+                <div>
+                    <div class="flex items-center gap-2 px-2 mb-2.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">القسم الثاني: دراسة الوحدات المتخصصة</h2>
+                    </div>
+                    <nav id="nav-part-2" class="space-y-1.5"></nav>
+                </div>
+            </div>
+
+            <!-- تذييل بيانات المعد -->
+            <div class="p-4 m-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs space-y-1">
+                <p class="font-bold text-slate-800 dark:text-slate-200">إعداد: فني مهندس/ هيثم زيدان</p>
+                <p class="text-slate-500 dark:text-slate-400">طولكرم - فلسطين • جوال: 0599827982</p>
+                <button onclick="resetProgress()" class="mt-2 text-[11px] text-rose-600 dark:text-rose-400 hover:underline font-semibold">إعادة تعيين التقدم المحفوظ</button>
+            </div>
+        </aside>
+
+        <!-- منطقة المحتوى الرئيسي -->
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+            <!-- بطاقة رأس الدرس -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm mb-6">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div class="space-y-2 max-w-3xl">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="lesson-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-800 dark:bg-brand-900/50 dark:text-brand-300">الدرس 1 من 15</span>
+                            <span id="lesson-part-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">القسم الأول</span>
+                            <span id="lesson-status-badge" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">✓ مكتمل</span>
+                        </div>
+                        <h2 id="lesson-title" class="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 dark:text-white leading-snug"></h2>
+                        <p id="lesson-subtitle" class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+                    </div>
+                    <button id="complete-lesson-btn" onclick="toggleLessonComplete()" class="px-4 py-2.5 rounded-2xl font-bold text-sm transition flex items-center gap-2 shrink-0 shadow-sm"></button>
+                </div>
+
+                <!-- التبويبات الأربعة التفاعلية -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+                    <button onclick="switchTab('summary')" id="tab-summary" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
+                        <span>📖</span><span>الملخص التفاعلي</span>
+                    </button>
+                    <button onclick="switchTab('sim')" id="tab-sim" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
+                        <span>🔬</span><span>الرسوم والمحاكيات</span>
+                    </button>
+                    <button onclick="switchTab('flashcards')" id="tab-flashcards" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
+                        <span>🗂️</span><span>البطاقات التعليمية</span>
+                    </button>
+                    <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
+                        <span>🎯</span><span>الاختبار القصير</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- حاوية محتوى التبويب النشط -->
+            <div id="tab-content" class="space-y-6"></div>
+
+            <!-- أزرار التنقل بين الدروس -->
+            <div class="flex items-center justify-between gap-4 mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+                <button id="prev-lesson-btn" onclick="navigateLesson(-1)" class="px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-sm flex items-center gap-2 transition disabled:opacity-40">
+                    <span>→</span><span>الدرس السابق</span>
+                </button>
+                <button id="next-lesson-btn" onclick="navigateLesson(1)" class="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-brand-600/20 transition disabled:opacity-40">
+                    <span>الدرس التالي</span><span>←</span>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- نافذة الشهادة التفاعلية القابلة للطباعة -->
+    <div id="certificate-modal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white text-slate-900 max-w-3xl w-full rounded-3xl p-6 sm:p-10 shadow-2xl border-8 border-double border-amber-500 relative my-auto">
+            <button onclick="closeCertificateModal()" class="no-print absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-600">✕</button>
+            
+            <div class="text-center space-y-4">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-100 text-amber-600 mx-auto">
+                    <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                </div>
+                <p class="text-sm font-bold text-amber-700 tracking-wide">أكاديمية المعرفة لصيانة وبرمجة كمبيوتر السيارة (ECU)</p>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900">شهادة إتمام دورة تدريبية متخصصة</h2>
+                <p class="text-slate-600 text-sm">تشهد الأكاديمية بأن المتدرب المهندس / الفني:</p>
+                
+                <div class="max-w-md mx-auto">
+                    <input type="text" id="student-name-input" placeholder="اكتب اسمك الكامل هنا للطباعة..." class="w-full text-center text-xl sm:text-2xl font-black text-brand-700 border-b-2 border-dashed border-brand-400 focus:outline-none py-1 bg-transparent">
+                </div>
+
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+                    قد أتم بنجاح البرنامج التدريبي الشامل في <strong>تشخيص وصيانة وبرمجة وحدات التحكم الإلكترونية للسيارات (ECU Repair & Programming)</strong> شاملاً الفحص البارد، قراءة رموز SMD، وتطبيقات الصيانة المتقدمة لوحدات Bosch (MED9.5.10, MED17, MEG17.9.12, EDC16, EDC17, MG1, MD1) و Denso DCM3.7.
+                </p>
+
+                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 text-xs sm:text-sm">
+                    <div>
+                        <p class="text-slate-500">نسبة الإنجاز</p>
+                        <p id="cert-progress" class="font-black text-emerald-600 text-base">0%</p>
+                    </div>
+                    <div>
+                        <p class="text-slate-500">إشراف واعتماد</p>
+                        <p class="font-black text-slate-900"></p>
+                    </div>
+                    <div>
+                        <p class="text-slate-500">تاريخ الإصدار</p>
+                        <p id="cert-date" class="font-bold text-slate-800"></p>
+                    </div>
+                </div>
+
+                <div class="no-print pt-4 flex justify-center gap-3">
+                    <button onclick="window.print()" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-lg">🖨️ طباعة / حفظ PDF</button>
+                    <button onclick="closeCertificateModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm">إغلاق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسالة تنبيه مخصصة بدلاً من alert -->
+    <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden max-w-sm bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-sm font-semibold flex items-center gap-3"></div>
+
+    <!-- قسم الدعم / Patreon -->
+    <section class="support-section py-4 px-3 sm:px-6">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="support-card p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+                
+                <!-- النص والأيقونة -->
+                <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-right gap-3">
+                    <div class="support-heart-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-800 dark:text-slate-100 mb-0 leading-relaxed text-sm">
+                            إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد من المحتوى المجاني:
+                        </p>
+                    </div>
+                </div>
+
+                <!-- زر Patreon الاحترافي -->
+                <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                    <i class="fa-brands fa-patreon text-lg"></i>
+                    <span>ادعم المحتوى على Patreon</span>
+                    <i class="fa-solid fa-arrow-up-left-from-square text-xs opacity-75"></i>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل التطبيق الاحترافي (Footer) -->
+    <footer class="no-print bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="text-center sm:text-right space-y-1">
+                <p class="font-extrabold text-slate-900 dark:text-white">
+                    أكاديمية المعرفة لصيانة وبرمجة كمبيوتر السيارة (ECU)
+                </p>
+                <p class="text-slate-500 dark:text-slate-400">
+                    جميع الحقوق محفوظة © <span id="footer-year">2026</span> — تطوير وتصميم: <strong class="text-slate-700 dark:text-slate-200">هيثم زيدان</strong>
+                </p>
+            </div>
+
+            <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold border border-slate-700 shadow-sm transition hover:-translate-y-0.5">
+                <i class="fa-brands fa-github text-lg"></i>
+                <span>GitHub • wazefapress</span>
+                <i class="fa-solid fa-arrow-up-left-from-square text-xs opacity-75"></i>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // قاعدة البيانات الشاملة للدروس الـ 15
+        // ==========================================
+        const lessonsData = [
+            // ================= القسم الأول: الأساسيات والفحص العملي (1-8) =================
+            {
+                id: 1,
+                part: 1,
+                title: "الأعطال الشائعة وطرق الفحص الأساسية",
+                subtitle: "تشخيص منظم الجهد PMIC، مشغلات البخاخات والإشعال، شبكة CAN Bus، الذاكرة EEPROM، وخطوات الفحص الأربع المنهجية.",
+                safetyWarning: "تنبيه سلامة إلزامي: ارتدِ سوار تفريغ الشحنات الكهروستاتيكية (ESD Wrist Strap) قبل لمس اللوحة المطبوعة، واضبط مزود الطاقة المخبري (Bench Power Supply) بحد أقصى للتيار 1A - 2A لحماية المسارات النحاسية من الاحتراق عند وجود قصر.",
+                sections: [
+                    {
+                        title: "1. منظم الجهد وإدارة الطاقة (Power Management IC - PMIC)",
+                        icon: "⚡",
+                        symptoms: "انقطاع الاتصال التام مع جهاز الفحص (No Communication)، عدم إضاءة لمبة فحص المحرك (Check Engine)، وغياب جهد الـ 5V المرجعي للحساسات.",
+                        diagnosis: "ضبط الملتيميتر على وضع الجهد المستمر (DC Volts) بعد توصيل 12V على الطاولة، وقياس خرج المكثفات المحيطة بالآيسي للتأكد من وجود 5.0V و 3.3V و 1.2V/1.5V. فحص القصر مع الأرضي على وضع الصفارة.",
+                        repair: "عزل المكثف السيراميكي المقصور إن وجد، أو رفع آيسي منظم الجهد بالهواء الساخن (360°C) وتنظيف الوسادات واستبداله بآيسي سليم.",
+                        verification: "استقرار جهد الخرج عند 5.00V ±0.1V و 3.3V، وسحب تيار طبيعي للكنترول (0.15A - 0.30A) مع استجابة جهاز التشخيص."
+                    },
+                    {
+                        title: "2. مشغلات البخاخات وكويلات الإشعال (Injector & Ignition Drivers)",
+                        icon: "🔥",
+                        symptoms: "تقطيع في المحرك (Misfire) على أسطوانة محددة (P0351-P0354 أو P0201-P0204)، أو بقاء الكويل/البخاخ مفعّلاً باستمرار مما يؤدي لاحتراق الكويل أو تسييل الوقود.",
+                        diagnosis: "قياس ترانزستورات MOSFET / IGBT على وضع الدايود بين (Drain) و (Source). القراءة السليمة تتراوح بين 0.4V و 0.65V؛ أما 0.00V فتعني قصراً داخلياً (Short).",
+                        repair: "فحص ظفيرة السيارة والكويل/البخاخ الخارجي أولاً لمنع تكرار التلف، ثم استبدال الترانزستور المحترق بآخر مطابق في المواصفات.",
+                        verification: "تساوي قراءات الدايود لجميع القنوات، وقياس مقاومة البوابة (Gate) مع الأرضي (> 10kΩ)، واختبار النبضات بحمل وهمي (LED)."
+                    },
+                    {
+                        title: "3. شريحة الاتصال الشبكي (CAN Bus Transceiver)",
+                        icon: "🌐",
+                        symptoms: "ظهور كود فقدان الاتصال (U0100)، توقف عدادات الطبلون (RPM/الحرارة)، وظهور تحذيرات ABS/ESP وعدم استجابة منفذ OBD.",
+                        diagnosis: "فصل الطاقة وقياس المقاومة بين CAN-H و CAN-L (الطبيعي 60Ω في الشبكة أو 120Ω للوحدة المنفردة). ثم توصيل الطاقة وقياس الجهد: CAN-H (2.5V - 3.5V) و CAN-L (1.5V - 2.5V).",
+                        repair: "استبدال شريحة الـ CAN Transceiver (مثل TJA1050 أو TJA1040) وفحص دايودات الحماية (TVS) ومقاومات الإنهاء.",
+                        verification: "عودة المقاومة التفاضلية إلى القيمة المعيارية وظهور موجات مربعة متعاكسة على الأوسيلوسكوب ودخول جهاز الفحص."
+                    },
+                    {
+                        title: "4. الذاكرة غير المتطايرة (EEPROM & Flash)",
+                        icon: "💾",
+                        symptoms: "دوران المحرك لثانية واحدة ثم انطفائه بسبب فقدان تزامن الإيموبلايزر (Immobilizer)، أو ظهور خطأ المجموع الاختباري (P0601 Checksum Error).",
+                        diagnosis: "قراءة الشريحة عبر مبرمجة خارجية أو وضع Bench/Boot والتأكد من عدم تلف البيانات أو وجود فراغات (FF FF) مكان رقم الشاسيه (VIN) وبيانات المفتاح.",
+                        repair: "تصحيح المجموع الاختباري (Checksum Correction) أو شحن ملف سليم (Clean / Virgin Dump) أو عمل Immo Off عند الحاجة.",
+                        verification: "قراءة الكنترول بدون أخطاء Checksum واستجابة نظام منع السرقة وتشغيل المحرك بثبات."
+                    },
+                    {
+                        title: "5. خطوات الفحص الأربع المنهجية على الطاولة (Bench Workflow)",
+                        icon: "🛠️",
+                        symptoms: "منهجية العمل الاحترافية لأي وحدة تحكم تصل إلى ورشة الصيانة.",
+                        diagnosis: "1) الفحص البصري تحت المجهر. 2) الفحص البارد بالملتيميتر لخطوط التغذية. 3) التوصيل المخبري (Bench Power) ومراقبة سحب الأمبير. 4) الاستبدال والاختبار تحت الحمل.",
+                        repair: "الالتزام الصارم بتسلسل الخطوات يمنع تلف المعالج أو حرق المسارات أثناء التشخيص.",
+                        verification: "اجتياز جميع المراحل الأربع وتوثيق القراءات قبل تسليم الوحدة للعميل."
+                    }
+                ],
+                dtcTable: [
+                    { code: "P0601", meaning: "Internal Control Module Memory Checksum Error", cause: "تلف برمجي في Flash/EEPROM أو عدم تصحيح Checksum بعد التعديل" },
+                    { code: "P0606", meaning: "ECM/PCM Processor Fault", cause: "خلل في المعالج الرئيسي MCU أو انقطاع أحد جهود تغذيته الداخلية" },
+                    { code: "P0351-P0354", meaning: "Ignition Coil Primary/Secondary Circuit", cause: "احتراق ترانزستور الإشعال (IGBT/MOSFET) أو تلف الكويل/الظفيرة" },
+                    { code: "P0201-P0204", meaning: "Injector Circuit Open/Short", cause: "تلف ترانزستور مشغل البخاخ أو قصر/قطع في أسلاك البخاخات" },
+                    { code: "U0100", meaning: "Lost Communication with ECM/PCM", cause: "تلف شريحة CAN Transceiver أو انقطاع التغذية الرئيسية عن الكنترول" }
+                ],
+                simType: "powerRails",
+                flashcards: [
+                    { q: "ما هو سحب التيار الطبيعي لكمبيوتر السيارة (ECU) في وضع الخمول على طاولة الاختبار؟", a: "يتراوح عادة بين 0.15A إلى 0.30A عند جهد 12V-13.5V." },
+                    { q: "ما هي قراءة الدايود السليمة لترانزستور MOSFET/IGBT بين Drain و Source؟", a: "هبوط جهد يتراوح بين 0.4V إلى 0.65V في اتجاه واحد فقط، بينما 0.00V تعني قصراً (Short)." },
+                    { q: "ما هي قيم الجهد الطبيعية لخطوط شبكة CAN Bus أثناء التشغيل؟", a: "خط CAN-High يتراوح بين 2.5V و 3.5V، وخط CAN-Low يتراوح بين 1.5V و 2.5V." },
+                    { q: "ما هو أول إجراء يجب فعله قبل استبدال ترانزستور كويل أو بخاخ محترق؟", a: "فحص الكويل/البخاخ الخارجي وظفيرة السيارة للتأكد من عدم وجود قصر (Short) حتى لا يحترق الترانزستور الجديد فوراً." }
+                ],
+                quiz: [
+                    { q: "عند قياس المقاومة بين خطي CAN-H و CAN-L على شبكة سيارة مكتملة (مع فصل البطارية)، ما هي القراءة الصحيحة؟", options: ["0 أوم", "60 أوم", "500 أوم", "10 كيلو أوم"], correct: 1, exp: "تحتوي شبكة CAN على مقاومتين انتهائيتين بقيمة 120 أوم على التوازي، مما يعطي محصلة 60 أوم." },
+                    { q: "ما هو سبب ظهور كود العطل P0601 غالباً بعد تعديل ملفات البرمجة؟", options: ["احتراق كويل الإشعال", "عدم تصحيح المجموع الاختباري (Checksum Error)", "تلف حساس الأكسجين", "انخفاض ضغط الوقود"], correct: 1, exp: "كود P0601 يشير إلى خطأ في المجموع الاختباري للذاكرة الداخلية (Checksum Error)." },
+                    { q: "أثناء فحص ترانزستور الإشعال بوضع الدايود، ظهرت قراءة 0.00V مع صفارة مستمرة، ماذا يعني ذلك؟", options: ["الترانزستور سليم", "الترانزستور مفتوح (Open)", "الترانزستور محترق ومقصور (Short Circuit)", "البطارية ضعيفة"], correct: 2, exp: "قراءة 0.00V تعني انهيار العزل الداخلي وحدوث قصر مباشر بين أطراف الترانزستور." },
+                    { q: "ما هي الخطوة الأولى في منهجية فحص كمبيوتر السيارة على الطاولة؟", options: ["توصيل 12 فولت مباشرة", "الفحص البصري الدقيق تحت المجهر", "رفع المعالج بالهواء الساخن", "قراءة الـ EEPROM"], correct: 1, exp: "الفحص البصري الدقيق هو الخطوة الأولى لاكتشاف الحروق، التأكسد، أو الشقوق قبل توصيل أي طاقة." },
+                    { q: "غياب جهد 5V المرجعي للحساسات مع انقطاع الاتصال الكلي بالكنترول يشير غالباً إلى تلف:", options: ["مذبذب الكريستال", "آيسي إدارة الطاقة ومنظم الجهد (PMIC)", "ذاكرة الفلاش", "مقاومة الثروتل"], correct: 1, exp: "آيسي إدارة الطاقة (PMIC) هو المسؤول عن تحويل 12V إلى 5V و 3.3V وتفعيل الاتصال." }
+                ]
+            },
+            {
+                id: 2,
+                part: 1,
+                title: "قراءة رموز مكونات SMD وإيجاد البدائل",
+                subtitle: "فك شفرات رموز المكونات السطحية، قواعد بيانات SMD Codebooks، مكثفات MLCC، أرقام Bosch المخصصة (30xxx/40xxx)، وتحذير مكثفات الكريستالة.",
+                safetyWarning: "تحذير حرج: لا تقم أبداً باستبدال المكثفات السيراميكية الدقيقة الملاصقة لمذبذب الكريستال (Crystal Oscillator) بمكثفات عشوائية من بوردة أخرى؛ لأن سعتها الدقيقة (بالبيكوفاراد pF) تحدد تردد الإقلاع، وأي تغيير فيها يمنع المعالج من العمل نهائياً!",
+                sections: [
+                    {
+                        title: "1. نظام ترقيم المقاومات السطحية (SMD Resistors)",
+                        icon: "🔢",
+                        symptoms: "تلف المقاومات الفيوزية أو مقاومات استشعار التيار (Shunt Resistors) نتيجة ارتفاع الحمل.",
+                        diagnosis: "النظام الثلاثي: الرقم الأول والثاني هما القيمة، والثالث عدد الأصفار (مثل 103 = 10kΩ). حرف R يمثل الفاصلة العشرية (مثل 4R7 = 4.7Ω، و R100 = 0.1Ω). نظام EIA-96 يستخدم رقمين وحرفاً (مثل 01C = 10kΩ بدقة 1%).",
+                        repair: "اختيار مقاومة بديلة بنفس القيمة الأومية ونفس المقاس الفيزيائي (0603, 0805, 1206, 2512) لضمان تحمل القدرة (Wattage).",
+                        verification: "قياس المقاومة بالملتيميتر بعد اللحام والتأكد من مطابقتها للقيمة الاسمية."
+                    },
+                    {
+                        title: "2. قراءة رموز الترانزستورات والدايودات (Marking Codes)",
+                        icon: "📖",
+                        symptoms: "صعوبة معرفة رقم القطعة الأصلي بسبب صغر حجم المكونات السطحية (SOT-23, SOT-223, DPAK).",
+                        diagnosis: "استخدام المطبوع على جسم القطعة (Top Marking) مع تحديد نوع التغليف (Package Type) وعدد الأرجل، ثم البحث في قواعد بيانات SMD Codebooks و AllDatasheet ومقارنة توزيع الأرجل (Pinout).",
+                        repair: "في حال عدم توفر نفس الرقم، يتم اختيار بديل (Equivalent) يطابق أو يتفوق في: نوع القناة (N-Channel/P-Channel)، أقصى جهد (Vds)، أقصى تيار (Id)، وجهد بوابة التشغيل (Logic-Level Gate).",
+                        verification: "مطابقة مخطط الأرجل (Pinout) في ورقة البيانات (Datasheet) قبل التلحيم."
+                    },
+                    {
+                        title: "3. المكثفات السيراميكية متعددة الطبقات (MLCC)",
+                        icon: "🔋",
+                        symptoms: "قصر صريح (Short Circuit) على خطوط التغذية 5V أو 3.3V بسبب تشقق المكثف السيراميكي نتيجة الصدمات أو الإجهاد الحراري.",
+                        diagnosis: "مكثفات MLCC لا تحمل كتابة عليها. يتم تحديد قيمتها من موقعها في الدائرة: مكثفات التنعيم (Decoupling) بجوار الآيسيهات تتراوح غالباً بين 100nF (0.1µF) و 10µF.",
+                        repair: "استبدال المكثف المقصور بآخر من نفس الحجم الفيزيائي واللون (البني الفاتح للـ 100nF، والبني الداكن السميك للسعات العالية 10µF) مع جهد تحمل لا يقل عن 16V-25V.",
+                        verification: "زوال القصر عن خط التغذية واستقرار موجة الجهد بدون تموج (Ripple)."
+                    },
+                    {
+                        title: "4. الأرقام المخصصة لشركة BOSCH (Custom ASICs)",
+                        icon: "🏭",
+                        symptoms: "وجود شرائح تحمل أرقاماً مثل 30348, 30403, 30639, 40048, 40049, CJ940 لا تتوفر لها أوراق بيانات عامة بسهولة.",
+                        diagnosis: "هذه الشرائح هي دوائر متكاملة مخصصة (ASICs) تصنعها Bosch أو Infineon/ST لصالحها. تبدأ غالباً بـ 30xxx أو 40xxx لإدارة الطاقة والمشغلات.",
+                        repair: "تُستبدل بنفس الرقم المخصص تماماً أو بالبديل المعتمد في جداول صيانة Bosch (مثل استبدال 40048 بـ 40049 في بعض لوحات MEG17).",
+                        verification: "التأكد من اتجاه النقطة الدليلية (Pin 1) ولحام القاعدة الحرارية السفلية (Exposed Pad) بإحكام."
+                    }
+                ],
+                dtcTable: [
+                    { code: "01C (EIA-96)", meaning: "مقاومة دقيقة 10kΩ بنسبة خطأ 1%", cause: "كود 01 يساوي 100، وحرف C يساوي معامل الضرب ×100" },
+                    { code: "R050 / R100", meaning: "مقاومة استشعار تيار (Shunt) بقيمة 0.05Ω / 0.1Ω", cause: "تستخدم في دوائر البخاخات والثروتل لقياس التيار المسحوب" },
+                    { code: "30639 / 40048", meaning: "شرائح إدارة طاقة مخصصة من Bosch (PMIC)", cause: "أرقام مصنعية خاصة بوحدات EDC17 و MED17 و MEG17" },
+                    { code: "MLCC (pF)", meaning: "مكثفات تحميل الكريستال (15pF - 22pF)", cause: "ممنوع استبدالها بمكثفات تنعيم 100nF لأنها توقف تذبذب المعالج" }
+                ],
+                simType: "smdCalc",
+                flashcards: [
+                    { q: "ماذا يعني الرمز 4R7 المطبوع على مقاومة سطحية (SMD)؟", a: "حرف R يمثل الفاصلة العشرية، أي أن قيمة المقاومة هي 4.7 أوم." },
+                    { q: "ما هي قيمة المقاومة التي تحمل الكود 472؟", a: "الرقم 47 متبوعاً بصفرين (2)، أي 4700 أوم = 4.7 كيلو أوم (4.7kΩ)." },
+                    { q: "لماذا يمنع استبدال مكثفات الكريستالة بمكثف تنعيم عادي من البوردة؟", a: "لأن مكثفات الكريستالة ذات سعة دقيقة جداً بالبيكوفاراد (pF)، وتغييرها يوقف إشارة الساعة (Clock) للمعالج." },
+                    { q: "ما دلالة الأرقام التي تبدأ بـ 30xxx أو 40xxx على شرائح كمبيوترات Bosch؟", a: "هي أرقام مصنعية مخصصة (Custom ASICs) من إنتاج Bosch لإدارة الطاقة والمشغلات، وتُستبدل بنفس الرقم أو بديله المعتمد." }
+                ],
+                quiz: [
+                    { q: "ما هي قيمة المقاومة السطحية التي تحمل الرمز 104؟", options: ["104 أوم", "10 كيلو أوم", "100 كيلو أوم", "1 ميجا أوم"], correct: 2, exp: "10 متبوعة بـ 4 أصفار = 100,000 أوم = 100 كيلو أوم (100kΩ)." },
+                    { q: "ما وظيفة حرف R في رمز المقاومة السطحية R100؟", options: ["يدل على أن المقاومة تالفة", "يمثل الفاصلة العشرية (0.100 أوم)", "يدل على أنها مقاومة متغيرة", "يدل على القدرة بالواط"], correct: 1, exp: "حرف R يمثل الفاصلة العشرية، وتُستخدم R100 كمقاومة Shunt لقياس التيار في دوائر البخاخات." },
+                    { q: "عند البحث عن بديل لترانزستور MOSFET تالف، أي من المواصفات التالية يجب ألا تقل عن القطعة الأصلية؟", options: ["لون الغلاف البلاستيكي", "أقصى جهد (Vds) وأقصى تيار (Id)", "تاريخ التصنيع", "وزن القطعة"], correct: 1, exp: "يجب أن يتحمل البديل نفس الجهد (Vds) والتيار (Id) أو أعلى، مع تطابق نوع القناة وتوزيع الأرجل." },
+                    { q: "ما هي الشريحة التي تحمل الرقم المخصص Bosch 40048 في كمبيوترات MEG17.9.12؟", options: ["ذاكرة EEPROM", "شريحة إدارة الطاقة والاتصال (PMIC & CAN)", "مذبذب الكريستال", "معالج TriCore"], correct: 1, exp: "آيسي Bosch 40048 هو آيسي مزدوج الوظيفة يجمع بين تنظيم الجهود ومتحكم شبكة CAN." },
+                    { q: "ما هي السعة النموذجية لمكثفات التنعيم (Decoupling Capacitors) الموضوعة بجوار آيسيهات التغذية؟", options: ["100nF (0.1µF)", "1000µF", "1pF", "50F"], correct: 0, exp: "مكثفات 100nF (0.1 ميكروفاراد) هي الأكثر شيوعاً لتنعيم الضوضاء عالية التردد بجوار الآيسيهات." }
+                ]
+            },
+            {
+                id: 3,
+                part: 1,
+                title: "الفحص البارد بالملتيميتر (Cold Testing) وتنظيف التأكسد",
+                subtitle: "اكتشاف القصر بدون طاقة، فحص الدايودات والمكثفات، تحديد VCC و GND بدون مخطط، فحص MOSFET/IGBT، وإزالة السيليكون واللحام الآمن (350-380°C).",
+                safetyWarning: "تنبيه سلامة: يُجرى الفحص البارد (Cold Testing) واللوحة مفصولة تماماً عن أي مصدر طاقة (0V). توصيل طاقة أثناء قياس المقاومة أو الدايود قد يتلف الملتيميتر أو يدمر المعالج فوراً!",
+                sections: [
+                    {
+                        title: "1. فحص القصر (Short Circuit) والمكثفات السطحية",
+                        icon: "🔍",
+                        symptoms: "سحب تيار عالٍ جداً عند توصيل البنش أو احتراق فيوز تغذية الكنترول.",
+                        diagnosis: "ضبط الملتيميتر على وضع الجرس/المقاومة، تثبيت الطرف الأسود على أرضي البوردة (GND)، وفحص طرفي كل مكثف سيراميكي. المكثف السليم يعطي صفارة على طرف واحد (GND) وقراءة ممانعة على الطرف الآخر (VCC). الصفارة على الطرفين تعني وجود قصر.",
+                        repair: "عزل الخط المقصور وتحديد المكثف أو الآيسي التالف واستبداله.",
+                        verification: "اختفاء الصفارة عن الطرف الموجب للمكثف وارتفاع الممانعة لأكثر من 400 أوم."
+                    },
+                    {
+                        title: "2. تحديد خطوط التغذية (VCC) والأرضي (GND) بدون مخطط",
+                        icon: "🧭",
+                        symptoms: "العمل على لوحة إلكترونية لا يتوفر لها مخطط توصيل (Pinout) أو Datasheet.",
+                        diagnosis: "الأرضي (GND) يكون متصلاً بالمساحات النحاسية الواسعة، حواف البوردة، والقاعدة المعدنية للترانزستورات. خطوط التغذية (VCC) تتصل بالأقطاب الموجبة لمكثفات التانتالوم الكبيرة ومخارج الملفات (Inductors).",
+                        repair: "تتبع المسارات باستخدام وضع الاستمرارية (Continuity) ورسم خريطة سريعة لنقاط القياس.",
+                        verification: "التأكد من عدم وجود اتصال مباشر (0Ω) بين نقاط VCC المحددة والأرضي."
+                    },
+                    {
+                        title: "3. الفحص البارد لترانزستورات MOSFET و IGBT",
+                        icon: "🔌",
+                        symptoms: "توقف بخاخ أو كويل أو بقاء أحدهما في حالة توصيل دائم.",
+                        diagnosis: "1) وضع الدايود: قياس بين Drain و Source (قراءة طبيعية 0.4V-0.65V في اتجاه واحد، و OL في الاتجاه المعاكس). 2) قياس المقاومة بين Gate و Source و Drain: يجب أن تكون في نطاق الكيلو أوم (10kΩ+)، وأي صفارة تعني تلف البوابة.",
+                        repair: "استخدام الهواء الساخن عند 350°C - 380°C مع الفلكس لرفع الترانزستور التالف وتنظيف الوسادة الحرارية.",
+                        verification: "فحص الترانزستور الجديد خارج البوردة ثم بعد تركيبه للتأكد من خلوه من القصر."
+                    },
+                    {
+                        title: "4. إزالة السيليكون والورنيش وتنظيف التأكسد (Corrosion)",
+                        icon: "🧪",
+                        symptoms: "دخول مياه أو رطوبة وظهور تكلسات خضراء أو بيضاء تسبب تآكل المسارات النحاسية.",
+                        diagnosis: "فحص المناطق المتأكسدة تحت الميكروسكوب للكشف عن المسارات المقطوعة أو أرجل الآيسيهات المتآكلة.",
+                        repair: "إزالة الجل السيليكوني بلطف بأدوات بلاستيكية أو خشبية (لتجنب خدش المسارات)، وتنظيف التأكسد بالكحول الإيزوبروبيلي 99% (IPA) وفرشاة ناعمة، وإعادة بناء المسارات المقطوعة بسلك نحاسي معزول 0.1mm وحمايته بـ UV Solder Mask.",
+                        verification: "قياس الاستمرارية (Continuity) لطرفي كل مسار تم إصلاحه وتغطيته بطبقة عازلة."
+                    }
+                ],
+                dtcTable: [
+                    { code: "350°C - 380°C", meaning: "درجة حرارة الهواء الساخن المثالية (Hot Air)", cause: "تضمن ذوبان القصدير الخالي من الرصاص دون حرق طبقات البوردة" },
+                    { code: "IPA 99%", meaning: "كحول إيزوبروبيلي نقي لتنظيف البوردة", cause: "يتبخر بسرعة دون ترك أي رواسب موصلة للكهرباء بعكس الماء أو التنر الرديء" },
+                    { code: "0.4V - 0.65V", meaning: "قراءة الدايود الداخلي (Body Diode) للموسفت", cause: "تؤكد سلامة الوصلة بين المصدر (Source) والمصب (Drain)" },
+                    { code: "0.1mm Wire", meaning: "سلك توصيل دقيق لإصلاح المسارات المقطوعة", cause: "يُثبت بطبقة UV Mask لمنع التأكسد والحركة" }
+                ],
+                simType: "mosfetTester",
+                flashcards: [
+                    { q: "كيف تفرق بين طرفي المكثف السيراميكي السليم عند قياسه بالأرضي بوضع الصفارة؟", a: "طرف واحد يعطي صفارة (المتصل بالأرضي GND)، والطرف الآخر يعطي قراءة ممانعة عالية ولا يصفر." },
+                    { q: "ما هي درجة الحرارة الآمنة لمحطة الهواء الساخن عند فك الآيسيهات السطحية؟", a: "تتراوح بين 350°C و 380°C مع تدفق هواء متوسط واستخدام الفلكس." },
+                    { q: "كيف يمكنك تحديد خطوط الأرضي (GND) على لوحة إلكترونية بدون مخطط؟", a: "تكون متصلة بالمساحات النحاسية الكبيرة المحيطة بالبوردة وبراغي التثبيت وأجسام الكريستالات." },
+                    { q: "ما هو السائل المعتمد لتنظيف البوردات الإلكترونية من التأكسد وبقايا الفلكس؟", a: "الكحول الإيزوبروبيلي عالي النقاء (Isopropyl Alcohol 99%)." }
+                ],
+                quiz: [
+                    { q: "أثناء الفحص البارد، وجدت مكثفاً سيراميكياً يعطي صفارة على كلا الطرفين مع الأرضي (GND)، ماذا يعني ذلك؟", options: ["المكثف سليم 100%", "يوجد قصر (Short Circuit) على هذا الخط", "المكثف مفتوح (Open)", "بطارية الملتيميتر فارغة"], correct: 1, exp: "صفارة الطرفين مع الأرضي تعني أن الخط الموجب متصل بالأرضي نتيجة تلف المكثف نفسه أو شريحة متصلة معه." },
+                    { q: "لماذا يُمنع استخدام أدوات معدنية حادة لإزالة الجل السيليكوني من لوحة ECU؟", options: ["لأنها باهظة الثمن", "لأنها قد تقطع المسارات النحاسية الدقيقة (Micro-traces) أو تقتلع المكونات", "لأنها تتفاعل كيميائياً مع السيليكون", "لأنها تسبب مغنطة للمعالج"], correct: 1, exp: "الأدوات المعدنية الحادة تخدش طبقة الحماية وتقطع المسارات الدقيقة بسهولة." },
+                    { q: "ما هي الممانعة الطبيعية بين بوابة الترانزستور (Gate) والأرضي؟", options: ["0 أوم", "أقل من 5 أوم", "أكبر من 10 كيلو أوم", "1 أوم"], correct: 2, exp: "بوابة الموسفت معزولة، وتكون متصلة بمقاومة سحب للأرضي (Pull-down) بقيمة 10kΩ أو أكثر." },
+                    { q: "أي مادة تُستخدم لتثبيت وعزل أسلاك التوصيل الدقيقة (Jumper Wires) بعد إصلاح المسارات المقطوعة؟", options: ["شريط لاصق عادي", "قناع اللحام بالأشعة فوق البنفسجية (UV Solder Mask)", "شحم حراري", "غراء خشب"], correct: 1, exp: "يُستخدم UV Solder Mask لحماية المسار المرمم وتثبيته ميكانيكياً وعزله عن الرطوبة." },
+                    { q: "متى يجب إجراء الفحص البارد (Cold Testing)؟", options: ["أثناء تشغيل المحرك", "عند توصيل 14 فولت على البنش", "واللوحة مفصولة تماماً عن أي مصدر طاقة", "أثناء تسخين البوردة بالهوت إير"], correct: 2, exp: "الفحص البارد يتم دائماً بدون أي تغذية كهربائية لحماية الملتيميتر واللوحة." }
+                ]
+            },
+            {
+                id: 4,
+                part: 1,
+                title: "الصيانة الوقائية لكمبيوتر السيارة (ECU)",
+                subtitle: "فحص البطارية والدينامو (13.7-14.7V)، كابلات التأريض، الحماية من الرطوبة، الاشتراك الصحيح (Jump Start)، البواجي والكويلات الأصلية، والفيوزات.",
+                safetyWarning: "تحذير قاتل للكمبيوتر: فصل أصابع البطارية أثناء دوران المحرك لاختبار الدينامو يولد قفزة فولتية (Load Dump) تتجاوز 60V-100V، مما يؤدي لاحتراق منظم الجهد (PMIC) والمعالج فوراً!",
+                sections: [
+                    {
+                        title: "1. استقرار نظام الشحن: البطارية والدينامو (13.7V - 14.7V)",
+                        icon: "🔋",
+                        symptoms: "تلف متكرر لآيسيهات الطاقة، أخطاء عشوائية في الحساسات، وفقدان برمجة الإيموبلايزر.",
+                        diagnosis: "قياس جهد البطارية والمحرك متوقف (12.4V - 12.7V) وأثناء التشغيل مع الأحمال (13.7V - 14.7V). فحص التموج المتردد (AC Ripple) على أطراف البطارية (يجب أن يكون أقل من 0.05V AC).",
+                        repair: "استبدال منظم جهد الدينامو (الكتاوت) أو الدايودات التالفة فوراً إذا تجاوز الجهد 14.8V أو ارتفع التموج المتردد.",
+                        verification: "ثبات الفولتية ضمن النطاق المثالي عند مختلف دورات المحرك (RPM)."
+                    },
+                    {
+                        title: "2. سلامة كابلات التأريض (Ground Straps)",
+                        icon: "⛓️",
+                        symptoms: "ارتفاع حرارة الكنترول، احتراق مسارات الأرضي الداخلية بالبوردة، وتقطيع المحرك.",
+                        diagnosis: "قياس هبوط الجهد (Voltage Drop) بين القطب السالب للبطارية وجسم المحرك وشاسيه السيارة أثناء التشغيل؛ يجب ألا يتجاوز 0.1V.",
+                        repair: "فك نقاط التأريض الرئيسية، تنظيفها من الصدأ والدهان، وشدها بإحكام.",
+                        verification: "انخفاض هبوط الجهد إلى أقل من 0.05V."
+                    },
+                    {
+                        title: "3. الحماية من الرطوبة وغسيل المحرك",
+                        icon: "💧",
+                        symptoms: "تأكسد الفيشة الرئيسية وتآكل البوردة من الداخل بسبب الخاصية الشعرية أو الغسيل بالضغط العالي.",
+                        diagnosis: "فحص أختام الغطاء (Seals) وجلدة العزل حول فيشة الكنترول، والتأكد من عدم تسرب زيت أو سائل تبريد عبر أسلاك الحساسات.",
+                        repair: "تجنب غسل حوض المحرك بالماء المضغوط، وتنظيف الفيشة ببخاخ منظف إلكترونيات جاف (Contact Cleaner).",
+                        verification: "جفاف الفيشة وسلامة الجوانات المطاطية المحيطة بالوحدة."
+                    },
+                    {
+                        title: "4. قواعد الاشتراك الصحيح (Jump Start) والقطع الأصلية",
+                        icon: "⚠️",
+                        symptoms: "احتراق دايود الحماية العكسي (TVS) أو موسفتات الإشعال.",
+                        diagnosis: "عكس الأقطاب أثناء الاشتراك يدمر دائرة الدخل، واستخدام بواجي تجارية بدون مقاومة داخلية (Resistor Spark Plugs) يولد تشويشاً كهرومغناطيسياً يضرب المعالج.",
+                        repair: "توصيل الكابل الموجب بالموجب، والسالب بشاسيه السيارة المتعطلة بعيداً عن البطارية. تركيب بواجي وكويلات أصلية فقط، واستخدام فيوزات بنفس الأمبير المصنعي.",
+                        verification: "خلو ذاكرة الأعطال من أخطاء التشويش والفولتية."
+                    }
+                ],
+                dtcTable: [
+                    { code: "13.7V - 14.7V", meaning: "نطاق جهد شحن الدينامو المثالي", cause: "أعلى من 15V يسبب احتراق PMIC، وأقل من 13V يسبب فقدان تزامن Immo" },
+                    { code: "P0562 / P0563", meaning: "System Voltage Low / High", cause: "خلل في البطارية، الدينامو، أو تأكسد كابلات التأريض" },
+                    { code: "Load Dump", meaning: "ارتفاع فولتية مفاجئ عند فصل البطارية والمحرك يعمل", cause: "يدمر دوائر الحماية والمنظمات داخل الكنترول خلال أجزاء من الثانية" },
+                    { code: "Resistor Plug", meaning: "بواجي مزودة بمقاومة داخلية (5kΩ)", cause: "تمنع التداخل الكهرومغناطيسي (EMI) مع معالج الكمبيوتر" }
+                ],
+                simType: "alternatorGauge",
+                flashcards: [
+                    { q: "ما هو النطاق المثالي لجهد شحن الدينامو لحماية كمبيوتر السيارة؟", a: "يتراوح بين 13.7 فولت و 14.7 فولت." },
+                    { q: "لماذا يُمنع فصل أصبع البطارية والمحرك يعمل لاختبار الدينامو؟", a: "بسبب ظاهرة Load Dump التي تولد نبضة جهد عالية جداً قد تتجاوز 60V وتدمر الكمبيوتر." },
+                    { q: "ماذا يحدث عند تركيب بواجي تجارية لا تحتوي على مقاومة داخلية (Non-Resistor)؟", a: "تولد شرارة الإشعال موجات تشويش كهرومغناطيسية قوية تسبب إعادة تشغيل المعالج أو تلفه." },
+                    { q: "ما هو الحد الأقصى المسموح به لهبوط الجهد (Voltage Drop) على كابلات التأريض؟", a: "يجب ألا يتجاوز 0.1 فولت (100 ملي فولت) أثناء تشغيل الأحمال." }
+                ],
+                quiz: [
+                    { q: "أي من الممارسات التالية تسبب تلفاً فورياً لكمبيوتر السيارة؟", options: ["قياس جهد البطارية بالملتيميتر", "فصل أصبع البطارية أثناء دوران المحرك لاختبار الدينامو", "تنظيف فيشة الكنترول بمنظف إلكترونيات جاف", "فحص الفيوزات"], correct: 1, exp: "فصل البطارية والمحرك يدور يسبب ارتفاعاً مفاجئاً وحاداً في الفولتية (Load Dump) يدمر إلكترونيات السيارة." },
+                    { q: "ما هي نتيجة ضعف أو صدأ كابلات التأريض (Ground) بين المحرك والشاسيه؟", options: ["زيادة عزم المحرك", "مرور تيار عالٍ عبر كمبيوتر السيارة واحتراق مساراته الداخلية", "توفير استهلاك الوقود", "انخفاض حرارة المحرك"], correct: 1, exp: "عند ضعف التأريض الرئيسي، يبحث التيار عن مسار بديل فيمر عبر الكنترول ويتلف مساراته." },
+                    { q: "كم يجب أن يكون جهد البطارية السليمة والمحرك متوقف تماماً؟", options: ["10.5 فولت", "12.4V إلى 12.7V", "14.5 فولت", "16.0 فولت"], correct: 1, exp: "جهد البطارية المشحونة بالكامل في حالة السكون هو 12.6 فولت تقريباً." },
+                    { q: "عند عمل اشتراك (Jump Start) لسيارة بطاريتها فارغة، أين يُفضل توصيل الطرف السالب الأخير؟", options: ["على القطب الموجب", "على جسم معدني (شاسيه/محرك) بعيداً عن البطارية", "على فيشة الكمبيوتر", "على الدينامو مباشرة"], correct: 1, exp: "التوصيل بجسم المحرك/الشاسيه يقلل الشرر ويحمي الإلكترونيات من طفرات الجهد." },
+                    { q: "ما خطورة استبدال فيوز محترق بآخر ذي أمبير أعلى (مثلاً 30A بدلاً من 10A)؟", options: ["لا يوجد أي خطر", "احتراق ضفيرة السيارة أو تلف كمبيوتر المحرك عند حدوث قصر", "تحسين أداء البخاخات", "زيادة عمر البطارية"], correct: 1, exp: "الفيوز مصمم لحماية الدائرة؛ زيادة قيمته تلغي الحماية وتنقل التلف إلى الكنترول والأسلاك." }
+                ]
+            },
+            {
+                id: 5,
+                part: 1,
+                title: "الأدوات وخطوات فك وفتح كمبيوتر السيارة",
+                subtitle: "تجهيز الورشة، تفريغ الشحنات 15 دقيقة، تليين السيليكون، استنساخ الكمبيوتر (ECU Cloning)، إعادة ضبط البوابة (Throttle Relearn)، وكشف القطع المقلدة.",
+                safetyWarning: "تنبيه احترافي: بعد فصل البطارية، انتظر 15 دقيقة كاملة قبل فصل فيشة الكنترول لضمان تفريغ المكثفات وحفظ بيانات التكييف (Keep Alive Memory). ولا تستخدم العنف لفتح الغطاء الملتصق بالإيبوكسي!",
+                sections: [
+                    {
+                        title: "1. الأدوات الأساسية لورشة صيانة وبرمجة ECU",
+                        icon: "🧰",
+                        symptoms: "نقص الأدوات الدقيقة يؤدي إلى كسر اللوحة المطبوعة أو تلف المكونات السطحية.",
+                        diagnosis: "التجهيزات المطلوبة: محطة لحام وهواء ساخن (Soldering & Hot Air Rework Station)، ميكروسكوب رقمي/بصري، ملتيميتر دقيق (True RMS)، مزود طاقة مخبري (Lab Bench Power Supply)، أوسيلوسكوب، ومبرمجات (KTAG, PCMFlash, Flex, TL866/T56).",
+                        repair: "استخدام فلكس عالي الجودة (No-Clean Flux) وقصدير ذي نقطة انصهار منخفضة وسوار تأريض ESD.",
+                        verification: "فحص تأريض محطة اللحام وطاولة العمل قبل البدء."
+                    },
+                    {
+                        title: "2. خطوات الفك الآمن وتليين السيليكون",
+                        icon: "🔓",
+                        symptoms: "ثني البوردة أثناء الفتح يؤدي لتشقق لحامات BGA تحت المعالج وتلف الكنترول نهائياً.",
+                        diagnosis: "1) إطفاء السويتش والانتظار 15 دقيقة. 2) فصل البطارية ثم فيش الكنترول. 3) تسخين حواف الغطاء المعدني بالهوت إير على درجة 120°C-150°C لتليين السيليكون أو الإيبوكسي.",
+                        repair: "استخدام أدوات فتح بلاستيكية أو معدنية رقيقة بعمق لا يتجاوز 2-3 ملم لتجنب قطع المسارات القريبة من الحواف.",
+                        verification: "فتح الغطاء بسلاسة دون أي انحناء للبوردة أو خدش للمكونات."
+                    },
+                    {
+                        title: "3. استنساخ الكمبيوتر (ECU Cloning) وإعادة ضبط البوابة",
+                        icon: "🧬",
+                        symptoms: "تلف المعالج أو احتراق البوردة بالكامل والحاجة لاستبدال الوحدة بأخرى مستعملة.",
+                        diagnosis: "قراءة النسخة الاحتياطية الكاملة (Full Backup: Flash + EEPROM) من الكنترول القديم عبر وضع Boot أو Bench.",
+                        repair: "كتابة الملفات في الكنترول البديل (يشترط تطابق رقم الهاردوير Hardware Number). بعد التركيب، يتم عمل مسح للأعطال وإعادة ضبط بوابة الهواء (Throttle Body Relearn) وتكويد البخاخات إن وجد.",
+                        verification: "تشغيل المحرك بدون إضاءة لمبة الإيموبلايزر واستقرار عدد دورات المحرك (Idle RPM)."
+                    },
+                    {
+                        title: "4. كشف القطع الإلكترونية المقلدة عبر سعة البوابة (Gate Capacitance Ciss)",
+                        icon: "🕵️",
+                        symptoms: "احتراق الترانزستورات الجديدة بسرعة أو سخونتها الزائدة بسبب استخدام قطع تجارية مقلدة (Fake MOSFETs).",
+                        diagnosis: "الترانزستورات المقلدة تحتوي على شريحة سيليكون أصغر من الأصلية؛ وبالتالي تكون سعة البوابة (Gate Capacitance - Ciss) أقل بكثير من القيمة المذكورة في الـ Datasheet.",
+                        repair: "قياس سعة البوابة بين (Gate) و (Source) باستخدام جهاز LCR Meter أو ملتيميتر يدعم قياس السعة ومقارنتها بالقطعة الأصلية.",
+                        verification: "تطابق سعة البوابة مع ورقة البيانات الأصلية يضمن أصلية الترانزستور وقدرته على تحمل التيار."
+                    }
+                ],
+                dtcTable: [
+                    { code: "15 Minutes", meaning: "زمن الانتظار بعد إطفاء السويتش وقبل فصل البطارية", cause: "يسمح للكنترول بإنهاء عمليات الحفظ في الـ EEPROM وتفريغ المكثفات" },
+                    { code: "HW Number", meaning: "رقم الهاردوير المطبوع على ملصق الكنترول (مثل 0281...)", cause: "يجب تطابقه تماماً عند استنساخ كنترول بديل (Cloning)" },
+                    { code: "Gate Ciss", meaning: "سعة البوابة الداخلية للترانزستور بالنانوفاراد (nF)", cause: "أدق وسيلة لكشف ترانزستورات MOSFET المقلدة (القطعة المقلدة سعتها أقل)" },
+                    { code: "Throttle Relearn", meaning: "إعادة معايرة وضع الصفر لبوابة الهواء الإلكترونية", cause: "إجراء ضروري بعد فصل البطارية أو برمجة الكنترول" }
+                ],
+                simType: "fakeMosfet",
+                flashcards: [
+                    { q: "كيف تكشف ترانزستور MOSFET مقلد قبل تركيبه على البوردة؟", a: "بقياس سعة البوابة (Gate Capacitance Ciss) بين Gate و Source؛ القطعة المقلدة تمتلك شريحة أصغر وسعة أقل بكثير من الأصلية." },
+                    { q: "ما هو الشرط الأساسي لنجاح استنساخ كمبيوتر سيارة (ECU Cloning)؟", a: "تطابق رقم الهاردوير (Hardware Number) بين الكنترول القديم والبديل، ونقل ملفي Flash و EEPROM كاملين." },
+                    { q: "لماذا نسخن حواف غطاء الكنترول على درجة 120-150°C قبل الفتح؟", a: "لتليين مادة السيليكون أو الإيبوكسي اللاصقة ومنع انحناء البوردة أو كسر لحامات المعالج أثناء الرفع." },
+                    { q: "ما الإجراء الواجب فعله عبر جهاز الفحص بعد تركيب كنترول مستنسخ؟", a: "مسح الأكواد القديمة، وإجراء معايرة بوابة الهواء الإلكترونية (Throttle Body Relearn) وتكويد البخاخات إن وجدت." }
+                ],
+                quiz: [
+                    { q: "ما هي المدة الموصى بالانتظار لها بعد إطفاء السويتش وقبل فصل البطارية لإخراج الكنترول؟", options: ["10 ثوانٍ", "15 دقيقة", "ساعتان", "لا داعي للانتظار"], correct: 1, exp: "الانتظار 15 دقيقة يضمن انتهاء الكنترول من حفظ البيانات في الذاكرة وتفريغ الشحنات." },
+                    { q: "أي قياس يكشف بدقة عالية ما إذا كان ترانزستور MOSFET أصلياً أم مقلداً؟", options: ["قياس طول الأرجل", "قياس سعة البوابة (Gate Capacitance Ciss) ومقارنتها بالـ Datasheet", "قياس اللون", "قياس الوزن"], correct: 1, exp: "الترانزستورات المقلدة تستخدم شريحة داخلية أصغر، فتظهر سعة بوابة أقل بكثير من الأصلية." },
+                    { q: "ما هو الخطأ الذي يسبب كسر لحامات المعالج (BGA Cracks) أثناء فتح غطاء الكنترول؟", options: ["استخدام الكحول", "شد الغطاء بقوة دون تسخين مما يسبب انحناء اللوحة المطبوعة (PCB Flexing)", "استخدام سوار ESD", "فصل البطارية"], correct: 1, exp: "ثني اللوحة المطبوعة أثناء الفتح يكسر كرات اللحام الدقيقة أسفل المعالج." },
+                    { q: "عند استنساخ كنترول (ECU Cloning)، ما هي الملفات التي يجب نقلها؟", options: ["ملف EEPROM فقط", "ملف Flash فقط", "النسخة الكاملة (Full Backup: Flash + EEPROM)", "أكواد الأعطال فقط"], correct: 2, exp: "نقل Full Backup يضمن نقل الخرائط والسوفتوير وبيانات الإيموبلايزر ورقم الشاسيه بالكامل." },
+                    { q: "ماذا يجب فعله في السيارة بعد تركيب الكنترول المستنسخ؟", options: ["تشغيل المكيف فوراً", "عمل إعادة ضبط لبوابة الهواء (Throttle Relearn) ومسح الأعطال", "تغيير زيت الفرامل", "فصل حساس الكرنك"], correct: 1, exp: "إعادة معايرة البوابة (Throttle Relearn) تضمن استقرار سرعة الخمول (Idle) واستجابة الدعسة." }
+                ]
+            },
+            {
+                id: 6,
+                part: 1,
+                title: "القطع الإلكترونية الرئيسية في كمبيوترات BOSCH",
+                subtitle: "معالجات TriCore TC17xx و C166/C167، ذواكر Flash AM29F400 و EEPROM ST95xxx، آيسيهات الطاقة 30348/30402/30536 و CJ940، وموسفتات 07096 و BTS.",
+                safetyWarning: "تنبيه تقني: عائلة معالجات Bosch القديمة (C166/C167) تعتمد على ذواكر فلاش خارجية (AM29F400/800)، بينما عائلة TriCore (TC17xx) تدمج الفلاش داخلياً وتتمتع بحماية TPROT تتطلب وضع Boot/Bench.",
+                sections: [
+                    {
+                        title: "1. المعالجات الرئيسية (Microcontrollers - MCU)",
+                        icon: "🧠",
+                        symptoms: "توقف الكنترول كلياً أو ظهور كود P0606.",
+                        diagnosis: "الأجيال القديمة (مثل ME7 / EDC15): معالجات Infineon C166 / C167 أو Motorola MPC5xx. الأجيال الحديثة (EDC17 / MED17): معالجات Infineon TriCore 32-bit (TC1762, TC1766, TC1767, TC1796, TC1797).",
+                        repair: "فحص تغذية النواة (1.2V-1.5V) وتغذية الإدخال/الإخراج (3.3V) وإشارة الكريستال قبل الحكم بتلف المعالج.",
+                        verification: "استجابة المعالج لقراءة الـ ID عبر مبرمجات البوت أو البنش."
+                    },
+                    {
+                        title: "2. شرائح الذاكرة (Flash & EEPROM)",
+                        icon: "💽",
+                        symptoms: "أخطاء Checksum (P0601) أو فقدان برمجة المفتاح (Immo).",
+                        diagnosis: "ذواكر الفلاش الخارجية: AM29F400BB / AM29F800BB (44-pin SOP) أو M29W800. ذواكر الإيبروم السطحية (8-pin SOIC): عائلة ST95xxx مثل 95040, 95080, 95160, 95320, 95640.",
+                        repair: "قراءة الشريحة بمبرمجة خارجية وتصحيح البيانات أو استبدال الشريحة التالفة بأخرى مطابقة.",
+                        verification: "تطابق المجموع الاختباري (Checksum) وسلامة قطاع الإيموبلايزر."
+                    },
+                    {
+                        title: "3. شرائح إدارة الطاقة والمشغلات المتكاملة (Bosch ASICs)",
+                        icon: "⚡",
+                        symptoms: "انقطاع جهد 5V، توقف الريلاي الرئيسي، أو عدم استجابة الثروتل.",
+                        diagnosis: "آيسيهات الطاقة: Bosch 30348, 30374, 30402, 30403, 30536, 30639, 40048. شرائح التحكم بالمشغلات والحساسات: Bosch CJ940, CJ930, CJ920.",
+                        repair: "استبدال الآيسي التالف باستخدام محطة الهواء الساخن مع تسخين سفلي للوحات متعددة الطبقات.",
+                        verification: "خروج جميع الجهود المرجعية (5V, 3.3V, 1.3V) بدقة وثبات."
+                    },
+                    {
+                        title: "4. ترانزستورات القدرة والمفاتيح الذكية (MOSFETs & Smart Switches)",
+                        icon: "🎛️",
+                        symptoms: "توقف البخاخات، الكويلات، أو صمامات التحكم.",
+                        diagnosis: "ترانزستورات الإشعال: Bosch 07096, NGD8201AG, NGB8206. المفاتيح الذكية المحمية (Infineon Smart Power Switches): BTS141, BTS432, BTS555 (تحتوي على حماية داخلية ضد الحرارة والقصر). شرائح CAN: TJA1040, TJA1050.",
+                        repair: "استبدال القطعة التالفة بنفس الرقم أو البديل المعتمد في جداول التوافق.",
+                        verification: "فحص هبوط الجهد على الدايود واختبار التشغيل تحت الحمل."
+                    }
+                ],
+                dtcTable: [
+                    { code: "AM29F400 / 800", meaning: "ذاكرة فلاش خارجية في كنترولات ME7 و EDC15", cause: "تحمل خرائط المحرك والسوفتوير الأساسي (44 طرف)" },
+                    { code: "ST95080 / 95320", meaning: "ذاكرة EEPROM تسلسلية (SPI)", cause: "تحفظ كود الإيموبلايزر ورقم الشاسيه VIN والأعطال المخزنة" },
+                    { code: "30348 / 30536", meaning: "منظمات جهد ومشغلات مخصصة من Bosch", cause: "تتحكم في الجهود الداخلية والريلاي الرئيسي" },
+                    { code: "BTS141 / 432", meaning: "مفاتيح قدرة ذكية من شركة Infineon", cause: "تتحكم في الأحمال مع حماية ذاتية من القصر والحرارة" }
+                ],
+                simType: "ecuCompare",
+                flashcards: [
+                    { q: "ما هي عائلة المعالجات المستخدمة في كمبيوترات Bosch EDC17 و MED17؟", a: "عائلة Infineon TriCore 32-bit مثل TC1766, TC1767, TC1797." },
+                    { q: "ما الفرق بين ذاكرة AM29F400 وذاكرة ST95080 في كمبيوترات Bosch؟", a: "AM29F400 هي ذاكرة Flash للسوفتوير والخرائط، بينما ST95080 هي EEPROM لحفظ الإيموبلايزر ورقم الشاسيه." },
+                    { q: "ما وظيفة شرائح Infineon BTS141 / BTS432 / BTS555؟", a: "هي مفاتيح قدرة ذكية (Smart Power Switches) مزودة بحماية داخلية ضد القصر وارتفاع الحرارة لتشغيل الأحمال." },
+                    { q: "ما هي وظيفة شرائح TJA1040 و TJA1050 على اللوحة المطبوعة؟", a: "هي شرائح إرسال واستقبال شبكة الاتصال CAN Bus (CAN Transceivers)." }
+                ],
+                quiz: [
+                    { q: "أي من الشرائح التالية تُستخدم كذاكرة EEPROM لحفظ بيانات الإيموبلايزر في كمبيوترات Bosch؟", options: ["TJA1050", "ST95080 / ST95320", "NGD8201AG", "BTS555"], correct: 1, exp: "عائلة ST95xxx هي ذواكر EEPROM ذات 8 أطراف مخصصة لحفظ البيانات غير المتطايرة." },
+                    { q: "ما هو نوع معالج Infineon C167 في عائلة كمبيوترات Bosch؟", options: ["معالج 16-bit من الأجيال الكلاسيكية مثل ME7 و EDC15", "شريحة CAN Bus", "منظم جهد 5 فولت", "مذبذب كريستال"], correct: 0, exp: "معالجات C166/C167 استُخدمت في أجيال ME7 و EDC15 قبل الانتقال إلى معمارية TriCore." },
+                    { q: "تُستخدم ترانزستورات Bosch 07096 و NGD8201AG بشكل رئيسي في دائرة:", options: ["شبكة CAN", "تشغيل كويلات الإشعال (Ignition Drivers)", "تغذية المعالج 1.2V", "ذاكرة الفلاش"], correct: 1, exp: "هي ترانزستورات IGBT/MOSFET مخصصة لتقطيع الأرضي لكويلات الإشعال." },
+                    { q: "ما هي وظيفة شريحة Bosch CJ940 / 30536؟", options: ["معالج رئيسي", "شريحة إدارة طاقة ومراقبة وتنظيم جهود (PMIC / System IC)", "مقاومة Shunt", "دايود حماية"], correct: 1, exp: "تُعد من شرائح إدارة الطاقة والنظام الأساسية في وحدات Bosch." },
+                    { q: "في أي جيل من كمبيوترات Bosch أصبحت ذاكرة الفلاش مدمجة داخل المعالج الرئيسي؟", options: ["ME7.5", "EDC15", "EDC17 / MED17 (معالجات TriCore)", "Motronic M1.5"], correct: 2, exp: "معالجات Infineon TriCore تدمج ذاكرة الفلاش الداخلية (IROM) وذاكرة البيانات (DFlash) داخل الشريحة." }
+                ]
+            },
+            {
+                id: 7,
+                part: 1,
+                title: "الفحص البارد للإشارات والحساسات وحقن الجهد",
+                subtitle: "تتبع عطل البخاخ، فحص شريحة CAN ومنظم 5V، تقنية حقن الجهد 1V / 1.5A بالكحول للكشف الحراري، وفحص حساس الكرنك VR و Hall Effect ومكبرات العمليات Op-Amps.",
+                safetyWarning: "تحذير تقنية حقن الجهد (Voltage Injection): عند البحث عن قصر على خط 3.3V أو 5V، اضبط مزود الطاقة على جهد منخفض جداً (1.0V كحد أقصى) وتيار 1.5A! حقن جهد 12V على خط المعالج سيدمر المعالج فوراً!",
+                sections: [
+                    {
+                        title: "1. تقنية حقن الجهد المنخفض بالكحول للكشف الحراري",
+                        icon: "🌡️",
+                        symptoms: "وجود قصر صريح (Short to Ground) على خط 3.3V أو 5V يصعب تحديد مصدره بين عشرات المكثفات المتوازية.",
+                        diagnosis: "1) ضبط الباور سبلاي على جهد 1.0V وتيار 1.5A. 2) ترطيب المنطقة المشتبه بها بالكحول الإيزوبروبيلي 99% (أو دخان الرجينة Rosin). 3) حقن الجهد بين الأرضي والخط المقصور.",
+                        repair: "المكون التالف (المكثف أو الآيسي) سيسخن فوراً ويبخّر الكحول أو يذيب الرجينة قبل غيره في أقل من ثانيتين، فيتم رفعه واستبداله.",
+                        verification: "اختفاء القصر عند القياس بالملتيميتر وارتفاع الممانعة للوضع الطبيعي."
+                    },
+                    {
+                        title: "2. تتبع عطل البخاخ ومنظم 5V والمعالج (MCU)",
+                        icon: "🔎",
+                        symptoms: "توقف بخاخ واحد عن العمل رغم سلامة الترانزستور الخارجي.",
+                        diagnosis: "تتبع إشارة البوابة (Gate) رجوعاً عبر مقاومة البوابة (Gate Resistor) وصولاً إلى آيسي القيادة (Pre-driver) أو المعالج. فحص كريستالة المعالج بالأوسيلوسكوب للتأكد من وجود موجة تذبذب.",
+                        repair: "استبدال مقاومة البوابة المفتوحة أو شريحة القيادة الوسيطة.",
+                        verification: "وصول نبضة مربعة نظيفة إلى بوابة الموسفت عند محاكاة إشارة الكرنك."
+                    },
+                    {
+                        title: "3. فحص دوائر حساس الكرنك (VR & Hall Effect) ومكبرات العمليات",
+                        icon: "📈",
+                        symptoms: "عدم قراءة عدد دورات المحرك (No RPM Signal) أثناء تشغيل السلف، وبالتالي عدم صدور نبضات بخاخات أو شرارة.",
+                        diagnosis: "حساس الكرنك الحثي (VR Sensor) يولد إشارة مترددة (AC Sine Wave) تدخل إلى شريحة معالجة الإشارة أو مكبر العمليات (Op-Amp مثل LM2904) لتحويلها إلى موجة مربعة (Square Wave) يفهمها المعالج. حساس Hall يعتمد على تغذية 5V أو 12V.",
+                        repair: "فحص مقاومات الدخل ومكثفات الفلترة على مسار حساس الكرنك، واستبدال شريحة مكبر العمليات (Op-Amp) أو معالج الإشارة التالف.",
+                        verification: "رؤية موجة مربعة نظيفة على مخرج مكبر العمليات متجهة للمعالج أثناء حقن إشارة الكرنك."
+                    }
+                ],
+                dtcTable: [
+                    { code: "1.0V / 1.5A", meaning: "إعدادات حقن الجهد الآمنة (Voltage Injection)", cause: "تكفي لتسخين المكون المقصور وتبخير الكحول دون إتلاف المعالج" },
+                    { code: "VR Sensor", meaning: "حساس كرنك حثي (Variable Reluctance)", cause: "يولد موجة جيبية مترددة AC تزداد سعتها مع سرعة المحرك" },
+                    { code: "Hall Effect", meaning: "حساس كرنك رقمي يعمل بتأثير هول", cause: "يحتاج تغذية 5V أو 12V ويخرج موجة مربعة جاهزة" },
+                    { code: "Op-Amp", meaning: "مكبر عمليات (مثل LM2904) على البوردة", cause: "يقوم بتكييف وتنقية إشارات الحساسات التماثلية قبل دخولها للمعالج" }
+                ],
+                simType: "voltageInject",
+                flashcards: [
+                    { q: "ما هي الإعدادات الآمنة لمزود الطاقة عند استخدام تقنية حقن الجهد على خط 3.3V؟", a: "جهد منخفض لا يتجاوز 1.0V وتيار محدد بـ 1.5A مع وضع الكحول أو الرجينة لكشف المكون الذي يسخن." },
+                    { q: "كيف تعمل دائرة استقبال إشارة حساس الكرنك الحثي (VR) داخل الكمبيوتر؟", a: "تستقبل الموجة الجيبية المترددة (AC) وتحولها عبر مكبرات العمليات (Op-Amps) إلى موجة مربعة رقمية للمعالج." },
+                    { q: "لماذا يتوقف الكمبيوتر عن إرسال نبضات البخاخات والشرارة عند تلف دائرة حساس الكرنك؟", a: "لأن المعالج يعتمد على إشارة الكرنك (RPM) لمعرفة دوران المحرك وتحديد توقيت الحقن والإشعال." },
+                    { q: "كيف يكشف الكحول الإيزوبروبيلي المكون المقصور أثناء حقن الجهد؟", a: "يتبخر الكحول بسرعة فائقة من فوق سطح المكون الذي يسخن بسبب مرور تيار القصر فيه." }
+                ],
+                quiz: [
+                    { q: "ما هو أقصى جهد يُسمح بحقنه عند البحث عن قصر على خط تغذية المعالج (3.3V)؟", options: ["12 فولت", "5 فولت", "1.0 فولت (مع تحديد التيار 1.5A)", "24 فولت"], correct: 2, exp: "حقن 1.0 فولت آمن تماماً على مكونات 3.3V ويكفي لتسخين العنصر المقصور وتبخير الكحول." },
+                    { q: "ما نوع الإشارة التي يولدها حساس الكرنك الحثي (VR Sensor) قبل دخولها للكمبيوتر؟", options: ["جهد مستمر ثابت 5V", "موجة جيبية مترددة (AC Sine Wave)", "إشارة ضوئية", "مقاومة متغيرة فقط"], correct: 1, exp: "الحساس الحثي يولد تياراً متردداً جيبياً يتم تحويله لموجة مربعة داخل الكنترول." },
+                    { q: "ما وظيفة مكبرات العمليات (Op-Amps) في لوحة كمبيوتر السيارة؟", options: ["تشغيل طلمبة البنزين مباشرة", "تضخيم وتكييف إشارات الحساسات التماثلية وتنقيتها للمعالج", "تخزين رقم الشاسيه", "توليد جهد 80 فولت"], correct: 1, exp: "مكبرات العمليات تعالج الإشارات الضعيفة من الحساسات (مثل الكرنك والطرق) قبل دخولها للمعالج." },
+                    { q: "إذا كان الكنترول يتواصل مع جهاز الفحص ولكن لا توجد نبضات للبخاخات أو الكويلات أثناء السلف، فأين تبحث أولاً؟", options: ["في لمبة السقف", "في دائرة استقبال إشارة حساس الكرنك (RPM Signal)", "في شريحة الكان باص", "في مروحة التبريد"], correct: 1, exp: "غياب إشارة دوران المحرك (RPM) يمنع المعالج من تفعيل دوائر الحقن والإشعال." },
+                    { q: "ما هي المادة البديلة للكحول التي يمكن تبخيرها على البوردة لكشف الحرارة أثناء حقن الجهد؟", options: ["الماء المقطر", "دخان الرجينة (Rosin Flux)", "الزيت المعدني", "السيليكون"], correct: 1, exp: "طبقة دخان الرجينة البيضاء تذوب وتتحول لشفافة فوراً فوق المكون الذي يسخن." }
+                ]
+            },
+            {
+                id: 8,
+                part: 1,
+                title: "تحديث وتعديل ذاكرة الفلاش وذاكرة الإيبروم",
+                subtitle: "الفرق الجوهري بين Flash و EEPROM، وأشهر عائلات كمبيوترات السيارات العالمية (Bosch, Siemens/Continental, Delphi, Denso, Magneti Marelli) والسيارات المدعومة.",
+                safetyWarning: "قاعدة ذهبية في البرمجة: لا تقم بكتابة أي ملف معدل قبل سحب نسخة احتياطية كاملة (Full Backup) وحفظها في مكان آمن، وتوصيل شاحن بطارية مستقر (Battery Stabilizer 13.5V) أثناء البرمجة عبر OBD!",
+                sections: [
+                    {
+                        title: "1. المقارنة الشاملة بين ذاكرة Flash وذاكرة EEPROM",
+                        icon: "⚖️",
+                        symptoms: "الخلط بين وظيفة الذاكرتين يؤدي لمسح بيانات المفتاح أو تلف نظام تشغيل الكنترول.",
+                        diagnosis: "ذاكرة الفلاش (Flash): سعتها كبيرة (512KB إلى 8MB)، تحتوي على نظام التشغيل الأساسي (Firmware) وخرائط أداء المحرك (توقيت الإشعال، كمية الوقود، ضغط التوربو، أنظمة البيئة DPF/EGR). ذاكرة EEPROM: سعتها صغيرة (512Bytes إلى 128KB)، تحتوي على البيانات المتغيرة الخاصة بالسيارة: كود الإيموبلايزر (Immo/PIN)، رقم الشاسيه (VIN)، تكويد البخاخات (IMA)، والعدادات التكيفية.",
+                        repair: "تعديل الأداء والبيئة يتم في الـ Flash، بينما استنساخ الهوية وإصلاح الإيموبلايزر يتم في الـ EEPROM.",
+                        verification: "تصحيح المجموع الاختباري (Checksum) لكل منهما قبل الكتابة."
+                    },
+                    {
+                        title: "2. عائلة Bosch (ألمانيا - الأكثر انتشاراً عالمياً)",
+                        icon: "🇩🇪",
+                        symptoms: "تغطي معظم السيارات الأوروبية والآسيوية والأمريكية.",
+                        diagnosis: "البنزين: ME7.x, MED9.x, MED17.x, MEG17.9.12, MG1. الديزل: EDC15, EDC16, EDC17, MD1. السيارات المدعومة: مجموعة VAG (فولكس فاجن، أودي، سكودا، سيات)، BMW، مرسيدس، هيونداي، كيا، بيجو، ستروين، فيات.",
+                        repair: "تدعم القراءة والكتابة عبر أوضاع OBD, Bench (بدون فتح)، و Boot Mode (BSL).",
+                        verification: "التحقق من مستوى حماية TPROT أو HSM قبل اختيار بروتوكول القراءة."
+                    },
+                    {
+                        title: "3. عائلات Siemens/Continental و Delphi و Denso و Magneti Marelli",
+                        icon: "🌍",
+                        symptoms: "تنوع المعماريات وطرق الوصول البرمجي حسب الشركة المصنعة.",
+                        diagnosis: "• Siemens / Continental: عائلات SIMOS (مجموعة VAG)، SID (فورد، بيجو، رينو)، EMS (رينو، هيونداي، كيا، BMW). • Delphi: عائلات DCM3.x / DCM6.x للديزل و MT80 / MT60 للبنزين (شيفروليه، أوبل، مرسيدس، سانغ يونغ). • Denso: مهيمنة على السيارات اليابانية (تويوتا، لكزس، نيسان، مازدا، ميتسوبيشي، سوبارو) وبعض طرازات أوبل وشيفروليه (DCM3.7). • Magneti Marelli: شائعة في السيارات الإيطالية والفرنسية (فيات، ألفا روميو، بيجو، ستروين) مثل عائلات IAW 4AF / 5SF / 8F / 9GF.",
+                        repair: "استخدام المبرمجات الداعمة لكل بروتوكول (مثل KESS3, Flex, PCMFlash, Autotuner).",
+                        verification: "عمل استعادة للإعدادات التكيفية بعد التفليش."
+                    }
+                ],
+                dtcTable: [
+                    { code: "Flash Memory", meaning: "ذاكرة البرنامج والخرائط (512KB - 8MB)", cause: "تُعدل لرفع الأداء (Stage 1) أو إلغاء أنظمة البيئة (DPF/EGR/AdBlue)" },
+                    { code: "EEPROM", meaning: "ذاكرة الهوية والتشفير (512B - 128KB)", cause: "تُعدل لعمل Immo Off أو استنساخ VIN وتكويد البخاخات" },
+                    { code: "SIMOS / SID", meaning: "عائلات Siemens / Continental", cause: "مستخدمة بكثرة في VW/Audi وفورد وبيجو ورينو" },
+                    { code: "IAW 8F / 9GF", meaning: "عائلة Magneti Marelli", cause: "مستخدمة في فيات وألفا روميو وبيجو وستروين" }
+                ],
+                simType: "flashEeprom",
+                flashcards: [
+                    { q: "أين يتم تخزين رقم الشاسيه (VIN) وكود مانع السرقة (Immobilizer)؟", a: "في ذاكرة EEPROM (أو قطاع DFlash المخصص لها في معالجات TriCore)." },
+                    { q: "أين يتم تخزين جداول حقن الوقود وتوقيت الإشعال وضغط التوربو؟", a: "في ذاكرة الفلاش (Flash Memory)." },
+                    { q: "ما هي أشهر عائلات كمبيوترات السيارات اليابانية (تويوتا، مازدا، نيسان)؟", a: "عائلة Denso." },
+                    { q: "لماذا يجب توصيل مثبت جهد (Battery Stabilizer) أثناء البرمجة عبر OBD؟", a: "لمنع هبوط فولتية البطارية أثناء الكتابة، والذي يؤدي إلى تلف السوفتوير وتوقف الكنترول (Bricking)." }
+                ],
+                quiz: [
+                    { q: "أي ذاكرة تحتوي على خرائط أداء المحرك وجداول DPF و EGR؟", options: ["ذاكرة EEPROM", "ذاكرة RAM", "ذاكرة الفلاش (Flash Memory)", "ذاكرة ROM الخاصة بالبطارية"], correct: 2, exp: "ذاكرة الفلاش ذات السعة الكبيرة تخزن برنامج التشغيل وخرائط المحرك." },
+                    { q: "أي شركة تصنع كمبيوترات SIMOS و SID و EMS؟", options: ["Denso", "Siemens / Continental", "Magneti Marelli", "Hitachi"], correct: 1, exp: "عائلات SIMOS و SID و EMS تنتمي إلى شركة Siemens / Continental." },
+                    { q: "تُستخدم كمبيوترات IAW 5SF و IAW 8F بشكل أساسي في سيارات:", options: ["تويوتا ولكزس", "فيات وألفا روميو وبيجو", "مرسيدس بنز", "فورد الأمريكية"], correct: 1, exp: "عائلة IAW من إنتاج Magneti Marelli الإيطالية وتُستخدم في فيات ومجموعة PSA." },
+                    { q: "عند الرغبة في عمل Immo Off أو نقل رقم الشاسيه (VIN)، أي قطاع يتم تعديله؟", options: ["ذاكرة EEPROM / DFlash", "كريستالة التوقيت", "منظم الجهد", "مكثفات البخاخات"], correct: 0, exp: "بيانات التشفير ومانع السرقة ورقم الشاسيه محفوظة في الـ EEPROM." },
+                    { q: "ما هي الخطوة الإلزامية الأولى قبل كتابة أي ملف برمجي في كمبيوتر السيارة؟", options: ["فصل حساسات الأكسجين", "سحب نسخة احتياطية كاملة (Full Backup) وحفظها", "تغيير البواجي", "تفريغ غاز المكيف"], correct: 1, exp: "النسخة الاحتياطية الكاملة هي طوق النجاة لاستعادة الكنترول في حال حدوث أي خطأ أثناء الكتابة." }
+                ]
+            },
+
+            // ================= القسم الثاني: دراسة الوحدات المتخصصة (9-15) =================
+            {
+                id: 9,
+                part: 2,
+                title: "صيانة كنترول Bosch Motronic MED9.5.10",
+                subtitle: "وحدة التحكم لمحركات VAG FSI (1.4L, 1.6L, 2.0L) بمعالج Motorola/Freescale MPC5xx و EEPROM 95080، وجهد الحقن المباشر المرتفع (65V-80V).",
+                safetyWarning: "تحذير فولتية عالية وشحنات ساكنة: تتحكم دوائر الحقن المباشر (FSI) في MED9.5.10 بفولتية مرتفعة تصل إلى 65V - 80V DC مخزنة داخل المكثفات الكبيرة. قم بتفريغ المكثفات عبر مقاومة تفريغ قبل لمس اللوحة، واضبط الباور سبلاي على 12V-13.5V بحد أقصى للتيار 2A.",
+                sections: [
+                    {
+                        title: "1. البنية المعمارية والأعطال البرمجية في MED9.5.10",
+                        icon: "🏛️",
+                        symptoms: "دوران المحرك لثانية واحدة ثم توقفه (فقدان مزامنة الإيموبلايزر)، أو عدم التشغيل (No Start) مع كود P0601.",
+                        diagnosis: "يعتمد الكنترول على معالجات Motorola/Freescale عائلة MPC5xx مع ذاكرة EEPROM خارجية (عادة ST 95080 ذات 8 أطراف) وذاكرة فلاش. تحدث الأعطال البرمجية بسبب تذبذب الفولتية أو تعديلات غير صحيحة (مثل إلغاء EGR/NOX أو Pop & Bang) دون تصحيح Checksum.",
+                        repair: "فك شريحة EEPROM 95080 وقراءتها على مبرمجة خارجية (TL866 / EZP2019) أو قراءة الكنترول عبر BDM/Bench، وتصحيح Checksum عبر WinOLS أو شحن ملف Clean Dump.",
+                        verification: "قراءة الكنترول بدون أخطاء Checksum وعمل نظام الإيموبلايزر بشكل طبيعي."
+                    },
+                    {
+                        title: "2. دائرة التغذية ومنظم الجهد الرئيسي (Bosch Power IC)",
+                        icon: "⚡",
+                        symptoms: "انقطاع جهد المرجع 5V للحساسات أو تغذية المعالج 3.3V، وتوقف الاتصال التام بجهاز الفحص (No Communication).",
+                        diagnosis: "تغذية الكنترول بـ 12V على الطاولة وقياس الجهد على المكثفات المحيطة بمنظم الجهد وعلى الطرف رقم 8 لشريحة EEPROM 95080 (يجب وجود 5V). فحص القصر على خط 5V بالأرضي.",
+                        repair: "عزل المكثف المقصور بحقن جهد 1.5V أو استبدال منظم الجهد بالهوت إير عند 360°C.",
+                        verification: "ثبات جهد 5.0V و 3.3V وسحب تيار طبيعي بين 0.15A و 0.30A."
+                    },
+                    {
+                        title: "3. ترانزستورات كويلات الإشعال ودائرة الحقن المباشر (FSI Boost)",
+                        icon: "🔥",
+                        symptoms: "أكواد P0351-P0354 (انقطاع الشرارة أو احتراق الكويل فور فتح السويتش)، أو أكواد P0201-P0204 / P0261-P0272 (توقف البخاخات).",
+                        diagnosis: "فحص موسفتات الإشعال (مثل NGB8206) بوضع الدايود بين Drain و Source (السليم 0.4V-0.6V، التالف 0.00V). فحص مقاومات قياس التيار (Sense Resistors 0.1Ω / 0.22Ω) ومكثف رفع الجهد (Boost Capacitor 65-80V) في دائرة البخاخات.",
+                        repair: "استبدال ترانزستورات MOSFET التالفة والمقاومات السطحية المفتوحة، والتأكد من سلامة مكثف الـ Boost.",
+                        verification: "تساوي قراءات الدايود للقنوات الأربع وارتفاع جهد الـ Boost عند المحاكاة."
+                    },
+                    {
+                        title: "4. أيسي مشغل بوابة الهواء الإلكترونية (H-Bridge TLE6209 / TLE7209)",
+                        icon: "🎛️",
+                        symptoms: "أكواد P0221, P2101, P1545، إضاءة لمبة EPC، ودخول السيارة وضع الطوارئ (Limp Mode) مع عدم استجابة دواسة البنزين.",
+                        diagnosis: "فحص مخارج الثروتل (Out1 و Out2) والدايودات الداخلية للشريحة مقارنة بالأرضي وخط 12V.",
+                        repair: "استخدام تسخين سفلي (Preheater) لوجود لوحة تبريد ملحومة أسفل الشريحة، ثم رفعها وتنظيف القصدير ولحام أيسي جديد.",
+                        verification: "تغير الفولتية على مخارج الثروتل بالتزامن مع حركة دواسة البنزين."
+                    }
+                ],
+                dtcTable: [
+                    { code: "P0601", meaning: "Internal Control Module Memory Check Sum Error", cause: "تلف برمجي في Flash أو EEPROM يحتاج إعادة برمجة وتصحيح Checksum" },
+                    { code: "U0100 / U1006", meaning: "Lost Communication with ECM / NOX Sensor", cause: "تلف أيسي CAN Bus على البوردة أو قطع خطوط CAN في الظفيرة" },
+                    { code: "P0351-P0354", meaning: "Ignition Coil A to D Primary/Secondary Circuit", cause: "احتراق ترانزستور التشغيل (Coil Driver) الخاص بالأسطوانة" },
+                    { code: "P0201-P0204", meaning: "Injector Circuit / Open Cylinder 1 to 4", cause: "تلف دائرة الحقن المباشر أو مقاومات الشنت أو قصر بأسلاك البخاخ" },
+                    { code: "P0606", meaning: "ECM/PCM Processor Fault", cause: "تلف معالج MPC5xx أو خلل في تغذيته الكهربائية" }
+                ],
+                simType: "canOscilloscope",
+                flashcards: [
+                    { q: "ما هي قيمة الفولتية المرتفعة التي تولدها دائرة الحقن المباشر (FSI) في MED9.5.10؟", a: "تصل إلى 65V - 80V DC وتُخزن داخل مكثفات رفع الجهد (Boost Capacitors)." },
+                    { q: "ما هو رقم شريحة EEPROM الشائعة في كنترول Bosch MED9.5.10 وعلى أي طرف تتغذى؟", a: "شريحة ST 95080 ذات 8 أطراف، وتتغذى بجهد 5V على الطرف رقم 8 والأرضي على الطرف رقم 4." },
+                    { q: "ما هي أرقام شرائح H-Bridge المسؤولة عن تشغيل الثروتل في MED9.5.10؟", a: "شرائح Infineon TLE6209 أو TLE7209." },
+                    { q: "ما سبب ظهور لمبة EPC وكود P2101 في سيارات VAG المزودة بـ MED9.5.10؟", a: "تلف شريحة مشغل الثروتل H-Bridge (TLE6209) أو انحشار بوابة الهواء." }
+                ],
+                quiz: [
+                    { q: "كم يبلغ الجهد المخزن في مكثفات دائرة الحقن المباشر (FSI) داخل كنترول MED9.5.10؟", options: ["12 فولت", "24 فولت", "65V إلى 80V DC", "5 فولت"], correct: 2, exp: "تعتمد بخاخات FSI على جهد رفع يصل إلى 65-80 فولت لفتح البخاخ ضد ضغط غرفة الاحتراق." },
+                    { q: "أي معالج يستخدمه كنترول Bosch Motronic MED9.5.10؟", options: ["Infineon TriCore TC29x", "Motorola / Freescale MPC5xx", "Renesas SH725xx", "Intel Core i5"], correct: 1, exp: "يعتمد MED9.5.10 على معمارية معالجات Motorola/Freescale عائلة MPC5xx." },
+                    { q: "عند تلف أيسي H-Bridge (TLE6209) في MED9.5.10، ما هي الأعراض الظاهرة؟", options: ["احتراق طلمبة الوقود", "إضاءة لمبة EPC وكود P2101 ودخول وضع الطوارئ", "انقطاع إشارة الكرنك", "توقف المكيف"], correct: 1, exp: "TLE6209 تتحكم بمحرك بوابة الهواء (Throttle)، وتلفها يسبب كود P2101 ولمبة EPC." },
+                    { q: "لماذا يلزم استخدام تسخين سفلي (Preheater) عند استبدال شريحة TLE6209؟", options: ["لأنها مصنوعة من البلاستيك", "لوجود قاعدة تبريد معدنية سفلية (Exposed Pad) ملحومة بالبوردة", "لإعادة برمجتها", "لقياس الفولتية"], correct: 1, exp: "القاعدة الحرارية السفلية تمتص الحرارة بسرعة، لذا يلزم التسخين السفلي لرفعها دون إتلاف المسارات." },
+                    { q: "ما هو سحب التيار الطبيعي عند فحص كنترول MED9.5.10 على طاولة الاختبار؟", options: ["0.00A", "0.15A إلى 0.30A", "3.5A", "10A"], correct: 1, exp: "السحب الطبيعي للوحدة السليمة في وضع السكون يتراوح بين 0.15 و 0.30 أمبير." }
+                ]
+            },
+            {
+                id: 10,
+                part: 2,
+                title: "صيانة كنترول Bosch MED17 (TSI / TFSI)",
+                subtitle: "معالجات Infineon TriCore (TC1767/1797/1782)، حماية Anti-Tuning (TPROT)، التسخين السفلي 120-150°C، ودائرة رفع الجهد (65V-90V).",
+                safetyWarning: "احتياط حراري حرج: لوحة MED17 تحتوي على طبقات نحاسية سميكة لتبديد الحرارة (Heat Sink PCB)؛ يجب استخدام لوح تسخين سفلي (Preheater) عند درجة 120°C - 150°C قبل استخدام الهواء الساخن لتجنب انتفاخ وتقشر طبقات اللوحة (Delamination)!",
+                sections: [
+                    {
+                        title: "1. معمارية المعالج والحماية الأمنية (TriCore & TPROT)",
+                        icon: "🛡️",
+                        symptoms: "فشل القراءة عبر منفذ OBD أو ظهور كود P0606 / P0601.",
+                        diagnosis: "يعتمد MED17 على معالجات Infineon TriCore (TC1766, TC1767, TC1782, TC1797) مع حماية ضد التعديل (Anti-Tuning Protection - TPROT) وذاكرة فلاش وإيبروم مدمجة جزئياً أو كلياً داخل المعالج.",
+                        repair: "الاتصال في وضع البوت أو البنش (Boot / Bench Mode) عبر K-TAG أو PCMFlash أو Flex، وفحص كريستالة التوقيت (20MHz أو 40MHz) وجهد النواة (1.2V-1.3V).",
+                        verification: "نجاح قراءة بيانات المعالج (ECU ID) وموجة تردد الكريستالة."
+                    },
+                    {
+                        title: "2. دائرة إدارة الطاقة (PMIC 30639 / 40048 / 40049 / CJ920)",
+                        icon: "⚡",
+                        symptoms: "عدم دوران المحرك (No Crank / No Start)، غياب الاتصال (No OBD Comm)، واختفاء جهد 5V للحساسات (TPS, MAP, Camshaft).",
+                        diagnosis: "الفحص الحراري بعد توصيل 12V على البنش، وقياس المكثفات السيراميكية المحيطة بشريحة PMIC للتأكد من وجود 5V و 3.3V و 1.2V/1.3V وعدم وجود قصر مع الأرضي.",
+                        repair: "إعادة لحام (Reflow) أو استبدال شريحة PMIC بالهواء الساخن (350-380°C) بعد التسخين المسبق للبوردة.",
+                        verification: "استقرار كافة خطوط الجهد وعودة الاتصال بجهاز التشخيص."
+                    },
+                    {
+                        title: "3. درايفرات الحقن المباشر عالية الجهد (65V - 90V) والإشعال",
+                        icon: "🔥",
+                        symptoms: "توقف بخاخ (P0201-P0204) أو تسييل الوقود وخروج دخان أسود كثيف، أو تقطيع الإشعال (P0300-P0304) واحتراق الكويلات.",
+                        diagnosis: "تعتمد دائرة البخاخات على Boost Converter يرفع الجهد إلى 65V-90V. يتم فحص الموسفتات بوضع الدايود (السليم 0.4V-0.7V، التالف 0.00V) وفحص مقاومات الشنت (0.1Ω). ترانزستورات الإشعال (مثل NGD8201NT4G) تُفحص بين Collector و Emitter.",
+                        repair: "استبدال الموسفتات ومقاومات الشنت التالفة، وتنظيف المسارات بشريط النحاس (Desoldering Wick) والكحول 99%.",
+                        verification: "توازن قراءات الدايود بين جميع الأسطوانات واختفاء التقطيع."
+                    },
+                    {
+                        title: "4. شريحة شبكة الكان باص (TJA1050 / TLE6250)",
+                        icon: "🌐",
+                        symptoms: "أكواد U0100، توقف عدادات الطبلون، وإضاءة لمبات ESP/ABS.",
+                        diagnosis: "قياس المقاومة بين CAN-H و CAN-L (60Ω في الشبكة) وفحص دايودات الحماية TVS وقياس جهد الإشارة (2.5-3.5V و 1.5-2.5V).",
+                        repair: "استبدال شريحة CAN Transceiver ودايودات TVS المسربة.",
+                        verification: "عودة الاتصال بين الكنترول وباقي وحدات السيارة."
+                    }
+                ],
+                dtcTable: [
+                    { code: "P0601", meaning: "Internal Control Module Memory Checksum Error", cause: "تلف ملف السوفتوير أو عيب في شريحة الفلاش الداخلية" },
+                    { code: "P0606", meaning: "Processor Fault", cause: "عطل هاردوير في معالج TriCore أو تلف في دائرة الباور الخاصة به" },
+                    { code: "P0685", meaning: "ECM/PCM Power Relay Control Circuit Open", cause: "تلف ريلاي الباور الرئيسي أو عطل آيسي الباور داخل الكنترول" },
+                    { code: "P0201-P0204", meaning: "Injector Circuit Open/Short", cause: "تلف درايفر البخاخات الداخلي أو قطع في ضفيرة الحساسات/البخاخات" },
+                    { code: "P0300-P0304", meaning: "Cylinder Misfire Detected", cause: "تلف درايفر الإشعال (IGBT) داخل الكنترول أو تلف الكويلات/البواجي" },
+                    { code: "P0562 / P0563", meaning: "System Voltage Low / High", cause: "خلل في الدينامو أو البطارية أو دائرة قراءة الجهد بالكنترول" }
+                ],
+                simType: "ecuCompare",
+                flashcards: [
+                    { q: "ما هي درجة حرارة التسخين السفلي (Preheater) المطلوبة قبل العمل بالهوت إير على لوحة MED17؟", a: "بين 120°C و 150°C لمنع تقشر طبقات النحاس السميكة (Delamination)." },
+                    { q: "ما هو جهد فتح بخاخات الحقن المباشر (GDI/TSI) في كنترول MED17؟", a: "يتراوح بين 65V و 90V تولده دائرة رفع الجهد (Boost Converter)." },
+                    { q: "ما هي قيم الجهود التي تنتجها شريحة PMIC (مثل 30639 أو 40048) لتغذية معالج TriCore؟", a: "5V للحساسات، 3.3V للمنطق والذاكرة، و 1.2V/1.3V لنواة المعالج (Core)." },
+                    { q: "ما هو رقم ترانزستور الإشعال (IGBT) البديل الشائع في لوحات MED17؟", a: "NGD8201NT4G أو ما يماثله في تحمل الجهد والتيار." }
+                ],
+                quiz: [
+                    { q: "لماذا تحتوي لوحة Bosch MED17 على طبقات نحاسية سميكة وتتطلب Preheater؟", options: ["لتقليل وزن الكنترول", "لتبديد الحرارة العالية (Heat Sink PCB)، مما يمتص حرارة الهوت إير بسرعة", "لمنع الصدأ", "لتقوية إشارة الراديو"], correct: 1, exp: "الطبقات النحاسية تبدد الحرارة، فبدون تسخين سفلي (120-150°C) قد تنتفخ البوردة عند رفع الحرارة." },
+                    { q: "ما هي عائلة المعالجات المستخدمة في كنترول Bosch MED17؟", options: ["Infineon TriCore (TC1767 / TC1797)", "Motorola 68000", "Renesas SH7055", "ARM Cortex M0"], correct: 0, exp: "تعتمد عائلة MED17/ME17 على معالجات Infineon TriCore." },
+                    { q: "ماذا يدل كود العطل P0685 في كنترول MED17؟", options: ["عطل حساس الحرارة", "دائرة التحكم بريلاي طاقة الكنترول مفتوحة (Power Relay Control Circuit Open)", "تلف حساس الكرنك", "انخفاض ضغط الإطارات"], correct: 1, exp: "P0685 يشير إلى مشكلة في دائرة التحكم بريلاي الباور الرئيسي أو آيسي الطاقة." },
+                    { q: "كم يبلغ تردد كريستالة التوقيت (Oscillator) في لوحات MED17؟", options: ["50Hz", "20MHz أو 40MHz", "100GHz", "1kHz"], correct: 1, exp: "تعمل كريستالة معالج TriCore عادة بتردد 20MHz أو 40MHz." },
+                    { q: "أثناء فحص شريحة CAN Bus في MED17، قمت بقياس المقاومة بين CAN-H و CAN-L مع فصل الطاقة، ما القيمة المتوقعة؟", options: ["0 أوم", "60 أوم (في الشبكة)", "5000 أوم", "1 أوم"], correct: 1, exp: "60 أوم هي المحصلة القياسية لمقاومتي الإنهاء 120 أوم على التوازي." }
+                ]
+            },
+            {
+                id: 11,
+                part: 2,
+                title: "صيانة كنترول Bosch MEG17.9.12 (كفيكو - هيونداي وكيا)",
+                subtitle: "المستخدم في هيونداي أكسنت وإلنترا وكيا ريو وسيراتو، بمعالج TC1762 (80MHz)، آيسي الباور والكان المدمج 40048/40049، وثروتل H-Bridge L9959.",
+                safetyWarning: "ملاحظة تشخيصية خاصة بـ MEG17.9.12: عند توصيل الكنترول بجهد 12V و IGN على الطاولة، إذا لاحظت أن الريلاي الرئيسي (Main Relay) ينشط لحظياً ثم يفصل فوراً دون تأخير زمني (Delay Release)، فهذا دليل قاطع على تلف آيسي الباور والكان المدمج رقم 40048!",
+                sections: [
+                    {
+                        title: "1. البنية المعمارية للوحة Bosch / Kefico MEG17.9.12",
+                        icon: "🇰🇷",
+                        symptoms: "حرف G يشير إلى التحكم المتكامل في المحرك وناقل الحركة الأوتوماتيكي (Motor & Gearbox).",
+                        diagnosis: "يعتمد على معالج Infineon TriCore TC1762 (تردد 80MHz، فلاش داخلي 1.5MB) وذاكرة EEPROM سطحية (95160 / 95320). يدعم البرمجة في وضع Boot Mode (BSL) أو عبر أطراف GPT1 و GPT2 (Pin 15 و Pin 39).",
+                        repair: "فحص تردد الكريستالة (20MHz) وتغذية النواة (1.2V-1.5V) وتغذية المنطق (3.3V).",
+                        verification: "قراءة المعالج بنجاح عبر Boot/Bench وتحديد رقم الـ Hardware/Software."
+                    },
+                    {
+                        title: "2. آيسي الباور وإدارة الجهد والكان المدمج (Bosch 40048 / 40049)",
+                        icon: "⚡",
+                        symptoms: "انقطاع الاتصال التام (No Comm)، اختفاء جهد 5V المرجعي للحساسات (P0641/P0651)، وفصل الريلاي الرئيسي فوراً.",
+                        diagnosis: "قياس الجهد على مكثفات التنعيم المحيطة بالآيسي 40048 (يجب وجود 5.0V ±0.1V و 3.3V). قياس المقاومة بين خط 5V والأرضي (إذا كانت أقل من 50Ω فهناك قصر).",
+                        repair: "رفع الآيسي بالهوت إير عند 350°C-370°C، تنظيف الوسادات بفتيل النحاس، وتركيب آيسي جديد رقم 40048 أو بديله المعتمد 40049 مع ضمان لحام الوسادة السفلية للتبريد.",
+                        verification: "استقرار جهد 5.00V وبقاء الريلاي الرئيسي نشطاً وفق التأخير الزمني الطبيعي."
+                    },
+                    {
+                        title: "3. مشغلات الكويلات (IGBT) والرشاشات (MPI) ومكثفات التانتالوم",
+                        icon: "🔥",
+                        symptoms: "تفتفة وتوقف أسطوانة (P0351-P0354 أو P0201-P0204)، أو إعادة تشغيل عشوائية للكنترول (Resetting) بسبب تلف مكثفات التانتالوم.",
+                        diagnosis: "فحص ترانزستورات الإشعال (مثل NGB8204ANT4G / CK200) بوضع الدايود (السليم 0.40V-0.65V). فحص دايودات التفريغ العكسي (Flyback Diodes) للرشاشات، وفحص مكثفات التانتالوم بجهاز ESR Meter.",
+                        repair: "استبدال الترانزستور التالف ودايود الحماية ومكثفات التانتالوم ذات المقاومة الداخلية المرتفعة (ESR) مع مراعاة القطبية (+/-).",
+                        verification: "موجة رشاش نظيفة على الأوسيلوسكوب مع قمة حثية (Inductive Flyback Peak ~50V-70V)."
+                    },
+                    {
+                        title: "4. دائرة قيادة الثروتل (H-Bridge L9959) وصمام القير (P0748)",
+                        icon: "⚙️",
+                        symptoms: "أكواد P0638 / P2101 (وضع الطوارئ وعدم استجابة الدعسة) أو كود P0748 (خلل صمام التحكم بالضغط في القير الأوتوماتيك).",
+                        diagnosis: "فحص مقاومة الشنت (0.05Ω أو 0.1Ω) بجوار شريحة L9959 للتأكد من عدم انقطاعها، وفحص مخارج الثروتل.",
+                        repair: "استبدال شريحة الجسر الكامل ST L9959 ومقاومة الشنت التالفة.",
+                        verification: "تغير الجهد على أطراف موتور الثروتل واختفاء وضع الطوارئ."
+                    }
+                ],
+                dtcTable: [
+                    { code: "P1631 / P1632", meaning: "Internal Control Module Fault", cause: "خطأ داخلي في معالج الكنترول أو تلف في البرمجية (Checksum)" },
+                    { code: "P06B8", meaning: "ECU Keep Alive Memory (KAM) Error", cause: "تلف في ذاكرة EEPROM أو مشكلة في تغذية الاحتفاظ بالذاكرة" },
+                    { code: "P2669 / P2670", meaning: "Actuator Supply Voltage 'B' Circuit Low/Open", cause: "انهيار خط تغذية الحساسات أو المشغلات من آيسي 40048" },
+                    { code: "P0748", meaning: "Pressure Control Solenoid 'A' Electrical", cause: "خلل في دائرة صمام ضغط الزيت لناقل الحركة الأوتوماتيكي الكوري" },
+                    { code: "P0641 / P0651", meaning: "Sensor Reference Voltage 'A'/'B' Open/Short", cause: "قصر أرضي أو انقطاع في خط الـ 5V المغذي للحساسات" },
+                    { code: "P1610 / P1693", meaning: "Immobilizer Smartra / Transponder Error", cause: "فقدان التزامن بين كنترول المحرك ووحدة الإيموبلايزر SMARTRA" }
+                ],
+                simType: "powerRails",
+                flashcards: [
+                    { q: "ما هو رقم الآيسي المحوري الذي يجمع بين الباور والكان في كنترول MEG17.9.12؟", a: "آيسي Bosch 40048 (وبديله المعتمد 40049)." },
+                    { q: "ماذا يشير حرف G في تسمية كمبيوتر Bosch MEG17.9.12؟", a: "يشير إلى Gearbox، أي قدرته المدمجة على إدارة المحرك وناقل الحركة الأوتوماتيكي معاً." },
+                    { q: "ما هو رقم شريحة H-Bridge المسؤولة عن تشغيل الثروتل في MEG17.9.12؟", a: "شريحة ST L9959." },
+                    { q: "ما هو معالج كنترول MEG17.9.12 وكم تبلغ سعة ذاكرته الداخلية؟", a: "معالج Infineon TriCore TC1762 بتردد 80MHz وذاكرة فلاش داخلية 1.5MB." }
+                ],
+                quiz: [
+                    { q: "أي من السيارات التالية تستخدم كمبيوتر Bosch / Kefico MEG17.9.12 بكثرة؟", options: ["مرسيدس S-Class", "هيونداي أكسنت وإلنترا وكيا ريو وسيراتو", "بي إم دبليو X5", "شاحنات فولفو"], correct: 1, exp: "MEG17.9.12 هو الكنترول القياسي لسيارات هيونداي وكيا الاقتصادية (1.2L, 1.4L, 1.6L)." },
+                    { q: "ما هو البديل المعتمد لآيسي الباور والكان رقم 40048 في لوحة MEG17.9.12؟", options: ["TJA1050", "40049", "ST95080", "L9959"], correct: 1, exp: "آيسي 40049 هو البديل المعتمد لشريحة 40048 في هذا الكنترول." },
+                    { q: "ما هو السلوك المميز لتلف آيسي 40048 عند اختبار الريلاي الرئيسي على طاولة العمل؟", options: ["الريلاي لا يعمل أبداً", "الريلاي ينشط لحظياً ثم يفصل فوراً دون تأخير زمني (Delay Release)", "الريلاي يحترق فوراً", "الريلاي يصدر صوت طنين مستمر"], correct: 1, exp: "فصل الريلاي فوراً بدون التأخير الزمني المعتاد هو العرض الكلاسيكي لتلف آيسي 40048." },
+                    { q: "ما معنى كود العطل P0748 الشائع في كنترول MEG17.9.12؟", options: ["عطل حساس الأكسجين", "خلل كهربائي في دائرة صمام التحكم بضغط القير الأوتوماتيكي", "تلف بوبينة الإشعال رقم 1", "عطل حساس الكرنك"], correct: 1, exp: "بما أن MEG17.9.12 يدير القير الأوتوماتيكي، فإن P0748 يرتبط بصمام ضغط الزيت." },
+                    { q: "ما هي الشريحة المسؤولة عن قيادة محرك الثروتل الإلكتروني في MEG17.9.12؟", options: ["ST L9959", "Bosch 30403", "AM29F400", "LM2904"], correct: 0, exp: "شريحة الجسر الكامل ST L9959 تتحكم بعكس قطبية موتور الثروتل." }
+                ]
+            },
+            {
+                id: 12,
+                part: 2,
+                title: "صيانة كنترول Bosch EDC17C46 (2.0 TDI)",
+                subtitle: "وحدة التحكم لمحركات الديزل 2.0 TDI Common Rail في مجموعة VAG بمعالج TC1767، استراتيجية المطابقة (Plausibility)، وشرائح CY33x.",
+                safetyWarning: "تحذير فتح الغطاء: غطاء EDC17C46 ملصق بمادة إيبوكسي حرارية قوية جداً! محاولة نزع الغطاء بالقوة ستثني اللوحة المطبوعة وتكسر نقاط لحام معالج TriCore. سخّن الأطراف جيداً واستخدم أدوات رقيقة بحذر شديد، وفرّغ مكثفات البخاخات عالية الجهد.",
+                sections: [
+                    {
+                        title: "1. البنية المعمارية واستراتيجية المطابقة (Plausibility Strategy)",
+                        icon: "🧩",
+                        symptoms: "عدم صدور نبضات بخاخات رغم سلامة جميع القطع الإلكترونية داخل الكنترول.",
+                        diagnosis: "يعتمد EDC17C46 على معالج Infineon TriCore TC1767 (32-bit DSP). يتميز باستراتيجية المطابقة الدائمة (Plausibility): إذا اكتشف المعالج عدم تناسق منطقي (مثلاً ضغط الوقود لا يتطابق مع أوامر الحقن، أو اختلاف تزامن الكامة مع الكرنك)، يمنع نبضات الحقن فوراً كإجراء وقائي.",
+                        repair: "التأكد من سلامة التزامن الميكانيكي وحساسات الضغط قبل الشك في هاردوير الكنترول، وفحص البوردة تحت المجهر للكشف عن تآكل الرطوبة.",
+                        verification: "تطابق قراءات الحساسات على جهاز الفحص وخروج نبضات الحقن."
+                    },
+                    {
+                        title: "2. دوائر قيادة البخاخات (CY330 / CY335 & Power MOSFETs)",
+                        icon: "💉",
+                        symptoms: "توقف أسطوانة عن العمل (P0201-P0204) أو فصل بنك كامل من البخاخات (P2146 / P2149) لحماية الكنترول.",
+                        diagnosis: "فحص ترانزستورات MOSFETs ومكثفات رفع الجهد ومقاومات القياس المنخفضة (Shunt Resistors 0.1Ω / 0.01Ω) بوضع الدايود والمقاومة للكشف عن أي قصر مع الأرضي.",
+                        repair: "استبدال ترانزستورات الحقن المحترقة أو شريحة القيادة (CY330 / CY335) والمقاومات المفتوحة.",
+                        verification: "زوال القصر وعودة نبضات الحقن لجميع الأسطوانات."
+                    },
+                    {
+                        title: "3. شريحة التغذية (PMIC) وشريحة الاتصال (CAN Transceiver)",
+                        icon: "⚡",
+                        symptoms: "الكنترول ميت تماماً (No Comm) أو ظهور كود U0100 في وحدات ABS والفتيس.",
+                        diagnosis: "توصيل مصدر طاقة قوي ومستقر على البنش (يفضل 14V لأن هذا الكنترول يستهلك تياراً عالياً)، وقياس فولتية 5V و 3.3V و 1.5V. فحص جهود CAN-H و CAN-L (حوالي 2.5V بالملتيميتر ونبضات مربعة متعاكسة بالأوسيلوسكوب).",
+                        repair: "استبدال منظم الجهد التالف أو شريحة CAN Transceiver ذات 8 أطراف بالهوت إير عند 350°C-370°C.",
+                        verification: "ظهور النبضات المتعاكسة على الأوسيلوسكوب واستجابة جهاز الفحص."
+                    },
+                    {
+                        title: "4. إعادة العزل بعد الصيانة (Sealing Standard)",
+                        icon: "🛡️",
+                        symptoms: "عودة الرطوبة وتآكل المسارات النحاسية بعد الإصلاح.",
+                        diagnosis: "تنظيف البوردة بالكامل من بقايا الفلكس باستخدام كحول Isopropyl Alcohol.",
+                        repair: "تغطية المنطقة التي تم إصلاحها بطبقة سيليكون عازل مخصص للإلكترونيات، وإعادة لصق الغطاء المعدني بسيليكون حراري عالي الجودة.",
+                        verification: "إغلاق محكم يمنع تسرب المياه أو الرطوبة مستقبلاً."
+                    }
+                ],
+                dtcTable: [
+                    { code: "P0601 / P0606", meaning: "Internal Control Module Checksum / Processor Fault", cause: "تلف السوفتوير أو مشكلة مادية في معالج TriCore TC1767" },
+                    { code: "P2146 / P2149", meaning: "Fuel Injector Group A/B Supply Voltage Circuit", cause: "قصر كهربائي في مجموعة بخاخات؛ يفصل الكنترول الطاقة عن البنك كحماية" },
+                    { code: "P0201-P0204", meaning: "Cylinder 1-4 Injector Circuit Open", cause: "قطع في ضفيرة البخاخ أو تلف موسفت البخاخ داخل EDC17C46" },
+                    { code: "U0100", meaning: "Lost Communication With ECM", cause: "انقطاع التغذية عن الكنترول أو احتراق شريحة CAN Transceiver" },
+                    { code: "P0000", meaning: "Treated Control Unit", cause: "يظهر أحياناً عند تعديل الكنترول برمجياً (DPF/EGR/Immo Off) وتخطي الحماية" }
+                ],
+                simType: "canOscilloscope",
+                flashcards: [
+                    { q: "ما هو المعالج الرئيسي المستخدم في كنترول Bosch EDC17C46؟", a: "معالج Infineon TriCore TC1767 ذو الـ 32 بت." },
+                    { q: "ما المقصود باستراتيجية المطابقة (Plausibility) في كنترول EDC17C46؟", a: "تحقق المعالج الدائم من تناسق القراءات (مثل ضغط الوقود وتزامن الكامة والكرنك)، ومنع الحقن فوراً عند وجود تناقض حتى لو كانت البوردة سليمة." },
+                    { q: "ما هي شرائح التحكم بالبخاخات الشائعة في عائلة EDC17؟", a: "شرائح القيادة CY330 / CY335 مع ترانزستورات Power MOSFETs ومكثفات رفع الجهد." },
+                    { q: "لماذا يُفضل ضبط مصدر الطاقة على 14V عند فحص EDC17C46 على البنش؟", a: "لأن وحدات الديزل EDC17 تستهلك تياراً عالياً نسبياً وتحتاج تغذية قوية ومستقرة للإقلاع الكامل." }
+                ],
+                quiz: [
+                    { q: "في أي محركات يُستخدم كنترول Bosch EDC17C46 بكثرة؟", options: ["محركات البنزين 1.2L", "محركات الديزل 2.0 TDI Common Rail لمجموعة VAG", "السيارات الكهربائية بالكامل", "الدراجات النارية"], correct: 1, exp: "EDC17C46 هو الكنترول الشهير لمحركات الديزل 2.0 TDI في VW و Audi و Skoda و Seat." },
+                    { q: "ما معنى ظهور كود P2146 أو P2149 في كنترول EDC17C46؟", options: ["عطل حساس الحرارة", "قصر في دائرة تغذية مجموعة البخاخات (Bank A/B) وقيام الكنترول بفصلها للحماية", "تلف حساس الأكسجين", "نقص زيت المحرك"], correct: 1, exp: "تقوم دائرة الحماية بفصل الطاقة عن مجموعة البخاخات (Bank) عند اكتشاف قصر لحماية الموسفتات." },
+                    { q: "ما هي الخطورة الرئيسية عند محاولة فتح غطاء EDC17C46 بالقوة دون تسخين؟", options: ["انفجار البطارية", "انحناء اللوحة المطبوعة وكسر نقاط لحام معالج TriCore", "مسح بيانات مفتاح السيارة", "تلف مروحة التبريد"], correct: 1, exp: "الإيبوكسي الحراري قوي جداً، والشد العنيف يثني البوردة ويكسر لحامات المعالج." },
+                    { q: "إذا أظهر الأوسيلوسكوب نبضات مربعة متعاكسة على خطوط CAN-H و CAN-L في EDC17C46، فماذا يعني ذلك؟", options: ["المعالج تالف تماماً", "المعالج حي وشريحة الاتصال CAN تعمل وترسل بيانات", "البخاخات مقصورة", "يوجد تسرب مياه"], correct: 1, exp: "وجود النبضات المتعاكسة يؤكد إقلاع المعالج وسلامة شريحة CAN Transceiver." },
+                    { q: "ماذا تعني استراتيجية Plausibility في كنترول EDC17C46؟", options: ["تنظيف البوردة بالكحول", "منع نبضات الحقن كإجراء وقائي عند عدم تناسق قراءات الحساسات (مثل ضغط الوقود والتزامن)", "زيادة سرعة السيارة", "فصل شريحة CAN"], correct: 1, exp: "استراتيجية المطابقة تحمي المحرك من التلف عند اكتشاف قراءات غير منطقية بين الحساسات." }
+                ]
+            },
+            {
+                id: 13,
+                part: 2,
+                title: "صيانة كنترول Bosch MG1 (GDI / Turbo / Hybrid)",
+                subtitle: "الجيل الأحدث لإدارة محركات البنزين والهجين بمعالجات Infineon Aurix Multicore (TC29x/TC3xx)، وحدة الأمان HSM، وشبكات CAN / FlexRay / Ethernet.",
+                safetyWarning: "تنبيه الأمان المادي والبرمجي: كنترول Bosch MG1 مغطى بطبقة سميكة من الجل السيليكوني الحساس ويعتمد معالجات BGA متعددة الأنوية مع وحدة أمان HSM. استخدم مزيل سيليكون مخصص أو أداة بلاستيكية برفق شديد لتجنب قطع المسارات فائقة الدقة (Micro-traces).",
+                sections: [
+                    {
+                        title: "1. المعمارية المتقدمة (Infineon Aurix TC29x/TC3xx & HSM)",
+                        icon: "🚀",
+                        symptoms: "قفل القراءة عبر منفذ OBD، أو كود عطل داخلي غير قابل للمسح (P0606 / P0601 / P0604).",
+                        diagnosis: "صُمم MG1 ليحل محل MED17. يعتمد على معالجات Infineon Aurix متعددة الأنوية (Multicore TC29x / TC3xx) المتوافقة مع معيار الأمان ISO 26262، ويحتوي على وحدة أمان عتادية HSM (Hardware Security Module) تمنع التعديل عبر OBD وتستوجب Bench Mode أو Voltage Glitching.",
+                        repair: "فحص جهد نواة المعالج (Core Voltage ~1.25V) و 3.3V، ومحاولة الاتصال عبر Bench Mode بأدوات متخصصة (Flex, KESS3, Autotuner). في حال التلف الفيزيائي للمعالج، يتم نقل بيانات OTP و Flash إلى معالج بديل مطابق بتقنية BGA Rework.",
+                        verification: "نجاح المصافحة البرمجية وقراءة الـ ID واجتياز اختبار الإقلاع على الطاولة."
+                    },
+                    {
+                        title: "2. دوائر إدارة الطاقة (PMIC) وتنظيم الجهود الدقيقة",
+                        icon: "⚡",
+                        symptoms: "انقطاع تام للاتصال، سحب تيار معدوم أو مرتفع جداً فور توصيل الطاقة.",
+                        diagnosis: "فحص الممانعة بوضع الدايود على خطوط الدخل وعلى مكثفات التصفية بجوار شرائح PMIC التي تولد 5V و 3.3V و 1.2V/1.25V.",
+                        repair: "رفع شريحة PMIC التالفة بالهواء الساخن، تنظيف الوسادات بشريط النحاس، وتركيب بديل بنفس الرقم مع مطابقة Pin 1.",
+                        verification: "زوال القصر واستقرار الفولتيات الخارجة تماماً."
+                    },
+                    {
+                        title: "3. مشغلات الحقن عالي الضغط والإشعال (Smart Power Switches)",
+                        icon: "🔥",
+                        symptoms: "استمرار عمل بخاخ أو كويل بشكل دائم (Continuous ON) أو انقطاع النبضة (Codes: P0201-P0204 / P0351-P0354).",
+                        diagnosis: "استخدام الكاميرا الحرارية أثناء توصيل محاكي الإشارات لرصد ارتفاع حرارة شريحة القيادة الذكية (Infineon Smart Power Switches)، وقياس الممانعة على المخارج.",
+                        repair: "استبدال شريحة القيادة الذكية التالفة بأخرى أصلية.",
+                        verification: "معاينة النبضات المربعة (Square Wave Pulses) الصادرة على الأوسيلوسكوب ومطابقتها مع باقي القنوات."
+                    },
+                    {
+                        title: "4. شبكات الاتصال الحديثة (CAN Bus, FlexRay, Ethernet)",
+                        icon: "📡",
+                        symptoms: "رفض الكنترول الاستجابة للفحص عبر OBD وظهور كود U0100 / U0101.",
+                        diagnosis: "قياس المقاومة بين CAN-H و CAN-L (120Ω للوحدة منفردة أو 60Ω مع الشبكة) وفحص الممانعة على أرجل شريحة الاتصال.",
+                        repair: "فك شريحة الاتصال (8 أطراف مثل TJA1050 أو ما يعادلها) وتركيب بديل متوافق.",
+                        verification: "عودة الممانعة السليمة وظهور بيانات الكنترول على جهاز الفحص."
+                    }
+                ],
+                dtcTable: [
+                    { code: "P0601 / P0604", meaning: "Internal Control Module Memory / RAM Error", cause: "تلف في الذاكرة الداخلية للكنترول أو تلف السوفتوير" },
+                    { code: "P0606", meaning: "Processor Fault", cause: "عطل داخلي في معالج Aurix TriCore يتطلب استعادة شاملة أو استبدال" },
+                    { code: "P0685 / P0686", meaning: "ECM/PCM Power Relay Control Circuit", cause: "مشكلة في دائرة ترحيل الطاقة (Main Relay) أو شريحة PMIC" },
+                    { code: "P0201-P0204", meaning: "Injector Circuit Open / Short (Cylinders 1-4)", cause: "تلف شريحة Driver البخاخات أو قصر في الأسلاك/البخاخ" },
+                    { code: "U0100 / U0101", meaning: "Lost Communication with ECM / TCM", cause: "تلف شريحة CAN Transceiver أو انقطاع التغذية السليمة" },
+                    { code: "P2122 / P2127", meaning: "Throttle/Pedal Position Sensor Circuit Low", cause: "خلل في دوائر قراءة حساس الدعسة أو محول ADC داخل الكنترول" }
+                ],
+                simType: "ecuCompare",
+                flashcards: [
+                    { q: "ما هو المعالج المستخدم في كنترول Bosch MG1 الحديث؟", a: "معالج Infineon Tricore AURIX متعدد الأنوية (Multicore) مثل عائلة TC29x و TC3xx." },
+                    { q: "ما هي وحدة الأمان الموجودة داخل معالج MG1 والتي تمنع البرمجة عبر OBD؟", a: "وحدة الأمان العتادية HSM (Hardware Security Module)." },
+                    { q: "كم يبلغ جهد تغذية نواة المعالج (Core Voltage) في كنترول Bosch MG1؟", a: "حوالي 1.2V إلى 1.25V." },
+                    { q: "ما هي البروتوكولات الشبكية التي يدعمها كنترول Bosch MG1؟", a: "يدعم شبكات CAN Bus و FlexRay وشبكات Ethernet الحديثة للسيارات." }
+                ],
+                quiz: [
+                    { q: "تم تصميم كنترول Bosch MG1 ليحل محل أي جيل من كمبيوترات البنزين؟", options: ["Bosch ME7.5", "Bosch MED17", "Bosch EDC15", "Denso DCM3.7"], correct: 1, exp: "عائلة MG1 (للبنزين) و MD1 (للديزل) هما الجيل الأحدث الذي خلف عائلة MED17/EDC17." },
+                    { q: "ما هي وظيفة وحدة HSM داخل معالج Infineon Aurix في كنترول MG1؟", options: ["زيادة ضغط التوربو", "حماية أمنية مشددة ضد التعديل والنسخ غير المصرح به", "تبريد البوردة", "تنظيم شحن الدينامو"], correct: 1, exp: "HSM تعني Hardware Security Module وهي مسؤولة عن التشفير ومنع التعديل غير المصرح به." },
+                    { q: "أي من المعايير التالية يدعمه معالج Aurix في كنترول MG1؟", options: ["ISO 26262 للأمان الوظيفي", "Wi-Fi 6", "Bluetooth 5.0", "HDMI"], correct: 0, exp: "معالجات Aurix مصممة وفق أعلى معايير الأمان الوظيفي في السيارات (ISO 26262)." },
+                    { q: "ما سبب تغطية لوحة Bosch MG1 بطبقة سميكة من الجل السيليكوني؟", options: ["لتقليل التكلفة", "لحماية المكونات عالية الكثافة من الاهتزازات والرطوبة", "لتسهيل اللحام", "لزيادة الوزن"], correct: 1, exp: "الجل السيليكوني يحمي المكونات الدقيقة من الاهتزاز والرطوبة في حيز المحرك." },
+                    { q: "كيف يتم فحص سلامة نبضات الخرج لشريحة القيادة الجديدة في MG1 بعد الإصلاح؟", options: ["بلمسها باليد", "باستخدام الأوسيلوسكوب لمعاينة الموجة المربعة (Square Wave) ومطابقتها مع القنوات السليمة", "بقياس وزن الشريحة", "بتوصيل 24 فولت"], correct: 1, exp: "الأوسيلوسكوب يظهر شكل النبضة المربعة بدقة ويؤكد تساويها مع بقية القنوات." }
+                ]
+            },
+            {
+                id: 14,
+                part: 2,
+                title: "صيانة كنترول Bosch EDC17 (Solenoid & Piezo Diesel)",
+                subtitle: "وحدة التحكم لمحركات الديزل الحديثة بجهد حقن عالٍ (60-80V لـ Solenoid و 150-200V لـ Piezo)، آيسيهات 30639/40048/40076، ومشغلات VGT و EGR.",
+                safetyWarning: "تحذير جهد عالٍ ومميت: تحتوي دائرة رفع الجهد الخاصة ببخاخات الديزل (خاصة Piezo) في EDC17 على مكثفات ضخمة تخزن جهداً يصل إلى 150V - 200V حتى بعد فصل الطاقة! يجب تفريغها عبر مقاومة حرارية قبل لمس اللوحة.",
+                sections: [
+                    {
+                        title: "1. دائرة رفع الجهد ومشغلات بخاخات الديزل (CY33x & MOSFETs)",
+                        icon: "⚡",
+                        symptoms: "توقف أسطوانة عن العمل (P0201-P0204) أو قطع كامل في بنك الرشاشات (P2146, P2149) وتوقف المحرك.",
+                        diagnosis: "تولّد الدائرة جهداً يتراوح بين 60V-80V لرشاشات Solenoid أو 150V-200V لرشاشات Piezo. يتم فحص ترانزستورات Power MOSFETs في وضع الدايود، وفحص شرائح التحكم (CY330, CY33, CY335)، ومقاومات الشنت (0.1Ω / 0.01Ω)، وسعة مكثفات الـ Boost.",
+                        repair: "استبدال الترانزستور المحروق أو آيسي القيادة CY33x وتغيير المقاومات التالفة.",
+                        verification: "سلامة قياسات الدايود واستقرار جهد الـ Boost العالي."
+                    },
+                    {
+                        title: "2. آيسي إدارة الطاقة (Bosch 30639 / 40048 / 30635 / 40076)",
+                        icon: "🔋",
+                        symptoms: "توقف الكارتة تماماً (ECU Dead / No Comm) أو انقطاع تغذية 5V للحساسات (P2669, P2670).",
+                        diagnosis: "فحص القصر على المكثفات المحيطة بالآيسي، ثم توصيل 12V على البنش وقياس مخارج 5V و 3.3V و 1.3V.",
+                        repair: "استبدال شريحة الطاقة بالهوت إير مع تنظيف المسارات وتوزيع الفلكس بالتساوي.",
+                        verification: "توفر جميع الفولتيات التشغيلية بدقة."
+                    },
+                    {
+                        title: "3. مشغلات الصمامات والتوربو (H-Bridge L9958 / TLE7209 / TLE8209)",
+                        icon: "🌀",
+                        symptoms: "توقف بوابة الهواء (Throttle)، صمام إعادة تدوير العادم (EGR)، أو محرك التوربو متغير الهندسة (VGT Actuator) مع أكواد P0245, P0598, P2002.",
+                        diagnosis: "قياس الاستمرارية (Continuity) بين أطراف الخرج ودبابيس الفيشة الخارجية، وفحص دايودات الحماية (Flyback Diodes) المحيطة بالآيسي.",
+                        repair: "استبدال شريحة H-Bridge المسؤولة (مثل L9958 أو TLE7209).",
+                        verification: "استجابة المشغل للأوامر النشطة (Actuator Test) عبر جهاز الفحص."
+                    },
+                    {
+                        title: "4. المعالج (TriCore) وذاكرة EEPROM الخارجية (ST 95320 / 95640 / 95128)",
+                        icon: "💾",
+                        symptoms: "أكواد الشفرة (P1640 / P1600) أو أخطاء Checksum (P0601 / P0606) وفشل القراءة في وضع Boot.",
+                        diagnosis: "فحص خط تغذية النواة 1.3V وإشارة الكريستالة للمعالج (TC1766/1796/1797). قراءة شريحة EEPROM الخارجية (ST 95320/95640/95128) على مبرمجة خارجية (XGecu T56 / VVDI) للتأكد من سلامة بيانات الإيموبلايزر وتكويد البخاخات (IMA Coding).",
+                        repair: "استعادة البرمجة عبر Bench/Boot (مثل PCMFlash Module 71) أو شحن ملف EEPROM سليم.",
+                        verification: "مطابقة بيانات التكويد وعدم وجود خلايا فارغة (FF FF)."
+                    }
+                ],
+                dtcTable: [
+                    { code: "P0601", meaning: "Internal Control Module Memory Checksum Error", cause: "خطأ برمجي في Flash/EEPROM يتطلب تفليش وإعادة برمجة" },
+                    { code: "P0606", meaning: "ECM/PCM Processor Error", cause: "تلف داخلي في معالج TriCore يتطلب استبدال ونقل البيانات" },
+                    { code: "P0201-P0204", meaning: "Injector Circuit / Open", cause: "خلل في ظفيرة البخاخات أو تلف موسفتات القيادة/CY33x داخل EDC17" },
+                    { code: "P1640", meaning: "Internal Control Module (EEPROM) Error", cause: "تلف أو ضياع في شريحة EEPROM الحاملة لبيانات IMMO و VIN" },
+                    { code: "U0100", meaning: "Lost Communication with ECM/PCM", cause: "تلف شريحة CAN Transceiver (TLE6250G/TJA1050) أو انقطاع التغذية" },
+                    { code: "P0245 / P0598", meaning: "Turbo Wastegate / Thermostat Actuator Circuit", cause: "تلف شريحة H-Bridge (L9958 / TLE7209) المسؤولة عن المشغلات" }
+                ],
+                simType: "ecuCompare",
+                flashcards: [
+                    { q: "كم يصل جهد تشغيل بخاخات الديزل من نوع Piezo في كمبيوتر Bosch EDC17؟", a: "يصل إلى 150V - 200V، بينما بخاخات Solenoid تعمل بجهد 60V - 80V." },
+                    { q: "ما هي الشرائح المسؤولة عن قيادة مشغل التوربو VGT وصمام EGR في EDC17؟", a: "شرائح الجسر الكامل H-Bridge مثل L9958 و TLE7209 و TLE8209." },
+                    { q: "ما هي المعلومات المخزنة في شريحة EEPROM (مثل ST 95640) في EDC17؟", a: "بيانات مانع السرقة (Immobilizer)، رقم الشاسيه (VIN)، وتكويد الرشاشات (IMA Coding)." },
+                    { q: "كيف ينتقل زيت المحرك أحياناً إلى داخل لوحة كمبيوتر EDC17؟", a: "عبر ظفيرة الحساسات بالخاصية الشعرية (Capillary Action) مسبباً تآكل المسارات." }
+                ],
+                quiz: [
+                    { q: "ما هو الفرق بين جهد تشغيل بخاخات Solenoid وبخاخات Piezo في كنترول EDC17؟", options: ["كلاهما يعمل بـ 12V", "Solenoid يعمل بـ 60-80V بينما Piezo يعمل بـ 150-200V", "Piezo يعمل بـ 5V فقط", "Solenoid يعمل بـ 220V AC"], correct: 1, exp: "بخاخات البيزو الكهروضغطية تحتاج جهداً عالياً جداً يتراوح بين 150 إلى 200 فولت للفتح السريع." },
+                    { q: "أي من الشرائح التالية تُستخدم كمنظم طاقة أساسي في وحدات Bosch EDC17؟", options: ["Bosch 30639 / 40076", "TJA1040", "LM358", "NE555"], correct: 0, exp: "شرائح 30639 و 30635 و 40076 و 40048 هي شرائح إدارة الطاقة الرئيسية في EDC17." },
+                    { q: "ما وظيفة تكويد الرشاشات (IMA Coding) المحفوظ في ذاكرة EEPROM لـ EDC17؟", options: ["تحديد لون السيارة", "معايرة كمية حقن كل بخاخ بدقة لضمان نعومة المحرك وتقليل الانبعاثات", "تشغيل المكيف", "ضبط الساعة"], correct: 1, exp: "كل بخاخ ديزل له كود معايرة (IMA) يُخزن في الـ EEPROM ليضبط الكنترول زمن فتحه بدقة." },
+                    { q: "إذا توقف صمام EGR ومحرك التوربو VGT عن الاستجابة رغم سلامتهما خارجياً، أي شريحة تفحص في EDC17؟", options: ["ذاكرة الفلاش", "شريحة مشغل الجسر H-Bridge (مثل L9958 أو TLE7209)", "كريستالة المعالج", "شريحة الكان باص"], correct: 1, exp: "شرائح L9958 و TLE7209 هي المسؤولة عن قيادة محركات الثروتل و EGR و VGT." },
+                    { q: "ما هو البروتوكول الشهير لقراءة عائلة Bosch EDC17 بدون فتح الغطاء (Bench Mode)؟", options: ["PCMFlash Module 71 / Bench Service Mode", "OBD1", "K-Line فقط", "Infrared"], correct: 0, exp: "بروتوكول Bench (مثل Module 71) يتيح قراءة وكتابة EDC17 من الفيشة الخارجية بأمان تام." }
+                ]
+            },
+            {
+                id: 15,
+                part: 2,
+                title: "صيانة كنترول Bosch MD1 و Denso DCM3.7 / 3.2",
+                subtitle: "الجيل الأحدث للديزل Euro 6 (Bosch MD1 بمعالج Aurix BGA وشريحة TLF35584)، وكنترول Denso DCM3.7 بمعالج Renesas SH725xx لسيارات شيفروليه وأوبل.",
+                safetyWarning: "تنبيه فحص المعالج BGA: في كنترول Bosch MD1، المعالج الرئيسي (Aurix TC29x/TC3xx) مثبت بكرات لحام سفلية (BGA). إذا استجاب الكنترول للاتصال عند الضغط الخفيف بالأصبع على المعالج أثناء التشغيل على الطاولة، فهذا دليل قاطع على وجود تشقق في كرات اللحام (BGA Solder Crack) ويستلزم إعادة بناء الكرات (Reballing)!",
+                sections: [
+                    {
+                        title: "1. كنترول Bosch MD1: المعالج Aurix BGA وإدارة الطاقة TLF35584",
+                        icon: "🚛",
+                        symptoms: "توقف الكنترول عشوائياً عند ارتفاع الحرارة، فشل القراءة عبر Bench/Boot، أو كود داخلي غير قابل للمسح (P06B8 / P1631 / P1632).",
+                        diagnosis: "يعتمد MD1 على تصميم عالي الكثافة (HDI) ومعالج Infineon Aurix BGA، وشريحة طاقة Bosch SB35 / TLF35584 توفر 5V و 3.3V و 1.2V/1.25V. يتم فحص خط إعادة الضبط (RESET Line): يجب أن يكون 3.3V High أثناء العمل الطبيعي؛ إذا بقي 0V فالمعالج في حلقة إغلاق حمايائي (Reset Loop).",
+                        repair: "إجراء عملية Reballing للمعالج باستخدام محطة BGA Rework Station في حال تشقق كرات اللحام، أو استبدال شريحة TLF35584 في حال غياب الجهود.",
+                        verification: "ثبات خط RESET عند 3.3V ونجاح القراءة الكاملة في وضع Bench."
+                    },
+                    {
+                        title: "2. دوائر الحقن عالي الجهد (50V-200V) وشبكات CAN / SENT في MD1",
+                        icon: "⚡",
+                        symptoms: "أكواد P0201-P0206 / P2146 / P2149 (توقف البخاخات)، أو أكواد الحساسات P0641 / P2669، أو انقطاع الاتصال U0100.",
+                        diagnosis: "فحص موسفتات الحقن وشريحة القيادة (Injector Gate Driver IC) ودايودات السرعة العالية ومكثفات الشحن. فحص شرائح CAN/SENT (مثل TJA1043 / TJA1044) وملفات الفلترة (Common Mode Chokes).",
+                        repair: "استبدال الموسفتات مع شريحة القيادة (Gate Driver) معاً، واستبدال شرائح التتبع للحساسات (Tracking Regulators) التالفة.",
+                        verification: "عودة جهد 5.0V للحساسات واستقرار الاتصال الشبكي."
+                    },
+                    {
+                        title: "3. كنترول Denso DCM3.7 / 3.2 (شيفروليه كروز/كابتيفا، أوبل، سانغ يونغ)",
+                        icon: "🚗",
+                        symptoms: "توقف أسطوانة ديزل (P0201-P0204)، عطل مضخة الوقود (P0628/P0629)، أو انقطاع الاتصال (U0100/U0101).",
+                        diagnosis: "يعتمد Denso DCM3.7 على معالج 32-bit قوي من شركة Renesas (سلسلة SH725xx مثل R5F72513) لإدارة حقن Common Rail وصمامات DRV و SCV. يتم فحص اللوحة متعددة الطبقات تحت المجهر، وقياس خطوط 5V و 3.3V و 1.2V، وفحص موسفتات البخاخات بوضع الدايود.",
+                        repair: "تأريض طاولة العمل ومحطة اللحام بدقة لحماية معالج Renesas الحساس جداً للشحنات الساكنة، واستبدال موسفتات البخاخات أو شريحة CAN التالفة.",
+                        verification: "فحص نبضات البخاخات بالأوسيلوسكوب واختفاء أكواد الأعطال."
+                    }
+                ],
+                dtcTable: [
+                    { code: "P06B8 / P1631", meaning: "ECU Internal Fault - Processor Monitoring (MD1)", cause: "خلل داخلي في معالج Aurix أو تشقق كرات اللحام BGA" },
+                    { code: "P0641 / P2669", meaning: "Sensor Reference Voltage 'A' / Sensors 2 Supply Low", cause: "قصر في حساس خارجي أو تلف شريحة التتبع/منظم 5V داخل MD1" },
+                    { code: "P0628 / P0629", meaning: "Fuel Pump Control Circuit Low/High (DCM3.7)", cause: "مشكلة في دائرة التحكم بمضخة الوقود أو الفيوزات والمشغلات" },
+                    { code: "P0045 / P0403", meaning: "Turbocharger Boost / EGR Control Circuit (MD1)", cause: "تلف شريحة القيادة H-Bridge أو مقاومات Shunt الخاصة بالتوربو و EGR" },
+                    { code: "U0100 / U0101", meaning: "Lost Communication with ECM / TCM", cause: "تلف شريحة CAN Transceiver (TJA1043/1044) أو ملفات الفلترة" }
+                ],
+                simType: "ecuCompare",
+                flashcards: [
+                    { q: "ما هو المعالج المستخدم في كنترول الديزل Denso DCM3.7؟", a: "معالج 32-bit من شركة Renesas سلسلة SH725xx (مثل R5F72513)." },
+                    { q: "كيف تكشف تشقق كرات اللحام (BGA Cracks) تحت معالج Bosch MD1 أثناء الفحص على البنش؟", a: "بالضغط الخفيف بالأصبع على المعالج أثناء التشغيل؛ إذا عاد الكنترول للاتصال فهذا يؤكد وجود كسر في كرات اللحام." },
+                    { q: "ماذا يعني بقاء خط RESET عند 0V دائماً في كنترول Bosch MD1؟", a: "يعني أن المعالج في حالة إغلاق حمايائي متكرر (Reset Loop) ولا يقلع، حيث يجب أن يكون 3.3V High في الوضع الطبيعي." },
+                    { q: "ما هو رقم شريحة إدارة الطاقة المتطورة المستخدمة في عائلة Bosch MD1؟", a: "شريحة Bosch SB35 / TLF35584." }
+                ],
+                quiz: [
+                    { q: "أي شركة تصنع المعالج الرئيسي (SH725xx) في كمبيوتر الديزل Denso DCM3.7؟", options: ["Infineon", "Renesas", "Motorola", "Intel"], correct: 1, exp: "تعتمد كمبيوترات Denso على معالجات Renesas اليابانية مثل سلسلة SH725xx." },
+                    { q: "ما هي التقنية المطلوبة لإصلاح تشقق لحامات المعالج في كنترول Bosch MD1؟", options: ["اللحام بالكاوية العادية", "إعادة بناء كرات القصدير السفلية (BGA Reballing)", "تنظيف الفيشة بالماء", "تغيير البطارية"], correct: 1, exp: "معالج Aurix في MD1 من نوع BGA، ويتطلب فكه وإعادة وضع كرات القصدير (Reballing) عبر محطة BGA." },
+                    { q: "ما هو جهد خط إشارة إعادة الضبط (RESET Line) في كنترول Bosch MD1 أثناء العمل الطبيعي؟", options: ["0 فولت", "3.3V (High)", "12 فولت", "80 فولت"], correct: 1, exp: "يجب أن يرتفع خط RESET إلى 3.3V ليسمح للمعالج بالإقلاع والعمل." },
+                    { q: "أي من السيارات التالية تستخدم كنترول Denso DCM3.7؟", options: ["شيفروليه كروز وكابتيفا وأوبل وسانغ يونغ", "فيراري ولامبورغيني", "فولفو FH16", "تسلا موديل 3"], correct: 0, exp: "يُستخدم Denso DCM3.7 بكثرة في محركات ديزل شيفروليه كروز وكابتيفا وأوبل وسانغ يونغ." },
+                    { q: "ما هي شرائح الاتصال الحديثة المستخدمة في كنترول Bosch MD1 لدعم CAN و SENT؟", options: ["NXP / Infineon TJA1043 / TJA1044", "AM29F400", "95080", "NGB8206"], correct: 0, exp: "تستخدم لوحات MD1 شرائح متطورة مثل TJA1043 و TJA1044 لإدارة الاتصال الشبكي." }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // إدارة الحالة (State Management & LocalStorage)
+        // ==========================================
+        const STORAGE_KEY = 'haitham_ecu_academy_v2';
+        let appState = {
+            currentLessonId: 1,
+            activeTab: 'summary',
+            completedLessons: [],
+            quizScores: {},
+            masteredCards: {},
+            studentName: '',
+            darkMode: false
+        };
+
+        let deferredInstallPrompt = null;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const btn = document.getElementById('install-app-btn');
+            if (btn) btn.classList.add('ring-2', 'ring-emerald-500/40');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            showToast('✅ تم تثبيت التطبيق بنجاح على جهازك!');
+        });
+
+        async function shareApp() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            const shareData = {
+                title: 'أكاديمية المعرفة لصيانة وبرمجة كمبيوتر السيارة (ECU)',
+                text: `تعرف على "${lesson.title}" ضمن أكاديمية المعرفة لصيانة وبرمجة كمبيوتر السيارة (ECU).`,
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                    showToast('📤 تمت مشاركة التطبيق بنجاح');
+                    return;
+                } catch (err) {
+                    if (err.name === 'AbortError') return;
+                }
+            }
+
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                showToast('🔗 تم نسخ رابط التطبيق إلى الحافظة لمشاركته');
+            } catch (e) {
+                showToast('انسخ الرابط من شريط العنوان لمشاركة التطبيق');
+            }
+        }
+
+        async function installApp() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choiceResult = await deferredInstallPrompt.userChoice;
+                if (choiceResult.outcome === 'accepted') {
+                    showToast('⏳ جاري تثبيت التطبيق...');
+                } else {
+                    showToast('تم إلغاء عملية التثبيت');
+                }
+                deferredInstallPrompt = null;
+                return;
+            }
+
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+            if (isStandalone) {
+                showToast('✅ التطبيق مثبت ويعمل بالفعل في وضع التطبيق المستقل');
+            } else {
+                showToast('💡 لتثبيت التطبيق: افتح قائمة المتصفح واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية"');
+            }
+        }
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    appState = { ...appState, ...JSON.parse(saved) };
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    appState.darkMode = true;
+                }
+            } catch (e) { console.error(e); }
+            applyTheme();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) { console.error(e); }
+            updateProgressUI();
+        }
+
+        function applyTheme() {
+            if (appState.darkMode) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            box.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
+        }
+
+        // ==========================================
+        // بناء القائمة الجانبية وتحديث التقدم
+        // ==========================================
+        function renderSidebar() {
+            const nav1 = document.getElementById('nav-part-1');
+            const nav2 = document.getElementById('nav-part-2');
+            nav1.innerHTML = '';
+            nav2.innerHTML = '';
+
+            lessonsData.forEach(lesson => {
+                const isActive = lesson.id === appState.currentLessonId;
+                const isCompleted = appState.completedLessons.includes(lesson.id);
+                const btn = document.createElement('button');
+                btn.onclick = () => {
+                    appState.currentLessonId = lesson.id;
+                    appState.activeTab = 'summary';
+                    saveState();
+                    renderSidebar();
+                    renderLesson();
+                    closeMobileSidebar();
+                };
+
+                btn.className = `w-full text-right p-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between gap-2 transition ${
+                    isActive
+                        ? 'bg-brand-600 text-white shadow-md shadow-brand-600/20'
+                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`;
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${
+                            isActive
+                                ? 'bg-white/20 text-white'
+                                : isCompleted
+                                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300'
+                                    : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+                        }">${lesson.id}</span>
+                        <span class="truncate">${lesson.title}</span>
+                    </div>
+                    ${isCompleted ? `<span class="text-xs shrink-0 ${isActive ? 'text-white' : 'text-emerald-500'}">✓</span>` : ''}
+                `;
+
+                if (lesson.part === 1) nav1.appendChild(btn);
+                else nav2.appendChild(btn);
+            });
+        }
+
+        function updateProgressUI() {
+            const total = lessonsData.length;
+            const done = appState.completedLessons.length;
+            const pct = Math.round((done / total) * 100);
+            document.getElementById('progress-text').textContent = `${pct}% (${done}/${total})`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        // ==========================================
+        // عرض محتوى الدرس والتبويبات
+        // ==========================================
+        function renderLesson() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            const isCompleted = appState.completedLessons.includes(lesson.id);
+
+            document.getElementById('lesson-badge').textContent = `الدرس ${lesson.id} من ${lessonsData.length}`;
+            document.getElementById('lesson-part-badge').textContent = lesson.part === 1 ? 'القسم الأول: الأساسيات والفحص العملي' : 'القسم الثاني: دراسة الوحدات المتخصصة';
+            document.getElementById('lesson-title').textContent = lesson.title;
+            document.getElementById('lesson-subtitle').textContent = lesson.subtitle;
+
+            const statusBadge = document.getElementById('lesson-status-badge');
+            const completeBtn = document.getElementById('complete-lesson-btn');
+            if (isCompleted) {
+                statusBadge.classList.remove('hidden');
+                completeBtn.className = "px-4 py-2.5 rounded-2xl font-bold text-sm transition flex items-center gap-2 shrink-0 bg-emerald-600 text-white shadow-lg shadow-emerald-600/20";
+                completeBtn.innerHTML = `<span>✓</span><span>تم إكمال الدرس</span>`;
+            } else {
+                statusBadge.classList.add('hidden');
+                completeBtn.className = "px-4 py-2.5 rounded-2xl font-bold text-sm transition flex items-center gap-2 shrink-0 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 hover:text-emerald-700";
+                completeBtn.innerHTML = `<span>○</span><span>تحديد كمكتمل</span>`;
+            }
+
+            document.getElementById('prev-lesson-btn').disabled = lesson.id === 1;
+            document.getElementById('next-lesson-btn').disabled = lesson.id === lessonsData.length;
+
+            ['summary', 'sim', 'flashcards', 'quiz'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === appState.activeTab) {
+                    btn.className = "tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition bg-brand-600 text-white shadow-md shadow-brand-600/20";
+                } else {
+                    btn.className = "tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700";
+                }
+            });
+
+            const container = document.getElementById('tab-content');
+            if (appState.activeTab === 'summary') renderSummaryTab(lesson, container);
+            else if (appState.activeTab === 'sim') renderSimTab(lesson, container);
+            else if (appState.activeTab === 'flashcards') renderFlashcardsTab(lesson, container);
+            else if (appState.activeTab === 'quiz') renderQuizTab(lesson, container);
+        }
+
+        function switchTab(tab) {
+            appState.activeTab = tab;
+            saveState();
+            renderLesson();
+        }
+
+        function toggleLessonComplete() {
+            const id = appState.currentLessonId;
+            if (appState.completedLessons.includes(id)) {
+                appState.completedLessons = appState.completedLessons.filter(x => x !== id);
+                showToast('تم إلغاء تحديد الدرس كمكتمل');
+            } else {
+                appState.completedLessons.push(id);
+                showToast('🎉 أحسنت! تم تسجيل إكمال الدرس بنجاح');
+            }
+            saveState();
+            renderSidebar();
+            renderLesson();
+        }
+
+        function navigateLesson(dir) {
+            const nextId = appState.currentLessonId + dir;
+            if (nextId >= 1 && nextId <= lessonsData.length) {
+                appState.currentLessonId = nextId;
+                appState.activeTab = 'summary';
+                saveState();
+                renderSidebar();
+                renderLesson();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // ==========================================
+        // التبويب 1: الملخص التفاعلي
+        // ==========================================
+        function renderSummaryTab(lesson, container) {
+            let html = `
+                <!-- بطاقة تحذير السلامة -->
+                <div class="p-4 sm:p-5 rounded-3xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-400/60 dark:border-amber-600/40 flex items-start gap-3.5 shadow-sm">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-xl shrink-0">⚠️</div>
+                    <div>
+                        <h3 class="font-extrabold text-amber-900 dark:text-amber-300 text-sm sm:text-base mb-1">احتياطات السلامة الهندسية</h3>
+                        <p class="text-xs sm:text-sm text-amber-800 dark:text-amber-200/90 leading-relaxed">${lesson.safetyWarning}</p>
+                    </div>
+                </div>
+
+                <!-- بطاقات المحاور القابلة للطي والتوسيع -->
+                <div class="space-y-4">
+            `;
+
+            lesson.sections.forEach((sec, idx) => {
+                html += `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                        <button onclick="toggleAccordion('acc-${lesson.id}-${idx}')" class="w-full p-5 text-right flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-2xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xl shrink-0">${sec.icon}</span>
+                                <h4 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">${sec.title}</h4>
+                            </div>
+                            <span id="icon-acc-${lesson.id}-${idx}" class="text-slate-400 font-bold text-lg transition-transform">▼</span>
+                        </button>
+                        <div id="acc-${lesson.id}-${idx}" class="px-5 pb-6 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                                <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-900/40">
+                                    <p class="text-xs font-extrabold text-rose-700 dark:text-rose-400 mb-1.5">🚨 الأعراض والمسببات</p>
+                                    <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${sec.symptoms}</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-900/40">
+                                    <p class="text-xs font-extrabold text-sky-700 dark:text-sky-400 mb-1.5">🔬 طريقة التشخيص والفحص</p>
+                                    <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${sec.diagnosis}</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900/40">
+                                    <p class="text-xs font-extrabold text-indigo-700 dark:text-indigo-400 mb-1.5">🛠️ خطوات الإصلاح</p>
+                                    <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${sec.repair}</p>
+                                </div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 flex items-center gap-3">
+                                <span class="text-emerald-600 dark:text-emerald-400 text-lg">✅</span>
+                                <p class="text-xs sm:text-sm text-emerald-900 dark:text-emerald-200"><strong>طريقة التحقق من النجاح:</strong> ${sec.verification}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+
+            if (lesson.dtcTable && lesson.dtcTable.length) {
+                html += `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                            <span>📋</span><span>جدول أكواد الأعطال (DTCs) والقيم المرجعية</span>
+                        </h3>
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+                            <table class="w-full text-right text-xs sm:text-sm">
+                                <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-extrabold">
+                                    <tr>
+                                        <th class="p-3.5">الكود / القيمة</th>
+                                        <th class="p-3.5">المعنى التقني</th>
+                                        <th class="p-3.5">المسبب الشائع والإجراء</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                    ${lesson.dtcTable.map(row => `
+                                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                                            <td class="p-3.5 font-mono font-black text-brand-600 dark:text-brand-400 whitespace-nowrap">${row.code}</td>
+                                            <td class="p-3.5 font-bold text-slate-800 dark:text-slate-200">${row.meaning}</td>
+                                            <td class="p-3.5 text-slate-600 dark:text-slate-400">${row.cause}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function toggleAccordion(id) {
+            const el = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            el.classList.toggle('hidden');
+            icon.style.transform = el.classList.contains('hidden') ? 'rotate(90deg)' : 'rotate(0deg)';
+        }
+
+        // ==========================================
+        // التبويب 2: الرسوم والمحاكيات التفاعلية
+        // ==========================================
+        function renderSimTab(lesson, container) {
+            const type = lesson.simType;
+
+            if (type === 'powerRails') {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white">⚡ محاكي توزيع الجهود الداخلية (PMIC Power Rails Simulator)</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">اختر حالة العطل لمراقبة تأثيرها على خطوط التغذية (12V → 5V / 3.3V / 1.25V) وسحب التيار.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="updatePowerSim('normal')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">✅ حالة سليمة (Normal)</button>
+                            <button onclick="updatePowerSim('short5v')" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">🔥 قصر في حساس 5V</button>
+                            <button onclick="updatePowerSim('deadPmic')" class="px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold">💀 تلف آيسي PMIC</button>
+                        </div>
+                        <div id="power-sim-display" class="grid grid-cols-1 sm:grid-cols-4 gap-4"></div>
+                        <div id="power-sim-note" class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold"></div>
+                    </div>
+                `;
+                updatePowerSim('normal');
+            } 
+            else if (type === 'smdCalc') {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white">🔢 حاسبة أكواد مقاومات SMD الفورية</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">أدخل الكود المطبوع على المقاومة السطحية (مثل 103، 472، 4R7، R100) لحساب قيمتها فوراً.</p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-center gap-4">
+                            <div class="w-48 h-24 rounded-2xl bg-slate-900 border-4 border-slate-400 flex items-center justify-center shadow-inner">
+                                <span id="smd-preview" class="font-mono text-3xl font-black text-white tracking-widest">103</span>
+                            </div>
+                            <div class="flex-1 w-full space-y-3">
+                                <input type="text" id="smd-input" value="103" maxlength="4" oninput="calcSmdCode()" placeholder="مثال: 103 أو 4R7 أو R050" class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-lg font-bold uppercase">
+                                <div id="smd-result" class="p-4 rounded-2xl bg-brand-50 dark:bg-brand-900/30 text-brand-800 dark:text-brand-200 font-extrabold text-base"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                calcSmdCode();
+            }
+            else if (type === 'mosfetTester') {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white">🔌 محاكي فحص ترانزستور MOSFET / IGBT بالملتيميتر (Diode Mode)</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">اختر حالة الترانزستور لمشاهدة قراءة شاشة الملتيميتر وتشخيص العطل.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="updateMosfetSim('good')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">✅ ترانزستور سليم</button>
+                            <button onclick="updateMosfetSim('short')" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">🔥 قصر داخلي (Short)</button>
+                            <button onclick="updateMosfetSim('open')" class="px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold">✂️ مقطوع (Open Loop)</button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                            <div class="p-6 rounded-3xl bg-amber-400 text-slate-900 border-4 border-slate-800 shadow-xl text-center space-y-3">
+                                <p class="text-xs font-black uppercase tracking-wider">Digital Multimeter • Diode Mode</p>
+                                <div id="dmm-screen" class="bg-emerald-950 text-emerald-400 font-mono text-4xl font-black py-4 rounded-2xl border-2 border-slate-700">0.542 V</div>
+                                <p id="dmm-buzzer" class="text-xs font-extrabold">🔇 الصافرة: صامتة (طبيعي)</p>
+                            </div>
+                            <div id="mosfet-diagnosis" class="p-5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm leading-relaxed"></div>
+                        </div>
+                    </div>
+                `;
+                updateMosfetSim('good');
+            }
+            else if (type === 'alternatorGauge') {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white">🔋 محاكي تأثير جهد البطارية والدينامو على كمبيوتر السيارة</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">حرّك شريط الفولتية لمحاكاة حالة نظام الشحن وتأثيره المباشر على وحدة التحكم (ECU).</p>
+                        </div>
+                        <div class="space-y-4">
+                            <input type="range" id="alt-slider" min="10.5" max="17.5" step="0.1" value="14.2" oninput="updateAltSim()" class="w-full accent-brand-600">
+                            <div class="flex justify-between text-xs font-bold text-slate-500">
+                                <span>10.5V (ضعيف)</span><span>14.2V (مثالي)</span><span>17.5V (خطر شحن زائد)</span>
+                            </div>
+                            <div id="alt-card" class="p-5 rounded-2xl border-2 transition-all"></div>
+                        </div>
+                    </div>
+                `;
+                updateAltSim();
+            }
+            else if (type === 'fakeMosfet') {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white">🕵️ مختبر كشف الترانزستورات المقلدة عبر سعة البوابة (Gate Capacitance Ciss)</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">قارن بين شريحة السيليكون الداخلية وسعة البوابة لترانزستور قدرة أصلي مقابل مقلد.</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 space-y-2">
+                                <h4 class="font-black text-emerald-800 dark:text-emerald-300">✅ ترانزستور أصلي (Original)</h4>
+                                <p class="text-xs sm:text-sm">• حجم شريحة السيليكون الداخلية: <strong>كبير ومطابق للمواصفات</strong></p>
+                                <p class="text-xs sm:text-sm">• قراءة سعة البوابة (Gate-Source Ciss): <strong class="font-mono text-base">2.45 nF</strong></p>
+                                <p class="text-xs sm:text-sm">• النتيجة: يتحمل تيار البخاخ/الكويل دون سخونة زائدة.</p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-300 dark:border-rose-800 space-y-2">
+                                <h4 class="font-black text-rose-800 dark:text-rose-300">❌ ترانزستور مقلد (Counterfeit / Fake)</h4>
+                                <p class="text-xs sm:text-sm">• حجم شريحة السيليكون الداخلية: <strong>صغير جداً ومقصوص</strong></p>
+                                <p class="text-xs sm:text-sm">• قراءة سعة البوابة (Gate-Source Ciss): <strong class="font-mono text-base">0.65 nF</strong></p>
+                                <p class="text-xs sm:text-sm">• النتيجة: يحترق فوراً عند ارتفاع حرارة المحرك أو زيادة الحمل!</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            else if (type === 'voltageInject') {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white">🌡️ محاكي تقنية حقن الجهد (1.0V / 1.5A) بالكحول الإيزوبروبيلي</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">اضغط على زر "حقن الجهد الآمن" لمشاهدة تبخر الكحول فوق المكثف السيراميكي المقصور (C14).</p>
+                        </div>
+                        <button onclick="triggerVoltageInject()" class="px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-lg">⚡ حقن 1.0V / 1.5A على خط 3.3V المقصور</button>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-6 rounded-3xl bg-emerald-950 border-4 border-slate-700">
+                            <div class="p-4 rounded-xl bg-slate-800 text-center text-white border border-slate-600">
+                                <p class="font-mono text-xs text-slate-400">C11 (100nF)</p>
+                                <p class="text-xs mt-1 text-sky-300">💧 رطب بالكحول</p>
+                            </div>
+                            <div id="shorted-cap" class="p-4 rounded-xl bg-slate-800 text-center text-white border border-slate-600 transition-all duration-500">
+                                <p class="font-mono text-xs text-slate-400">C14 (10µF)</p>
+                                <p id="shorted-cap-status" class="text-xs mt-1 text-sky-300">💧 رطب بالكحول</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-800 text-center text-white border border-slate-600">
+                                <p class="font-mono text-xs text-slate-400">C19 (100nF)</p>
+                                <p class="text-xs mt-1 text-sky-300">💧 رطب بالكحول</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-800 text-center text-white border border-slate-600">
+                                <p class="font-mono text-xs text-slate-400">MCU TriCore</p>
+                                <p class="text-xs mt-1 text-emerald-400">🛡️ آمن (1.0V)</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            else if (type === 'canOscilloscope') {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white">📡 راسم الإشارة التفاعلي لشبكة CAN-Bus (CAN-High & CAN-Low)</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">معاينة الإشارات التفاضلية المتعاكسة لشبكة الاتصال ومقاومة الإنهاء المعيارية (60Ω / 120Ω).</p>
+                        </div>
+                        <div class="bg-slate-950 p-4 rounded-3xl border-2 border-slate-800 overflow-x-auto">
+                            <svg viewBox="0 0 600 220" class="w-full h-52 min-w-[450px]">
+                                <line x1="40" y1="110" x2="580" y2="110" stroke="#334155" stroke-dasharray="4"/>
+                                <text x="5" y="55" fill="#38bdf8" font-size="11" font-family="monospace">3.5V</text>
+                                <text x="5" y="114" fill="#94a3b8" font-size="11" font-family="monospace">2.5V</text>
+                                <text x="5" y="175" fill="#f59e0b" font-size="11" font-family="monospace">1.5V</text>
+                                <polyline fill="none" stroke="#38bdf8" stroke-width="3" points="40,110 100,110 105,50 165,50 170,110 230,110 235,50 320,50 325,110 390,110 395,50 470,50 475,110 580,110"/>
+                                <polyline fill="none" stroke="#f59e0b" stroke-width="3" points="40,110 100,110 105,170 165,170 170,110 230,110 235,170 320,170 325,110 390,110 395,170 470,170 475,110 580,110"/>
+                            </svg>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm">
+                            <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800">
+                                <strong class="text-sky-700 dark:text-sky-300">خط CAN-High:</strong> يرتفع من 2.5V إلى 3.5V أثناء إرسال البيانات.
+                            </div>
+                            <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+                                <strong class="text-amber-700 dark:text-amber-300">خط CAN-Low:</strong> ينخفض بالتزامن من 2.5V إلى 1.5V.
+                            </div>
+                            <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+                                <strong class="text-emerald-700 dark:text-emerald-300">المقاومة بين الخطين:</strong> 60Ω في السيارة أو 120Ω على البنش.
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            else if (type === 'flashEeprom') {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                        <h3 class="text-lg font-black text-slate-900 dark:text-white">💾 مقارنة هيكلية البيانات بين ذاكرة Flash وذاكرة EEPROM</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 space-y-3">
+                                <h4 class="font-black text-indigo-800 dark:text-indigo-300 text-base">1. ذاكرة الفلاش (Flash Memory)</h4>
+                                <ul class="text-xs sm:text-sm space-y-2 text-slate-700 dark:text-slate-300">
+                                    <li>• <strong>السعة:</strong> كبيرة (512KB إلى 8MB).</li>
+                                    <li>• <strong>المحتوى:</strong> نظام تشغيل الكنترول + خرائط المحرك (Maps).</li>
+                                    <li>• <strong>التعديلات الشائعة:</strong> Stage 1/2، إلغاء DPF / EGR / AdBlue / Lambda.</li>
+                                    <li>• <strong>الحماية:</strong> تتطلب تصحيح Checksum بدقة قبل الكتابة.</li>
+                                </ul>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-3">
+                                <h4 class="font-black text-emerald-800 dark:text-emerald-300 text-base">2. ذاكرة الإيبروم (EEPROM / DFlash)</h4>
+                                <ul class="text-xs sm:text-sm space-y-2 text-slate-700 dark:text-slate-300">
+                                    <li>• <strong>السعة:</strong> صغيرة (512Bytes إلى 128KB).</li>
+                                    <li>• <strong>المحتوى:</strong> كود مانع السرقة (Immo)، رقم الشاسيه (VIN)، وتكويد البخاخات (IMA).</li>
+                                    <li>• <strong>التعديلات الشائعة:</strong> Immo Off، Virgin Dump، استنساخ الهوية.</li>
+                                    <li>• <strong>أشهر الشرائح:</strong> ST 95040, 95080, 95160, 95320, 95640.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            else {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white">🏭 جدول المقارنة الهندسي لعائلات كمبيوترات BOSCH و DENSO</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">مقارنة المعالجات، جهود التشغيل والحقن، وأشهر آيسيهات الطاقة عبر الأجيال المختلفة.</p>
+                        </div>
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+                            <table class="w-full text-right text-xs sm:text-sm">
+                                <thead class="bg-slate-100 dark:bg-slate-800 font-extrabold">
+                                    <tr>
+                                        <th class="p-3">العائلة</th>
+                                        <th class="p-3">المعالج (MCU)</th>
+                                        <th class="p-3">الذاكرة</th>
+                                        <th class="p-3">جهد الحقن</th>
+                                        <th class="p-3">آيسيهات شهيرة</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                    <tr>
+                                        <td class="p-3 font-black text-brand-600">MED9.5.10</td>
+                                        <td class="p-3">Motorola MPC5xx</td>
+                                        <td class="p-3">Flash + 95080</td>
+                                        <td class="p-3 font-mono">65V - 80V (FSI)</td>
+                                        <td class="p-3">TLE6209, NGB8206</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-black text-brand-600">MED17</td>
+                                        <td class="p-3">TriCore TC1767/1797</td>
+                                        <td class="p-3">مدمجة (IROM/DFlash)</td>
+                                        <td class="p-3 font-mono">65V - 90V (TSI)</td>
+                                        <td class="p-3">30639, 40048, TJA1050</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-black text-brand-600">MEG17.9.12</td>
+                                        <td class="p-3">TriCore TC1762 (80MHz)</td>
+                                        <td class="p-3">1.5MB + 95160/320</td>
+                                        <td class="p-3 font-mono">12V (MPI)</td>
+                                        <td class="p-3">40048 / 40049, L9959</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-black text-brand-600">EDC17 / C46</td>
+                                        <td class="p-3">TriCore TC1766/1767</td>
+                                        <td class="p-3">مدمجة + 95320/640</td>
+                                        <td class="p-3 font-mono">60-80V / 150-200V</td>
+                                        <td class="p-3">30639, CY330/335, L9958</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-black text-brand-600">MG1 / MD1</td>
+                                        <td class="p-3">Aurix TC29x / TC3xx</td>
+                                        <td class="p-3">مدمجة + HSM</td>
+                                        <td class="p-3 font-mono">65V - 200V</td>
+                                        <td class="p-3">TLF35584, TJA1043/1044</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-black text-emerald-600">Denso DCM3.7</td>
+                                        <td class="p-3">Renesas SH725xx</td>
+                                        <td class="p-3">مدمجة + EEPROM</td>
+                                        <td class="p-3 font-mono">Common Rail HV</td>
+                                        <td class="p-3">Injector MOSFETs, CAN IC</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function updatePowerSim(state) {
+            const display = document.getElementById('power-sim-display');
+            const note = document.getElementById('power-sim-note');
+            if (!display) return;
+            const configs = {
+                normal: {
+                    cards: [
+                        { label: 'دخل البطارية (B+)', val: '12.6 V', ok: true },
+                        { label: 'مرجع الحساسات (5V)', val: '5.00 V', ok: true },
+                        { label: 'تغذية المنطق (3.3V)', val: '3.30 V', ok: true },
+                        { label: 'سحب التيار (Current)', val: '0.22 A', ok: true }
+                    ],
+                    msg: '✅ جميع خطوط التغذية مستقرة والكنترول جاهز للتواصل مع جهاز الفحص.'
+                },
+                short5v: {
+                    cards: [
+                        { label: 'دخل البطارية (B+)', val: '12.4 V', ok: true },
+                        { label: 'مرجع الحساسات (5V)', val: '0.12 V (SHORT)', ok: false },
+                        { label: 'تغذية المنطق (3.3V)', val: '0.00 V', ok: false },
+                        { label: 'سحب التيار (Current)', val: '1.85 A (عالي)', ok: false }
+                    ],
+                    msg: '🔥 تنبيه: قصر على خط 5V أدى لانهيار الجهود وارتفاع سحب التيار! افصل الحساسات الخارجية أو افحص المكثفات المحيطة بـ PMIC.'
+                },
+                deadPmic: {
+                    cards: [
+                        { label: 'دخل البطارية (B+)', val: '12.6 V', ok: true },
+                        { label: 'مرجع الحساسات (5V)', val: '0.00 V', ok: false },
+                        { label: 'تغذية المنطق (3.3V)', val: '0.00 V', ok: false },
+                        { label: 'سحب التيار (Current)', val: '0.01 A (معدوم)', ok: false }
+                    ],
+                    msg: '💀 جهد الدخل واصل لكن مخارج PMIC منعدمة وسحب التيار شبه معدوم؛ آيسي إدارة الطاقة تالف ويحتاج استبدال.'
+                }
+            };
+            const cfg = configs[state];
+            display.innerHTML = cfg.cards.map(c => `
+                <div class="p-4 rounded-2xl border-2 ${c.ok ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800' : 'bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800'} text-center">
+                    <p class="text-xs font-bold text-slate-500 dark:text-slate-400">${c.label}</p>
+                    <p class="font-mono text-xl font-black mt-1 ${c.ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${c.val}</p>
+                </div>
+            `).join('');
+            note.textContent = cfg.msg;
+        }
+
+        function calcSmdCode() {
+            const input = document.getElementById('smd-input').value.trim().toUpperCase();
+            document.getElementById('smd-preview').textContent = input || '---';
+            const res = document.getElementById('smd-result');
+            if (!input) { res.textContent = 'أدخل كود المقاومة أعلاه...'; return; }
+
+            let ohms = null;
+            if (input.includes('R')) {
+                ohms = parseFloat(input.replace('R', '.'));
+            } else if (/^\d{3,4}$/.test(input)) {
+                const digits = parseInt(input.slice(0, -1), 10);
+                const mult = Math.pow(10, parseInt(input.slice(-1), 10));
+                ohms = digits * mult;
+            }
+
+            if (ohms !== null && !isNaN(ohms)) {
+                let formatted = ohms + ' Ω';
+                if (ohms >= 1000000) formatted = (ohms / 1000000) + ' MΩ';
+                else if (ohms >= 1000) formatted = (ohms / 1000) + ' kΩ';
+                res.textContent = `القيمة المحسوبة: ${formatted}`;
+            } else {
+                res.textContent = 'صيغة غير قياسية (جرب 103، 472، 4R7، R100)';
+            }
+        }
+
+        function updateMosfetSim(state) {
+            const screen = document.getElementById('dmm-screen');
+            const buzzer = document.getElementById('dmm-buzzer');
+            const diag = document.getElementById('mosfet-diagnosis');
+            if (state === 'good') {
+                screen.textContent = '0.542 V';
+                buzzer.textContent = '🔇 الصافرة: صامتة (طبيعي)';
+                diag.innerHTML = '<strong class="text-emerald-600">✅ الترانزستور سليم:</strong> يظهر هبوط جهد الدايود الداخلي (Body Diode) بين 0.40V و 0.65V في اتجاه واحد، و OL عند عكس الأقطاب.';
+            } else if (state === 'short') {
+                screen.textContent = '0.001 V';
+                buzzer.textContent = '🔊 الصافرة: رنين متصل (BEEP!)';
+                diag.innerHTML = '<strong class="text-rose-600">🔥 الترانزستور محترق (Short Circuit):</strong> انهيار العزل الداخلي بين Drain و Source؛ سيؤدي لاحتراق الكويل أو تسييل البخاخ فوراً ويجب استبداله.';
+            } else {
+                screen.textContent = 'O.L.';
+                buzzer.textContent = '🔇 الصافرة: صامتة في كلا الاتجاهين';
+                diag.innerHTML = '<strong class="text-amber-600">✂️ الترانزستور مفتوح (Open Circuit):</strong> انقطاع داخلي يمنع مرور النبضة، مما يسبب توقف الأسطوانة عن العمل وظهور كود P020x أو P035x.';
+            }
+        }
+
+        function updateAltSim() {
+            const val = parseFloat(document.getElementById('alt-slider').value);
+            const card = document.getElementById('alt-card');
+            if (val < 12.8) {
+                card.className = "p-5 rounded-2xl border-2 bg-amber-50 dark:bg-amber-950/30 border-amber-400";
+                card.innerHTML = `<p class="font-black text-amber-800 dark:text-amber-300 text-lg">${val.toFixed(1)} V — جهد منخفض (Under-Voltage)</p><p class="text-xs sm:text-sm mt-1">يسبب فشل تدوير المحرك، أكواد P0562، وفقدان تزامن بيانات الإيموبلايزر في الـ EEPROM.</p>`;
+            } else if (val <= 14.7) {
+                card.className = "p-5 rounded-2xl border-2 bg-emerald-50 dark:bg-emerald-950/30 border-emerald-400";
+                card.innerHTML = `<p class="font-black text-emerald-800 dark:text-emerald-300 text-lg">${val.toFixed(1)} V — نطاق الشحن المثالي (Safe Zone)</p><p class="text-xs sm:text-sm mt-1">جهد مثالي يحافظ على عمر منظمات الطاقة والمكثفات داخل كمبيوتر السيارة.</p>`;
+            } else {
+                card.className = "p-5 rounded-2xl border-2 bg-rose-50 dark:bg-rose-950/30 border-rose-500";
+                card.innerHTML = `<p class="font-black text-rose-800 dark:text-rose-300 text-lg">${val.toFixed(1)} V — خطر شحن زائد (Over-Voltage!)</p><p class="text-xs sm:text-sm mt-1">تلف الكتاوت (Voltage Regulator) يهدد باحتراق دايودات الحماية TVS وآيسي PMIC فوراً!</p>`;
+            }
+        }
+
+        function triggerVoltageInject() {
+            const cap = document.getElementById('shorted-cap');
+            const status = document.getElementById('shorted-cap-status');
+            cap.classList.add('border-rose-500', 'bg-rose-950', 'scale-105');
+            status.innerHTML = '🔥 تبخر الكحول فوراً! (مقصور)';
+            status.className = 'text-xs mt-1 text-rose-400 font-black';
+            showToast('تم تحديد المكثف C14 كمصدر للقصر بفضل تبخر الكحول!');
+        }
+
+        // ==========================================
+        // التبويب 3: البطاقات التعليمية (Flashcards)
+        // ==========================================
+        function renderFlashcardsTab(lesson, container) {
+            let html = `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white">🗂️ بطاقات المراجعة السريعة (اضغط على البطاقة لقلبها)</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختبر استيعابك للمفاهيم والأرقام الفنية الأساسية في هذا الدرس.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            `;
+
+            lesson.flashcards.forEach((fc, idx) => {
+                html += `
+                    <div onclick="this.querySelector('.fc-inner').classList.toggle('rotate-y-180')" class="perspective-1000 h-52 cursor-pointer select-none">
+                        <div class="fc-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+                            <div class="absolute inset-0 backface-hidden rounded-3xl p-6 bg-gradient-to-br from-slate-100 to-slate-200/70 dark:from-slate-800 dark:to-slate-800/80 border border-slate-300 dark:border-slate-700 flex flex-col justify-between">
+                                <span class="text-xs font-extrabold text-brand-600 dark:text-brand-400">سؤال #${idx + 1} • اضغط للإجابة</span>
+                                <p class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-relaxed text-center">${fc.q}</p>
+                                <span class="text-[11px] text-slate-500 text-left">↻ اقلب البطاقة</span>
+                            </div>
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl p-6 bg-gradient-to-br from-brand-600 to-indigo-700 text-white flex flex-col justify-between shadow-lg">
+                                <span class="text-xs font-bold text-brand-100">الإجابة الهندسية</span>
+                                <p class="text-sm sm:text-base font-bold leading-relaxed text-center">${fc.a}</p>
+                                <span class="text-[11px] text-brand-200 text-left">✓ تمت المراجعة</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div></div>`;
+            container.innerHTML = html;
+        }
+
+        // ==========================================
+        // التبويب 4: الاختبار القصير (Quiz)
+        // ==========================================
+        let currentQuizAnswers = {};
+
+        function renderQuizTab(lesson, container) {
+            currentQuizAnswers = {};
+            const prevScore = appState.quizScores[lesson.id];
+
+            let html = `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white">🎯 اختبار تقييم المستوى (5 أسئلة)</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">أجب عن جميع الأسئلة ثم اضغط على "تصحيح الاختبار" للحصول على النتيجة والتفسير العلمي.</p>
+                        </div>
+                        ${prevScore !== undefined ? `<span class="px-3.5 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold">أعلى نتيجة سابقة: ${prevScore}/5</span>` : ''}
+                    </div>
+                    <div class="space-y-6">
+            `;
+
+            lesson.quiz.forEach((item, qIdx) => {
+                html += `
+                    <div id="q-box-${qIdx}" class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+                        <p class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">${qIdx + 1}. ${item.q}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${item.options.map((opt, oIdx) => `
+                                <button onclick="selectQuizOption(${qIdx}, ${oIdx})" id="opt-${qIdx}-${oIdx}" class="q-opt-${qIdx} p-3 rounded-xl text-right text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div id="exp-${qIdx}" class="hidden p-3 rounded-xl text-xs sm:text-sm font-semibold mt-2"></div>
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-4 pt-4">
+                        <button onclick="submitQuiz(${lesson.id})" class="px-6 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm shadow-lg shadow-brand-600/20 transition">✓ تصحيح الاختبار وحفظ النتيجة</button>
+                        <div id="quiz-final-result" class="font-black text-base"></div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        function selectQuizOption(qIdx, oIdx) {
+            currentQuizAnswers[qIdx] = oIdx;
+            document.querySelectorAll(`.q-opt-${qIdx}`).forEach((btn, idx) => {
+                if (idx === oIdx) {
+                    btn.className = `q-opt-${qIdx} p-3 rounded-xl text-right text-xs sm:text-sm font-bold bg-brand-600 text-white border border-brand-600 transition`;
+                } else {
+                    btn.className = `q-opt-${qIdx} p-3 rounded-xl text-right text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 transition`;
+                }
+            });
+        }
+
+        function submitQuiz(lessonId) {
+            const lesson = lessonsData.find(l => l.id === lessonId);
+            if (Object.keys(currentQuizAnswers).length < lesson.quiz.length) {
+                showToast('⚠️ يرجى الإجابة على جميع الأسئلة الخمسة أولاً!');
+                return;
+            }
+
+            let score = 0;
+            lesson.quiz.forEach((item, qIdx) => {
+                const chosen = currentQuizAnswers[qIdx];
+                const expEl = document.getElementById(`exp-${qIdx}`);
+                expEl.classList.remove('hidden');
+
+                document.querySelectorAll(`.q-opt-${qIdx}`).forEach((btn, oIdx) => {
+                    btn.disabled = true;
+                    if (oIdx === item.correct) {
+                        btn.className = `q-opt-${qIdx} p-3 rounded-xl text-right text-xs sm:text-sm font-bold bg-emerald-600 text-white border border-emerald-600`;
+                    } else if (oIdx === chosen && chosen !== item.correct) {
+                        btn.className = `q-opt-${qIdx} p-3 rounded-xl text-right text-xs sm:text-sm font-bold bg-rose-600 text-white border border-rose-600`;
+                    }
+                });
+
+                if (chosen === item.correct) {
+                    score++;
+                    expEl.className = "p-3 rounded-xl text-xs sm:text-sm font-semibold mt-2 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800";
+                    expEl.textContent = `✅ إجابة صحيحة! ${item.exp}`;
+                } else {
+                    expEl.className = "p-3 rounded-xl text-xs sm:text-sm font-semibold mt-2 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800";
+                    expEl.textContent = `❌ إجابة خاطئة. ${item.exp}`;
+                }
+            });
+
+            appState.quizScores[lessonId] = Math.max(score, appState.quizScores[lessonId] || 0);
+            if (score >= 3 && !appState.completedLessons.includes(lessonId)) {
+                appState.completedLessons.push(lessonId);
+                showToast(`🎉 رائع! حصلت على ${score}/5 وتم إكمال الدرس تلقائياً.`);
+            } else {
+                showToast(`نتيجتك في الاختبار: ${score} من 5`);
+            }
+            saveState();
+            renderSidebar();
+
+            const resEl = document.getElementById('quiz-final-result');
+            resEl.textContent = `النتيجة النهائية: ${score} / 5 (${score >= 3 ? 'ناجح 🎉' : 'حاول مرة أخرى 💪'})`;
+            resEl.className = `font-black text-base ${score >= 3 ? 'text-emerald-600' : 'text-rose-600'}`;
+        }
+
+        // ==========================================
+        // البحث الفوري والشهادة وإدارة الواجهة
+        // ==========================================
+        document.getElementById('global-search').addEventListener('input', function(e) {
+            const q = e.target.value.trim().toLowerCase();
+            const box = document.getElementById('search-results');
+            if (!q) { box.classList.add('hidden'); return; }
+
+            const matches = [];
+            lessonsData.forEach(l => {
+                const textPool = [
+                    l.title,
+                    l.subtitle,
+                    ...l.sections.map(s => s.title + ' ' + s.diagnosis + ' ' + s.repair),
+                    ...(l.dtcTable || []).map(d => d.code + ' ' + d.meaning + ' ' + d.cause)
+                ].join(' ').toLowerCase();
+
+                if (textPool.includes(q)) {
+                    const matchedDtc = (l.dtcTable || []).find(d => (d.code + ' ' + d.meaning).toLowerCase().includes(q));
+                    matches.push({
+                        id: l.id,
+                        title: l.title,
+                        hint: matchedDtc ? `كود مطابق: ${matchedDtc.code} - ${matchedDtc.meaning}` : l.subtitle.slice(0, 75) + '...'
+                    });
+                }
+            });
+
+            if (matches.length === 0) {
+                box.innerHTML = `<p class="p-3 text-xs text-slate-500 text-center">لا توجد نتائج مطابقة لـ "${q}"</p>`;
+            } else {
+                box.innerHTML = matches.map(m => `
+                    <button onclick="selectSearchResult(${m.id})" class="w-full text-right p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition block">
+                        <p class="text-xs font-extrabold text-brand-600 dark:text-brand-400">الدرس ${m.id}: ${m.title}</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${m.hint}</p>
+                    </button>
+                `).join('');
+            }
+            box.classList.remove('hidden');
+        });
+
+        function selectSearchResult(id) {
+            document.getElementById('search-results').classList.add('hidden');
+            document.getElementById('global-search').value = '';
+            appState.currentLessonId = id;
+            appState.activeTab = 'summary';
+            saveState();
+            renderSidebar();
+            renderLesson();
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#global-search') && !e.target.closest('#search-results')) {
+                document.getElementById('search-results').classList.add('hidden');
+            }
+        });
+
+        function openCertificateModal() {
+            const pct = Math.round((appState.completedLessons.length / lessonsData.length) * 100);
+            document.getElementById('cert-progress').textContent = `${pct}% (${appState.completedLessons.length}/${lessonsData.length})`;
+            document.getElementById('cert-date').textContent = new Date().toLocaleDateString('ar-EG');
+            const nameInput = document.getElementById('student-name-input');
+            nameInput.value = appState.studentName || '';
+            nameInput.oninput = (e) => { appState.studentName = e.target.value; saveState(); };
+            document.getElementById('certificate-modal').classList.remove('hidden');
+            document.getElementById('certificate-modal').classList.add('flex');
+        }
+
+        function closeCertificateModal() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+            document.getElementById('certificate-modal').classList.remove('flex');
+        }
+
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            appState.darkMode = !appState.darkMode;
+            applyTheme();
+            saveState();
+        });
+
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            sidebar.classList.toggle('translate-x-full');
+            overlay.classList.toggle('hidden');
+        });
+        function closeMobileSidebar() {
+            sidebar.classList.add('translate-x-full');
+            overlay.classList.add('hidden');
+        }
+        overlay.addEventListener('click', closeMobileSidebar);
+
+        function resetProgress() {
+            localStorage.removeItem(STORAGE_KEY);
+            appState.completedLessons = [];
+            appState.quizScores = {};
+            appState.currentLessonId = 1;
+            appState.activeTab = 'summary';
+            saveState();
+            renderSidebar();
+            renderLesson();
+            showToast('تمت إعادة تعيين التقدم بنجاح.');
+        }
+
+        window.onload = function() {
+            loadState();
+            updateProgressUI();
+            renderSidebar();
+            renderLesson();
+        };
+    </script>
+</body>
+</html>

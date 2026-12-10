@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية صيانة الغسالات الأوتوماتيكية والذكية | المنهاج التفاعلي الشامل</title>
+
+    <!-- وسوم تحسين محركات البحث الأساسية (SEO Meta Tags) -->
+    <meta name="description" content="منصة تعليمية تفاعلية متكاملة لتعلم صيانة وإصلاح الغسالات الأوتوماتيكية والإنفرتر (Front-Load / Top-Load / Direct Drive) من الصفر حتى الاحتراف، تشمل منظومة المياه، المحركات، البوردة الإلكترونية، وأكواد الأعطال.">
+    <meta name="keywords" content="صيانة الغسالات, صيانة غسالات اتوماتيك, غسالات انفرتر, Direct Drive, صمام دخول المياه, حساس مستوى المياه, مضخة الصرف, سخان الغسالة, رومان بلي الحلة, أكواد أعطال الغسالات">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="أكاديمية هندسة صيانة الغسالات الأوتوماتيكية والذكية">
+    <meta name="theme-color" content="#0284c7">
+    <link rel="canonical" href="https://washing-academy.example.com/maintenance-course">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<!-- Bootstrap 5 CSS -->
+
+    <!-- وسوم مشاركة وسائل التواصل الاجتماعي (Open Graph) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:site_name" content="أكاديمية صيانة الغسالات الأوتوماتيكية والذكية">
+    <meta property="og:title" content="أكاديمية صيانة الغسالات الأوتوماتيكية والذكية | المنهاج التفاعلي الشامل">
+    <meta property="og:description" content="أتقن فحص وتشخيص وإصلاح الغسالات الأوتوماتيكية والإنفرتر عبر 5 وحدات تدريبية تفاعلية، محاكي فحص القطع وحساس مستوى المياه، مشخّص الأعطال الذكي، واختبار الكفاءة الشامل.">
+    <meta property="og:image" content="https://placehold.co/1200x630/0f172a/38bdf8?text=Washing+Machine+Maintenance+Academy">
+    <meta property="og:image:alt" content="منهاج دورة صيانة الغسالات الأوتوماتيكية والذكية">
+
+    <!-- وسوم تويتر (Twitter Cards) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="أكاديمية صيانة الغسالات الأوتوماتيكية والذكية | المنهاج التفاعلي الشامل">
+    <meta name="twitter:description" content="دليلك التفاعلي الشامل لصيانة الغسالات الأوتوماتيكية والإنفرتر مع أدوات تشخيص ومختبر محاكاة.">
+    <meta name="twitter:image" content="https://placehold.co/1200x630/0f172a/38bdf8?text=Washing+Machine+Maintenance+Academy">
+
+    <!-- بيانات منظمة لمحركات البحث (JSON-LD Schema.org Course) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "المنهاج التفاعلي الشامل لصيانة الغسالات الأوتوماتيكية والذكية",
+      "description": "دورة تدريبية عملية ونظرية شاملة في تشخيص الأعطال وصيانة الغسالات الأوتوماتيكية (التحميل الأمامي، التحميل العلوي، والإنفرتر Direct Drive) واللوحات الإلكترونية.",
+      "inLanguage": "ar",
+      "provider": {
+        "@type": "Organization",
+        "name": "أكاديمية صيانة الغسالات الأوتوماتيكية والذكية"
+      },
+      "educationalLevel": "Intermediate to Advanced",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online"
+      }
+    }
+    </script>
+
+    <!-- ربط ملف Manifest ديناميكي لدعم التثبيت كتطبيق ويب تقدمي (PWA) -->
+    <link id="pwa-manifest" rel="manifest" href="">
+    <script>
+        (function() {
+            const manifestObj = {
+                name: "أكاديمية صيانة الغسالات الأوتوماتيكية والذكية",
+                short_name: "صيانة الغسالات",
+                description: "المنهاج التفاعلي الشامل لصيانة وإصلاح الغسالات الأوتوماتيكية والذكية",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#020617",
+                theme_color: "#0284c7",
+                dir: "rtl",
+                lang: "ar",
+                icons: [
+                    {
+                        src: "https://placehold.co/192x192/0284c7/ffffff?text=WASH",
+                        sizes: "192x192",
+                        type: "image/png"
+                    },
+                    {
+                        src: "https://placehold.co/512x512/0284c7/ffffff?text=WASH",
+                        sizes: "512x512",
+                        type: "image/png"
+                    }
+                ]
+            };
+            const stringManifest = JSON.stringify(manifestObj);
+            const blob = new Blob([stringManifest], { type: 'application/json' });
+            const manifestURL = URL.createObjectURL(blob);
+            document.getElementById('pwa-manifest').setAttribute('href', manifestURL);
+        })();
+    </script>
+
+    <!-- تحميل خط Tajawal العربي العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        },
+                        tech: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* تخصيص شريط التمرير والانتقالات */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0ea5e9;
+        }
+        .tab-transition {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(14, 165, 233, 0.4); }
+            50% { border-color: rgba(14, 165, 233, 1); }
+        }
+        .active-stage {
+            animation: pulse-border 2s infinite;
+        }
+
+        /* تنسيق قسم الدعم وزر Patreon */
+        .support-section {
+            background: linear-gradient(to left, #eff6ff, #eef2ff, #f8fafc);
+            border-top: 1px solid #e2e8f0;
+        }
+        .dark .support-section {
+            background: linear-gradient(to left, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.8));
+            border-top: 1px solid #1e293b;
+        }
+        .support-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(191, 219, 254, 0.8);
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.05);
+        }
+        .dark .support-card {
+            background-color: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+        }
+        .support-heart-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+        }
+        .btn-patreon {
+            background: linear-gradient(to left, #ff424d, #e63946);
+            color: #ffffff !important;
+            border: none;
+            border-radius: 1rem;
+            padding: 0.85rem 1.5rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            box-shadow: 0 8px 20px -4px rgba(225, 29, 72, 0.3);
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .btn-patreon:hover {
+            background: linear-gradient(to left, #e63946, #d62839);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -4px rgba(225, 29, 72, 0.4);
+        }
+        .btn-patreon i {
+            transition: transform 0.2s ease;
+        }
+        .btn-patreon:hover .fa-patreon {
+            transform: scale(1.15);
+        }
+        .btn-patreon:hover .fa-arrow-up-left-from-square {
+            transform: translate(-2px, -2px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-tech-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-500 selection:text-white transition-colors duration-300">
+
+    <!-- حاوية الإشعارات المخصصة بدلاً من alert -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+    <!-- نافذة منبثقة لتعليمات تثبيت التطبيق على مختلف الأجهزة (Install Modal) -->
+    <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl transform transition-all">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-lg shadow-md shadow-sky-500/20">📲</span>
+                    <div>
+                        <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">تثبيت التطبيق على جهازك</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">وصول سريع للمنهاج والمحاكيات كبرنامج مستقل</p>
+                    </div>
+                </div>
+                <button onclick="closeInstallModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="إغلاق">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="py-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <p class="font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2"><span>🤖</span> أندرويد (Chrome / Edge):</p>
+                    <p class="text-xs leading-relaxed">اضغط على أيقونة القائمة <strong>(⋮)</strong> في أعلى المتصفح، ثم اختر <strong>"تثبيت التطبيق" (Install App)</strong> أو <strong>"الإضافة إلى الشاشة الرئيسية"</strong>.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <p class="font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2"><span>🍎</span> آيفون وآيباد (Safari):</p>
+                    <p class="text-xs leading-relaxed">اضغط على زر المشاركة <strong>(Share)</strong> في شريط المتصفح، ثم مرر للأسفل واختر <strong>"إضافة إلى الصفحة الرئيسية" (Add to Home Screen)</strong>.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <p class="font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2"><span>💻</span> الحاسوب (Chrome / Edge):</p>
+                    <p class="text-xs leading-relaxed">انقر على أيقونة التثبيت في شريط العنوان بالأعلى، أو من قائمة المتصفح اختر <strong>"تثبيت أكاديمية صيانة الغسالات"</strong>.</p>
+                </div>
+            </div>
+            <div class="pt-2 flex justify-end">
+                <button onclick="closeInstallModal()" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-lg shadow-sky-500/20 transition">
+                    فهمت، إغلاق النافذة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي الموحد (Top Action Bar) مع أزرار المشاركة والتثبيت -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-tech-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <!-- الجانب الأيمن: زر القائمة للهواتف + شعار المنصة -->
+            <div class="flex items-center gap-3 min-w-0">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-600 hover:text-white transition shrink-0" aria-label="فتح القائمة">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-bold shadow-md shadow-sky-500/20 shrink-0 text-lg">🧺</span>
+                    <div>
+                        <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">أكاديمية المعرفة</h1>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">صيانة وتشخيص الغسالات الأوتوماتيكية والذكية</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الجانب الأيسر: أزرار المشاركة، التثبيت، وتبديل المظهر -->
+            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <!-- زر مشاركة التطبيق -->
+                <button onclick="shareApp()" class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm font-bold transition shadow-sm" title="مشاركة المنهاج">
+                    <svg class="w-4 h-4 text-sky-600 dark:text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                    </svg>
+                    <span class="hidden sm:inline">مشاركة</span>
+                </button>
+
+                <!-- زر تثبيت التطبيق -->
+                <button id="install-app-btn" onclick="installApp()" class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-l from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold transition shadow-md shadow-sky-500/20" title="تثبيت التطبيق على جهازك">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span class="hidden sm:inline">تثبيت</span>
+                </button>
+
+                <!-- زر تبديل الوضع الليلي/النهاري -->
+                <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:bg-sky-600 hover:text-white border border-slate-200/80 dark:border-slate-700 transition" title="تبديل المظهر">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+<div class="container">
+<a href="https://electronics.haythamzeidan.workers.dev/" class="btn btn-sm btn-outline-info back-home-link d-inline-flex align-items-center gap-2 fw-semibold">
+<i class="bi bi-arrow-right-circle-fill fs-6"></i>
+<span>العودة إلى الصفحة الرئيسية</span>
+</a>
+</div>
+
+    <div class="flex min-h-screen">
+        <!-- الغطاء الخلفي للقائمة الجانبية على الهواتف -->
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden lg:hidden" onclick="closeMobileMenu()"></div>
+
+        <!-- الشريط الجانبي للتنقل وتتبع التقدم -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 lg:top-[65px] right-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-65px)] w-80 bg-white dark:bg-tech-900 border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between transform translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-xl lg:shadow-none">
+            <div class="p-5 overflow-y-auto flex-1">
+                <!-- الشعار والعنوان داخل القائمة الجانبية -->
+                <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-sky-500/30 text-lg">
+                            🧺
+                        </div>
+                        <div>
+                            <h1 class="font-extrabold text-base leading-tight text-slate-900 dark:text-white">منهاج الدورة</h1>
+                            <p class="text-xs text-sky-600 dark:text-sky-400 font-medium">5 وحدات + مختبر عملي</p>
+                        </div>
+                    </div>
+                    <button onclick="closeMobileMenu()" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>
+                </div>
+
+                <!-- بطاقة نسبة الإنجاز -->
+                <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-4 mb-6 border border-slate-200/80 dark:border-slate-700/80">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400">نسبة إنجاز الدورة</span>
+                        <span id="progress-percentage" class="text-sm font-extrabold text-sky-600 dark:text-sky-400">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-sky-500 to-indigo-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <p id="progress-text" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2">أكمل الوحدات الخمس والاختبار النهائي للحصول على التقييم.</p>
+                </div>
+
+                <!-- قائمة الوحدات التدريبية -->
+                <div class="space-y-1.5">
+                    <p class="px-3 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">وحدات المنهاج التدريبي</p>
+                    <nav id="nav-list" class="space-y-1.5">
+                        <!-- يتم توليد العناصر ديناميكياً عبر JS -->
+                    </nav>
+                </div>
+
+                <!-- قسم الأدوات التفاعلية السريعة -->
+                <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+                    <p class="px-3 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">المختبر التفاعلي</p>
+                    <button onclick="navigateTo('lab-tester')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-800 hover:text-sky-600 transition">
+                        <span class="w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xs font-bold">🎛️</span>
+                        <span>محاكي فحص القطع والمستوى</span>
+                    </button>
+                    <button onclick="navigateTo('lab-diagram')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-800 hover:text-sky-600 transition">
+                        <span class="w-7 h-7 rounded-lg bg-sky-100 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xs font-bold">🔄</span>
+                        <span>المخطط الداخلي التفاعلي</span>
+                    </button>
+                    <button onclick="navigateTo('lab-faults')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-800 hover:text-sky-600 transition">
+                        <span class="w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xs font-bold">🛠️</span>
+                        <span>مشخّص أعطال الغسالات</span>
+                    </button>
+                    <button onclick="navigateTo('quiz')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 transition">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-500 text-white flex items-center justify-center text-xs">✓</span>
+                        <span>الاختبار التقييمي الشامل</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- تذييل الشريط الجانبي -->
+            <div class="p-4 border-t border-slate-100 dark:border-slate-800 text-center">
+                <button onclick="resetProgress()" class="text-xs text-slate-400 hover:text-rose-500 transition">إعادة تعيين سجل التقدم</button>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-10 max-w-6xl mx-auto">
+
+            <!-- ================= الوحدة 1: السلامة المهنية وبنية الغسالة الأوتوماتيكية ================= -->
+            <section id="section-unit1" class="course-section space-y-8">
+                <div class="bg-gradient-to-l from-sky-600 to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-sky-500/15 relative overflow-hidden">
+                    <div class="relative z-10">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold mb-3">الوحدة التدريبية الأولى</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">السلامة المهنية وبنية الغسالة الأوتوماتيكية</h2>
+                        <p class="text-sky-100 text-sm sm:text-base max-w-2xl leading-relaxed">القاعدة الذهبية في صيانة الغسالات: الوقاية من تلاقي الكهرباء والماء، أهمية التأريض، وفهم البنية الميكانيكية لأنواع الغسالات (التحميل الأمامي، التحميل العلوي، والدفع المباشر).</p>
+                    </div>
+                    <div class="absolute -left-10 -bottom-10 w-48 h-48 bg-white/10 rounded-full blur-2xl"></div>
+                </div>
+
+                <!-- بطاقات السلامة المهنية -->
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-2xl bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xl">⚠️</div>
+                        <div>
+                            <h3 class="text-xl font-bold">1.1 بروتوكولات السلامة الكهربائية والميكانيكية في صيانة الغسالات</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">تأمين الفني من الصعق الكهربائي في بيئة رطبة والتعامل الآمن مع كارتة الإنفرتر والحلة الدوارة</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="p-4 rounded-2xl bg-rose-50/60 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-800/50">
+                            <h4 class="font-bold text-rose-700 dark:text-rose-400 mb-2 flex items-center gap-2">
+                                <span>⚡</span> خطورة اجتماع الكهرباء والماء والتأريض
+                            </h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">الغسالة جهاز يجمع بين الجهد الكهربائي (220V) والماء؛ أي تسريب مياه على السخان أو المحرك مع غياب <strong>سلك التأريض (Earth / Ground)</strong> يسبب صعقاً خطيراً عند لمس الهيكل المعدني. افصل الفيشة واغلق محبس المياه قبل أي فك!</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/50">
+                            <h4 class="font-bold text-amber-700 dark:text-amber-400 mb-2 flex items-center gap-2">
+                                <span>🔋</span> تفريغ مكثفات كارتة الإنفرتر والمحرك
+                            </h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">تحتوي لوحات تحكم غسالات الإنفرتر (BLDC / Direct Drive) على مكثفات تنعيم رئيسية بجهد <strong>320V–400V DC</strong> تظل مشحونة بعد فصل الكهرباء. فرّغها بمقاومة مناسبة وانتظر 3 دقائق قبل لمس المسارات.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-sky-50/60 dark:bg-sky-950/30 border border-sky-200/60 dark:border-sky-800/50">
+                            <h4 class="font-bold text-sky-700 dark:text-sky-400 mb-2 flex items-center gap-2">
+                                <span>🧱</span> الأوزان الخرسانية وممتصات الصدمات
+                            </h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">تحتوي الغسالات ذات التحميل الأمامي على كتل موازنة ثقيلة (Counterweights) مثبتة حول الحوض، إضافة إلى مسامير تثبيت النقل (Transit Bolts) للغسالات الجديدة التي يجب إزالتها قبل التشغيل لمنع تحطم الحلة.</p>
+                        </div>
+                    </div>
+
+                    <!-- قائمة تحقق تفاعلية قبل البدء بالصيانة -->
+                    <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-5 border border-slate-200 dark:border-slate-700">
+                        <h4 class="font-bold text-sm mb-3 text-slate-800 dark:text-slate-200">قائمة التحقق الإلزامية قبل صيانة الغسالة (انقر للتأكيد):</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="safety-checklist">
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-sky-500 transition">
+                                <input type="checkbox" class="w-5 h-5 accent-sky-600 rounded">
+                                <span class="text-sm">فصل كابل الطاقة من المقبس وإغلاق محبس تغذية المياه</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-sky-500 transition">
+                                <input type="checkbox" class="w-5 h-5 accent-sky-600 rounded">
+                                <span class="text-sm">تصريف المياه المتبقية في الحوض من خلال فلتر الطلمبة السفلي</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-sky-500 transition">
+                                <input type="checkbox" class="w-5 h-5 accent-sky-600 rounded">
+                                <span class="text-sm">تجفيف الأرضية المحيطة وتفريغ شحنة مكثفات البوردة الإلكترونية</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-sky-500 transition">
+                                <input type="checkbox" class="w-5 h-5 accent-sky-600 rounded">
+                                <span class="text-sm">تصوير توصيلات الأسلاك والفيش على البوردة قبل فكها</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أنواع الغسالات الأوتوماتيكية -->
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <h3 class="text-xl font-bold mb-4">1.2 الفرق الهندسي بين أنظمة الغسالات (Front-Load / Top-Load / Direct Drive)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+                        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40">
+                            <span class="px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400 text-xs font-bold">Front-Load (تحميل أمامي)</span>
+                            <h4 class="font-bold text-lg mt-2 mb-2">الغسالات الأوتوماتيكية ذات الباب الأمامي</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">تدور الحلة أفقياً، وتعتمد على رفع الملابس وإسقاطها في كمية مياه قليلة مع سخان داخلي لتسخين المياه، وتصل سرعة عصرها إلى 1000–1400 لفة/دقيقة.</p>
+                            <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-1 list-disc list-inside">
+                                <li>تحتوي على قفل باب حراري/مغناطيسي يمنع الفتح أثناء العمل.</li>
+                                <li>تستخدم جوان باب مطاطي (Door Bellow) وسوست ومساعدين.</li>
+                            </ul>
+                        </div>
+                        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 text-xs font-bold">Top-Load (تحميل علوي)</span>
+                            <h4 class="font-bold text-lg mt-2 mb-2">الغسالات الفوق أوتوماتيك</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">تدور الحلة رأسياً، وتعتمد على مروحة تقليب سفلية (Pulsator) وصندوق تروس (Gearbox / Clutch) لتحويل الحركة بين الغسيل والعصر السريع.</p>
+                            <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-1 list-disc list-inside">
+                                <li>تستخدم 4 قضبان تعليق (Suspension Rods) لمنع الاهتزاز.</li>
+                                <li>تعتمد على حساس توازن الباب (Lid Switch / Balance Sensor).</li>
+                            </ul>
+                        </div>
+                        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40">
+                            <span class="px-2.5 py-1 rounded-lg bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400 text-xs font-bold">Inverter Direct Drive</span>
+                            <h4 class="font-bold text-lg mt-2 mb-2">تقنية الدفع المباشر والإنفرتر الذكي</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">يُثبّت المحرك (Stator & Rotor) مباشرة في ظهر الحلة دون سير أو بكرات أو شربون، وتتحكم فيه وحدة IPM بثلاثة أطوار متغيرة التردد.</p>
+                            <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-1 list-disc list-inside">
+                                <li>هدوء فائق وعمر افتراضي أطول لعدم وجود احتكاك ميكانيكي.</li>
+                                <li>تعتمد على حساس الهول (Hall Sensor) لقراءة موقع واتجاه الدوران.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- رسم توضيحي لبنية الحلة ونظام التعليق -->
+                    <div class="p-5 rounded-2xl bg-slate-900 text-white">
+                        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                            <div class="flex-1">
+                                <h4 class="font-bold text-lg text-sky-400 mb-2">1.3 البنية الميكانيكية للحلة ونظام التعليق (Drum & Suspension)</h4>
+                                <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                                    تتكون مجموعة الغسيل من: <strong>1. الحلة الداخلية المثقبة (Inner Drum)</strong> المصنوعة من الستانلس ستيل والمثبتة على صليبة ثلاثية (Spider Arm)، وتدور داخل <strong>2. الحوض الخارجي المحكم (Outer Tub)</strong> عبر <strong>3. طقم رومان البلي ومانع التسرب المائي (Bearings & Oil Seal)</strong>، بينما تُمتص الاهتزازات العنيفة أثناء العصر بواسطة <strong>4. السوست العلوية والمساعدين السفليين (Shock Absorbers)</strong>.
+                                </p>
+                            </div>
+                            <div class="w-full md:w-80 bg-slate-800 p-4 rounded-2xl border border-slate-700">
+                                <svg viewBox="0 0 300 120" class="w-full h-28">
+                                    <!-- السوست العلوية -->
+                                    <line x1="85" y1="10" x2="105" y2="30" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="3,2"/>
+                                    <line x1="215" y1="10" x2="195" y2="30" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="3,2"/>
+                                    <text x="150" y="16" text-anchor="middle" fill="#fbbf24" font-size="9" font-family="Tajawal">سوست التعليق والأوزان الخرسانية</text>
+
+                                    <!-- الحوض الخارجي والداخلي -->
+                                    <circle cx="150" cy="60" r="36" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+                                    <circle cx="150" cy="60" r="26" fill="#1e293b" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3"/>
+                                    <circle cx="150" cy="60" r="7" fill="#f43f5e"/>
+                                    <text x="150" y="63" text-anchor="middle" fill="#ffffff" font-size="7" font-weight="bold">B</text>
+
+                                    <!-- المساعدين السفليين -->
+                                    <line x1="115" y1="88" x2="95" y2="112" stroke="#34d399" stroke-width="3.5"/>
+                                    <line x1="185" y1="88" x2="205" y2="112" stroke="#34d399" stroke-width="3.5"/>
+                                    <text x="150" y="113" text-anchor="middle" fill="#34d399" font-size="9" font-family="Tajawal">ممتصات الصدمات (Shock Absorbers)</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- زر إتمام الوحدة والانتقال -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="navigateTo('lab-tester')" class="px-5 py-3 rounded-2xl bg-sky-100 dark:bg-sky-500/20 text-sky-800 dark:text-sky-300 font-bold text-sm hover:bg-sky-200 transition">
+                        تجربة محاكي فحص القطع وحساس المستوى ←
+                    </button>
+                    <button onclick="completeUnit('unit1', 'unit2')" class="px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-lg shadow-sky-500/25 transition flex items-center gap-2">
+                        <span>إتمام الوحدة الأولى والانتقال للثانية</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= الوحدة 2: منظومة المياه والتسخين والصرف ================= -->
+            <section id="section-unit2" class="course-section hidden space-y-8">
+                <div class="bg-gradient-to-l from-amber-500 to-orange-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-amber-500/15">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">الوحدة التدريبية الثانية</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">منظومة المياه والتسخين والصرف (Water, Heating & Drain System)</h2>
+                    <p class="text-amber-50 text-sm sm:text-base max-w-2xl leading-relaxed">تتبع مسار المياه من صمام الدخول، وقياس مستوى المياه عبر البريشر سويتش، وتسخين المياه بالسخان وحساس NTC، حتى طرد المياه عبر مضخة الصرف.</p>
+                </div>
+
+                <!-- شرح المراحل الرئيسية -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <span class="text-xs font-bold text-amber-600 dark:text-amber-400">مرحلة التعبئة والقياس</span>
+                        <h3 class="text-xl font-bold mt-1 mb-3">2.1 صمام دخول المياه وحساس مستوى المياه (Pressure Switch)</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            يتحكم <strong>صمام الدخول الكهربائي (Solenoid Water Inlet Valve)</strong> بتدفق المياه إلى درج المسحوق (يحتوي غالباً على ملفين أو ثلاثة لتوزيع المياه على الغسلة المبدئية والأساسية والمنعّم)، وتبلغ مقاومة الملف السليم <strong>3.5kΩ – 4.5kΩ</strong>.
+                        </p>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 text-xs space-y-2 text-slate-600 dark:text-slate-300">
+                            <p><strong>• حساس مستوى المياه الإلكتروني (Analog Pressure Switch):</strong> متصل بخرطوم هواء رفيع من أسفل الحوض؛ كلما ارتفع منسوب الماء زاد ضغط الهواء فينخفض تردد الإشارة الخارجة منه من <strong>~26.5 kHz (فارغ)</strong> إلى <strong>~21.5 kHz (ممتلئ)</strong>.</p>
+                            <p><strong>• تنبيه هام:</strong> يُمنع قياس البريشر سويتش الإلكتروني بوضع الأوم العادي أو النفخ القوي فيه بالفم حتى لا يتمزق الغشاء الداخلي الدقيق!</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <span class="text-xs font-bold text-sky-600 dark:text-sky-400">مرحلة التسخين والتصريف</span>
+                        <h3 class="text-xl font-bold mt-1 mb-3">2.2 سخان المياه (Heater) ومضخة التصريف (Drain Pump)</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            يُثبّت <strong>سخان المياه (1800W – 2000W)</strong> في قاع الحوض الخارجي ويُدمج معه <strong>حساس الحرارة NTC</strong> لمراقبة درجة حرارة المياه بدقة أثناء برامج الغسيل الساخن.
+                        </p>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 text-xs space-y-2 text-slate-600 dark:text-slate-300">
+                            <p><strong>• فحص السخان بالأومميتر:</strong> مقاومته السليمة بين طرفيه تتراوح بين <strong>25Ω إلى 32Ω</strong>، ويجب أن تكون المقاومة بين أي طرف وجسم السخان المعدني <strong>لا نهائية (OL / >20MΩ)</strong>.</p>
+                            <p><strong>• مضخة التصريف (Drain Pump):</strong> تعمل بجهد 220V AC (مقاومة ملفها <strong>150Ω – 220Ω</strong>) أو 30V DC في بعض الموديلات؛ تآكل جلبة المروحة يسبب صوت طنين دون طرد المياه.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- جدول فحص مكونات منظومة المياه والتسخين -->
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold mb-2">2.3 الدليل العملي لفحص مكونات منظومة المياه والتسخين والصرف</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">القيم القياسية بالملتيميتر وطرق التشخيص السريع لأعطال التعبئة والتسخين والصرف:</p>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                                    <th class="p-3.5 rounded-r-xl font-bold">القطعة</th>
+                                    <th class="p-3.5 font-bold">طريقة القياس</th>
+                                    <th class="p-3.5 font-bold">القراءة السليمة</th>
+                                    <th class="p-3.5 rounded-l-xl font-bold">التشخيص الفني عند الخلل</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-sky-600 dark:text-sky-400">صمام دخول المياه (Inlet Valve)</td>
+                                    <td class="p-3.5">قياس مقاومة كل ملف على حدة بالأوم (Ω)</td>
+                                    <td class="p-3.5 font-mono text-emerald-600 dark:text-emerald-400">3.5 kΩ – 4.5 kΩ</td>
+                                    <td class="p-3.5 text-rose-500">قراءة OL = احتراق الملف (لا تسحب ماء)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-amber-600 dark:text-amber-400">سخان المياه (Tubular Heater)</td>
+                                    <td class="p-3.5">قياس المقاومة بين الطرفين + العزل مع الجسم</td>
+                                    <td class="p-3.5 font-mono text-emerald-600 dark:text-emerald-400">25Ω – 32Ω | الجسم: OL</td>
+                                    <td class="p-3.5 text-rose-500">توصيل مع الجسم = تكلس وتسريب كهربائي يسبب قفلة</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-indigo-600 dark:text-indigo-400">حساس حرارة المياه (NTC)</td>
+                                    <td class="p-3.5">قياس المقاومة عند درجة حرارة الغرفة 25°C</td>
+                                    <td class="p-3.5 font-mono text-emerald-600 dark:text-emerald-400">4.8 kΩ – 12 kΩ (حسب الموديل)</td>
+                                    <td class="p-3.5 text-rose-500">قراءة OL أو 0Ω = توقف التسخين أو كود خطأ</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-purple-600 dark:text-purple-400">مضخة التصريف (Drain Pump)</td>
+                                    <td class="p-3.5">قياس المقاومة على طرفي ملف المضخة (220V)</td>
+                                    <td class="p-3.5 font-mono text-emerald-600 dark:text-emerald-400">150 Ω – 220 Ω</td>
+                                    <td class="p-3.5 text-rose-500">ملف سليم مع عدم الطرد = انسداد الفلتر أو بوش في المروحة</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-5 p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/50 text-sm text-sky-900 dark:text-sky-200">
+                        <strong>نصيحة الورشة الذهبية:</strong> إذا كانت الغسالة تسحب الماء باستمرار دون توقف حتى يفيض من الباب (Overfilling)، افحص أولاً <strong>خرطوم هواء البريشر سويتش وغرفة الهواء السفلية (Air Trap)</strong>؛ فانسدادها بالوبر والصابون يمنع وصول ضغط الهواء إلى الحساس!
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="navigateTo('lab-diagram')" class="px-5 py-3 rounded-2xl bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 font-bold text-sm hover:bg-amber-200 transition">
+                        استكشف المخطط الداخلي التفاعلي ←
+                    </button>
+                    <button onclick="completeUnit('unit2', 'unit3')" class="px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-lg shadow-amber-500/25 transition flex items-center gap-2">
+                        <span>إتمام الوحدة الثانية والانتقال للثالثة</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= الوحدة 3: المحركات وأنظمة القيادة (Universal & Inverter Motors) ================= -->
+            <section id="section-unit3" class="course-section hidden space-y-8">
+                <div class="bg-gradient-to-l from-emerald-600 to-teal-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-emerald-500/15">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">الوحدة التدريبية الثالثة</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">المحركات وأنظمة القيادة (Universal & BLDC Inverter Motors)</h2>
+                    <p class="text-emerald-100 text-sm sm:text-base max-w-2xl leading-relaxed">تشريح محركات الشربون التقليدية وملف التاكو، ومحركات الإنفرتر المباشرة وحساس الهول (Hall Sensor)، وصيانة السير والرومان بلي.</p>
+                </div>
+
+                <!-- مقارنة المحركات ومكوناتها -->
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold mb-2">3.1 تشريح وفحص محركات الغسالات الأوتوماتيكية</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">تعتمد الغسالات الأوتوماتيكية على نوعين رئيسيين من المحركات للتحكم في اتجاه الدوران وسرعة الغسيل والعصر:</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800">
+                            <span class="text-xs font-extrabold text-sky-600">1. محرك الشربون (Universal)</span>
+                            <h4 class="font-bold text-base mt-1 mb-1">العضو الثابت والدوار والشربون</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يحتوي على ملفات Stator (1.5Ω–3Ω)، عضو دوار Rotor، و<strong>فرشتين كربونيتين (Carbon Brushes)</strong>. تآكل الشربون تحت 1.5 سم يوقف دوران الحلة تماماً.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+                            <span class="text-xs font-extrabold text-emerald-600">2. ملف التاكو (Tachometer)</span>
+                            <h4 class="font-bold text-base mt-1 mb-1">حساس قياس سرعة المحرك</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يُثبت في مؤخرة محرك الشربون؛ مقاومته السليمة <strong>60Ω–180Ω</strong> ويولد جهداً متردداً (1V–5V AC) عند تدوير المحرك باليد. تلفه يجعل المحرك يدور بأقصى سرعة فجأة!</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+                            <span class="text-xs font-extrabold text-amber-600">3. محرك الإنفرتر (BLDC)</span>
+                            <h4 class="font-bold text-base mt-1 mb-1">ملفات ثلاثية الأوجه (U-V-W)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">بدون شربون؛ يجب أن تكون المقاومة متساوية تماماً بين الأطراف الثلاثة (<strong>U-V = V-W = U-W</strong> وتتراوح بين <strong>5Ω إلى 15Ω</strong>) مع عزل تام عن الجسم.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-purple-50 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800">
+                            <span class="text-xs font-extrabold text-purple-600">4. حساس الهول (Hall Sensor)</span>
+                            <h4 class="font-bold text-base mt-1 mb-1">مستشعر الموقع في Direct Drive</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يُركّب على ملفات Stator في غسالات LG/Samsung المباشرة ليرسل نبضات مربعة (5V) للمعالج لتحديد موضع المغناطيس. تلفه يظهر كود <strong>LE / 3E</strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- نقل الحركة والرومان بلي -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-base text-slate-900 dark:text-white mb-2">السير والبكرات (Belt & Pulley Drive)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                في الغسالات غير المباشرة، ينقل السير المضلع (Poly-V Belt) الحركة من طنبورة المحرك الصغيرة إلى طنبورة الحلة الكبيرة. ارتخاء السير أو انقطاعه يجعل المحرك يدور بصوت عالٍ بينما تبقى الحلة ثابتة لا تدور أثناء الغسيل والعصر.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-base text-slate-900 dark:text-white mb-2">تلف رومان البلي ومانع التسرب (Bearings & Seal Failure)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                عند تآكل <strong>الأويل سيل (Oil Seal)</strong> المطاطي، تتسرب المياه والمنظفات إلى <strong>طقم رومان البلي (6205 / 6206 مثلاً)</strong> فتسبب صدأها وظهور <strong>صوت هدير وطقطقة مرتفعة جداً أثناء العصر</strong> مع وجود بوش (حركة رأسية) عند رفع الحلة الداخلية باليد وبقع صدأ خلف الحوض.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="navigateTo('lab-faults')" class="px-5 py-3 rounded-2xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-bold text-sm hover:bg-emerald-200 transition">
+                        استعرض أعطال المحركات والحلة في المشخّص ←
+                    </button>
+                    <button onclick="completeUnit('unit3', 'unit4')" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-lg shadow-emerald-500/25 transition flex items-center gap-2">
+                        <span>إتمام الوحدة الثالثة والانتقال للرابعة</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= الوحدة 4: اللوحة الإلكترونية (PCB) وقفل الباب وأكواد الأعطال ================= -->
+            <section id="section-unit4" class="course-section hidden space-y-8">
+                <div class="bg-gradient-to-l from-purple-600 to-violet-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-purple-500/15">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">الوحدة التدريبية الرابعة</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">اللوحة الإلكترونية (PCB) وقفل الباب وأكواد الأعطال</h2>
+                    <p class="text-purple-100 text-sm sm:text-base max-w-2xl leading-relaxed">تشريح دوائر التغذية والقيادة على بوردة الغسالة، فحص وتخطي قفل الباب (Door Lock) بأمان، وفك شفرة أكواد الأعطال الذكية.</p>
+                </div>
+
+                <!-- مكونات البوردة وقفل الباب -->
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold mb-4">4.1 المكونات الإلكترونية الرئيسية على لوحة التحكم (Main Control PCB)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-1">1. دائرة الباور على البوردة (SMPS)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">تعتمد على أي سي تقطيع (مثل <strong>LNK304 / TNY266 / VIPer12A</strong>) ومقاومة فيوزية (22Ω–47Ω / 2W) لتوليد جهد <strong>12V DC</strong> للريليهات و <strong>5V DC</strong> للمعالج.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-1">2. الترياكات والريليهات (Triacs & Relays)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">تُستخدم ترياكات صغيرة (مثل ACS108) لتشغيل صمام المياه ومضخة الصرف وقفل الباب، وترياك كبير (BTA16) أو ريليهات لعكس حركة المحرك وتشغيل السخان.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-1">3. قفل الباب الحراري (PTC Door Lock)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يحتوي غالباً على 3 أطراف (<strong>L, N, C</strong>): عند وصول 220V إلى L و N يسخن قرص PTC فيغلق المفتاح الداخلي ويوصل الطرف المشترك <strong>C</strong> لإعلام البوردة بإغلاق الباب.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-1">4. قفل الباب المغناطيسي (Solenoid Door Lock)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">يُستخدم في الغسالات الحديثة؛ يعمل بنبضة كهربائية لحظية (Pulse) لقفل الباب فوراً وفتحه فوراً دون انتظار دقيقتين لتبريد القرص الحراري.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-1">5. وحدة قيادة المحرك (IPM Module)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">شريحة متكاملة تحت مشتت ألمنيوم في غسالات الإنفرتر، تحول جهد 320V DC إلى 3 فاز بتردد متغير لتشغيل المحرك. قصرها يضرب فيوز البوردة فوراً.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-1">6. طبقة العزل المائية (Silicone Gel)</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">تُغطى بوردات الغسالات بطبقة سيليكون شفافة أو مطاطية لحمايتها من الرطوبة؛ عند الصيانة تُزال برفق حول القطع التالفة ثم يُعاد عزلها بعد اللحام.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- جدول أكواد الأعطال الذكية -->
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                    <h3 class="text-xl font-bold mb-4">4.2 مرجع أكواد الأعطال الشهيرة في الغسالات (LG / Samsung / Bosch)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-5 rounded-2xl bg-cyan-50/50 dark:bg-cyan-950/20 border border-cyan-200 dark:border-cyan-800">
+                            <h4 class="font-bold text-cyan-800 dark:text-cyan-400 mb-3">غسالات LG الأوتوماتيكية والإنفرتر</h4>
+                            <ul class="text-sm text-slate-700 dark:text-slate-300 space-y-2 list-disc list-inside">
+                                <li><strong>IE (Inlet Error):</strong> عدم امتلاء الغسالة بالماء خلال الوقت المحدد (فحص الصمام، الفلتر الشبكي، أو ضغط الماء).</li>
+                                <li><strong>OE (Outlet Error):</strong> عدم تصريف المياه خلال 10 دقائق (فحص فلتر الطلمبة، مضخة الصرف، أو خرطوم الصرف).</li>
+                                <li><strong>dE / dE1 / dE2:</strong> الباب مفتوح أو عطل في قفل الباب (Door Lock) أو خط التغذية الراجع من القفل للبوردة.</li>
+                                <li><strong>UE (Unbalance Error):</strong> عدم توازن الملابس داخل الحلة (توزيع الحمولة أو فحص المساعدين وحساس التوازن).</li>
+                                <li><strong>LE (Locked Motor Error):</strong> زيادة حمل على المحرك أو تلف حساس الهول (Hall Sensor) أو ضعف لحامات وحدة IPM.</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800">
+                            <h4 class="font-bold text-amber-800 dark:text-amber-400 mb-3">غسالات Samsung الأوتوماتيكية والإنفرتر</h4>
+                            <ul class="text-sm text-slate-700 dark:text-slate-300 space-y-2 list-disc list-inside">
+                                <li><strong>4E / 4C:</strong> مشكلة في إمداد المياه (فحص صمامات الدخول أو خرطوم التغذية).</li>
+                                <li><strong>5E / 5C:</strong> مشكلة في تصريف المياه (تنظيف فلتر الشوائب السفلي أو فحص مضخة التصريف).</li>
+                                <li><strong>dE / dC:</strong> باب الغسالة غير مغلق بإحكام أو تلف لوك الباب (Door Switch).</li>
+                                <li><strong>3E / 3C:</strong> عطل في المحرك أو ملف التاكو أو شربون المحرك أو ترياك القيادة على البوردة.</li>
+                                <li><strong>HE / HC:</strong> عطل في دائرة تسخين المياه (تلف السخان، حساس NTC، أو ريليه السخان).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="navigateTo('lab-tester')" class="px-5 py-3 rounded-2xl bg-purple-100 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 font-bold text-sm hover:bg-purple-200 transition">
+                        اختبر محاكي فحص القطع وحساس مستوى المياه ←
+                    </button>
+                    <button onclick="completeUnit('unit4', 'unit5')" class="px-6 py-3 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-bold shadow-lg shadow-purple-500/25 transition flex items-center gap-2">
+                        <span>إتمام الوحدة الرابعة والانتقال للخامسة</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= الوحدة 5: الصيانة العملية، المعايرة، ومشروع التخرج ================= -->
+            <section id="section-unit5" class="course-section hidden space-y-8">
+                <div class="bg-gradient-to-l from-slate-800 to-slate-900 dark:from-sky-600 dark:to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3">الوحدة التدريبية الخامسة</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">الصيانة العملية، المعايرة، والمشروع التطبيقي</h2>
+                    <p class="text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed">إتقان خطوات استبدال رومان بلي الحلة والأويل سيل، استخدام وضع الاختبار الذاتي (Test Mode)، ومعايير تسليم الغسالة للعميل.</p>
+                </div>
+
+                <!-- استبدال الرومان بلي والاختبار الذاتي -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <h3 class="text-lg font-bold mb-3 text-sky-600 dark:text-sky-400">5.1 خطوات استبدال رومان بلي الحلة والأويل سيل (Bearings & Seal)</h3>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2.5 leading-relaxed">
+                            <li><strong>• فك الحوض الخارجي:</strong> بعد فصل الكهرباء وإزالة اللوحة العلوية والأمامية والأوزان الخرسانية والأسلاك، يُخرج الحوض الخارجي ويُفك نصفاه (إذا كان من النوع القابل للفك بالمسامير).</li>
+                            <li><strong>• فحص أكس الصليبة (Spider Shaft):</strong> نظف عمود الحلة النحاسي وتأكد من عدم وجود تآكل أو حزوز في مكان جلوس الأويل سيل؛ إذا كانت الصليبة مكسورة أو متآكلة فيجب استبدالها.</li>
+                            <li><strong>• التركيب والتشحيم الاحترافي:</strong> ركّب طقم البلي الجديد بالكبس المتساوي، وضع <strong>شحم سيليكون مقاوم للماء والحرارة (Waterproof Grease)</strong> داخل شفة الأويل سيل لحماية البلي لسنوات طويلة.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800">
+                        <h3 class="text-lg font-bold mb-3 text-emerald-600 dark:text-emerald-400">5.2 وضع الفحص الذاتي (Service / Test Mode) والمعايرة</h3>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2.5 leading-relaxed">
+                            <li><strong>• الدخول لوضع الفحص الذاتي:</strong> تحتوي كل غسالة حديثة على برنامج فحص هندسي (مثلاً في LG: الضغط على Spin + Temp مع زر التشغيل) يتيح اختبار كل قطعة على حدة: قفل الباب، صمامات المياه، الدوران يميناً ويساراً، السخان، ومضخة الصرف.</li>
+                            <li><strong>• معايرة حساس التوازن (Calibration Mode):</strong> بعد استبدال المساعدين أو المحرك أو البوردة في غسالات سامسونج وإل جي، يُشغّل وضع المعايرة (الحلة فارغة) لتسجيل الوزن الصفري للحلة ومنع خطأ UE أثناء العصر.</li>
+                            <li><strong>• ضبط استواء الغسالة (Leveling):</strong> اضبط أرجل الغسالة السفلية بميزان الماء على أرضية صلبة مستوية لتجنب الاهتزاز العنيف أثناء العصر السريع.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- مشروع التخرج العملي -->
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border-2 border-sky-500/40 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-10 h-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-xl font-bold">🎓</span>
+                        <div>
+                            <h3 class="text-xl font-bold">5.3 متطلبات مشروع التخرج العملي (Capstone Project)</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">التقييم العملي النهائي لاجتياز دورة صيانة الغسالات الأوتوماتيكية والذكية بنجاح</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-sky-600 block mb-1">1. التشخيص المنهجي</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">استلام غسالة أوتوماتيكية معطوبة، قراءة كود العطل وفحص القطع بالملتيميتر لتحديد الخلل.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-sky-600 block mb-1">2. الإصلاح الميكانيكي/الإلكتروني</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">استبدال القطعة التالفة (مضخة، صمام، قفل باب، طقم بلي، أو إصلاح دائرة التغذية بالبوردة).</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-sky-600 block mb-1">3. دورة الاختبار والمعايرة</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">تشغيل وضع Test Mode، التحقق من عدم وجود أي تسريب مائي، واختبار دورة عصر كاملة.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                            <span class="font-extrabold text-sky-600 block mb-1">4. التقرير الفني</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">توثيق القياسات وتقديم نصائح الحمولة المناسبة وتنظيف الفلتر للعميل.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button onclick="completeUnit('unit5', 'quiz')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-l from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2 mr-auto">
+                        <span>إتمام جميع الوحدات والانتقال للاختبار الشامل</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= المختبر 1: محاكي فحص مكونات الغسالة وحساس مستوى المياه ================= -->
+            <section id="section-lab-tester" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 text-xs font-bold">مختبر المحاكاة التفاعلي</span>
+                            <h2 class="text-2xl font-extrabold mt-2">محاكي فحص مكونات الغسالة وحساس مستوى المياه (Pressure Switch)</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">بدّل بين وضع فحص مكونات الغسالة بالأومميتر أو وضع محاكاة منسوب المياه وتردد حساس المستوى.</p>
+                        </div>
+                        <!-- أزرار التبديل بين وضعي المحاكاة -->
+                        <div class="flex bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl shrink-0">
+                            <button onclick="switchTesterMode('parts')" id="mode-btn-parts" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow transition">
+                                🔌 فحص القطع بالأومميتر
+                            </button>
+                            <button onclick="switchTesterMode('level')" id="mode-btn-level" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition">
+                                💧 حساس مستوى المياه (Hz)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- لوحة التحكم والرسم التفاعلي -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- أدوات التحكم لوضع فحص القطع -->
+                        <div id="controls-parts" class="space-y-5 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <div>
+                                <label class="text-sm font-bold block mb-2">🔍 اختر القطعة المراد فحصها</label>
+                                <select id="part-select" onchange="updateTesterSimulation()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                                    <option value="heater">سخان تسخين المياه (Water Heater 2000W)</option>
+                                    <option value="valve">صمام دخول المياه (Solenoid Inlet Valve)</option>
+                                    <option value="pump">مضخة تصريف المياه (Drain Pump 220V)</option>
+                                    <option value="tacho">ملف التاكو (Tachometer Coil)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="text-sm font-bold block mb-2">🛠️ محاكاة الحالة الفنية للقطعة</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <button onclick="setPartCondition('normal')" id="cond-btn-normal" class="py-2.5 rounded-xl text-xs font-bold bg-sky-600 text-white border border-sky-600">سليمة</button>
+                                    <button onclick="setPartCondition('open')" id="cond-btn-open" class="py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-tech-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">قاطعة (OL)</button>
+                                    <button onclick="setPartCondition('short')" id="cond-btn-short" class="py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-tech-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">قصر/تفويت</button>
+                                </div>
+                            </div>
+
+                            <!-- قراءات جهاز الفحص -->
+                            <div class="grid grid-cols-2 gap-3 pt-1">
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">قراءة الملتيميتر (Ω)</span>
+                                    <span id="stat-part-ohm" class="text-lg font-extrabold text-amber-600 dark:text-amber-400">27.5 Ω</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">العزل مع الهيكل</span>
+                                    <span id="stat-part-gnd" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">OL (معزول)</span>
+                                </div>
+                                <div class="col-span-2 p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">الأثر على الغسالة والتشخيص</span>
+                                    <span id="stat-part-diag" class="text-xs font-bold text-slate-700 dark:text-slate-200 block mt-1">مقاومة السخان مثالية؛ يسخن الماء بكفاءة دون تسريب أرضي.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- أدوات التحكم لوضع حساس مستوى المياه (مخفية افتراضياً) -->
+                        <div id="controls-level" class="hidden space-y-5 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1">
+                                    <span>💧 منسوب المياه داخل الحوض</span>
+                                    <span id="water-level-val" class="text-sky-600 dark:text-sky-400">40% (متوسط)</span>
+                                </div>
+                                <input type="range" id="water-level-slider" min="0" max="100" step="5" value="40" class="w-full accent-sky-600 cursor-pointer" oninput="updateTesterSimulation()">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">تردد حساس المستوى</span>
+                                    <span id="stat-level-hz" class="text-lg font-extrabold text-purple-600 dark:text-purple-400">24.5 kHz</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[11px] text-slate-400 block">أمر صمام المياه</span>
+                                    <span id="stat-valve-cmd" class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">مغلق (اكتمل)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs leading-relaxed">
+                                <span class="font-bold text-sky-600 dark:text-sky-400 block mb-1">📡 استجابة اللوحة الإلكترونية (PCB):</span>
+                                <p id="level-diag-text" class="text-slate-600 dark:text-slate-300">وصل منسوب المياه للمستوى المطلوب (24.5 kHz)؛ تغلق البوردة صمام المياه وتبدأ بتشغيل المحرك والسخان.</p>
+                            </div>
+                        </div>
+
+                        <!-- لوحة الرسم البياني والمرئي Canvas -->
+                        <div class="lg:col-span-2 bg-slate-900 rounded-2xl p-4 flex flex-col justify-between border border-slate-800">
+                            <div class="flex items-center justify-between mb-2 px-2">
+                                <span id="canvas-header-title" class="text-xs font-bold text-sky-400">محاكاة الفحص بالملتيميتر الرقمي (Digital Multimeter)</span>
+                                <span class="text-[11px] text-slate-400">محاكاة فورية تفاعلية</span>
+                            </div>
+                            <div class="relative w-full h-72 sm:h-80">
+                                <canvas id="testerCanvas" class="w-full h-full rounded-xl"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= المختبر 2: المخطط التفاعلي لمراحل الغسالة الأوتوماتيكية ================= -->
+            <section id="section-lab-diagram" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400 text-xs font-bold">التشريح الوظيفي للغسالة</span>
+                    <h2 class="text-2xl font-extrabold mt-2">المخطط الصندوقي التفاعلي للغسالة الأوتوماتيكية (Washing Machine Block Diagram)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">انقر على أي وحدة داخل الغسالة لاستعراض مكوناتها، القراءات القياسية أثناء الفحص، وأشهر أعطالها العملية.</p>
+
+                    <!-- المخطط التفاعلي -->
+                    <div class="bg-slate-900 rounded-3xl p-6 mb-6 overflow-x-auto">
+                        <div class="min-w-[680px] flex flex-col gap-6">
+                            <!-- الصف العلوي: الطاقة والتحكم وقفل الباب -->
+                            <div class="grid grid-cols-5 gap-3 items-center text-center">
+                                <button onclick="selectStage('emi_power')" id="stage-btn-emi_power" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-sky-500/50 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">🔌</div>
+                                    <div class="font-bold text-sm">1. مدخل الكهرباء</div>
+                                    <div class="text-[11px] text-amber-400 mt-1">AC Input & EMI Filter</div>
+                                </button>
+                                <div class="text-amber-400 font-bold text-xl">←</div>
+                                <button onclick="selectStage('pcb')" id="stage-btn-pcb" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">🧠</div>
+                                    <div class="font-bold text-sm">2. اللوحة الإلكترونية</div>
+                                    <div class="text-[11px] text-sky-400 mt-1">Main PCB / Triacs / IPM</div>
+                                </button>
+                                <div class="text-sky-400 font-bold text-xl">←</div>
+                                <button onclick="selectStage('door_lock')" id="stage-btn-door_lock" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">🔒</div>
+                                    <div class="font-bold text-sm">3. قفل الباب</div>
+                                    <div class="text-[11px] text-rose-400 mt-1">PTC / Solenoid Door Lock</div>
+                                </button>
+                            </div>
+
+                            <!-- الصف الأوسط: المياه والتسخين والصرف -->
+                            <div class="grid grid-cols-5 gap-3 items-center text-center pt-2 border-t border-slate-800">
+                                <button onclick="selectStage('drain')" id="stage-btn-drain" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">🌀</div>
+                                    <div class="font-bold text-sm">7. مضخة التصريف</div>
+                                    <div class="text-[11px] text-teal-400 mt-1">Drain Pump & Filter</div>
+                                </button>
+                                <div class="text-teal-400 font-bold text-xl">↔</div>
+                                <button onclick="selectStage('water_level')" id="stage-btn-water_level" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">💧</div>
+                                    <div class="font-bold text-sm">4. المياه ومستوى الحوض</div>
+                                    <div class="text-[11px] text-cyan-400 mt-1">Inlet Valve & Pressure Switch</div>
+                                </button>
+                                <div class="text-cyan-400 font-bold text-xl">←</div>
+                                <button onclick="selectStage('heater_ntc')" id="stage-btn-heater_ntc" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">♨️</div>
+                                    <div class="font-bold text-sm">5. السخان وحساس NTC</div>
+                                    <div class="text-[11px] text-amber-300 mt-1">2000W Heater & Sensor</div>
+                                </button>
+                            </div>
+
+                            <!-- الصف السفلي: المحرك والحلة -->
+                            <div class="grid grid-cols-5 gap-3 items-center text-center pt-2 border-t border-slate-800">
+                                <div class="col-span-2 text-right text-xs text-slate-400 pr-2">
+                                    قيادة دوران الحلة للغسيل والعصر ومراقبة السرعة والتوازن:
+                                </div>
+                                <div class="text-emerald-400 font-bold text-xl">↓</div>
+                                <button onclick="selectStage('motor_drum')" id="stage-btn-motor_drum" class="col-span-2 stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 hover:border-sky-400 text-white transition">
+                                    <div class="text-2xl mb-1">⚙️</div>
+                                    <div class="font-bold text-sm">6. المحرك والحلة والرومان بلي (Motor, Tacho/Hall & Drum)</div>
+                                    <div class="text-[11px] text-emerald-400 mt-1">Universal / Direct Drive BLDC & Bearings</div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة تفاصيل المرحلة المختارة -->
+                    <div id="stage-details-panel" class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 transition-all">
+                        <!-- يتم تعبئتها عبر JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= المختبر 3: مشخّص أعطال الغسالات ================= -->
+            <section id="section-lab-faults" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 text-xs font-bold">دليل ورشة الصيانة</span>
+                            <h2 class="text-2xl font-extrabold mt-2">مشخّص أعطال الغسالات الأوتوماتيكية والذكية (Washing Machine Troubleshooter)</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">ابحث بأعراض العطل أو كود الخطأ للوصول إلى الجزء المتضرر، القياسات المطلوبة، وخطوات الإصلاح.</p>
+                        </div>
+                        <div class="w-full md:w-72">
+                            <input type="text" id="fault-search" oninput="filterFaults()" placeholder="ابحث مثل: لا تعصر أو OE أو صوت عالي أو الباب..." class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-sky-500">
+                        </div>
+                    </div>
+
+                    <!-- أزرار تصفية سريعة -->
+                    <div class="flex flex-wrap gap-2 mb-6" id="fault-filters">
+                        <button onclick="setFaultCategory('all')" class="fault-cat-btn active px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white">جميع الأعطال</button>
+                        <button onclick="setFaultCategory('water')" class="fault-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">المياه والصرف</button>
+                        <button onclick="setFaultCategory('spin')" class="fault-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">الدوران والعصر والصوت</button>
+                        <button onclick="setFaultCategory('heating')" class="fault-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">التسخين والحرارة</button>
+                        <button onclick="setFaultCategory('pcb')" class="fault-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">البوردة وقفل الباب</button>
+                    </div>
+
+                    <!-- قائمة بطاقات الأعطال -->
+                    <div id="faults-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- يتم توليدها ديناميكياً -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= الاختبار التقييمي الشامل ================= -->
+            <section id="section-quiz" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold">التقييم النهائي</span>
+                            <h2 class="text-2xl font-extrabold mt-2">اختبار الكفاءة في صيانة الغسالات الأوتوماتيكية والذكية</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">أجب عن الأسئلة الثمانية التالية لقياس مدى إتقانك للمهارات النظرية والعملية.</p>
+                        </div>
+                        <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition self-start">
+                            إعادة الاختبار
+                        </button>
+                    </div>
+
+                    <div id="quiz-container" class="space-y-6">
+                        <!-- يتم توليد الأسئلة عبر JS -->
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div id="quiz-result-box" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-sm">
+                        </div>
+                        <button onclick="submitQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-lg shadow-emerald-500/25 transition mr-auto">
+                            تصحيح الاختبار وعرض النتيجة
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم الدعم / Patreon -->
+            <section class="support-section py-4 mt-10 rounded-3xl px-4">
+                <div class="max-w-5xl mx-auto">
+                    <div class="support-card p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                        <!-- النص والأيقونة -->
+                        <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-right gap-3.5">
+                            <div class="support-heart-icon">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-slate-800 dark:text-slate-100 mb-0 leading-relaxed text-sm sm:text-base">
+                                    إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد من المحتوى المجاني:
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- زر Patreon الاحترافي -->
+                        <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                            <i class="fa-brands fa-patreon text-lg"></i>
+                            <span>ادعم المحتوى على Patreon</span>
+                            <i class="fa-solid fa-arrow-up-left-from-square text-xs opacity-75"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= تذييل التطبيق (Footer) ================= -->
+            <footer class="mt-8 pt-6 pb-6 border-t border-slate-200 dark:border-slate-800">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-5">
+                    <!-- حقوق التطوير والتصميم -->
+                    <div class="flex items-center gap-3.5 text-center md:text-right">
+                        <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 items-center justify-center text-xl shrink-0">
+                            🧺
+                        </div>
+                        <div>
+                            <p class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">
+                                جميع الحقوق محفوظة © 2026 — تصميم وتطوير هيثم زيدان
+                            </p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                المنهاج التدريبي التفاعلي المفتوح لتأهيل مهندسي وفنيي صيانة الغسالات الأوتوماتيكية والذكية.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- زر GitHub الاحترافي -->
+                    <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-sky-600 text-white font-bold text-sm transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 shrink-0">
+                        <svg class="w-5 h-5 fill-current text-white transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                        </svg>
+                        <span>تابعني على GitHub</span>
+                        <svg class="w-4 h-4 text-slate-400 group-hover:text-white transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </a>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // ==================== إدارة المشاركة وتثبيت التطبيق (Share & PWA Install) ====================
+        let deferredInstallPrompt = null;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            showToast('تم تثبيت التطبيق على جهازك بنجاح! 🎉', 'success');
+        });
+
+        async function shareApp() {
+            const shareData = {
+                title: 'أكاديمية صيانة الغسالات الأوتوماتيكية والذكية | المنهاج التفاعلي الشامل',
+                text: 'اكتشف المنهاج التفاعلي الشامل لتعلم صيانة وإصلاح الغسالات الأوتوماتيكية والإنفرتر، مع محاكي فحص القطع وحساس مستوى المياه ومشخّص الأعطال الذكي.',
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                    showToast('تمت مشاركة المنهاج بنجاح!', 'success');
+                } catch (err) {
+                    if (err.name !== 'AbortError') {
+                        copyLinkFallback(shareData.url);
+                    }
+                }
+            } else {
+                copyLinkFallback(shareData.url);
+            }
+        }
+
+        function copyLinkFallback(url) {
+            const textArea = document.createElement('textarea');
+            textArea.value = url;
+            textArea.style.position = 'fixed';
+            textArea.style.opacity = '0';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ رابط التطبيق إلى الحافظة لمشاركته 📋', 'success');
+            } catch (err) {
+                showToast('تعذر نسخ الرابط تلقائياً، يمكنك نسخه من شريط العنوان.', 'warning');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        async function installApp() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    showToast('جارٍ تثبيت التطبيق على جهازك...', 'success');
+                }
+                deferredInstallPrompt = null;
+            } else {
+                openInstallModal();
+            }
+        }
+
+        function openInstallModal() {
+            const modal = document.getElementById('install-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInstallModal() {
+            const modal = document.getElementById('install-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==================== 1. بيانات المنهاج وحالة التقدم ====================
+        const unitsMeta = [
+            { id: 'unit1', num: '01', title: 'السلامة وبنية الغسالة الأوتوماتيكية' },
+            { id: 'unit2', num: '02', title: 'منظومة المياه والتسخين والصرف' },
+            { id: 'unit3', num: '03', title: 'المحركات وأنظمة القيادة' },
+            { id: 'unit4', num: '04', title: 'اللوحة الإلكترونية وقفل الباب' },
+            { id: 'unit5', num: '05', title: 'الصيانة العملية ومشروع التخرج' },
+        ];
+
+        let state = {
+            currentSection: 'unit1',
+            completedUnits: JSON.parse(localStorage.getItem('washing_completed_units') || '[]'),
+            quizPassed: JSON.parse(localStorage.getItem('washing_quiz_passed') || 'false'),
+            darkMode: localStorage.getItem('washing_dark_mode') === 'true'
+        };
+
+        // ==================== 2. بيانات المخطط الداخلي للغسالة الأوتوماتيكية ====================
+        const washingStages = {
+            emi_power: {
+                title: '1. مدخل التيار المتردد ومرشح التداخل (AC Input & EMI Noise Filter)',
+                voltage: '220V – 240V AC (50/60Hz) + خط التأريض الأرضي (Earth)',
+                components: 'كابل الطاقة الرئيسي، مكثف فلتر التشويش (EMI Noise Filter Capacitor) المثبت بجانب مدخل الكابل، ووصلة التأريض بالهيكل المعدني.',
+                faults: 'انفجار مكثف فلتر التشويش مع رائحة احتراق أو فصل القاطع الكهربائي (الفيوز) في المنزل بمجرد توصيل الفيشة.',
+                tip: 'عند انفجار فلتر EMI يمكن فصله مؤقتاً أثناء الفحص الميداني للتأكد من سلامة اللوحة الإلكترونية، ثم استبداله بفلتر مطابق لمنع تداخل الترددات.'
+            },
+            pcb: {
+                title: '2. اللوحة الإلكترونية الرئيسية ولوحة الواجهة (Main Control PCB & Display)',
+                voltage: 'الدخل: 220V AC — الجهود الداخلية: 12V DC (للريليهات) و 5V DC (للمعالج)',
+                components: 'المعالج الدقيق (MCU)، دائرة التغذية SMPS (مثل LNK304/TNY266)، ترياكات القيادة (ACS108 / BTA16)، ريليهات عكس الحركة والسخان، وشريحة IPM في موديلات الإنفرتر.',
+                faults: 'انطفاء الشاشة تماماً (Dead Board) بسبب تلف أي سي الباور والمقاومة الفيوزية، أو عدم استجابة مضخة الصرف/الصمام بسبب تلف الترياك الخاص بهما.',
+                tip: 'إذا وجدت ترياك الصمام أو مضخة الصرف منفجراً على البوردة، فلا تستبدله قبل قياس مقاومة الصمام أو المضخة؛ لأن قصر الملف هو الذي حرق الترياك!'
+            },
+            door_lock: {
+                title: '3. قفل الباب الحراري أو المغناطيسي (PTC / Solenoid Door Lock)',
+                voltage: 'جهد التشغيل: 220V AC (مستمر للحراري / نبضة للمغناطيسي)',
+                components: 'قرص تسخين PTC أو ملف مغناطيسي Solenoid، ملامسات نحاسية (L, N, C)، وخطاف إغلاق الباب (Door Hook).',
+                faults: 'ظهور كود خطأ الباب (dE / dC) رغم إغلاق الباب بإحكام، أو عدم فتح الباب بعد انتهاء الغسيل، أو احتراق ترياك القفل على البوردة.',
+                tip: 'تجنب محاولة فتح الباب بالقوة أثناء عمل الغسالة؛ لأن كسر لسان القفل قد يتلف الحافة البلاستيكية للباب ويمنع تفعيل مفتاح الأمان.'
+            },
+            water_level: {
+                title: '4. صمام دخول المياه وحساس مستوى المياه (Water Valve & Pressure Switch)',
+                voltage: 'الصمام: 220V AC (3.5kΩ–4.5kΩ) — حساس المستوى: 5V DC بتردد 21.5–26.5 kHz',
+                components: 'صمام سولينويد مزدوج أو ثلاثي بفلتر شبكي، درج المسحوق، غرفة الهواء السفلية (Air Trap)، خرطوم الهواء الرفيع، وحساس مستوى المياه.',
+                faults: 'عدم سحب المياه (كود IE / 4E) بسبب انسداد الفلتر الشبكي بالرواسب أو تلف ملف الصمام، أو استمرار سحب المياه دون توقف بسبب ثقب خرطوم البريشر سويتش.',
+                tip: 'نظف المصفاة الشبكية الصغيرة الموجودة داخل مدخل صمام المياه عند كل صيانة؛ فانسدادها بالرمال والصدأ هو السبب الأول لبطء سحب المياه.'
+            },
+            heater_ntc: {
+                title: '5. سخان المياه وحساس الحرارة (Tubular Heater & NTC Thermistor)',
+                voltage: 'السخان: 220V AC (25Ω–32Ω) — حساس NTC: 4.8kΩ–12kΩ عند 25°C',
+                components: 'سخان أنبوبي بقدرة 1800W–2000W مزود بفيوز حراري داخلي، وحساس حرارة NTC مدمج في قاعدة السخان.',
+                faults: 'فصل قاطع الكهرباء الرئيسي (الأيرث ليكج) بعد 10 دقائق من بدء الغسيل بسبب تآكل غلاف السخان وتسريب الكهرباء للماء، أو طول مدة البرنامج لعدم التسخين.',
+                tip: 'افحص السخان دائماً على أعلى تدريج للأوم (20MΩ) بين أحد أطرافه وجسمه المعدني؛ أي قراءة أقل من اللانهاية تعني وجود تسريب أرضي يستوجب تغييره فوراً.'
+            },
+            motor_drum: {
+                title: '6. المحرك، الحلة، ونظام التعليق (Motor, Bearings & Suspension)',
+                voltage: 'محرك شربون: 220V (Tacho: 60–180Ω) | إنفرتر BLDC: 3-Phase (U-V-W: 5–15Ω)',
+                components: 'المحرك (Universal أو Direct Drive)، حساس السرعة (Tacho أو Hall Sensor)، السير، الحلة الداخلية، الصليبة، طقم الرومان بلي والأويل سيل، والمساعدين.',
+                faults: 'عدم دوران الحلة بسبب تآكل الشربون أو تلف حساس الهول، أو صوت طحن وهدير مرعب أثناء العصر بسبب تلف رومان البلي وتسرب الماء من الأويل سيل.',
+                tip: 'عند استبدال طقم رومان بلي الحلة، استبدل دائماً الرومان الداخلي والخارجي والأويل سيل معاً كطقم كامل ولا تستبدل قطعة واحدة فقط.'
+            },
+            drain: {
+                title: '7. مضخة التصريف وفلتر الشوائب (Drain Pump & Lint Filter)',
+                voltage: '220V AC (150Ω–220Ω) أو 30V DC (مضخة مغناطيسية متزامنة)',
+                components: 'مضخة طرد مركزي بمغناطيس دائم، فلتر الشوائب والعملات المعدنية الأمامي، وخرطوم الصرف الخلفي.',
+                faults: 'توقف الغسالة قبل مرحلة العصر مع ظهور كود (OE / 5E) وبقاء المياه داخل الحوض بسبب انسداد الفلتر أو تآكل عمود مروحة المضخة.',
+                tip: 'تأكد من أن ارتفاع نهاية خرطوم الصرف لا يقل عن 60 سم ولا يزيد عن 90 سم عن سطح الأرض؛ انخفاض الخرطوم للأرض يسبب تسرب الماء تلقائياً أثناء التعبئة (Siphoning)!'
+            }
+        };
+
+        // ==================== 3. قاعدة بيانات أعطال الغسالات ====================
+        const faultDatabase = [
+            {
+                code: 'OE / 5E (No Drain)',
+                name: 'الغسالة لا تصرف المياه وتتوقف قبل مرحلة العصر',
+                category: 'water',
+                severity: 'شائع جداً',
+                causes: 'انسداد فلتر الطلمبة بالعملات المعدنية والوبر، احتراق ملف مضخة التصريف، تآكل جلبة مروحة المضخة (تدور وتقف تحت الحمل)، أو تلف ترياك المضخة بالبوردة.',
+                steps: [
+                    'افتح باب الفلتر السفلي، صرّف الماء ونظف الفلتر وتأكد من حرية دوران مروحة المضخة بإصبعك.',
+                    'قس مقاومة ملف مضخة التصريف بالأومميتر (150Ω–220Ω) وتأكد من وصول جهد 220V إليها أثناء وضع التصريف.',
+                    'إذا كان الجهد يصل والمروحة تهتز دون دوران منتظم، استبدل مضخة التصريف فوراً.'
+                ]
+            },
+            {
+                code: 'IE / 4E (No Water)',
+                name: 'الغسالة لا تسحب المياه عند بدء البرنامج',
+                category: 'water',
+                severity: 'شائع جداً',
+                causes: 'انقطاع المياه أو ضعف ضغطها، انسداد المصفاة الشبكية لصمام الدخول، احتراق ملف صمام الدخول، أو عدم إغلاق قفل الباب.',
+                steps: [
+                    'تأكد أولاً من أن الباب يُقفل بإحكام ويُصدر صوت التكة الميكانيكية (لأن البوردة لا تفتح الصمام قبل تأكيد قفل الباب).',
+                    'فك خرطوم المياه من خلف الغسالة ونظف المصفاة الشبكية الدقيقة لصمام الدخول.',
+                    'قس مقاومة ملفات صمام الدخول بالأوم (3.5kΩ–4.5kΩ) واستبدل الصمام إذا كان الملف قاطعاً.'
+                ]
+            },
+            {
+                code: 'No Spin / LE / 3E',
+                name: 'الحلة لا تدور في الغسيل أو العصر مع سماع صوت المضخة',
+                category: 'spin',
+                severity: 'حرج',
+                causes: 'في غسالات الشربون: تآكل الفرش الكربونية أو انقطاع السير؛ وفي غسالات الإنفرتر Direct Drive: تلف حساس الهول (Hall Sensor) أو ضعف لحامات وحدة IPM.',
+                steps: [
+                    'افحص السير الخلفي وتأكد من عدم سقوطه أو انقطاعه (في الموديلات ذات السير).',
+                    'في محرك الشربون: فك الشربون وتأكد أن طوله يزيد عن 1.5 سم، وقس مقاومة ملف التاكو (60Ω–180Ω).',
+                    'في غسالات Direct Drive: افحص حساس الهول (Hall Sensor) وتأكد من تساوي مقاومة أطراف المحرك U-V-W.'
+                ]
+            },
+            {
+                code: 'Loud Noise / Bearings',
+                name: 'صوت هدير وطقطقة مرتفعة جداً أثناء العصر مع اهتزاز عنيف',
+                category: 'spin',
+                severity: 'عالي',
+                causes: 'تلف طقم رومان بلي الحلة والأويل سيل، أو تلف ممتصات الصدمات السفلية (Shock Absorbers)، أو كسر أحد أذرع صليبة الحلة.',
+                steps: [
+                    'افتح باب الغسالة وارفع الحلة الداخلية للأعلى والأسفل بيدك؛ وجود فراغ وطقطقة يؤكد تلف رومان البلي.',
+                    'قم بتدوير الحلة بيدك بسرعة؛ سماع صوت احتكاك خشن مع وجود آثار صدأ خلف الحوض يستوجب تغيير طقم البلي والأويل سيل.',
+                    'اضغط على الحوض لأسفل؛ إذا ارتد بسرعة كالزنبرك دون مقاومة فالمساعدين تالفين.'
+                ]
+            },
+            {
+                code: 'dE / dC (Door Error)',
+                name: 'ظهور كود خطأ الباب (dE) وعدم بدء الغسالة بالعمل',
+                category: 'pcb',
+                severity: 'متوسط',
+                causes: 'تلف قفل الباب (Door Lock)، كسر خطاف لسان الباب، أو تلف دائرة قيادة القفل (الترياك والمقاومات) على اللوحة الإلكترونية.',
+                steps: [
+                    'افحص خطاف الباب البلاستيكي وتأكد من دخوله السليم داخل فتحة قفل الباب.',
+                    'افحص وصول جهد 220V إلى طرفي ملف القفل (L و N) عند الضغط على زر البدء (Start).',
+                    'إذا وصل الجهد للقفل ولم يغلق الدائرة على الطرف الثالث (C)، استبدل قفل الباب فوراً.'
+                ]
+            },
+            {
+                code: 'Earth Trip / HE',
+                name: 'الغسالة تفصل قاطع الكهرباء (الأيرث) أثناء الغسيل أو لا تسخن الماء',
+                category: 'heating',
+                severity: 'حرج',
+                causes: 'تآكل جسم سخان المياه المعدني وحدوث تسريب كهربائي للماء، أو احتراق ملف السخان أو تلف حساس NTC.',
+                steps: [
+                    'افصل فيشة الغسالة واسحب أسلاك سخان المياه، ثم قس العزل بين أطراف السخان وجسمه المعدني على وضع 20MΩ.',
+                    'وجود أي قراءة أوم مع الجسم يؤكد تسريب السخان للكهرباء ويجب استبداله بآخر جديد.',
+                    'قس مقاومة السخان (25Ω–32Ω) ومقاومة حساس NTC المدمج معه (5kΩ–12kΩ).'
+                ]
+            },
+            {
+                code: 'Overfilling / Overflow',
+                name: 'استمرار سحب المياه دون توقف حتى فيضان الماء من الدرج أو الباب',
+                category: 'water',
+                severity: 'عالي',
+                causes: 'ثقب أو انفلات خرطوم هواء البريشر سويتش، انسداد غرفة الهواء السفلية، تلف حساس مستوى المياه، أو التصاق صمام الدخول مفتوحاً.',
+                steps: [
+                    'افصل الكهرباء عن الغسالة فوراً؛ إذا استمر دخول الماء والغسالة مفصولة من الكهرباء، فصمام الدخول تالف ميكانيكياً ويجب تغييره.',
+                    'إذا توقف الماء بفصل الكهرباء، افحص خرطوم حساس مستوى المياه ونظف غرفة الهواء (Air Trap) من ترسبات الصابون.',
+                    'تأكد من سلامة فيشة وأسلاك حساس مستوى المياه الواصلة للبوردة.'
+                ]
+            },
+            {
+                code: 'Dead Board / No Power',
+                name: 'انطفاء الغسالة بالكامل وعدم إضاءة الشاشة عند الضغط على زر التشغيل',
+                category: 'pcb',
+                severity: 'حرج',
+                causes: 'انقطاع الكهرباء عند المقبس، تلف فلتر التشويش EMI، أو احتراق دائرة الباور (SMPS IC والمقاومة الفيوزية) على اللوحة الإلكترونية.',
+                steps: [
+                    'تأكد من وجود 220V AC عند مخرج فلتر التشويش EMI الداخل إلى اللوحة الإلكترونية.',
+                    'افحص المقاومة الفيوزية (22Ω–47Ω) وأي سي التقطيع (LNK / TNY) ومكثفات التنعيم على البوردة.',
+                    'استبدل المقاومة الفيوزية وأي سي الباور والمكثفات التالفة ثم اختبر البوردة على لمبة السيريا.'
+                ]
+            }
+        ];
+
+        // ==================== 4. أسئلة الاختبار التقييمي ====================
+        const quizQuestions = [
+            {
+                q: '1. عند فحص سخان المياه (Tubular Heater) في الغسالة الأوتوماتيكية، ما القراءة السليمة بين طرفيه وبين أي طرف وجسمه المعدني؟',
+                options: [
+                    '0 Ω بين الطرفين و 25 Ω مع الجسم',
+                    'حوالي 25Ω إلى 32Ω بين الطرفين، ومقاومة لا نهائية (OL) مع الجسم المعدني',
+                    '4.5 kΩ بين الطرفين و 10 Ω مع الجسم',
+                    '150 Ω بين الطرفين'
+                ],
+                answer: 1,
+                explanation: 'السخان السليم بقدرة 2000W يعطي مقاومة 25Ω-32Ω بين طرفيه، ويجب أن يكون معزولاً تماماً عن جسمه المعدني (OL) لمنع الصعق الكهربائي.'
+            },
+            {
+                q: '2. ما الوظيفة الأساسية لملف التاكو (Tachometer Coil) المثبت في مؤخرة محرك الشربون؟',
+                options: [
+                    'تسخين مياه الغسيل',
+                    'قياس سرعة دوران المحرك وإرسال إشارة تغذية راجعة للوحة الإلكترونية للتحكم بالسرعة',
+                    'فتح صمام دخول المياه',
+                    'قفل باب الغسالة'
+                ],
+                answer: 1,
+                explanation: 'يولد ملف التاكو جهداً متردداً يتناسب مع سرعة دوران المحرك، وتعتمد عليه البوردة لتثبيت السرعة؛ وتلفه يجعل المحرك ينطلق بأقصى سرعة فجأة.'
+            },
+            {
+                q: '3. غسالة أوتوماتيكية لا تصرف المياه وتظهر كود (OE / 5E) قبل مرحلة العصر؛ ما الخطوة التشخيصية الأولى؟',
+                options: [
+                    'تغيير رومان بلي الحلة فوراً',
+                    'فحص وتنظيف فلتر الطلمبة السفلي والتأكد من حرية دوران مروحة مضخة التصريف ووصول 220V إليها',
+                    'استبدال صمام دخول المياه',
+                    'تغيير سخان المياه'
+                ],
+                answer: 1,
+                explanation: 'انسداد الفلتر بالعملات المعدنية والوبر أو تلف مضخة التصريف هو السبب المباشر لعدم طرد المياه وظهور كود OE/5E.'
+            },
+            {
+                q: '4. ما السبب الرئيسي لظهور صوت هدير وطقطقة مرتفعة جداً أثناء العصر مع وجود آثار صدأ خلف حوض الغسالة؟',
+                options: [
+                    'تلف صمام دخول المياه',
+                    'تلف الأويل سيل (Oil Seal) وتسرب المياه إلى طقم رومان بلي الحلة مما أدى لتآكله',
+                    'انخفاض ضغط المياه في المنزل',
+                    'تلف حساس الحرارة NTC'
+                ],
+                answer: 1,
+                explanation: 'تآكل مانع التسرب المائي (Oil Seal) يسمح بوصول المياه والمنظفات إلى رومان البلي فيتلف ويصدر صوتاً مرتفعاً أثناء الدوران السريع.'
+            },
+            {
+                q: '5. كيف يعمل حساس مستوى المياه الإلكتروني (Analog Pressure Switch) في الغسالات الحديثة؟',
+                options: [
+                    'يغير تردد الإشارة الخارجة منه (من ~26.5 kHz فارغ إلى ~21.5 kHz ممتلئ) تبعاً لضغط الهواء القادم من خرطوم الحوض',
+                    'يقيس درجة حرارة الماء بالأوم',
+                    'يعمل بجهد 220V مباشر لتشغيل السخان',
+                    'يقيس سرعة دوران الحلة'
+                ],
+                answer: 0,
+                explanation: 'يرتفع ضغط الهواء داخل الخرطوم الرفيع مع ارتفاع منسوب الماء، مما يغير موضع القلب الفيريتي داخل ملف الحساس فيتغير التردد (Hz) المرسل للمعالج.'
+            },
+            {
+                q: '6. في غسالات الدفع المباشر (Inverter Direct Drive)، ما القطعة المسؤولة عن تحديد موضع واتجاه دوران الحلة وإرسال نبضاتها للمعالج؟',
+                options: [
+                    'الفرش الكربونية (الشربون)',
+                    'حساس الهول (Hall Sensor) المثبت على ملفات العضو الثابت (Stator)',
+                    'سير نقل الحركة',
+                    'فلتر التشويش EMI'
+                ],
+                answer: 1,
+                explanation: 'تعتمد محركات Direct Drive على حساس الهول لقراءة حركة أقطاب المغناطيس، وتلفه يؤدي لتوقف المحرك وظهور كود LE.'
+            },
+            {
+                q: '7. إذا استمرت الغسالة بسحب المياه إلى داخل الحلة حتى وهي مفصولة تماماً من فيشة الكهرباء، فما العطل المؤكد؟',
+                options: [
+                    'تلف اللوحة الإلكترونية (PCB)',
+                    'تلف ميكانيكي في صمام دخول المياه (عدم إغلاق الرداخ المطاطي للصمام)',
+                    'احتراق مضخة التصريف',
+                    'تلف قفل الباب'
+                ],
+                answer: 1,
+                explanation: 'بما أن الكهرباء مفصولة عن الغسالة ولا يوجد جهد على ملف الصمام، فإن مرور الماء يعني تلف الصمام ميكانيكياً وبقاءه مفتوحاً.'
+            },
+            {
+                q: '8. لماذا يُشترط ألا يقل ارتفاع نهاية خرطوم تصريف المياه خلف الغسالة عن 60 سم من مستوى الأرض؟',
+                options: [
+                    'لتبريد مضخة التصريف',
+                    'لمنع ظاهرة التفريغ الذاتي (Siphoning) وتسرب المياه للخارج تلقائياً أثناء سحب الغسالة للماء',
+                    'لزيادة سرعة العصر',
+                    'لحماية سخان المياه من التكلس'
+                ],
+                answer: 1,
+                explanation: 'إذا وُضع خرطوم الصرف منخفضاً على الأرض، ستخرج المياه من الحوض بالجاذبية أثناء التعبئة وتدخل الغسالة في حلقة سحب وصرف لا تنتهي.'
+            }
+        ];
+
+        // ==================== 5. وظائف التنقل وتحديث الواجهة ====================
+        function initApp() {
+            if (state.darkMode) {
+                document.documentElement.classList.add('dark');
+            }
+            renderSidebar();
+            updateProgressUI();
+            navigateTo(state.currentSection);
+            selectStage('emi_power');
+            renderFaults(faultDatabase);
+            renderQuiz();
+        }
+
+        function toggleTheme() {
+            state.darkMode = !state.darkMode;
+            localStorage.setItem('washing_dark_mode', state.darkMode);
+            document.documentElement.classList.toggle('dark', state.darkMode);
+            if (state.currentSection === 'lab-tester') {
+                updateTesterSimulation();
+            }
+        }
+
+        function renderSidebar() {
+            const navList = document.getElementById('nav-list');
+            navList.innerHTML = unitsMeta.map(unit => {
+                const isCompleted = state.completedUnits.includes(unit.id);
+                const isActive = state.currentSection === unit.id;
+                return `
+                    <button onclick="navigateTo('${unit.id}')" class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-right text-sm transition ${
+                        isActive 
+                        ? 'bg-sky-600 text-white font-bold shadow-md shadow-sky-500/20' 
+                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium'
+                    }">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${
+                                isActive 
+                                ? 'bg-white/20 text-white' 
+                                : isCompleted 
+                                    ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400' 
+                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
+                            }">${isCompleted ? '✓' : unit.num}</span>
+                            <span class="truncate">${unit.title}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function navigateTo(sectionId) {
+            state.currentSection = sectionId;
+            document.querySelectorAll('.course-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById('section-' + sectionId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+            renderSidebar();
+            closeMobileMenu();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (sectionId === 'lab-tester') {
+                setTimeout(updateTesterSimulation, 50);
+            }
+        }
+
+        function completeUnit(unitId, nextSectionId) {
+            if (!state.completedUnits.includes(unitId)) {
+                state.completedUnits.push(unitId);
+                localStorage.setItem('washing_completed_units', JSON.stringify(state.completedUnits));
+                showToast('أحسنت! تم تسجيل إتمام الوحدة بنجاح 🎉', 'success');
+            }
+            updateProgressUI();
+            if (nextSectionId) {
+                navigateTo(nextSectionId);
+            }
+        }
+
+        function updateProgressUI() {
+            const totalSteps = unitsMeta.length + 1;
+            const doneSteps = state.completedUnits.length + (state.quizPassed ? 1 : 0);
+            const percent = Math.round((doneSteps / totalSteps) * 100);
+
+            document.getElementById('progress-percentage').textContent = percent + '%';
+            document.getElementById('progress-bar').style.width = percent + '%';
+
+            const textEl = document.getElementById('progress-text');
+            if (percent === 100) {
+                textEl.textContent = 'مبارك! لقد أتممت المنهاج التدريبي والاختبار بنجاح.';
+            } else {
+                textEl.textContent = `أنجزت ${state.completedUnits.length} من 5 وحدات ${state.quizPassed ? '+ اجتياز الاختبار' : ''}`;
+            }
+        }
+
+        function resetProgress() {
+            state.completedUnits = [];
+            state.quizPassed = false;
+            localStorage.removeItem('washing_completed_units');
+            localStorage.removeItem('washing_quiz_passed');
+            renderSidebar();
+            updateProgressUI();
+            resetQuiz();
+            showToast('تمت إعادة تعيين سجل التقدم.', 'info');
+        }
+
+        // ==================== 6. قائمة الهواتف ====================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.remove('translate-x-full');
+            backdrop.classList.remove('hidden');
+        });
+
+        function closeMobileMenu() {
+            sidebar.classList.add('translate-x-full');
+            backdrop.classList.add('hidden');
+        }
+
+        // ==================== 7. محاكي فحص القطع وحساس مستوى المياه ====================
+        let testerMode = 'parts';
+        let partCondition = 'normal';
+
+        const partsSpecs = {
+            heater: {
+                name: 'سخان المياه (2000W)',
+                normalOhm: '27.5 Ω',
+                diagNormal: 'مقاومة السخان مثالية (25Ω–32Ω)؛ يسخن الماء بكفاءة دون تسريب أرضي.',
+                diagOpen: 'ملف السخان قاطع (OL)؛ الغسالة تكمل البرنامج بماء بارد أو تظهر كود خطأ HE.',
+                diagShort: 'تسريب أرضي مع الجسم (45 Ω)؛ يفصل قاطع الكهرباء الرئيسي (الأيرث) بمجرد بدء التسخين.'
+            },
+            valve: {
+                name: 'صمام دخول المياه (Solenoid)',
+                normalOhm: '3.95 kΩ',
+                diagNormal: 'مقاومة ملف الصمام قياسية (3.5kΩ–4.5kΩ)؛ يفتح بوابات المياه بسلاسة.',
+                diagOpen: 'احتراق ملف الصمام (OL)؛ الغسالة لا تسحب المياه وتظهر كود IE / 4E.',
+                diagShort: 'قصر في ملف الصمام (12 Ω)؛ يسبب تلف ترياك الصمام على اللوحة الإلكترونية.'
+            },
+            pump: {
+                name: 'مضخة تصريف المياه (Drain Pump)',
+                normalOhm: '185.0 Ω',
+                diagNormal: 'مقاومة ملف المضخة مثالية (150Ω–220Ω)؛ تطرد المياه بقوة قبل العصر.',
+                diagOpen: 'احتراق ملف المضخة (OL)؛ تبقى المياه داخل الحوض وتظهر الغسالة كود OE / 5E.',
+                diagShort: 'قصر في ملف المضخة (8 Ω)؛ يحرق ترياك مضخة الصرف على البوردة فوراً.'
+            },
+            tacho: {
+                name: 'ملف التاكو (Tachometer)',
+                normalOhm: '115.0 Ω',
+                diagNormal: 'ملف التاكو سليم (60Ω–180Ω)؛ يرسل نبضات السرعة بدقة للمعالج.',
+                diagOpen: 'قطع في ملف التاكو (OL)؛ يدور المحرك بأقصى سرعة فجأة ثم يتوقف بكود خطأ 3E.',
+                diagShort: 'قصر في ملف التاكو (3 Ω)؛ تفقد البوردة قراءة سرعة دوران الحلة.'
+            }
+        };
+
+        function switchTesterMode(mode) {
+            testerMode = mode;
+            const btnParts = document.getElementById('mode-btn-parts');
+            const btnLevel = document.getElementById('mode-btn-level');
+            const ctrlParts = document.getElementById('controls-parts');
+            const ctrlLevel = document.getElementById('controls-level');
+            const titleEl = document.getElementById('canvas-header-title');
+
+            if (mode === 'parts') {
+                btnParts.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow transition';
+                btnLevel.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+                ctrlParts.classList.remove('hidden');
+                ctrlLevel.classList.add('hidden');
+                titleEl.textContent = 'محاكاة الفحص بالملتيميتر الرقمي (Digital Multimeter)';
+            } else {
+                btnLevel.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow transition';
+                btnParts.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+                ctrlLevel.classList.remove('hidden');
+                ctrlParts.classList.add('hidden');
+                titleEl.textContent = 'محاكاة منسوب المياه في الحوض وتردد حساس المستوى (Hz)';
+            }
+            updateTesterSimulation();
+        }
+
+        function setPartCondition(cond) {
+            partCondition = cond;
+            ['normal', 'open', 'short'].forEach(c => {
+                const btn = document.getElementById('cond-btn-' + c);
+                if (c === cond) {
+                    btn.className = 'py-2.5 rounded-xl text-xs font-bold bg-sky-600 text-white border border-sky-600';
+                } else {
+                    btn.className = 'py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-tech-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+                }
+            });
+            updateTesterSimulation();
+        }
+
+        function updateTesterSimulation() {
+            const canvas = document.getElementById('testerCanvas');
+            if (!canvas) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width * window.devicePixelRatio;
+            canvas.height = rect.height * window.devicePixelRatio;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+
+            const w = rect.width;
+            const h = rect.height;
+            ctx.clearRect(0, 0, w, h);
+
+            if (testerMode === 'parts') {
+                const partKey = document.getElementById('part-select').value;
+                const spec = partsSpecs[partKey];
+
+                let ohmText = spec.normalOhm;
+                let gndText = 'OL (معزول)';
+                let diagText = spec.diagNormal;
+                let meterColor = '#34d399';
+
+                if (partCondition === 'open') {
+                    ohmText = 'OL (مفتوح)';
+                    diagText = spec.diagOpen;
+                    meterColor = '#f43f5e';
+                } else if (partCondition === 'short') {
+                    ohmText = partKey === 'heater' ? '27.5 Ω' : '8.0 Ω (قصر)';
+                    gndText = partKey === 'heater' ? '45 Ω (تفويت!)' : 'OL';
+                    diagText = spec.diagShort;
+                    meterColor = '#fbbf24';
+                }
+
+                document.getElementById('stat-part-ohm').textContent = ohmText;
+                document.getElementById('stat-part-gnd').textContent = gndText;
+                document.getElementById('stat-part-diag').textContent = diagText;
+
+                // رسم جسم الملتيميتر الرقمي الاحترافي
+                const mW = Math.min(280, w - 40);
+                const mH = h - 30;
+                const mX = (w - mW) / 2;
+                const mY = 15;
+
+                ctx.fillStyle = '#0f172a';
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.roundRect(mX, mY, mW, mH, 20);
+                ctx.fill();
+                ctx.stroke();
+
+                // شاشة LCD الخاصة بالملتيميتر
+                ctx.fillStyle = '#1e293b';
+                ctx.beginPath();
+                ctx.roundRect(mX + 20, mY + 22, mW - 40, 75, 12);
+                ctx.fill();
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = 'bold 11px Tajawal';
+                ctx.fillText(`قياس: ${spec.name}`, mX + 32, mY + 42);
+
+                ctx.fillStyle = meterColor;
+                ctx.font = 'bold 24px monospace';
+                ctx.fillText(ohmText, mX + 32, mY + 76);
+
+                // قرص اختيار وضع الأوم
+                const dialX = mX + mW / 2;
+                const dialY = mY + mH * 0.62;
+                ctx.fillStyle = '#334155';
+                ctx.beginPath();
+                ctx.arc(dialX, dialY, 36, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(dialX, dialY);
+                ctx.lineTo(dialX - 22, dialY - 22);
+                ctx.stroke();
+
+                ctx.fillStyle = '#fbbf24';
+                ctx.font = 'bold 12px monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText('Ω (OHM MODE)', dialX, dialY + 52);
+                ctx.textAlign = 'right';
+            } else {
+                // وضع محاكاة منسوب المياه وحساس المستوى
+                const levelPct = parseInt(document.getElementById('water-level-slider').value);
+                const freqKhz = (26.5 - (levelPct / 100) * 5.0).toFixed(2);
+
+                let levelLabel = 'فارغ (Empty)';
+                let valveStatus = 'مفتوح (سحب ماء)';
+                let valveColor = 'text-amber-500';
+                let diagMsg = 'الحوض فارغ (26.5 kHz)؛ ترسل البوردة جهد 220V لفتح صمام دخول المياه.';
+
+                if (levelPct >= 85) {
+                    levelLabel = `${levelPct}% (مرتفع جداً!)`;
+                    valveStatus = 'تشغيل الطلمبة فوراً!';
+                    valveColor = 'text-rose-500';
+                    diagMsg = '⚠️ تحذير مستوى فيضان (Overflow Protection): تشغل البوردة مضخة الصرف إجبارياً لطرد الماء الزائد.';
+                } else if (levelPct >= 35) {
+                    levelLabel = `${levelPct}% (ممتلئ للغسيل)`;
+                    valveStatus = 'مغلق (اكتمل)';
+                    valveColor = 'text-emerald-600 dark:text-emerald-400';
+                    diagMsg = `✓ وصل منسوب المياه للمستوى المطلوب (${freqKhz} kHz)؛ تغلق البوردة صمام المياه وتبدأ بتشغيل المحرك والسخان.`;
+                } else if (levelPct > 0) {
+                    levelLabel = `${levelPct}% (جارٍ التعبئة)`;
+                }
+
+                document.getElementById('water-level-val').textContent = levelLabel;
+                document.getElementById('stat-level-hz').textContent = `${freqKhz} kHz`;
+                const vEl = document.getElementById('stat-valve-cmd');
+                vEl.textContent = valveStatus;
+                vEl.className = `text-sm font-extrabold ${valveColor}`;
+                document.getElementById('level-diag-text').textContent = diagMsg;
+
+                // رسم حوض الغسالة ومنسوب الماء
+                const tubX = w * 0.25;
+                const tubY = 30;
+                const tubW = w * 0.5;
+                const tubH = h - 75;
+
+                // جسم الحوض
+                ctx.fillStyle = '#0f172a';
+                ctx.strokeStyle = '#475569';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.roundRect(tubX, tubY, tubW, tubH, 24);
+                ctx.fill();
+                ctx.stroke();
+
+                // الماء داخل الحوض
+                if (levelPct > 0) {
+                    const waterH = ((tubH - 12) * levelPct) / 100;
+                    const grad = ctx.createLinearGradient(0, tubY + tubH - waterH, 0, tubY + tubH);
+                    grad.addColorStop(0, 'rgba(56, 189, 248, 0.75)');
+                    grad.addColorStop(1, 'rgba(2, 132, 199, 0.95)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.roundRect(tubX + 6, tubY + tubH - 6 - waterH, tubW - 12, waterH, 18);
+                    ctx.fill();
+                }
+
+                // عرض التردد فوق الحوض
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 14px Tajawal';
+                ctx.textAlign = 'center';
+                ctx.fillText(`تردد حساس المستوى: ${freqKhz} kHz`, w / 2, tubY + tubH + 26);
+                ctx.textAlign = 'right';
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            if (state.currentSection === 'lab-tester') updateTesterSimulation();
+        });
+
+        // ==================== 8. المخطط التفاعلي لمراحل الغسالة ====================
+        function selectStage(stageKey) {
+            document.querySelectorAll('.stage-card').forEach(btn => {
+                btn.classList.remove('border-sky-400', 'bg-slate-700', 'active-stage');
+                btn.classList.add('border-slate-700');
+            });
+            const activeBtn = document.getElementById('stage-btn-' + stageKey);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-slate-700');
+                activeBtn.classList.add('border-sky-400', 'bg-slate-700', 'active-stage');
+            }
+
+            const data = washingStages[stageKey];
+            const panel = document.getElementById('stage-details-panel');
+            panel.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-700">
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">${data.title}</h3>
+                        <span class="px-3 py-1 rounded-xl bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 text-xs font-bold font-mono">${data.voltage}</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                            <span class="font-bold text-sky-600 dark:text-sky-400 block mb-1">🔧 المكونات الرئيسية في هذه المرحلة:</span>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">${data.components}</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                            <span class="font-bold text-rose-600 dark:text-rose-400 block mb-1">⚠️ أشهر الأعطال في هذه المرحلة:</span>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">${data.faults}</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-900 dark:text-emerald-200">
+                        <strong>💡 نصيحة الخبير الميدانية:</strong> ${data.tip}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== 9. مشخّص أعطال الغسالات ====================
+        let currentFaultCategory = 'all';
+
+        function setFaultCategory(cat) {
+            currentFaultCategory = cat;
+            document.querySelectorAll('.fault-cat-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+            });
+            event.target.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+            event.target.classList.add('bg-sky-600', 'text-white');
+            filterFaults();
+        }
+
+        function filterFaults() {
+            const query = document.getElementById('fault-search').value.trim().toLowerCase();
+            const filtered = faultDatabase.filter(item => {
+                const matchCat = currentFaultCategory === 'all' || item.category === currentFaultCategory;
+                const matchText = item.code.toLowerCase().includes(query) ||
+                                  item.name.toLowerCase().includes(query) ||
+                                  item.causes.toLowerCase().includes(query);
+                return matchCat && matchText;
+            });
+            renderFaults(filtered);
+        }
+
+        function renderFaults(list) {
+            const grid = document.getElementById('faults-grid');
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400">لا توجد نتائج مطابقة لبحثك. جرّب كلمة أخرى مثل "OE" أو "عصر" أو "الباب" أو "سخان".</div>`;
+                return;
+            }
+            grid.innerHTML = list.map(f => `
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-xl bg-rose-500 text-white font-mono font-extrabold text-xs">${f.code}</span>
+                            <span class="text-xs font-bold text-slate-400">الأولوية: ${f.severity}</span>
+                        </div>
+                        <h4 class="font-bold text-base text-slate-900 dark:text-white mb-2">${f.name}</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3"><strong>السبب المحتمل:</strong> ${f.causes}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-200 dark:border-slate-700">
+                        <span class="text-xs font-bold text-sky-600 dark:text-sky-400 block mb-1.5">خطوات الفحص والإصلاح:</span>
+                        <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc list-inside">
+                            ${f.steps.map(s => `<li>${s}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== 10. الاختبار التقييمي ====================
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizQuestions.map((item, qIdx) => `
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700" id="q-block-${qIdx}">
+                    <h4 class="font-bold text-base mb-3 text-slate-900 dark:text-white">${item.q}</h4>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-sky-500 transition">
+                                <input type="radio" name="quiz-q-${qIdx}" value="${oIdx}" class="w-4 h-4 accent-sky-600">
+                                <span class="text-sm">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="q-feedback-${qIdx}" class="hidden mt-3 p-3 rounded-xl text-xs leading-relaxed"></div>
+                </div>
+            `).join('');
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            let answeredCount = 0;
+
+            quizQuestions.forEach((item, qIdx) => {
+                const selected = document.querySelector(`input[name="quiz-q-${qIdx}"]:checked`);
+                const feedback = document.getElementById(`q-feedback-${qIdx}`);
+                feedback.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-300', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+
+                if (selected) {
+                    answeredCount++;
+                    const val = parseInt(selected.value);
+                    if (val === item.answer) {
+                        score++;
+                        feedback.classList.add('bg-emerald-100', 'text-emerald-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-300');
+                        feedback.innerHTML = `<strong>✓ إجابة صحيحة!</strong> ${item.explanation}`;
+                    } else {
+                        feedback.classList.add('bg-rose-100', 'text-rose-800', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+                        feedback.innerHTML = `<strong>✗ إجابة غير صحيحة.</strong> الإجابة الصحيحة هي: <em>${item.options[item.answer]}</em>.<br>${item.explanation}`;
+                    }
+                } else {
+                    feedback.classList.add('bg-rose-100', 'text-rose-800', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+                    feedback.innerHTML = `يرجى اختيار إجابة لهذا السؤال. التوضيح: ${item.explanation}`;
+                }
+            });
+
+            if (answeredCount < quizQuestions.length) {
+                showToast('يرجى الإجابة على جميع الأسئلة قبل عرض النتيجة النهائية.', 'warning');
+                return;
+            }
+
+            const resultBox = document.getElementById('quiz-result-box');
+            resultBox.classList.remove('hidden');
+            const percent = Math.round((score / quizQuestions.length) * 100);
+            resultBox.innerHTML = `النتيجة النهائية: ${score} من ${quizQuestions.length} (${percent}%) — ${percent >= 75 ? 'ممتاز! لقد اجتزت الاختبار بنجاح 🏆' : 'يُنصح بمراجعة الوحدات وإعادة المحاولة.'}`;
+
+            if (percent >= 75) {
+                state.quizPassed = true;
+                localStorage.setItem('washing_quiz_passed', 'true');
+                updateProgressUI();
+                showToast('مبارك! اجتزت اختبار الكفاءة بنجاح 🏆', 'success');
+            }
+        }
+
+        function resetQuiz() {
+            renderQuiz();
+            document.getElementById('quiz-result-box').classList.add('hidden');
+        }
+
+        // ==================== 11. نظام الإشعارات المخصص ====================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                warning: 'bg-amber-500 text-white',
+                info: 'bg-slate-800 text-white'
+            };
+            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-lg text-sm font-bold transition-all duration-300 transform translate-y-2 opacity-0`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // تشغيل التطبيق عند التحميل
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
