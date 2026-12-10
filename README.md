@@ -1,5 +1,4 @@
 ⚡ Electronics – Interactive Electronics Learning Platform
-<img width="720" height="1451" alt="Screenshot_٢٠٢٦١٢١٠_١٠١١٣٢_Chrome" src="https://github.com/user-attachments/assets/d94b20d5-0ffa-48da-8ff0-de977ac88906" />
 
 <img width="720" height="1451" alt="Screenshot_٢٠٢٦١٢١٠_١٠١١٣٢_Chrome" src="https://github.com/user-attachments/assets/8a7075bb-65ac-4309-9410-4be6ed7bae6f" />
 <img width="720" height="1343" alt="Screenshot_٢٠٢٦١٢١٠_١٠١٠٥٠_Chrome" src="https://github.com/user-attachments/assets/4a9f2026-40d4-44f5-b5ce-edfd893ab3bc" />
