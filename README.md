@@ -14,7 +14,8 @@
 🌐 Live Platform | رابط المنصة
 
 🔗 "Visit Electronics Platform | زيارة المنصة" (https://electronics.haythamzeidan.workers.dev/)
-
+أو على الرابط 
+https://wazefapress.github.io/-Electronics-Interactive-Electronics-Learning-Platform/
 ---
 
 📖 About the Project | نبذة عن المشروع
