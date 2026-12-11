@@ -1,0 +1,2389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية المعرفة | 30 مشروعاً تطبيقياً في الإلكترونيات وأردوينو وراسبيري باي</title>
+
+  <!-- وسوم تحسين محركات البحث (SEO) وبطاقات المشاركة الاجتماعية -->
+  <meta name="description" content="دليل تطبيقي شامل يضم 30 مشروعاً عملياً مجرباً للطلاب في الدارات الإلكترونية الأساسية، وأردوينو (Arduino)، وراسبيري باي (Raspberry Pi) مع مخططات التوصيل والأكواد الجاهزة." />
+  <meta name="keywords" content="أكاديمية المعرفة, مشاريع إلكترونيات, مشاريع أردوينو, مشاريع راسبيري باي, Arduino, Raspberry Pi, NE555, دوائر إلكترونية, برمجة, تعليم الإلكترونيات" />
+  <meta name="author" content="Haytham Zeidan" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#1e1b4b" />
+  <link rel="canonical" href="https://projects.haythamzeidan.workers.dev/" />
+
+  <!-- Open Graph / Facebook & WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:site_name" content="أكاديمية المعرفة" />
+  <meta property="og:title" content="أكاديمية المعرفة — 30 مشروعاً عملياً في الإلكترونيات وأردوينو وراسبيري باي" />
+  <meta property="og:description" content="مخططات توصيل تفصيلية وأكواد برمجية كاملة جاهزة للنسخ والتشغيل للطلاب والهواة." />
+  <meta property="og:url" content="https://projects.haythamzeidan.workers.dev/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="أكاديمية المعرفة — 30 مشروعاً عملياً للطلاب" />
+  <meta name="twitter:description" content="دليل عملي يجمع بين اللوحات الإلكترونية الأساسية، ومشاريع Arduino، ومشاريع Raspberry Pi." />
+
+  <!-- بيانات منظمة JSON-LD لمحركات البحث -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "أكاديمية المعرفة",
+    "url": "https://projects.haythamzeidan.workers.dev/",
+    "inLanguage": "ar",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "description": "دليل تطبيقي شامل يجمع بين الدارات الإلكترونية الأساسية على لوحات التجارب، ومشاريع أردوينو (Arduino)، ومشاريع راسبيري باي (Raspberry Pi) مع مخططات تفصيلية وأكواد جاهزة.",
+    "author": {
+      "@type": "Person",
+      "name": "Haytham Zeidan",
+      "url": "https://github.com/haythamzeidan"
+    }
+  }
+  </script>
+
+  <!-- إعداد Manifest ديناميكي لدعم التثبيت (PWA) -->
+  <link id="pwa-manifest" rel="manifest" />
+
+  <!-- خط تجوال/القاهرة العربي لوضوح القراءة في الواجهات التعليمية والبرمجية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    pre, code {
+      font-family: 'JetBrains Mono', monospace;
+      direction: ltr;
+      text-align: left;
+    }
+    /* تخصيص شريط التمرير للأكواد */
+    .code-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .code-scroll::-webkit-scrollbar-track {
+      background: #0f172a;
+      border-radius: 8px;
+    }
+    .code-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 8px;
+    }
+    .code-scroll::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-600 selection:text-white">
+
+  <!-- رأس التطبيق (Header) -->
+  <header class="bg-gradient-to-l from-slate-900 via-indigo-950 to-slate-900 text-white shadow-lg border-b border-indigo-800/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8">
+      <!-- الشريط العلوي: أزرار المشاركة والتثبيت أعلى التطبيق -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-white/10">
+        <div class="flex items-center gap-2 text-xs sm:text-sm text-indigo-200 font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>منصة المشاريع التطبيقية التفاعلية</span>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <!-- زر مشاركة التطبيق -->
+          <button
+            id="shareAppBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs sm:text-sm font-bold transition cursor-pointer shadow-sm"
+            title="مشاركة رابط التطبيق"
+          >
+            <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            <span>مشاركة</span>
+          </button>
+
+          <!-- زر تثبيت التطبيق -->
+          <button
+            id="installAppBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold transition cursor-pointer shadow-sm"
+            title="تثبيت التطبيق على جهازك"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+            <span id="installBtnText">تثبيت التطبيق</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold">
+            <span>30 مشروعاً عملياً مجرباً للطلاب</span>
+            <span>•</span>
+            <span>مخططات توصيل + أكواد كاملة</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+            أكاديمية المعرفة
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
+            دليل تطبيقي شامل يجمع بين الدارات الإلكترونية الأساسية على لوحات التجارب، ومشاريع أردوينو (Arduino)، ومشاريع راسبيري باي (Raspberry Pi) مع مخططات تفصيلية وأكواد جاهزة للنسخ والتشغيل.
+          </p>
+        </div>
+
+        <!-- بطاقة التقدم الدراسي -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 min-w-[260px]">
+          <div class="flex items-center justify-between text-sm mb-2">
+            <span class="text-slate-200 font-semibold">تقدمك في إنجاز المشاريع</span>
+            <span id="progressText" class="font-bold text-emerald-300">0 / 30 (0%)</span>
+          </div>
+          <div class="w-full bg-slate-800/90 rounded-full h-3 overflow-hidden border border-white/10">
+            <div id="progressBar" class="bg-gradient-to-r from-emerald-400 to-teal-300 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div class="mt-3 flex items-center justify-between text-xs text-slate-300">
+            <span id="favCountText">المفضلة: 0</span>
+            <button id="resetProgressBtn" type="button" class="text-rose-300 hover:text-rose-200 underline underline-offset-2 transition cursor-pointer">
+              إعادة ضبط التقدم
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- بطاقات الفئات الثلاث السريعة -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+        <button data-filter="electronics" type="button" class="category-summary-card text-right bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-4 transition cursor-pointer group">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/30">القسم الأول • 10 مشاريع</span>
+            <span class="text-amber-300 text-lg group-hover:-translate-x-1 transition-transform">←</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-bold text-white mt-2">اللوحات الإلكترونية والدارات الأساسية</h2>
+          <p class="text-xs text-slate-300 mt-1">ترانزستورات، NE555، LM393، LM7805، LM386، CD4017، TP4056 وH-Bridge.</p>
+        </button>
+
+        <button data-filter="arduino" type="button" class="category-summary-card text-right bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-4 transition cursor-pointer group">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-400/30">القسم الثاني • 10 مشاريع</span>
+            <span class="text-teal-300 text-lg group-hover:-translate-x-1 transition-transform">←</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-bold text-white mt-2">مشاريع أردوينو (Arduino)</h2>
+          <p class="text-xs text-slate-300 mt-1">حساسات المسافة والحرارة والتربة، شاشة LCD، محركات Servo وDC، روبوتات وقفل بكلمة مرور.</p>
+        </button>
+
+        <button data-filter="raspberry" type="button" class="category-summary-card text-right bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-4 transition cursor-pointer group">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-400/30">القسم الثالث • 10 مشاريع</span>
+            <span class="text-rose-300 text-lg group-hover:-translate-x-1 transition-transform">←</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-bold text-white mt-2">مشاريع راسبيري باي (Raspberry Pi)</h2>
+          <p class="text-xs text-slate-300 mt-1">بث كاميرا ويب، خادم NAS، لوحة عرض ومرآة ذكية، Flask وGPIO، OpenCV وMQTT.</p>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط التنقل السريع مباشرة بعد الـ Header -->
+  <div class="bg-indigo-50/90 border-b border-indigo-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+      <a
+        href="https://electronics.haythamzeidan.workers.dev/"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition group"
+      >
+        <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        <span>إلى الصفحة الرئيسية</span>
+      </a>
+      <span class="hidden sm:inline text-xs text-indigo-900/75 font-semibold">بوابة الإلكترونيات والأنظمة المدمجة</span>
+    </div>
+  </div>
+
+  <!-- شريط البحث والتصفية الثابت نسبياً -->
+  <section class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- أزرار التصفية -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="تصفية المشاريع">
+          <button data-filter="all" type="button" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition cursor-pointer">
+            الكل (30)
+          </button>
+          <button data-filter="electronics" type="button" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+            اللوحات الإلكترونية (10)
+          </button>
+          <button data-filter="arduino" type="button" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+            أردوينو Arduino (10)
+          </button>
+          <button data-filter="raspberry" type="button" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+            راسبيري باي (10)
+          </button>
+          <button data-filter="favorites" type="button" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+            ★ المفضلة
+          </button>
+          <button data-filter="completed" type="button" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+            ✓ المنجزة
+          </button>
+        </div>
+
+        <!-- حقل البحث الفوري وأدوات العرض -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="relative flex-1 sm:w-72">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="ابحث برقم المشروع أو اسم القطعة أو الكود..."
+              class="w-full pr-10 pl-4 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm transition"
+            />
+            <span class="absolute right-3 top-2.5 text-slate-400 pointer-events-none">🔍</span>
+            <button id="clearSearchBtn" type="button" title="مسح البحث" class="hidden absolute left-2.5 top-2 text-xs text-slate-400 hover:text-slate-700 px-1 cursor-pointer">✕</button>
+          </div>
+          <button id="expandAllBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap">
+            فتح الكل
+          </button>
+          <button id="collapseAllBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap">
+            طي الكل
+          </button>
+        </div>
+      </div>
+
+      <!-- شريط عداد النتائج النشطة -->
+      <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <div id="resultsSummary">عرض جميع المشاريع الثلاثين (30 مشروعاً)</div>
+        <div class="flex items-center gap-4">
+          <a href="#tips-section" class="text-indigo-600 hover:text-indigo-800 font-bold">↓ نصائح عملية لضمان نجاح المشاريع</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- المحتوى الرئيسي: قائمة المشاريع -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- رسالة عدم وجود نتائج -->
+    <div id="emptyState" class="hidden bg-white border border-slate-200 rounded-3xl p-10 text-center space-y-3 shadow-sm">
+      <div class="text-4xl">🔌</div>
+      <h3 class="text-xl font-bold text-slate-800">لم يتم العثور على مشاريع مطابقة</h3>
+      <p class="text-slate-500 text-sm max-w-md mx-auto">جرّب البحث بكلمة مختلفة مثل (NE555، HC-SR04، Flask، محرك، شاشة) أو أعد ضبط الفلاتر.</p>
+      <button id="resetFiltersBtn" type="button" class="mt-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition cursor-pointer">
+        عرض جميع المشاريع (30)
+      </button>
+    </div>
+
+    <!-- حاوية الأقسام والمشاريع -->
+    <div id="projectsContainer" class="space-y-12"></div>
+
+    <!-- قسم النصائح العملية لضمان نجاح المشاريع وكفاءتها -->
+    <section id="tips-section" class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 mb-2">إرشادات هندسية للطلاب</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">نصائح عملية لضمان نجاح المشاريع وكفاءتها</h2>
+        </div>
+        <span class="text-xs text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl font-semibold">أفضل الممارسات المعملية</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 font-extrabold flex items-center justify-center text-sm">1</span>
+            <h3 class="font-bold text-slate-900 text-base">ابدأ بالمحاكاة والجهد المنخفض</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            اختبر دوائر الأردوينو والأساسيات على محاكيات مثل Tinkercad قبل التوصيل الفعلي، وتجنب توصيل الجهد العالي مباشرة باللوحات.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-teal-100 text-teal-700 font-extrabold flex items-center justify-center text-sm">2</span>
+            <h3 class="font-bold text-slate-900 text-base">توحيد الأرضي (Common Ground)</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            عند ربط حساس أو مصدر طاقة خارجي مع أردوينو أو راسبيري باي، صل خط <code class="px-1.5 py-0.5 bg-slate-200 text-slate-800 rounded text-xs">GND</code> المشترك لتفادي القراءات العشوائية.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 font-extrabold flex items-center justify-center text-sm">3</span>
+            <h3 class="font-bold text-slate-900 text-base">احترم جهد GPIO في راسبيري باي</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            تعمل أطراف GPIO على <strong class="text-slate-900">3.3V</strong> فقط؛ أي جهد <strong class="text-slate-900">5V</strong> مباشر على منفذ إدخال قد يضر اللوحة، لذا استخدم مقسم جهد أو وحدة تحويل منطق عند الحاجة.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 font-extrabold flex items-center justify-center text-sm">4</span>
+            <h3 class="font-bold text-slate-900 text-base">الاختبار التدريجي</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            افحص كل حساس أو محرك بكود مستقل أولاً قبل دمجه في مشروع متكامل يسهل تتبع أعطاله.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- تذييل الصفحة (Footer) -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-4">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+        <div class="font-bold text-white">أكاديمية المعرفة • 30 مشروعاً تطبيقياً للطلاب</div>
+        <div class="text-slate-400">يتم حفظ حالة الإنجاز والمفضلة تلقائياً في متصفحك</div>
+      </div>
+
+      <!-- حقوق التطوير والتصميم مع رابط GitHub الاحترافي -->
+      <div class="pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <div>
+          جميع الحقوق محفوظة &copy; <span id="currentYear">2026</span> — تطوير وتصميم:
+          <strong class="text-slate-200 font-bold">هيثم زيدان (Haytham Zeidan)</strong>
+        </div>
+        <a
+          href="https://github.com/wazefapress"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 transition font-semibold"
+          aria-label="حساب المطور على GitHub"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>GitHub / wazefapress</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة إرشادات التثبيت اليدوي عند عدم دعم التثبيت المباشر في المتصفح -->
+  <div id="installHelpModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-slate-900">تثبيت تطبيق أكاديمية المعرفة</h3>
+        <button id="closeInstallModalBtn" type="button" class="text-slate-400 hover:text-slate-700 text-lg font-bold px-2 cursor-pointer">✕</button>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        يمكنك تثبيت التطبيق على شاشتك الرئيسية للوصول السريع مثل التطبيقات الأصلية:
+      </p>
+      <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+        <li><strong>• على Android / Chrome:</strong> افتح قائمة المتصفح (⋮) ثم اختر <strong>تثبيت التطبيق</strong> أو <strong>الإضافة إلى الشاشة الرئيسية</strong>.</li>
+        <li><strong>• على iPhone / Safari:</strong> اضغط على زر <strong>المشاركة</strong> أسفل الشاشة ثم اختر <strong>إضافة إلى الصفحة الرئيسية</strong>.</li>
+        <li><strong>• على الحاسوب (Chrome / Edge):</strong> اضغط على أيقونة التثبيت في شريط العنوان أعلى المتصفح.</li>
+      </ul>
+      <div class="flex justify-end pt-1">
+        <button id="confirmInstallModalBtn" type="button" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition cursor-pointer">
+          حسناً، فهمت
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار منبثق (Toast Notification) بدلاً من alert -->
+  <div id="toast" class="fixed bottom-5 left-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white border border-slate-700 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-sm font-semibold">
+    <span id="toastIcon" class="text-emerald-400">✓</span>
+    <span id="toastMessage">تم نسخ الكود بنجاح!</span>
+  </div>
+
+  <!-- قاعدة بيانات المشاريع الثلاثين الكاملة -->
+  <script>
+    const PROJECTS_DATA = [
+      // =========================================================================
+      // أولاً: مشاريع اللوحات الإلكترونية والدارات الأساسية (1 إلى 10)
+      // =========================================================================
+      {
+        id: 1,
+        category: "electronics",
+        categoryLabel: "اللوحات الإلكترونية والدارات الأساسية",
+        title: "مفتاح إضاءة ليلي تلقائي بـ LDR وترانزستور",
+        idea: "يعتمد على مقسم جهد بين مقاومة ضوئية (LDR) ومقاومة ثابتة لتشغيل ترانزستور NPN ومصباح LED عند انخفاض الإضاءة دون برمجة.",
+        components: [
+          "بطارية 9V أو 5V",
+          "مقاومة ضوئية LDR",
+          "مقاومة 10kΩ",
+          "مقاومة 1kΩ",
+          "مقاومة 220Ω",
+          "ترانزستور 2N2222 أو BC547",
+          "مصباح LED"
+        ],
+        schematicSummary: [
+          "الطرف الموجب (+) يغذي خط الطاقة العلوي على لوحة التجارب (Breadboard)، والسالب (GND) يغذي الخط السفلي.",
+          "تُوصل LDR بين (+) ونقطة الوسط، وتُوصل مقاومة 10kΩ بين نقطة الوسط و(GND).",
+          "تُوصل نقطة الوسط عبر مقاومة 1kΩ إلى قاعدة الترانزستور (Base).",
+          "يُوصل باعث الترانزستور (Emitter) إلى (GND)، ومجمعه (Collector) إلى الطرف السالب لمصباح LED، والطرف الموجب لـ LED إلى (+) عبر مقاومة 220Ω."
+        ],
+        steps: [
+          "ثبّت القطع على لوحة التجارب وتأكد من قطبية LED والترانزستور.",
+          "وجّه ضوءاً على LDR فينطفئ LED، وغطّها فيضيء LED فوراً."
+        ],
+        hasCode: false,
+        nonCodeTitle: "دارة تناظرية مستقلة — لا تحتاج إلى كود برمجي",
+        nonCodeExplanation: "يعمل المشروع كلياً عبر مقسم الجهد الضوئي وانحياز قاعدة الترانزستور NPN. عند انخفاض الضوء ترتفع مقاومة LDR فيرتفع جهد نقطة المنتصف حتى يتجاوز عتبة تشغيل الترانزستور (~0.7V) فيمر التيار عبر LED.",
+        diagramType: "ldr_night_light"
+      },
+      {
+        id: 2,
+        category: "electronics",
+        categoryLabel: "اللوحات الإلكترونية والدارات الأساسية",
+        title: "مؤقت وميض (Buzzer / LED) بـ NE555 (وضع Astable)",
+        idea: "يعمل المؤقت في وضع عدم الاستقرار (Astable Mode) لتوليد نبضات بتردد ودورة عمل قابلة للضبط عبر مقاومتين ومكثف.",
+        components: [
+          "مؤقت NE555",
+          "مصدر تغذية +5V إلى +9V",
+          "مقاومة R1 (مثلاً 10kΩ)",
+          "مقاومة R2 (مثلاً 47kΩ)",
+          "مكثف C1 (مثلاً 10µF إلكتروليتي)",
+          "مكثف 0.01µF (خزفي)",
+          "مقاومة 330Ω + مصباح LED أو Buzzer نشط"
+        ],
+        schematicSummary: [
+          "Pin 1 (GND) ← GND، و Pin 8 (VCC) ← +5V إلى +9V.",
+          "Pin 4 (RESET) و Pin 8 ← موصولان إلى +VCC.",
+          "مقاومة R1 (مثلاً 10kΩ) بين +VCC و Pin 7 (DISCH)، ومقاومة R2 (مثلاً 47kΩ) بين Pin 7 و Pin 2 (TRIG) + Pin 6 (THRES).",
+          "مكثف C1 (مثلاً 10µF إلكتروليتي) بين Pin 2 (+) و GND (-)، ومكثف 0.01µF بين Pin 5 (CTRL) و GND.",
+          "Pin 3 (OUT) ← عبر مقاومة 330Ω إلى LED (+) ثم GND (أو إلى Buzzer نشط مع مراعاة القطبية)."
+        ],
+        steps: [
+          "اضبط التغذية؛ تتناوب حالة الخرج تلقائياً بين HIGH وLOW حسب قيم R1 وR2 وC1.",
+          "يمكن تغيير سرعة الوميض أو تردد النبض عبر تعديل قيم R1 وR2 وC1."
+        ],
+        hasCode: false,
+        nonCodeTitle: "دارة مؤقت نبضي بـ NE555 — لا تحتاج إلى كود برمجي",
+        nonCodeExplanation: "يُشحن المكثف C1 عبر R1 وR2 ويُفرّغ عبر R2 نحو Pin 7، مما يُولّد موجة مربعة مستمرة على Pin 3 تتناسب ترددها عكسياً مع (R1 + 2*R2) * C1.",
+        diagramType: "ne555_astable"
+      },
+      {
+        id: 3,
+        category: "electronics",
+        categoryLabel: "اللوحات الإلكترونية والدارات الأساسية",
+        title: "حساس رطوبة تربة تناظري بمقارن LM393",
+        idea: "يقارن جهد مسبار الرطوبة بجهد مرجعي مضبوط بمقاومة متغيرة لإضاءة مؤشر أو تشغيل مرحّل (Relay) عند جفاف التربة.",
+        components: [
+          "حساس رطوبة تربة (لوحة مسبار + مقارن LM393)",
+          "مصدر تغذية 5V",
+          "مقاومة 330Ω + مصباح LED",
+          "ترانزستور 2N2222 + مقاومة 1kΩ (لقيادة مرحّل)",
+          "مرحّل Relay 5V + دايود حماية 1N4007"
+        ],
+        schematicSummary: [
+          "حساس الرطوبة (لوحة مسبار + مقارنة LM393): VCC ← 5V، GND ← GND.",
+          "خرج DO (رقمي) أو AO (تناظري): عند ربطه مباشرة بـ LED عبر مقاومة 330Ω، يضيء أو ينطفئ LED حسب مستوى الرطوبة المعاير عبر مقياس الجهد (Potentiometer) على اللوحة.",
+          "لقيادة مرحّل (Relay 5V): اربط خرج DO بقاعدة ترانزستور 2N2222 عبر مقاومة 1kΩ، والمرحّل بين +5V ومجمع الترانزستور، مع دايود حماية (1N4007) بالتوازي مع ملف المرحّل."
+        ],
+        steps: [
+          "أدخل مسبار الرطوبة في التربة واضبط مقياس الجهد (Potentiometer) على لوحة LM393 لتحديد نقطة الجفاف.",
+          "راقب إضاءة LED أو استجابة المرحّل عند تغير رطوبة التربة."
+        ],
+        hasCode: false,
+        nonCodeTitle: "دارة مقارنة تناظرية بـ LM393 — لا تحتاج إلى كود برمجي",
+        nonCodeExplanation: "يقارن المقارن LM393 الجهد القادم من مسبار التربة مع الجهد المرجعي المضبوط بمقياس الجهد، ليبدّل حالة الخرج الرقمي DO عند تجاوز حد الرطوبة المطلوب.",
+        diagramType: "lm393_soil"
+      },
+      {
+        id: 4,
+        category: "electronics",
+        categoryLabel: "اللوحات الإلكترونية والدارات الأساسية",
+        title: "منظم جهد خطي (5V / 3.3V) بـ LM7805 مع حماية عكسية",
+        idea: "يخفض جهد بطارية (7–12V) إلى 5V مستقرة مع دايود حماية ومكثفات تنعيم لمنع التذبذب.",
+        components: [
+          "منظم جهد خطي LM7805",
+          "مصدر جهد دخل (7V–12V)",
+          "دايود حماية 1N4007",
+          "مكثف خزفي 0.33µF",
+          "مكثف خزفي 0.1µF",
+          "مكثف تنعيم 10µF",
+          "مشتت حراري (Heat Sink) عند الحاجة"
+        ],
+        schematicSummary: [
+          "القطب الموجب للمصدر (7V–12V) ← دايود حماية 1N4007 (الطرف ذو الخط الرمادي نحو المنظم) ← Pin 1 (IN) في LM7805.",
+          "مكثف 0.33µF (خزفي) بين Pin 1 (IN) و Pin 2 (GND).",
+          "Pin 2 (GND) ← GND المشترك.",
+          "مكثف 0.1µF (خزفي) بين Pin 3 (OUT) و GND، ومكثف تنعيم 10µF بين Pin 3 (OUT) و GND.",
+          "الخرج المنظم 5V يؤخذ من Pin 3 (OUT) (يُفضّل تركيب مشتت حراري عند ارتفاع التيار)."
+        ],
+        steps: [
+          "تأكد من ترتيب أرجل LM7805 (IN - GND - OUT) قبل توصيل الطاقة.",
+          "قس جهد الخرج بين Pin 3 وGND باستخدام مقياس متعدد (Multimeter) للتأكد من ثباته حول 5V."
+        ],
+        hasCode: false,
+        nonCodeTitle: "دارة تنظيم جهد خطي — لا تحتاج إلى كود برمجي",
+        nonCodeExplanation: "يمنع دايود 1N4007 عكس القطبية عند المدخل، بينما تحافظ المكثفات على استقرار الدائرة وتمنع التذبذبات عالية التردد، ليخرج LM7805 جهداً ثابتاً مقداره 5V.",
+        diagramType: "lm7805_regulator"
+      },
+      {
+        id: 5,
+        category: "electronics",
+        categoryLabel: "اللوحات الإلكترونية والدارات الأساسية",
+        title: "دائرة إنذار لمس حساسة (Touch Sensor)",
+        idea: "تستخدم ترانزستورين بتوصيل دارلينغتون لتضخيم تيار التسرب الدقيق عند لمس قطبين معدنيين وتشغيل جرس صغير.",
+        components: [
+          "ترانزستوران NPN (مثل BC547) بتوصيل دارلينغتون",
+          "قطبا لمس معدنيان",
+          "مقاومة 100kΩ",
+          "مقاومة 330Ω + مصباح LED أو جرس Buzzer",
+          "مصدر تغذية +9V أو +5V"
+        ],
+        schematicSummary: [
+          "قطبا اللمس المعدنيان: القطب الأول موصول إلى +9V (أو +5V)، والقطب الثاني موصول إلى قاعدة الترانزستور الأول Q1 (BC547) عبر مقاومة 100kΩ.",
+          "باعث Q1 موصول إلى قاعدة الترانزستور الثاني Q2 (BC547)، ومجمع Q1 موصول إلى +VCC.",
+          "مجمع Q2 موصول إلى +VCC عبر جرس Buzzer أو LED مع مقاومة 330Ω، وباعث Q2 موصول إلى GND."
+        ],
+        steps: [
+          "ثبّت القطبين المعدنيين على مسافة قريبة دون تلامسهما مباشرة.",
+          "عند لمس القطبين معاً يمر تيار ضعيف جداً عبر الجلد فيُضخّم عبر زوج دارلينغتون لتشغيل الجرس أو المؤشر."
+        ],
+        hasCode: false,
+        nonCodeTitle: "دارة تضخيم دارلينغتون للمس — لا تحتاج إلى كود برمجي",
+        nonCodeExplanation: "يُضاعف اقتران دارلينغتون معامل التكبير الكلي للترانزستورين، بحيث يكفي التيار الدقيق جداً المار عبر إصبع اليد لتشغيل الجرس أو LED.",
+        diagramType: "darlington_touch"
+      },
+      {
+        id: 6,
+        category: "electronics",
+        categoryLabel: "اللوحات الإلكترونية والدارات الأساسية",
+        title: "مضخم صوت منخفض القدرة بـ LM386",
+        idea: "يضخم إشارة صوتية من هاتف أو ميكروفون عبر مقاومة متغيرة للتحكم بالصوت ومكثف فصل تيار مستمر لتشغيل سماعة صغيرة.",
+        components: [
+          "مضخم الصوت LM386",
+          "مقاومة متغيرة (Potentiometer) 10kΩ",
+          "مكثف 10µF (موجب نحو المدخل)",
+          "مكثف 100µF للتغذية",
+          "مكثف فصل 220µF",
+          "شبكة استقرار 10kΩ + 0.047µF على التوالي",
+          "سماعة 8Ω ومصدر صوت (هاتف/مشغل)"
+        ],
+        schematicSummary: [
+          "إشارة الصوت (من مقبس سماعة هاتف/مشغل) ← مقاومة متغيرة 10kΩ (طرفا الإشارة والأرضي، والمنزلق الوسطي يذهب إلى Pin 3 (+IN) عبر مكثف 10µF موجب نحو المدخل).",
+          "Pin 2 (-IN) و Pin 4 (GND) ← GND.",
+          "Pin 6 (VS) ← 5V إلى 9V، مع مكثف 100µF بين Pin 6 و GND.",
+          "Pin 5 (VOUT) ← مكثف 220µF (الطرف الموجب نحو Pin 5) ← السماعة (8Ω) ← GND (ويُفضّل إضافة شبكة 10kΩ + 0.047µF على التوالي بين Pin 5 و GND لتقليل التذبذب)."
+        ],
+        steps: [
+          "اخفض مستوى الصوت في مصدر الصوت أولاً ثم ارفع مستوى المقاومة المتغيرة تدريجياً.",
+          "استمع إلى الصوت المكبر عبر السماعة مع الحفاظ على استقرار الدائرة."
+        ],
+        hasCode: false,
+        nonCodeTitle: "دارة تضخيم صوتي تناظرية بـ LM386 — لا تحتاج إلى كود برمجي",
+        nonCodeExplanation: "يفصل مكثف 220µF مركبة التيار المستمر (DC) عن السماعة بينما يمرر إشارة الصوت المتناوبة (AC) المضخمة، وتقلل شبكة RC عند الخرج من التذبذب غير المرغوب.",
+        diagramType: "lm386_amp"
+      },
+      {
+        id: 7,
+        category: "electronics",
+        categoryLabel: "اللوحات الإلكترونية والدارات الأساسية",
+        title: "إشارة مرور ثنائية أو رباعية بـ CD4017",
+        idea: "ينقل عداد جونسون (Johnson Counter) نبضة الخرج خطوة بخطوة مع كل نبضة ساعة من 555 لتشغيل المصابيح بالتتابع.",
+        components: [
+          "عداد العقد/جونسون CD4017",
+          "مصدر نبضات ساعة (من دائرة NE555 أو زر ضغط مع مقاومة سحب 10kΩ)",
+          "مصابيح LED ومقاومات 330Ω",
+          "مصدر تغذية 5V"
+        ],
+        schematicSummary: [
+          "Pin 16 (VDD) ← 5V، Pin 8 (VSS) و Pin 13 (ENABLE) و Pin 15 (RESET) ← GND.",
+          "نبضة الساعة (CLK) من Pin 3 في دائرة 555 (أو زر ضغط مع مقاومة سحب لأسفل 10kΩ) ← Pin 14 (CLOCK) في CD4017.",
+          "مخارج التتابع (Q0 عند Pin 3، Q1 عند Pin 2، Q2 عند Pin 4، Q3 عند Pin 7) ← كل خرج عبر مقاومة 330Ω إلى LED مختلف ← GND.",
+          "لإعادة الضبط بعد 4 خطوات مثلاً: صل Q4 (Pin 10) بـ Pin 15 (RESET)."
+        ],
+        steps: [
+          "وصّل مخارج التتابع إلى مصابيح LED مع مقاومات 330Ω.",
+          "عند وصول كل نبضة ساعة ينتقل التفعيل من خرج إلى التالي، وعند ربط Q4 بـ RESET يعود التتابع للبداية بعد 4 خطوات."
+        ],
+        hasCode: false,
+        nonCodeTitle: "دارة عداد تتابعي رقمي بـ CD4017 — لا تحتاج إلى كود برمجي",
+        nonCodeExplanation: "يُفعّل CD4017 مخرجاً واحداً فقط في كل لحظة مع الحواف الصاعدة لنبضات الساعة القادمة إلى Pin 14، ويمكن تحديد طول الدورة عبر ربط خرج معين بدبوس إعادة الضبط RESET.",
+        diagramType: "cd4017_sequencer"
+      },
+      {
+        id: 8,
+        category: "electronics",
+        categoryLabel: "اللوحات الإلكترونية والدارات الأساسية",
+        title: "حساس حرارة بـ Thermistor (NTC) ومؤشر ضوئي",
+        idea: "يغير الثرمستور مقاومته مع الحرارة ليعدل جهد قاعدة ترانزستور أو مدخل مقارن يفعل تنبيهاً حرارياً.",
+        components: [
+          "ثرمستور NTC 10kΩ",
+          "مقاومة ثابتة 10kΩ",
+          "مقارن جهد LM393",
+          "مقاومة متغيرة (Potentiometer) 10kΩ لضبط العتبة",
+          "مقاومة 330Ω + مصباح LED أو منبه",
+          "مصدر تغذية +5V"
+        ],
+        schematicSummary: [
+          "مقسم جهد: NTC 10kΩ بين +5V ونقطة القياس، ومقاومة ثابتة 10kΩ بين نقطة القياس و GND.",
+          "نقطة القياس تُوصل إلى مدخل مقارن LM393 (المدخل غير العاكس + عند Pin 3)، والمدخل العاكس - (Pin 2) يُغذى من مقياس جهد 10kΩ بين +5V و GND لضبط العتبة الحرارية.",
+          "خرج المقارن Pin 1 يُوصل عبر مقاومة 330Ω إلى LED (أو ترانزستور يفعّل منبهاً)."
+        ],
+        steps: [
+          "اضبط مقياس الجهد لتحديد درجة الحرارة المرجعية.",
+          "قرّب مصدر حرارة آمن (مثل دفء الأصابع) من الثرمستور NTC لمشاهدة تغير حالة LED."
+        ],
+        hasCode: false,
+        nonCodeTitle: "دارة استشعار حراري ومقارنة بـ LM393 — لا تحتاج إلى كود برمجي",
+        nonCodeExplanation: "تنخفض مقاومة NTC بارتفاع الحرارة مما يغير الجهد عند نقطة المنتصف؛ وعند تجاوز الجهد المرجعي على الطرف العاكس يغير LM393 حالة خرجه لتشغيل المؤشر الحراري.",
+        diagramType: "ntc_lm393"
+      },
+      {
+        id: 9,
+        category: "electronics",
+        categoryLabel: "اللوحات الإلكترونية والدارات الأساسية",
+        title: "شاحن بطارية ليثيوم أحادية (TP4056) مع مؤشر شحن",
+        idea: "ينظم تيار وجهد شحن خلية 18650 (4.2V) مع حماية من التفريغ الزائد عند دمج وحدة حماية مناسبة.",
+        components: [
+          "وحدة شحن TP4056",
+          "خلية بطارية ليثيوم 18650 (3.7V اسمي / 4.2V مشحونة بالكامل)",
+          "مصدر تغذية 5V (USB أو أطراف IN+ و IN-)"
+        ],
+        schematicSummary: [
+          "مدخل الشحن: 5V (عبر منفذ USB أو أطراف IN+ و IN- على وحدة TP4056).",
+          "خرج البطارية: B+ و B- على وحدة TP4056 ← قطبا خلية 18650 (+ و -) مع مراعاة القطبية بدقة.",
+          "مؤشرات الحالة المدمجة على الوحدة (غالباً أحمر أثناء الشحن وأزرق/أخضر عند الاكتمال) توضح حالة الشحن دون إضافات خارجية."
+        ],
+        steps: [
+          "تحقق جيداً من قطبية البطارية (+ مع B+ و - مع B-) قبل التوصيل.",
+          "وصّل مصدر 5V وراقب مؤشر الشحن المدمج حتى اكتمال الشحن عند 4.2V."
+        ],
+        hasCode: false,
+        nonCodeTitle: "وحدة إدارة شحن بطارية ليثيوم — لا تحتاج إلى كود برمجي",
+        nonCodeExplanation: "تتبع شريحة TP4056 منحنى شحن (CC/CV) المخصص لخلايا الليثيوم أيون وتفصل أو تخفض التيار عند اقتراب الجهد من 4.2V مع إظهار حالة الشحن عبر مؤشراتها الضوئية.",
+        diagramType: "tp4056_charger"
+      },
+      {
+        id: 10,
+        category: "electronics",
+        categoryLabel: "اللوحات الإلكترونية والدارات الأساسية",
+        title: "موزع نبضات أو محرك تيار مستمر بعكس اتجاه (H-Bridge بسيط)",
+        idea: "يستخدم مفاتيح أو ترانزستورات لتغيير اتجاه دوران محرك DC صغير وفهم التيار العكسي ودايود الحماية (Flyback Diode).",
+        components: [
+          "وحدة تشغيل محركات L298N (أو جسر H جاهز)",
+          "محرك تيار مستمر (DC Motor) صغير",
+          "مصدر طاقة للمحرك (مثلاً 12V أو جهد المحرك المناسب) + 5V",
+          "مفاتيح أو إشارات تحكم IN1 و IN2"
+        ],
+        schematicSummary: [
+          "12V (أو جهد المحرك المناسب) ← VCC في L298N، و GND ← GND المشترك.",
+          "5V في L298N ← 5V (إذا كان المنفذ مفعّلاً عبر Jumper).",
+          "OUT1 و OUT2 ← طرفا محرك DC.",
+          "IN1 و IN2 ← مفتاحان أو إشارتا تحكم: عكس حالة IN1 و IN2 (مثلاً HIGH / LOW مقابل LOW / HIGH) يعكس اتجاه دوران المحرك."
+        ],
+        steps: [
+          "وصّل المحرك على OUT1 وOUT2 ووحّد الأرضي GND.",
+          "بدّل إشارتي IN1 وIN2 لملاحظة عكس اتجاه دوران المحرك بأمان."
+        ],
+        hasCode: false,
+        nonCodeTitle: "دارة عكس اتجاه محرك DC بجسر H — لا تحتاج إلى كود برمجي",
+        nonCodeExplanation: "يغيّر جسر H قطبية الجهد المسلط على طرفي المحرك عبر تبديل مسارات التوصيل، مع حماية العناصر من نبضات الجهد العكسي الناتجة عن ملفات المحرك.",
+        diagramType: "h_bridge_motor"
+      },
+
+      // =========================================================================
+      // ثانياً: مشاريع أردوينو Arduino (11 إلى 20)
+      // =========================================================================
+      {
+        id: 11,
+        category: "arduino",
+        categoryLabel: "مشاريع أردوينو (Arduino)",
+        title: "إشارة مرور ذكية بزر عبور مشاة",
+        idea: "تبدّل الإشارات (أحمر، أصفر، أخضر) تلقائياً وتستجيب لزر المشاة لفتح مسار العبور بأمان.",
+        components: [
+          "لوحة Arduino Uno",
+          "3 مصابيح LED (أحمر، أصفر، أخضر) + 3 مقاومات 220Ω",
+          "زر ضغط للمشاة + مقاومة سحب لأسفل 10kΩ",
+          "أسلاك توصيل ولوحة تجارب"
+        ],
+        schematicSummary: [
+          "LED أحمر عبر 220Ω ← المنفذ 8، أصفر عبر 220Ω ← المنفذ 9، أخضر عبر 220Ω ← المنفذ 10.",
+          "زر المشاة: طرف إلى 5V، والطرف الآخر إلى المنفذ 2 مع مقاومة سحب لأسفل 10kΩ إلى GND."
+        ],
+        steps: [
+          "وصّل المصابيح والزر حسب المخطط على لوحة التجارب.",
+          "ارفع الكود عبر Arduino IDE وراقب التبديل التلقائي أو اضغط زر المشاة لتسريع الانتقال إلى الأحمر."
+        ],
+        hasCode: true,
+        language: "cpp",
+        codeTitle: "Arduino C++ — إشارة مرور بزر مشاة",
+        code: `const int redPin = 8;
+const int yellowPin = 9;
+const int greenPin = 10;
+const int buttonPin = 2;
+
+void setup() {
+  pinMode(redPin, OUTPUT);
+  pinMode(yellowPin, OUTPUT);
+  pinMode(greenPin, OUTPUT);
+  pinMode(buttonPin, INPUT);
+}
+
+void loop() {
+  // مسار السيارات مفتوح (أخضر)
+  digitalWrite(redPin, LOW);
+  digitalWrite(yellowPin, LOW);
+  digitalWrite(greenPin, HIGH);
+
+  for (int i = 0; i < 50; i++) {
+    if (digitalRead(buttonPin) == HIGH) {
+      break;
+    }
+    delay(100);
+  }
+
+  // أصفر تحذيري
+  digitalWrite(greenPin, LOW);
+  digitalWrite(yellowPin, HIGH);
+  delay(2000);
+
+  // أحمر للمركبات (عبور المشاة)
+  digitalWrite(yellowPin, LOW);
+  digitalWrite(redPin, HIGH);
+  delay(5000);
+}`,
+        diagramType: "arduino_traffic"
+      },
+      {
+        id: 12,
+        category: "arduino",
+        categoryLabel: "مشاريع أردوينو (Arduino)",
+        title: "مقياس مسافة وحساس ركن بـ HC-SR04",
+        idea: "يقيس المسافة بالموجات فوق الصوتية ويعرضها على الشاشة أو يغيّر وتيرة صوت Buzzer كلما اقترب العائق.",
+        components: [
+          "لوحة Arduino Uno",
+          "حساس المسافة HC-SR04",
+          "أسلاك توصيل (Jumper Wires)",
+          "كابل USB"
+        ],
+        schematicSummary: [
+          "VCC في الحساس ← 5V في الأردوينو.",
+          "GND في الحساس ← GND في الأردوينو.",
+          "TRIG في الحساس ← المنفذ الرقمي 9 في الأردوينو.",
+          "ECHO في الحساس ← المنفذ الرقمي 10 في الأردوينو."
+        ],
+        steps: [
+          "وصّل الحساس جيداً، افتح برنامج Arduino IDE، اختر اللوحة ومنفذ COM الصحيح.",
+          "ارفع الكود، ثم افتح Serial Monitor بسرعة 9600 لمشاهدة المسافة بالسنتيمتر أثناء تحريك جسم أمام الحساس."
+        ],
+        hasCode: true,
+        language: "cpp",
+        codeTitle: "Arduino C++ — قياس المسافة بـ HC-SR04",
+        code: `const int trigPin = 9;
+const int echoPin = 10;
+
+long duration;
+float distanceCm;
+
+void setup() {
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  duration = pulseIn(echoPin, HIGH, 30000);
+  distanceCm = (duration * 0.0343) / 2;
+
+  if (duration == 0) {
+    Serial.println("خارج المدى");
+  } else {
+    Serial.print("المسافة: ");
+    Serial.print(distanceCm);
+    Serial.println(" سم");
+  }
+
+  delay(250);
+}`,
+        diagramType: "arduino_hcsr04"
+      },
+      {
+        id: 13,
+        category: "arduino",
+        categoryLabel: "مشاريع أردوينو (Arduino)",
+        title: "محطة طقس صغيرة بـ DHT11 أو DHT22 وشاشة LCD 16x2",
+        idea: "تقرأ درجة الحرارة والرطوبة وتعرضهما مباشرة على شاشة LCD.",
+        components: [
+          "لوحة Arduino Uno",
+          "حساس DHT11 أو DHT22 (+ مقاومة سحب 10kΩ إن لم تكن مدمجة)",
+          "شاشة LCD 16x2 مع واجهة I2C",
+          "أسلاك توصيل"
+        ],
+        schematicSummary: [
+          "حساس DHT11/DHT22: VCC ← 5V، GND ← GND، DATA ← المنفذ 2 (مع مقاومة سحب 10kΩ إلى 5V إذا لم تكن مدمجة).",
+          "شاشة LCD 16x2 (بواجهة I2C لتقليل الأسلاك): VCC ← 5V، GND ← GND، SDA ← A4، SCL ← A5."
+        ],
+        steps: [
+          "ثبّت مكتبتي DHT sensor library و LiquidCrystal I2C في Arduino IDE.",
+          "ارفع الكود وتأكد من عنوان I2C للشاشة (غالباً 0x27) لقراءة الحرارة والرطوبة كل ثانيتين."
+        ],
+        hasCode: true,
+        language: "cpp",
+        codeTitle: "Arduino C++ — محطة طقس DHT + LCD I2C",
+        code: `#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+#include <DHT.h>
+
+#define DHTPIN 2
+#define DHTTYPE DHT11
+
+DHT dht(DHTPIN, DHTTYPE);
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+void setup() {
+  dht.begin();
+  lcd.init();
+  lcd.backlight();
+}
+
+void loop() {
+  float h = dht.readHumidity();
+  float t = dht.readTemperature();
+
+  lcd.clear();
+  if (isnan(h) || isnan(t)) {
+    lcd.setCursor(0, 0);
+    lcd.print("Sensor Error");
+  } else {
+    lcd.setCursor(0, 0);
+    lcd.print("Temp: ");
+    lcd.print(t, 1);
+    lcd.print(" C");
+
+    lcd.setCursor(0, 1);
+    lcd.print("Hum:  ");
+    lcd.print(h, 0);
+    lcd.print(" %");
+  }
+  delay(2000);
+}`,
+        diagramType: "arduino_weather"
+      },
+      {
+        id: 14,
+        category: "arduino",
+        categoryLabel: "مشاريع أردوينو (Arduino)",
+        title: "نظام ري نباتات تلقائي بمضخة صغيرة",
+        idea: "يفحص رطوبة التربة ويشغّل مضخة 5V عبر وحدة مرحّل (Relay) أو MOSFET عند الحاجة.",
+        components: [
+          "لوحة Arduino Uno",
+          "حساس رطوبة تربة",
+          "وحدة مرحّل Relay (5V)",
+          "مضخة ماء صغيرة + مصدر طاقة مناسب للمضخة",
+          "أسلاك توصيل"
+        ],
+        schematicSummary: [
+          "حساس رطوبة التربة: VCC ← 5V، GND ← GND، A0 ← A0.",
+          "وحدة Relay (5V): VCC ← 5V، GND ← GND، IN ← المنفذ 7.",
+          "المضخة الصغيرة: تُوصل عبر أطراف المرحّل (COM و NO) مع مصدر الطاقة المناسب للمضخة و GND مشترك."
+        ],
+        steps: [
+          "اقرأ قيم الحساس في التربة الجافة والرطبة لضبط dryThreshold بدقة.",
+          "ارفع الكود واختبر تشغيل المضخة لثانيتين عند تجاوز عتبة الجفاف."
+        ],
+        hasCode: true,
+        language: "cpp",
+        codeTitle: "Arduino C++ — نظام ري تلقائي بالتربة والمرحّل",
+        code: `const int soilPin = A0;
+const int relayPin = 7;
+const int dryThreshold = 600; // اضبط القيمة حسب التربة والحساس
+
+void setup() {
+  pinMode(relayPin, OUTPUT);
+  digitalWrite(relayPin, HIGH); // إيقاف (معظم وحدات الريلاي تعمل بنشط LOW)
+  Serial.begin(9600);
+}
+
+void loop() {
+  int moisture = analogRead(soilPin);
+  Serial.println(moisture);
+
+  if (moisture > dryThreshold) {
+    digitalWrite(relayPin, LOW);  // تشغيل المضخة
+    delay(2000);                  // ري لمدة ثانيتين
+    digitalWrite(relayPin, HIGH); // إيقاف المضخة
+  }
+  delay(5000);
+}`,
+        diagramType: "arduino_irrigation"
+      },
+      {
+        id: 15,
+        category: "arduino",
+        categoryLabel: "مشاريع أردوينو (Arduino)",
+        title: "ذراع أو حاجز بوابة بمحرك Servo (SG90)",
+        idea: "يحرك ذراع البوابة بين 0 و90 درجة عند استشعار اقتراب أو ضغط زر.",
+        components: [
+          "لوحة Arduino Uno",
+          "محرك Servo SG90",
+          "أسلاك توصيل (أو مصدر 5V خارجي عند تعدد المحركات)"
+        ],
+        schematicSummary: [
+          "سلك الإشارة (برتقالي/أصفر) في SG90 ← المنفذ 9 (PWM).",
+          "السلك الأحمر (VCC) ← 5V (أو مصدر 5V خارجي عند استخدام أكثر من محرك).",
+          "السلك البني/الأسود (GND) ← GND."
+        ],
+        steps: [
+          "ثبّت ذراع البوابة على محور SG90 قبل وصوله لزاوية النهاية.",
+          "ارفع الكود وراقب حركة الذراع بين 0 درجة (إغلاق) و90 درجة (فتح)."
+        ],
+        hasCode: true,
+        language: "cpp",
+        codeTitle: "Arduino C++ — تحكم بحاجز بوابة Servo SG90",
+        code: `#include <Servo.h>
+
+Servo gateServo;
+const int servoPin = 9;
+
+void setup() {
+  gateServo.attach(servoPin);
+  gateServo.write(0); // وضع الإغلاق
+}
+
+void loop() {
+  gateServo.write(90); // فتح البوابة
+  delay(3000);
+  gateServo.write(0);  // إغلاق البوابة
+  delay(3000);
+}`,
+        diagramType: "arduino_servo"
+      },
+      {
+        id: 16,
+        category: "arduino",
+        categoryLabel: "مشاريع أردوينو (Arduino)",
+        title: "نظام إنذار حركة بـ PIR وجرس",
+        idea: "يلتقط حركة الأشعة تحت الحمراء للأجسام الدافئة ويشغّل إنذاراً صوتياً أو ضوئياً.",
+        components: [
+          "لوحة Arduino Uno",
+          "حساس حركة PIR (مثل HC-SR501)",
+          "جرس Buzzer نشط",
+          "أسلاك توصيل"
+        ],
+        schematicSummary: [
+          "حساس PIR: VCC ← 5V، GND ← GND، OUT ← المنفذ 2.",
+          "Buzzer نشط: الطرف الموجب ← المنفذ 8، الطرف السالب ← GND."
+        ],
+        steps: [
+          "اترك حساس PIR يستقر لثوانٍ بعد توصيل الطاقة.",
+          "ارفع الكود وحرّك يدك أمام الحساس لتفعيل التنبيه الصوتي ورسالة Serial Monitor."
+        ],
+        hasCode: true,
+        language: "cpp",
+        codeTitle: "Arduino C++ — إنذار حركة بـ PIR وBuzzer",
+        code: `const int pirPin = 2;
+const int buzzerPin = 8;
+
+void setup() {
+  pinMode(pirPin, INPUT);
+  pinMode(buzzerPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int motion = digitalRead(pirPin);
+  if (motion == HIGH) {
+    Serial.println("Motion Detected!");
+    digitalWrite(buzzerPin, HIGH);
+    delay(1000);
+    digitalWrite(buzzerPin, LOW);
+  }
+  delay(200);
+}`,
+        diagramType: "arduino_pir"
+      },
+      {
+        id: 17,
+        category: "arduino",
+        categoryLabel: "مشاريع أردوينو (Arduino)",
+        title: "روبوت صغير لتفادي العوائق",
+        idea: "يدمج حساس HC-SR04 مع محركين DC ووحدة تشغيل L298N للانعطاف عند رصد عائق أمامه.",
+        components: [
+          "لوحة Arduino Uno",
+          "حساس مسافة HC-SR04",
+          "وحدة تشغيل محركات L298N + محركان DC + هيكل روبوت",
+          "بطارية المحركات + أسلاك توصيل"
+        ],
+        schematicSummary: [
+          "HC-SR04: VCC ← 5V، GND ← GND، TRIG ← 9، ECHO ← 10.",
+          "L298N: IN1 ← 4، IN2 ← 5، IN3 ← 6، IN4 ← 7، مع بطارية المحركات على VCC و GND مشترك مع الأردوينو."
+        ],
+        steps: [
+          "تأكد من اتجاه دوران المحركين للأمام قبل إنزال الروبوت على الأرض.",
+          "ارفع الكود وعند اقتراب العائق لأقل من 20 سم سينعطف الروبوت يساراً لتفاديه."
+        ],
+        hasCode: true,
+        language: "cpp",
+        codeTitle: "Arduino C++ — روبوت تفادي العوائق",
+        code: `const int trigPin = 9, echoPin = 10;
+const int in1 = 4, in2 = 5, in3 = 6, in4 = 7;
+
+long readDistanceCm() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+  long dur = pulseIn(echoPin, HIGH, 30000);
+  return (dur * 0.0343) / 2;
+}
+
+void moveForward() {
+  digitalWrite(in1, HIGH); digitalWrite(in2, LOW);
+  digitalWrite(in3, HIGH); digitalWrite(in4, LOW);
+}
+
+void turnLeft() {
+  digitalWrite(in1, LOW);  digitalWrite(in2, HIGH);
+  digitalWrite(in3, HIGH); digitalWrite(in4, LOW);
+}
+
+void setup() {
+  pinMode(trigPin, OUTPUT); pinMode(echoPin, INPUT);
+  pinMode(in1, OUTPUT); pinMode(in2, OUTPUT);
+  pinMode(in3, OUTPUT); pinMode(in4, OUTPUT);
+}
+
+void loop() {
+  long dist = readDistanceCm();
+  if (dist > 0 && dist < 20) {
+    turnLeft();
+    delay(450);
+  } else {
+    moveForward();
+  }
+  delay(100);
+}`,
+        diagramType: "arduino_obstacle"
+      },
+      {
+        id: 18,
+        category: "arduino",
+        categoryLabel: "مشاريع أردوينو (Arduino)",
+        title: "روبوت متتبع للخط بـ حساسات IR",
+        idea: "يقرأ حساسات الأشعة تحت الحمراء أسفل الهيكل ليبقي الروبوت فوق خط داكن على أرضية فاتحة.",
+        components: [
+          "لوحة Arduino Uno",
+          "حساسا تتبع خط IR (يسار ويمين)",
+          "وحدة تشغيل محركات L298N + محركان DC",
+          "مسار خط أسود واضح على أرضية فاتحة"
+        ],
+        schematicSummary: [
+          "حساس IR يسار: OUT ← المنفذ 2؛ حساس IR يمين: OUT ← المنفذ 3؛ VCC ← 5V، GND ← GND.",
+          "محركات L298N: IN1 ← 4، IN2 ← 5، IN3 ← 6، IN4 ← 7."
+        ],
+        steps: [
+          "اضبط حساسية حساسات IR بحيث تفرّق بوضوح بين السطح الفاتح والخط الداكن.",
+          "ارفع الكود وضع الروبوت على المسار لاختبار التقدم والانعطاف التلقائي."
+        ],
+        hasCode: true,
+        language: "cpp",
+        codeTitle: "Arduino C++ — روبوت متتبع للخط IR",
+        code: `const int leftIR = 2, rightIR = 3;
+const int in1 = 4, in2 = 5, in3 = 6, in4 = 7;
+
+void setup() {
+  pinMode(leftIR, INPUT); pinMode(rightIR, INPUT);
+  pinMode(in1, OUTPUT); pinMode(in2, OUTPUT);
+  pinMode(in3, OUTPUT); pinMode(in4, OUTPUT);
+}
+
+void loop() {
+  int l = digitalRead(leftIR); // 1 غالباً يعني خطاً داكناً حسب الحساس
+  int r = digitalRead(rightIR);
+
+  if (l == LOW && r == LOW) {
+    // تقدم للأمام
+    digitalWrite(in1, HIGH); digitalWrite(in2, LOW);
+    digitalWrite(in3, HIGH); digitalWrite(in4, LOW);
+  } else if (l == HIGH && r == LOW) {
+    // انحراف يسار
+    digitalWrite(in1, LOW);  digitalWrite(in2, HIGH);
+    digitalWrite(in3, HIGH); digitalWrite(in4, LOW);
+  } else if (l == LOW && r == HIGH) {
+    // انحراف يمين
+    digitalWrite(in1, HIGH); digitalWrite(in2, LOW);
+    digitalWrite(in3, LOW);  digitalWrite(in4, HIGH);
+  } else {
+    // توقف
+    digitalWrite(in1, LOW); digitalWrite(in2, LOW);
+    digitalWrite(in3, LOW); digitalWrite(in4, LOW);
+  }
+}`,
+        diagramType: "arduino_line"
+      },
+      {
+        id: 19,
+        category: "arduino",
+        categoryLabel: "مشاريع أردوينو (Arduino)",
+        title: "قفل إلكتروني بكلمة مرور أو بطاقة RFID",
+        idea: "يتحقق من إدخال الرمز عبر لوحة مفاتيح أو قارئ RFID ويحرك قفلاً أو مؤشراً عند المطابقة.",
+        components: [
+          "لوحة Arduino Uno",
+          "لوحة مفاتيح Keypad 4x4",
+          "مصباح LED أخضر (نجاح) + LED أحمر (خطأ) + مقاومتان 220Ω",
+          "أسلاك توصيل"
+        ],
+        schematicSummary: [
+          "صفوف وأعمدة لوحة المفاتيح (Keypad 4x4) ← المنافذ الرقمية 2 إلى 9.",
+          "مؤشر نجاح/فتح LED أخضر عبر 220Ω ← المنفذ 11، ومؤشر خطأ LED أحمر عبر 220Ω ← المنفذ 12."
+        ],
+        steps: [
+          "ثبّت مكتبة Keypad في Arduino IDE.",
+          "ارفع الكود، أدخل الرمز (1234 افتراضياً) ثم اضغط '#' للتحقق أو '*' لمسح الإدخال."
+        ],
+        hasCode: true,
+        language: "cpp",
+        codeTitle: "Arduino C++ — قفل بكلمة مرور عبر Keypad 4x4",
+        code: `#include <Keypad.h>
+
+const byte ROWS = 4, COLS = 4;
+char keys[ROWS][COLS] = {
+  {'1','2','3','A'},
+  {'4','5','6','B'},
+  {'7','8','9','C'},
+  {'*','0','#','D'}
+};
+byte rowPins[ROWS] = {2, 3, 4, 5};
+byte colPins[COLS] = {6, 7, 8, 9};
+
+Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);
+const String secretCode = "1234";
+String entered = "";
+const int okLed = 11, errLed = 12;
+
+void setup() {
+  pinMode(okLed, OUTPUT);
+  pinMode(errLed, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  char key = keypad.getKey();
+  if (key) {
+    if (key == '#') {
+      if (entered == secretCode) {
+        digitalWrite(okLed, HIGH);
+        delay(2000);
+        digitalWrite(okLed, LOW);
+      } else {
+        digitalWrite(errLed, HIGH);
+        delay(1000);
+        digitalWrite(errLed, LOW);
+      }
+      entered = "";
+    } else if (key == '*') {
+      entered = "";
+    } else {
+      entered += key;
+    }
+  }
+}`,
+        diagramType: "arduino_keypad"
+      },
+      {
+        id: 20,
+        category: "arduino",
+        categoryLabel: "مشاريع أردوينو (Arduino)",
+        title: "منظم سرعة ومروحة تبريد حسب الحرارة",
+        idea: "يقرأ الحرارة ويضبط سرعة مروحة عبر PWM أو يشغّلها عند تجاوز عتبة محددة.",
+        components: [
+          "لوحة Arduino Uno",
+          "حساس حرارة تناظري LM35",
+          "ترانزستور TIP120 أو IRLZ44N + مقاومة 220Ω",
+          "مروحة 12V + مصدر 12V وGND مشترك"
+        ],
+        schematicSummary: [
+          "حساس حرارة تناظري LM35: VCC ← 5V، VOUT ← A0، GND ← GND.",
+          "ترانزستور TIP120 أو IRLZ44N لقيادة مروحة 12V: البوابة/القاعدة ← المنفذ 9 (PWM) عبر مقاومة 220Ω، والمروحة بين +12V والمصرف/المجمع مع GND مشترك."
+        ],
+        steps: [
+          "تأكد من توحيد الأرضي GND بين مصدر 12V ولوحة الأردوينو.",
+          "ارفع الكود وراقب تغير قيمة PWM وسرعة المروحة مع ارتفاع درجة الحرارة فوق 25°C."
+        ],
+        hasCode: true,
+        language: "cpp",
+        codeTitle: "Arduino C++ — تحكم بسرعة مروحة PWM حسب LM35",
+        code: `const int tempPin = A0;
+const int fanPin = 9;
+
+void setup() {
+  pinMode(fanPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int raw = analogRead(tempPin);
+  float voltage = raw * (5.0 / 1023.0);
+  float tempC = voltage * 100.0; // لـ LM35: 10mV لكل درجة مئوية
+
+  int pwmSpeed = 0;
+  if (tempC >= 35.0) {
+    pwmSpeed = 255;
+  } else if (tempC > 25.0) {
+    pwmSpeed = map((int)tempC, 25, 35, 80, 255);
+  }
+
+  analogWrite(fanPin, pwmSpeed);
+  Serial.print("Temp C: "); Serial.print(tempC);
+  Serial.print(" | PWM: "); Serial.println(pwmSpeed);
+  delay(1000);
+}`,
+        diagramType: "arduino_fan"
+      },
+
+      // =========================================================================
+      // ثالثاً: مشاريع راسبيري باي Raspberry Pi (21 إلى 30)
+      // =========================================================================
+      {
+        id: 21,
+        category: "raspberry",
+        categoryLabel: "مشاريع راسبيري باي (Raspberry Pi)",
+        title: "كاميرا مراقبة وبث مباشر منزلي أو للحيوانات",
+        idea: "تستخدم وحدة الكاميرا أو كاميرا USB لبث الفيديو عبر الشبكة المحلية مع تسجيل عند الحركة.",
+        components: [
+          "لوحة Raspberry Pi مثبت عليها Raspberry Pi OS",
+          "وحدة كاميرا Raspberry Pi (منفذ CSI) أو كاميرا USB",
+          "اتصال بالشبكة المحلية (Wi-Fi أو Ethernet)"
+        ],
+        schematicSummary: [
+          "صل وحدة كاميرا Raspberry Pi بمنفذ CSI (أو كاميرا USB بمنفذ USB)، وتأكد من تفعيل الكاميرا في إعدادات النظام."
+        ],
+        steps: [
+          "ثبّت مكتبتي opencv-python و flask ثم احفظ الكود باسم stream_camera.py.",
+          "شغّل الملف عبر python3 stream_camera.py وافتح من أي جهاز على نفس الشبكة العنوان http://<IP_الراسبيري>:5000/video_feed."
+        ],
+        hasCode: true,
+        language: "python",
+        codeTitle: "Python (Flask + OpenCV) — بث مباشر للكاميرا",
+        code: `import cv2
+from flask import Flask, Response
+
+app = Flask(__name__)
+cap = cv2.VideoCapture(0)
+
+def generate_frames():
+    while True:
+        success, frame = cap.read()
+        if not success:
+            break
+        ret, buffer = cv2.imencode('.jpg', frame)
+        frame_bytes = buffer.tobytes()
+        yield (b'--frame\\r\\n'
+               b'Content-Type: image/jpeg\\r\\n\\r\\n' + frame_bytes + b'\\r\\n')
+
+@app.route('/video_feed')
+def video_feed():
+    return Response(generate_frames(), mimetype='multipart/x-mixed-replace; boundary=frame')
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000)`,
+        diagramType: "rpi_camera"
+      },
+      {
+        id: 22,
+        category: "raspberry",
+        categoryLabel: "مشاريع راسبيري باي (Raspberry Pi)",
+        title: "خادم ملفات منزلي (NAS) أو نسخة احتياطية",
+        idea: "يشارك قرصاً خارجياً أو ذاكرة عبر الشبكة المنزلية لطلاب ومشاريع الفريق.",
+        components: [
+          "لوحة Raspberry Pi متصلة بالشبكة",
+          "قرص تخزين خارجي أو ذاكرة USB (يفضل منفذ USB 3.0 ومصدراً كافياً للطاقة)"
+        ],
+        schematicSummary: [
+          "صل قرص تخزين خارجي أو ذاكرة USB بمنفذ USB 3.0 (يفضل مصدراً كافياً للطاقة إذا كان قرصاً ميكانيكياً)."
+        ],
+        steps: [
+          "ثبّت حزمة Samba وأنشئ المجلد المشترك /srv/share بصلاحيات مناسبة.",
+          "عدّل ملف /etc/samba/smb.conf لإضافة قسم [PiShare] ثم أعد تشغيل خدمة smbd للوصول للملفات من أجهزة الشبكة."
+        ],
+        hasCode: true,
+        language: "bash",
+        codeTitle: "Linux / Samba — إعداد خادم ملفات شبكي (NAS)",
+        code: `sudo apt update && sudo apt install samba -y
+sudo mkdir -p /srv/share
+sudo chmod 777 /srv/share
+sudo nano /etc/samba/smb.conf
+
+# أضف في نهاية ملف /etc/samba/smb.conf:
+# [PiShare]
+#    path = /srv/share
+#    browseable = yes
+#    writeable = yes
+#    guest ok = yes
+#    create mask = 0777
+#    directory mask = 0777
+
+sudo systemctl restart smbd`,
+        diagramType: "rpi_nas"
+      },
+      {
+        id: 23,
+        category: "raspberry",
+        categoryLabel: "مشاريع راسبيري باي (Raspberry Pi)",
+        title: "لوحة عرض تقويم ومواعيد أو طقس على شاشة HDMI",
+        idea: "تعرض جدول الحصص أو المهام اليومية وحالة الطقس على شاشة معلقة أو مكتبية.",
+        components: [
+          "لوحة Raspberry Pi",
+          "شاشة عرض متصلة بمنفذ HDMI",
+          "اتصال بالشبكة (Wi-Fi أو Ethernet)"
+        ],
+        schematicSummary: [
+          "صل اللوحة بشاشة HDMI واتصل بالإنترنت عبر Wi-Fi أو Ethernet."
+        ],
+        steps: [
+          "شغّل سكربت dashboard.py عبر python3 dashboard.py.",
+          "افتح المتصفح على الشاشة الموصولة بـ HDMI على المنفذ 8080 لعرض الوقت والتاريخ مع تحديث تلقائي كل 30 ثانية."
+        ],
+        hasCode: true,
+        language: "python",
+        codeTitle: "Python (Flask) — لوحة عرض الوقت والمواعيد",
+        code: `from datetime import datetime
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+HTML = """
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="30">
+  <title>لوحة العرض</title>
+  <style>
+    body { font-family: sans-serif; background: #111827; color: #f9fafb; text-align: center; padding-top: 80px; }
+    .time { font-size: 4rem; font-weight: bold; }
+    .date { font-size: 1.5rem; color: #9ca3af; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="time">{{ now_time }}</div>
+  <div class="date">{{ now_date }}</div>
+</body>
+</html>
+"""
+
+@app.route("/")
+def index():
+    now = datetime.now()
+    return render_template_string(HTML, now_time=now.strftime("%H:%M"), now_date=now.strftime("%Y-%m-%d"))
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=8080)`,
+        diagramType: "rpi_dashboard"
+      },
+      {
+        id: 24,
+        category: "raspberry",
+        categoryLabel: "مشاريع راسبيري باي (Raspberry Pi)",
+        title: "مرآة ذكية بعرض الوقت والطقس والأخبار",
+        idea: "تجمع بين مرآة عاكسة جزئياً وشاشة تعرض واجهة معلومات بسيطة عبر المتصفح.",
+        components: [
+          "لوحة Raspberry Pi",
+          "شاشة عرض HDMI خلف زجاج/أكريليك عاكس جزئياً (Two-Way Mirror) داخل إطار داكن"
+        ],
+        schematicSummary: [
+          "ضع شاشة عرض موصولة بـ HDMI خلف زجاج/أكريليك عاكس جزئياً (Two-Way Mirror) داخل إطار داكن."
+        ],
+        steps: [
+          "أنشئ ملف /home/pi/mirror_note.txt لكتابة ملاحظة أو خبر قصير يظهر على المرآة.",
+          "شغّل mirror.py وافتح العنوان على المنفذ 8081 في وضع ملء الشاشة (Full Screen)."
+        ],
+        hasCode: true,
+        language: "python",
+        codeTitle: "Python (Flask) — واجهة مرآة ذكية",
+        code: `from datetime import datetime
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+TEMPLATE = """
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="60">
+  <style>
+    body { background: #000; color: #fff; font-family: sans-serif; padding: 40px; }
+    h1 { font-size: 3.5rem; margin: 0; }
+    p { font-size: 1.6rem; color: #d1d5db; }
+  </style>
+</head>
+<body>
+  <h1>{{ clock }}</h1>
+  <p>{{ note }}</p>
+</body>
+</html>
+"""
+
+@app.route("/")
+def mirror():
+    try:
+        with open("/home/pi/mirror_note.txt", "r", encoding="utf-8") as f:
+            note = f.read().strip()
+    except FileNotFoundError:
+        note = "أهلاً بك — المرآة الذكية جاهزة"
+    return render_template_string(TEMPLATE, clock=datetime.now().strftime("%I:%M %p"), note=note)
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=8081)`,
+        diagramType: "rpi_mirror"
+      },
+      {
+        id: 25,
+        category: "raspberry",
+        categoryLabel: "مشاريع راسبيري باي (Raspberry Pi)",
+        title: "محطة تحكم ويب بحساسات الغرفة (GPIO + Flask)",
+        idea: "تقرأ حرارة أو حالة باب عبر GPIO وتعرض القراءات وتتحكم بمخرج من متصفح الهاتف.",
+        components: [
+          "لوحة Raspberry Pi",
+          "مصباح LED + مقاومة 330Ω",
+          "زر أو حساس مفتاح باب (Button)",
+          "أسلاك توصيل"
+        ],
+        schematicSummary: [
+          "LED عبر مقاومة 330Ω ← GPIO 18 (Pin 12) و GND (Pin 6).",
+          "حساس مفتاح/زر باب ← GPIO 23 (Pin 16) و GND (Pin 14) مع تفعيل السحب الداخلي للأعلى (pull_up=True)."
+        ],
+        steps: [
+          "احفظ الكود باسم web_gpio.py وشغّله عبر python3 web_gpio.py.",
+          "افتح صفحة الويب على المنفذ 5001 من هاتفك لمراقبة حالة الباب وتبديل المصباح عن بُعد."
+        ],
+        hasCode: true,
+        language: "python",
+        codeTitle: "Python (Flask + gpiozero) — تحكم ومراقبة GPIO عبر الويب",
+        code: `from flask import Flask, redirect, url_for, render_template_string
+from gpiozero import LED, Button
+
+app = Flask(__name__)
+lamp = LED(18)
+door_sensor = Button(23, pull_up=True)
+
+PAGE = """
+<!doctype html>
+<html lang="ar" dir="rtl">
+<body style="font-family: sans-serif; padding: 30px;">
+  <h2>حالة الباب/الحساس: {{ 'مفتوح / غير مضغوط' if door else 'مغلق / مضغوط' }}</h2>
+  <p>حالة المصباح: {{ 'يعمل' if lamp_on else 'مطفأ' }}</p>
+  <a href="/toggle"><button style="padding:12px 24px;font-size:16px;">تبديل المصباح</button></a>
+</body>
+</html>
+"""
+
+@app.route("/")
+def home():
+    return render_template_string(PAGE, door=door_sensor.is_pressed, lamp_on=lamp.is_lit)
+
+@app.route("/toggle")
+def toggle():
+    lamp.toggle()
+    return redirect(url_for("home"))
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5001)`,
+        diagramType: "rpi_web_gpio"
+      },
+      {
+        id: 26,
+        category: "raspberry",
+        categoryLabel: "مشاريع راسبيري باي (Raspberry Pi)",
+        title: "كاشف حركة مع إشعار أو تسجيل لقطة",
+        idea: "يربط حساس حركة PIR أو الكاميرا بسكربت بايثون لتسجيل الحدث في سجل زمني أو تنبيه.",
+        components: [
+          "لوحة Raspberry Pi مثبت عليها Raspberry Pi OS",
+          "حساس حركة HC-SR501 PIR",
+          "مصباح LED مع مقاومة 330Ω أو Buzzer",
+          "أسلاك توصيل"
+        ],
+        schematicSummary: [
+          "الطرف الموجب للحساس (VCC) ← 5V (Pin 2 أو 4 على موصل GPIO).",
+          "الأرضي (GND) ← GND (Pin 6 على GPIO).",
+          "إشارة الخرج (OUT) ← GPIO 17 (Pin 11).",
+          "الطرف الموجب لـ LED عبر مقاومة 330Ω ← GPIO 27 (Pin 13)، والطرف السالب ← GND (Pin 14)."
+        ],
+        steps: [
+          "احفظ الملف باسم motion_alert.py وشغّله بالأمر python3 motion_alert.py في الطرفية.",
+          "مرّر يدك أمام الحساس لمشاهدة رسالة التنبيه وإضاءة المؤشر."
+        ],
+        hasCode: true,
+        language: "python",
+        codeTitle: "Python (gpiozero) — تنبيه عند اكتشاف حركة بـ PIR",
+        code: `import time
+from gpiozero import MotionSensor, LED
+
+pir = MotionSensor(17)
+alert_led = LED(27)
+
+print("جاري تهيئة حساس الحركة...")
+pir.wait_for_no_motion()
+print("النظام جاهز للمراقبة.")
+
+try:
+    while True:
+        pir.wait_for_motion()
+        print("تم رصد حركة!")
+        alert_led.on()
+        pir.wait_for_no_motion()
+        print("توقفت الحركة.")
+        alert_led.off()
+        time.sleep(0.5)
+except KeyboardInterrupt:
+    alert_led.off()
+    print("تم إيقاف البرنامج.")`,
+        diagramType: "rpi_pir"
+      },
+      {
+        id: 27,
+        category: "raspberry",
+        categoryLabel: "مشاريع راسبيري باي (Raspberry Pi)",
+        title: "نظام تتبع أو تمييز أجسام بسيط بالكاميرا",
+        idea: "يستخدم مكتبة OpenCV في بايثون لتحديد لون أو شكل أو حركة أمام الكاميرا كمدخل للروبوتات.",
+        components: [
+          "لوحة Raspberry Pi",
+          "كاميرا USB أو وحدة كاميرا متصلة بـ Raspberry Pi"
+        ],
+        schematicSummary: [
+          "كاميرا USB أو وحدة كاميرا متصلة بـ Raspberry Pi."
+        ],
+        steps: [
+          "تأكد من توفر مكتبتي opencv-python و numpy ثم احفظ الكود باسم track_color.py.",
+          "شغّل البرنامج وحرّك جسماً باللون المحدد أمام الكاميرا لرسم إطار التتبع حوله، واضغط q للخروج."
+        ],
+        hasCode: true,
+        language: "python",
+        codeTitle: "Python (OpenCV + NumPy) — تتبع جسم بلون محدد",
+        code: `import cv2
+import numpy as np
+
+cap = cv2.VideoCapture(0)
+
+while True:
+    ret, frame = cap.read()
+    if not ret:
+        break
+
+    hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+    lower_blue = np.array([100, 120, 70])
+    upper_blue = np.array([140, 255, 255])
+
+    mask = cv2.inRange(hsv, lower_blue, upper_blue)
+    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+
+    for cnt in contours:
+        if cv2.contourArea(cnt) > 800:
+            x, y, w, h = cv2.boundingRect(cnt)
+            cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 255, 0), 2)
+
+    cv2.imshow("Object Tracker", frame)
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+        break
+
+cap.release()
+cv2.destroyAllWindows()`,
+        diagramType: "rpi_opencv"
+      },
+      {
+        id: 28,
+        category: "raspberry",
+        categoryLabel: "مشاريع راسبيري باي (Raspberry Pi)",
+        title: "خادم MQTT محلي لربط مشاريع إنترنت الأشياء",
+        idea: "يعمل كوسيط رسائل خفيف يجمع بيانات الحساسات من لوحات فرعية ويعرضها.",
+        components: [
+          "لوحة Raspberry Pi متصلة بالشبكة المحلية (Wi-Fi أو Ethernet)",
+          "حزمة Mosquitto MQTT Broker ومكتبة paho-mqtt"
+        ],
+        schematicSummary: [
+          "توصيل Raspberry Pi بالشبكة المحلية (Wi-Fi أو Ethernet)."
+        ],
+        steps: [
+          "ثبّت وسيط Mosquitto وأدوات الاختبار عبر apt.",
+          "ثبّت paho-mqtt وشغّل mqtt_sub.py للاشتراك في المواضيع تحت sensors/# واستقبال الرسائل."
+        ],
+        hasCode: true,
+        language: "python",
+        codeTitle: "Linux + Python (paho-mqtt) — وسيط ومشترك MQTT",
+        code: `# 1) أوامر تثبيت وسيط MQTT في الطرفية:
+# sudo apt update && sudo apt install mosquitto mosquitto-clients -y
+# pip3 install paho-mqtt
+
+# 2) كود عميل الاشتراك في بايثون (mqtt_sub.py):
+import paho.mqtt.client as mqtt
+
+def on_message(client, userdata, msg):
+    print(f"{msg.topic}: {msg.payload.decode('utf-8')}")
+
+client = mqtt.Client()
+client.on_message = on_message
+client.connect("localhost", 1883, 60)
+client.subscribe("sensors/#")
+client.loop_forever()`,
+        diagramType: "rpi_mqtt"
+      },
+      {
+        id: 29,
+        category: "raspberry",
+        categoryLabel: "مشاريع راسبيري باي (Raspberry Pi)",
+        title: "محطة راديو أو مشغل وسائط تعليمي",
+        idea: "يشغّل قوائم صوتية أو مقاطع شرح عبر سماعة أو مخرج صوتي مع أزرار تحكم فيزيائية.",
+        components: [
+          "لوحة Raspberry Pi",
+          "سماعة أو مخرج صوتي متصل بـ Raspberry Pi",
+          "زر تشغيل/إيقاف (Button) + ملف صوتي /home/pi/lesson.mp3",
+          "مشغل صوتي مثل mpg123"
+        ],
+        schematicSummary: [
+          "سماعة/مخرج صوتي متصل بـ Raspberry Pi، وزر تشغيل/إيقاف بين GPIO 22 و GND (مع pull_up=True)."
+        ],
+        steps: [
+          "ثبّت mpg123 وجهّز الملف الصوتي /home/pi/lesson.mp3.",
+          "شغّل audio_player.py واضغط الزر على GPIO 22 لتشغيل المقطع الصوتي أو إيقافه."
+        ],
+        hasCode: true,
+        language: "python",
+        codeTitle: "Python (gpiozero + subprocess) — مشغل وسائط بزر",
+        code: `import subprocess
+from gpiozero import Button
+from signal import pause
+
+btn = Button(22, pull_up=True)
+player = None
+
+def toggle_audio():
+    global player
+    if player is None or player.poll() is not None:
+        player = subprocess.Popen(["mpg123", "/home/pi/lesson.mp3"])
+    else:
+        player.terminate()
+
+btn.when_pressed = toggle_audio
+pause()`,
+        diagramType: "rpi_audio"
+      },
+      {
+        id: 30,
+        category: "raspberry",
+        categoryLabel: "مشاريع راسبيري باي (Raspberry Pi)",
+        title: "أداة تشخيص شبكة محلية ومراقبة الأجهزة المتصلة",
+        idea: "تفحص حالة الشبكة وعناوين الأجهزة وتعرض تقريراً مبسطاً عبر واجهة ويب أو الطرفية.",
+        components: [
+          "لوحة Raspberry Pi متصلة بالشبكة المحلية (Wi-Fi أو Ethernet)"
+        ],
+        schematicSummary: [
+          "اتصال Raspberry Pi بالشبكة المحلية (Wi-Fi أو Ethernet)."
+        ],
+        steps: [
+          "عدّل قائمة العناوين hosts لتشمل عنوان البوابة أو الأجهزة المراد فحصها في شبكتك.",
+          "شغّل net_scan.py عبر python3 net_scan.py لمشاهدة حالة الاتصال (UP أو DOWN) لكل عنوان."
+        ],
+        hasCode: true,
+        language: "python",
+        codeTitle: "Python (subprocess ping) — أداة فحص الشبكة المحلية",
+        code: `import subprocess
+
+hosts = ["8.8.8.8", "192.168.1.1"]
+
+for host in hosts:
+    res = subprocess.run(["ping", "-c", "1", "-W", "1", host], stdout=subprocess.DEVNULL)
+    status = "متصل (UP)" if res.returncode == 0 else "غير متاح (DOWN)"
+    print(f"{host} -> {status}")`,
+        diagramType: "rpi_netscan"
+      }
+    ];
+
+    // حالة التطبيق المحفوظة محلياً
+    const STORAGE_KEY_COMPLETED = "acad_completed_projects_v1";
+    const STORAGE_KEY_FAVORITES = "acad_favorite_projects_v1";
+
+    let completedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_COMPLETED) || "[]"));
+    let favoriteIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_FAVORITES) || "[]"));
+    let expandedIds = new Set([1, 12, 26]); // فتح المشاريع النموذجية افتراضياً لتسهيل الاستكشاف الفوري
+    let currentFilter = "all";
+    let searchQuery = "";
+
+    // دالة لتوليد رسم مخطط توصيل SVG واضح ومخصص لكل مشروع
+    function renderDiagramSVG(project) {
+      const catColors = {
+        electronics: { stroke: "#d97706", fill: "#fef3c7", badge: "#92400e", board: "لوحة التجارب / الدارة" },
+        arduino: { stroke: "#0d9488", fill: "#ccfbf1", badge: "#115e59", board: "Arduino Uno" },
+        raspberry: { stroke: "#e11d48", fill: "#ffe4e6", badge: "#9f1239", board: "Raspberry Pi" }
+      };
+      const theme = catColors[project.category] || catColors.electronics;
+
+      const lines = project.schematicSummary.slice(0, 4);
+      const boxHeight = 36 + lines.length * 24;
+      const svgHeight = Math.max(195, boxHeight + 48);
+
+      const escapedLines = lines.map((line, idx) => {
+        const cleanText = line.length > 78 ? line.slice(0, 75) + "..." : line;
+        return `<text x="640" y="${78 + idx * 23}" text-anchor="end" font-size="11.5" fill="#334155" font-family="Cairo, sans-serif">• ${escapeXML(cleanText)}</text>`;
+      }).join("");
+
+      return `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 overflow-x-auto">
+          <div class="flex items-center justify-between text-xs text-slate-500 mb-2 px-1">
+            <span class="font-bold text-slate-700">مخطط الكتل والتوصيل للمشروع #${project.id}</span>
+            <span>${theme.board}</span>
+          </div>
+          <svg viewBox="0 0 680 ${svgHeight}" class="w-full h-auto min-w-[520px] select-none" role="img" aria-label="مخطط التوصيل للمشروع رقم ${project.id}">
+            <defs>
+              <marker id="arrow-${project.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="${theme.stroke}" />
+              </marker>
+            </defs>
+
+            <!-- الإطار الخارجي -->
+            <rect x="6" y="6" width="668" height="${svgHeight - 12}" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+
+            <!-- عقدة المنصة / المصدر -->
+            <rect x="495" y="28" width="160" height="54" rx="10" fill="${theme.fill}" stroke="${theme.stroke}" stroke-width="1.8" />
+            <text x="575" y="51" text-anchor="middle" font-size="12.5" font-weight="800" fill="${theme.badge}" font-family="Cairo, sans-serif">${escapeXML(theme.board)}</text>
+            <text x="575" y="70" text-anchor="middle" font-size="10.5" fill="#475569" font-family="Cairo, sans-serif">مشروع رقم (${project.id})</text>
+
+            <!-- مسار التوصيل الوسطي -->
+            <line x1="495" y1="55" x2="430" y2="55" stroke="${theme.stroke}" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-${project.id})" />
+
+            <!-- صندوق تفاصيل التوصيل -->
+            <rect x="25" y="28" width="400" height="${svgHeight - 56}" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+            <text x="410" y="52" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a" font-family="Cairo, sans-serif">نقاط التوصيل الرئيسية:</text>
+            ${escapedLines}
+
+            <!-- شارة الأمان والتغذية أسفل اليمين -->
+            <rect x="495" y="96" width="160" height="${svgHeight - 124}" rx="10" fill="#f1f5f9" stroke="#e2e8f0" />
+            <text x="575" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b" font-family="Cairo, sans-serif">تنبيه التغذية</text>
+            <text x="575" y="139" text-anchor="middle" font-size="10" fill="#475569" font-family="Cairo, sans-serif">${project.category === "raspberry" ? "إشارات GPIO بجهد 3.3V" : "تحقق من القطبية و GND"}</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    function escapeXML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // إظهار إشعار منبثق بدون استخدام alert()
+    let toastTimeout = null;
+    function showToast(message, isSuccess = true) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toastMessage");
+      const toastIcon = document.getElementById("toastIcon");
+
+      toastMsg.textContent = message;
+      toastIcon.textContent = isSuccess ? "✓" : "!";
+      toastIcon.className = isSuccess ? "text-emerald-400 font-bold" : "text-amber-400 font-bold";
+
+      toast.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+      toast.classList.add("translate-y-0", "opacity-100");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("translate-y-0", "opacity-100");
+        toast.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+      }, 2600);
+    }
+
+    // نسخ النص العام إلى الحافظة (للمشاركة والأكواد)
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackTextCopy(text, successMsg);
+        });
+      } else {
+        fallbackTextCopy(text, successMsg);
+      }
+    }
+
+    function fallbackTextCopy(text, successMsg) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (err) {
+        showToast("تعذر النسخ تلقائياً.", false);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // نسخ النص إلى الحافظة مع توافقية المتصفحات داخل الإطارات
+    function copyCodeToClipboard(codeText, projectId) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(codeText).then(() => {
+          markCopiedButton(projectId);
+          showToast(`تم نسخ كود المشروع #${projectId} بنجاح!`);
+        }).catch(() => {
+          fallbackCopy(codeText, projectId);
+        });
+      } else {
+        fallbackCopy(codeText, projectId);
+      }
+    }
+
+    function fallbackCopy(codeText, projectId) {
+      const textarea = document.createElement("textarea");
+      textarea.value = codeText;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        markCopiedButton(projectId);
+        showToast(`تم نسخ كود المشروع #${projectId} بنجاح!`);
+      } catch (err) {
+        showToast("تعذر النسخ تلقائياً، يمكنك تحديد الكود ونسخه يدوياً.", false);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function markCopiedButton(projectId) {
+      const btn = document.querySelector(`.copy-btn[data-id="${projectId}"]`);
+      if (!btn) return;
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = `<span>✓</span><span>تم النسخ</span>`;
+      btn.classList.remove("bg-indigo-600", "hover:bg-indigo-500");
+      btn.classList.add("bg-emerald-600", "hover:bg-emerald-500");
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+        btn.classList.remove("bg-emerald-600", "hover:bg-emerald-500");
+        btn.classList.add("bg-indigo-600", "hover:bg-indigo-500");
+      }, 1800);
+    }
+
+    // تحديث شريط التقدم والإحصائيات
+    function updateStats() {
+      const total = PROJECTS_DATA.length;
+      const done = completedIds.size;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("progressText").textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+      document.getElementById("favCountText").textContent = `المفضلة: ${favoriteIds.size}`;
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY_COMPLETED, JSON.stringify([...completedIds]));
+      localStorage.setItem(STORAGE_KEY_FAVORITES, JSON.stringify([...favoriteIds]));
+      updateStats();
+    }
+
+    // تصفية المشاريع حسب الفئة والبحث
+    function getFilteredProjects() {
+      const q = searchQuery.trim().toLowerCase();
+      return PROJECTS_DATA.filter((p) => {
+        if (currentFilter === "electronics" && p.category !== "electronics") return false;
+        if (currentFilter === "arduino" && p.category !== "arduino") return false;
+        if (currentFilter === "raspberry" && p.category !== "raspberry") return false;
+        if (currentFilter === "favorites" && !favoriteIds.has(p.id)) return false;
+        if (currentFilter === "completed" && !completedIds.has(p.id)) return false;
+
+        if (!q) return true;
+        const haystack = [
+          String(p.id),
+          p.title,
+          p.idea,
+          p.categoryLabel,
+          ...p.components,
+          ...p.schematicSummary,
+          ...p.steps,
+          p.code || "",
+          p.nonCodeExplanation || ""
+        ].join(" ").toLowerCase();
+
+        return haystack.includes(q);
+      });
+    }
+
+    // بناء بطاقة مشروع واحدة
+    function renderProjectCard(project) {
+      const isExpanded = expandedIds.has(project.id);
+      const isCompleted = completedIds.has(project.id);
+      const isFavorite = favoriteIds.has(project.id);
+
+      const badgeMap = {
+        electronics: "bg-amber-100 text-amber-800 border-amber-200",
+        arduino: "bg-teal-100 text-teal-800 border-teal-200",
+        raspberry: "bg-rose-100 text-rose-800 border-rose-200"
+      };
+
+      const componentsHTML = project.components
+        .map((c) => `<li class="flex items-start gap-2 text-sm text-slate-700"><span class="text-indigo-500 font-bold mt-0.5">•</span><span>${escapeHTML(c)}</span></li>`)
+        .join("");
+
+      const schematicListHTML = project.schematicSummary
+        .map((s) => `<li class="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed"><span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">⚡</span><span>${escapeHTML(s)}</span></li>`)
+        .join("");
+
+      const stepsHTML = project.steps
+        .map((st, idx) => `<li class="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed"><span class="w-6 h-6 rounded-lg bg-slate-200 text-slate-800 text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span><span>${escapeHTML(st)}</span></li>`)
+        .join("");
+
+      const codeSectionHTML = project.hasCode
+        ? `
+          <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-900 border-b border-slate-800">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">${escapeHTML(project.language.toUpperCase())}</span>
+                <span class="text-xs sm:text-sm font-semibold text-slate-200">${escapeHTML(project.codeTitle)}</span>
+              </div>
+              <button
+                type="button"
+                data-id="${project.id}"
+                class="copy-btn px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-sm"
+              >
+                <span>📋</span>
+                <span>نسخ الكود</span>
+              </button>
+            </div>
+            <pre class="code-scroll p-4 text-xs sm:text-[13px] leading-relaxed text-slate-100 overflow-x-auto max-h-[380px]"><code>${escapeHTML(project.code)}</code></pre>
+          </div>
+        `
+        : `
+          <div class="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 space-y-2.5">
+            <div class="flex items-center gap-2 text-amber-900 font-bold text-sm sm:text-base">
+              <span>⚙️</span>
+              <span>${escapeHTML(project.nonCodeTitle)}</span>
+            </div>
+            <p class="text-sm text-amber-950/85 leading-relaxed">
+              ${escapeHTML(project.nonCodeExplanation)}
+            </p>
+          </div>
+        `;
+
+      return `
+        <article id="project-${project.id}" class="bg-white border ${isCompleted ? "border-emerald-300" : "border-slate-200"} rounded-3xl shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+          <!-- رأس بطاقة المشروع -->
+          <div class="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 ${isExpanded ? "border-b border-slate-100 bg-slate-50/50" : ""}">
+            <div class="space-y-2 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-xl bg-slate-900 text-white text-xs font-extrabold">مشروع #${project.id}</span>
+                <span class="px-3 py-1 rounded-xl border text-xs font-bold ${badgeMap[project.category]}">${escapeHTML(project.categoryLabel)}</span>
+                ${isCompleted ? `<span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-bold">✓ منجز</span>` : ""}
+              </div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${escapeHTML(project.title)}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">${escapeHTML(project.idea)}</p>
+            </div>
+
+            <!-- أزرار التحكم بالبطاقة -->
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                data-fav-id="${project.id}"
+                title="إضافة أو إزالة من المفضلة"
+                class="fav-btn px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold transition cursor-pointer ${isFavorite ? "bg-amber-50 border-amber-300 text-amber-700" : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"}"
+              >
+                ${isFavorite ? "★ مفضلة" : "☆ مفضلة"}
+              </button>
+
+              <button
+                type="button"
+                data-done-id="${project.id}"
+                class="done-btn px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-bold transition cursor-pointer ${isCompleted ? "bg-emerald-600 border-emerald-600 text-white hover:bg-emerald-700" : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"}"
+              >
+                ${isCompleted ? "✓ تم الإنجاز" : "تحديد كمنجز"}
+              </button>
+
+              <button
+                type="button"
+                data-toggle-id="${project.id}"
+                class="toggle-card-btn px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+              >
+                ${isExpanded ? "إخفاء التفاصيل ▲" : "عرض المخطط والكود ▼"}
+              </button>
+            </div>
+          </div>
+
+          <!-- جسم البطاقة التفصيلي -->
+          <div class="${isExpanded ? "block" : "hidden"} p-5 sm:p-6 space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <!-- العمود الأيمن: المكونات + خطوات البناء والتشغيل -->
+              <div class="lg:col-span-5 space-y-5">
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-2.5">
+                  <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                    <span>🧰</span>
+                    <span>المكونات المطلوبة</span>
+                  </h4>
+                  <ul class="space-y-1.5">
+                    ${componentsHTML}
+                  </ul>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-2.5">
+                  <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                    <span>🛠️</span>
+                    <span>طريقة البناء والتشغيل</span>
+                  </h4>
+                  <ol class="space-y-2">
+                    ${stepsHTML}
+                  </ol>
+                </div>
+              </div>
+
+              <!-- العمود الأيسر: المخطط التفصيلي للتوصيل + الكود البرمجي -->
+              <div class="lg:col-span-7 space-y-5">
+                <div class="space-y-3">
+                  <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                    <span>📐</span>
+                    <span>المخطط التفصيلي للتوصيل</span>
+                  </h4>
+                  ${renderDiagramSVG(project)}
+                  <ul class="bg-indigo-50/50 border border-indigo-100 rounded-2xl p-4 space-y-2">
+                    ${schematicListHTML}
+                  </ul>
+                </div>
+
+                <div class="space-y-2.5">
+                  <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                    <span>💻</span>
+                    <span>الكود البرمجي والتشغيل</span>
+                  </h4>
+                  ${codeSectionHTML}
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // عرض المشاريع مجمعة حسب الأقسام الثلاثة أو حسب الفلتر الحالي
+    function renderProjects() {
+      const container = document.getElementById("projectsContainer");
+      const emptyState = document.getElementById("emptyState");
+      const resultsSummary = document.getElementById("resultsSummary");
+
+      const filtered = getFilteredProjects();
+      resultsSummary.textContent = `عدد المشاريع المعروضة: ${filtered.length} من أصل ${PROJECTS_DATA.length} مشروعاً`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      const sectionsMeta = [
+        {
+          key: "electronics",
+          title: "أولاً: مشاريع اللوحات الإلكترونية والدارات الأساسية",
+          subtitle: "10 مشاريع تركز على فهم الجهد والتيار والترانزستورات والمقارنات والمؤقتات والمنظمات.",
+          tagColor: "bg-amber-100 text-amber-800 border-amber-200"
+        },
+        {
+          key: "arduino",
+          title: "ثانياً: مشاريع أردوينو (Arduino)",
+          subtitle: "10 مشاريع تجمع بين قراءة الحساسات والتحكم بالمحركات والشاشات والروبوتات بلغة Arduino C++.",
+          tagColor: "bg-teal-100 text-teal-800 border-teal-200"
+        },
+        {
+          key: "raspberry",
+          title: "ثالثاً: مشاريع راسبيري باي (Raspberry Pi)",
+          subtitle: "10 مشاريع تعتمد على لينكس وبايثون والشبكات والكاميرا وGPIO مع مراعاة جهد 3.3V.",
+          tagColor: "bg-rose-100 text-rose-800 border-rose-200"
+        }
+      ];
+
+      const htmlParts = sectionsMeta
+        .map((sec) => {
+          const secProjects = filtered.filter((p) => p.category === sec.key);
+          if (secProjects.length === 0) return "";
+
+          return `
+            <section class="space-y-4">
+              <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="inline-block text-xs font-bold px-3 py-1 rounded-full border ${sec.tagColor} mb-1.5">${secProjects.length} مشروع معروض</span>
+                  <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900">${sec.title}</h2>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5">${sec.subtitle}</p>
+                </div>
+              </div>
+              <div class="space-y-4">
+                ${secProjects.map(renderProjectCard).join("")}
+              </div>
+            </section>
+          `;
+        })
+        .join("");
+
+      container.innerHTML = htmlParts;
+      bindCardEvents();
+    }
+
+    // ربط الأحداث بالبطاقات بعد إعادة الرسم
+    function bindCardEvents() {
+      document.querySelectorAll(".toggle-card-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.toggleId);
+          if (expandedIds.has(id)) {
+            expandedIds.delete(id);
+          } else {
+            expandedIds.add(id);
+          }
+          renderProjects();
+        });
+      });
+
+      document.querySelectorAll(".done-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.doneId);
+          if (completedIds.has(id)) {
+            completedIds.delete(id);
+            showToast(`تم إلغاء تحديد المشروع #${id} كمنجز`);
+          } else {
+            completedIds.add(id);
+            showToast(`تم تحديد المشروع #${id} كمنجز!`);
+          }
+          saveState();
+          renderProjects();
+        });
+      });
+
+      document.querySelectorAll(".fav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.favId);
+          if (favoriteIds.has(id)) {
+            favoriteIds.delete(id);
+            showToast(`تمت إزالة المشروع #${id} من المفضلة`);
+          } else {
+            favoriteIds.add(id);
+            showToast(`تمت إضافة المشروع #${id} إلى المفضلة ★`);
+          }
+          saveState();
+          renderProjects();
+        });
+      });
+
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          const proj = PROJECTS_DATA.find((p) => p.id === id);
+          if (proj && proj.code) {
+            copyCodeToClipboard(proj.code, id);
+          }
+        });
+      });
+    }
+
+    // تفعيل أزرار الفلترة
+    function setActiveFilter(filterName) {
+      currentFilter = filterName;
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        const isActive = btn.dataset.filter === filterName;
+        btn.classList.toggle("bg-indigo-600", isActive);
+        btn.classList.toggle("text-white", isActive);
+        btn.classList.toggle("shadow-sm", isActive);
+        btn.classList.toggle("bg-slate-100", !isActive);
+        btn.classList.toggle("text-slate-700", !isActive);
+      });
+      renderProjects();
+    }
+
+    // تهيئة بيانات PWA Manifest ديناميكياً ودعم زر التثبيت والمشاركة
+    let deferredInstallPrompt = null;
+
+    function setupPWAAndTopActions() {
+      // إنشاء Manifest ديناميكي لتفعيل خيار التثبيت في المتصفحات الداعمة
+      try {
+        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#312e81"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="250" fill="#34d399">⚡</text></svg>`;
+        const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
+        const manifestObj = {
+          name: "أكاديمية المعرفة",
+          short_name: "أكاديمية المعرفة",
+          description: "30 مشروعاً تطبيقياً في الإلكترونيات وأردوينو وراسبيري باي",
+          start_url: "https://electronics.haythamzeidan.workers.dev/",
+          display: "standalone",
+          background_color: "#0f172a",
+          theme_color: "#1e1b4b",
+          icons: [
+            { src: iconUrl, sizes: "192x192", type: "image/svg+xml" },
+            { src: iconUrl, sizes: "512x512", type: "image/svg+xml" }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const manifestEl = document.getElementById("pwa-manifest");
+        if (manifestEl) {
+          manifestEl.setAttribute("href", URL.createObjectURL(manifestBlob));
+        }
+      } catch (e) {
+        // تجاهل في حال تقييد المتصفح
+      }
+
+      // التقاط حدث التثبيت المباشر (beforeinstallprompt)
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        const installBtnText = document.getElementById("installBtnText");
+        if (installBtnText) installBtnText.textContent = "مثبّت";
+        showToast("تم تثبيت التطبيق بنجاح على جهازك!");
+      });
+
+      // زر التثبيت أعلى التطبيق
+      const installAppBtn = document.getElementById("installAppBtn");
+      const installHelpModal = document.getElementById("installHelpModal");
+      const closeInstallModalBtn = document.getElementById("closeInstallModalBtn");
+      const confirmInstallModalBtn = document.getElementById("confirmInstallModalBtn");
+
+      installAppBtn.addEventListener("click", async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const { outcome } = await deferredInstallPrompt.userChoice;
+          if (outcome === "accepted") {
+            showToast("جاري تثبيت التطبيق...");
+          }
+          deferredInstallPrompt = null;
+        } else {
+          installHelpModal.classList.remove("hidden");
+        }
+      });
+
+      closeInstallModalBtn.addEventListener("click", () => installHelpModal.classList.add("hidden"));
+      confirmInstallModalBtn.addEventListener("click", () => installHelpModal.classList.add("hidden"));
+      installHelpModal.addEventListener("click", (e) => {
+        if (e.target === installHelpModal) installHelpModal.classList.add("hidden");
+      });
+
+      // زر المشاركة أعلى التطبيق
+      const shareAppBtn = document.getElementById("shareAppBtn");
+      shareAppBtn.addEventListener("click", async () => {
+        const shareData = {
+          title: "أكاديمية المعرفة — 30 مشروعاً عملياً للطلاب",
+          text: "اكتشف 30 مشروعاً تطبيقياً مجرباً في الإلكترونيات وأردوينو وراسبيري باي مع مخططات التوصيل والأكواد الجاهزة:",
+          url: "https://electronics.haythamzeidan.workers.dev/"
+        };
+
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+          } catch (err) {
+            if (err.name !== "AbortError") {
+              copyTextToClipboard(shareData.url, "تم نسخ رابط التطبيق للمشاركة!");
+            }
+          }
+        } else {
+          copyTextToClipboard(shareData.url, "تم نسخ رابط التطبيق للمشاركة!");
+        }
+      });
+    }
+
+    // تهيئة التطبيق عند تحميل الصفحة
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+      setupPWAAndTopActions();
+      updateStats();
+      renderProjects();
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setActiveFilter(btn.dataset.filter);
+        });
+      });
+
+      document.querySelectorAll(".category-summary-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const filter = card.dataset.filter;
+          setActiveFilter(filter);
+          document.getElementById("projectsContainer").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle("hidden", !searchQuery.trim());
+        renderProjects();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        searchQuery = "";
+        clearSearchBtn.classList.add("hidden");
+        renderProjects();
+      });
+
+      document.getElementById("expandAllBtn").addEventListener("click", () => {
+        const visible = getFilteredProjects();
+        visible.forEach((p) => expandedIds.add(p.id));
+        renderProjects();
+        showToast("تم فتح تفاصيل جميع المشاريع المعروضة");
+      });
+
+      document.getElementById("collapseAllBtn").addEventListener("click", () => {
+        const visible = getFilteredProjects();
+        visible.forEach((p) => expandedIds.delete(p.id));
+        renderProjects();
+        showToast("تم طي تفاصيل المشاريع المعروضة");
+      });
+
+      document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+        searchInput.value = "";
+        searchQuery = "";
+        clearSearchBtn.classList.add("hidden");
+        setActiveFilter("all");
+      });
+
+      document.getElementById("resetProgressBtn").addEventListener("click", () => {
+        completedIds.clear();
+        favoriteIds.clear();
+        saveState();
+        renderProjects();
+        showToast("تمت إعادة ضبط سجل الإنجاز والمفضلة");
+      });
+    });
+  </script>
+</body>
+</html>
