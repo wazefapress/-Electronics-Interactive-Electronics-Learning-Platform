@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية المعرفة | راسبيري باي | Raspberry Pi Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="description" content="منصة أكاديمية المعرفة التفاعلية لتعلم Raspberry Pi: استكشف مواصفات اللوحات، خرائط منافذ 40-Pin GPIO، بروتوكولات UART وI2C وSPI، المشاريع التطبيقية بـ Python، والاختبارات وتحديات إصلاح الأعطال." />
+  <meta name="keywords" content="Raspberry Pi, راسبيري باي, Raspberry Pi 5, Raspberry Pi 4, Raspberry Pi Zero 2 W, Raspberry Pi Pico, GPIO, I2C, SPI, UART, Python, مشاريع راسبيري باي, اختبارات راسبيري باي, أكاديمية المعرفة" />
+  <meta name="author" content="هيثم زيدان - Haytham Zeidan" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="language" content="Arabic" />
+  <meta name="theme-color" content="#c51a4a" />
+
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #131c31;
+      --bg-elevated: #1b2640;
+      --bg-input: #090e1a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #263452;
+      --primary: #e11d48;
+      --primary-hover: #f43f5e;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg-main: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-elevated: #eef3f9;
+      --bg-input: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #be123c;
+      --primary-hover: #e11d48;
+      --accent: #d97706;
+      --success: #059669;
+      --danger: #dc2626;
+      --purple: #7c3aed;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.65;
+      transition: background-color 0.25s, color 0.25s;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    code, pre, textarea.mission-code {
+      font-family: 'Fira Code', monospace;
+      direction: ltr;
+      text-align: left;
+    }
+
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+    .header-top {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--primary), #881337);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 20px;
+    }
+    .brand h1 { font-size: 1.25rem; font-weight: 800; }
+    .brand span { font-size: 0.8rem; color: var(--text-muted); display: block; }
+
+    .gamification-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .stat-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .xp-val { color: var(--accent); }
+    .rank-val { color: var(--primary); }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-accent { background: var(--accent); color: #111; border-color: var(--accent); }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; border-radius: 8px; }
+
+    .main-nav {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px 10px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+    .nav-tab:hover { background: var(--bg-elevated); color: var(--text-main); }
+    .nav-tab.active {
+      background: rgba(225, 29, 72, 0.15);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .home-nav-bar {
+      max-width: 1400px;
+      width: 100%;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .home-link-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: all 0.2s ease;
+    }
+    .home-link-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    main { max-width: 1400px; width: 100%; margin: 18px auto; padding: 0 20px 50px; flex: 1; }
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-header {
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-header h2 { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .section-header p { color: var(--text-muted); font-size: 0.95rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(225, 29, 72, 0.15);
+      color: var(--primary);
+    }
+    .badge-iot { background: rgba(139, 92, 246, 0.18); color: var(--purple); }
+    .badge-pro { background: rgba(245, 158, 11, 0.18); color: var(--accent); }
+
+    .table-wrap { overflow-x: auto; margin-top: 24px; border-radius: 14px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; background: var(--bg-card); font-size: 0.9rem; }
+    th, td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-elevated); font-weight: 800; color: var(--primary); white-space: nowrap; }
+    tr:hover td { background: rgba(225, 29, 72, 0.05); }
+
+    .pinout-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+    @media (max-width: 960px) { .pinout-layout, .grid-2 { grid-template-columns: 1fr; } }
+    .svg-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+    .pin-node { cursor: pointer; transition: 0.15s; }
+    .pin-node:hover { opacity: 0.8; stroke: #fff; stroke-width: 2px; }
+
+    .proto-bus {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+    .wire-anim {
+      height: 4px;
+      background: var(--primary);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .wire-pulse {
+      width: 30%;
+      height: 100%;
+      background: var(--accent);
+      position: absolute;
+      animation: packetMove 1.4s infinite linear;
+    }
+    @keyframes packetMove { from { right: -30%; } to { right: 100%; } }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: right;
+      padding: 12px 16px;
+      margin: 8px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .quiz-option:hover { border-color: var(--primary); }
+    .quiz-option.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--success); }
+    .quiz-option.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); }
+
+    .badge-card {
+      text-align: center;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      opacity: 0.45;
+      transition: 0.3s;
+    }
+    .badge-card.unlocked {
+      opacity: 1;
+      border-style: solid;
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    textarea.mission-code {
+      width: 100%;
+      min-height: 140px;
+      background: #090e1a;
+      color: #38bdf8;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.84rem;
+      margin-top: 8px;
+    }
+
+    select {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 22px 20px;
+      margin-top: auto;
+    }
+    .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .footer-credits strong {
+      color: var(--text-main);
+    }
+    .github-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.2s ease;
+    }
+    .github-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-logo">π</div>
+      <div>
+        <h1>أكاديمية المعرفة | راسبيري باي</h1>
+        <span>دليل اللوحات، خرائط GPIO، البروتوكولات، المشاريع بـ Python، والاختبارات</span>
+      </div>
+    </div>
+
+    <div class="gamification-bar">
+      <div class="stat-pill">🏆 النقاط: <span class="xp-val" id="xpDisplay">0</span> XP</div>
+      <div class="stat-pill">🎖️ الرتبة: <span class="rank-val" id="rankDisplay">متدرب راسبيري باي</span></div>
+      <div class="stat-pill">✅ المهام: <span id="tasksDisplay">0/7</span></div>
+      <button class="btn btn-sm btn-primary" onclick="shareApp()" title="مشاركة التطبيق">📤 مشاركة</button>
+      <button class="btn btn-sm btn-success" id="installBtn" onclick="installApp()" title="تثبيت التطبيق على الجهاز">📲 تثبيت</button>
+      <button class="btn btn-sm" onclick="toggleTheme()" id="themeBtn">☀️ الوضع النهاري</button>
+      <button class="btn btn-sm" onclick="resetProgress()" title="إعادة ضبط النقاط">🔄</button>
+    </div>
+  </div>
+
+  <nav class="main-nav">
+    <button class="nav-tab active" onclick="switchTab('boards', this)">1. أنواع اللوحات والمواصفات</button>
+    <button class="nav-tab" onclick="switchTab('pinouts', this)">2. خرائط منافذ GPIO التفاعلية</button>
+    <button class="nav-tab" onclick="switchTab('protocols', this)">3. بروتوكولات الاتصال والمشاريع</button>
+    <button class="nav-tab" onclick="switchTab('guide', this)">4. دليل الاستخدام وبرمجة Python</button>
+    <button class="nav-tab" onclick="switchTab('challenges', this)">5. الاختبارات وتحديات الأعطال 🎯</button>
+  </nav>
+</header>
+
+<div class="home-nav-bar">
+  <a href="https://electronics.haythamzeidan.workers.dev/" class="home-link-btn">
+    <span>🏠</span>
+    <span>إلى الصفحة الرئيسية</span>
+  </a>
+</div>
+
+<main>
+  <!-- SECTION 1: BOARDS & SPECS -->
+  <section id="boards" class="section active">
+    <div class="section-header">
+      <div>
+        <h2>أنواع لوحات Raspberry Pi والمواصفات الهندسية</h2>
+        <p>استكشف الفروقات بين حواسيب اللوحة الواحدة (SBC) ولوحات المتحكمات الدقيقة (Pico)</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary" onclick="filterBoards('all')">الكل (6)</button>
+        <button class="btn btn-sm" onclick="filterBoards('beginner')">للمبتدئين</button>
+        <button class="btn btn-sm" onclick="filterBoards('iot')">المدمجة و IoT</button>
+        <button class="btn btn-sm" onclick="filterBoards('advanced')">أداء عالٍ و AI</button>
+      </div>
+    </div>
+
+    <div class="grid-3" id="boardsGrid"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>اسم اللوحة</th>
+            <th>المعالج (SoC / MCU)</th>
+            <th>جهد GPIO</th>
+            <th>التردد</th>
+            <th>الذاكرة RAM / Flash</th>
+            <th>منافذ GPIO</th>
+            <th>منافذ العرض / الشبكة</th>
+            <th>الاتصال اللاسلكي</th>
+          </tr>
+        </thead>
+        <tbody id="boardsTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 2: INTERACTIVE PINOUTS -->
+  <section id="pinouts" class="section">
+    <div class="section-header">
+      <div>
+        <h2>خرائط منافذ GPIO التفاعلية (Interactive Pinout Maps)</h2>
+        <p>انقر على أي مجموعة منافذ ملونة لمعرفة وظيفتها، الجهد المنطقي (3.3V)، ومثال كود Python</p>
+      </div>
+      <div>
+        <select id="pinoutBoardSelect" onchange="renderPinoutSVG()">
+          <option value="pi5">Raspberry Pi 5 / Pi 4 (40-Pin GPIO)</option>
+          <option value="zero">Raspberry Pi Zero 2 W (40-Pin Header)</option>
+          <option value="pico">Raspberry Pi Pico / Pico 2 W</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="pinout-layout">
+      <div class="svg-box" id="pinoutSvgContainer"></div>
+      <div class="card" id="pinDetailsCard">
+        <span class="badge">مستكشف منافذ GPIO</span>
+        <h3 style="margin:10px 0;" id="pinTitle">اختر مجموعة منافذ من الخريطة</h3>
+        <p id="pinDesc" style="color:var(--text-muted);">انقر على أي كتلة ملونة في الرسم الهندسي لعرض الجهد المنطقي، البروتوكولات المدعومة (PWM, I2C, SPI, UART)، ومثال كود Python.</p>
+        <div id="pinSpecsBox" style="margin-top:14px; display:none;">
+          <div style="background:var(--bg-elevated); padding:10px; border-radius:10px; margin-bottom:10px; font-size:0.9rem;">
+            <strong>الخصائص الكهربائية:</strong> <span id="pinElec"></span>
+          </div>
+          <pre style="background:#090e1a; color:#38bdf8; padding:12px; border-radius:10px; font-size:0.85rem;" id="pinCode"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: PROTOCOLS & PROJECTS -->
+  <section id="protocols" class="section">
+    <div class="section-header">
+      <div>
+        <h2>مختبر بروتوكولات الاتصال ومكتبة المشاريع المتكاملة</h2>
+        <p>افهم آلية نقل البيانات بين Raspberry Pi والحساسات، واستعرض أكواد المشاريع بلغة Python</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📡 المحاكي المرئي لبروتوكولات الاتصال (UART / I2C / SPI)</h3>
+      <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary" onclick="showProtocol('uart')">UART (Serial)</button>
+        <button class="btn btn-sm" onclick="showProtocol('i2c')">I2C (SDA / SCL)</button>
+        <button class="btn btn-sm" onclick="showProtocol('spi')">SPI (عالي السرعة)</button>
+      </div>
+      <div class="proto-bus" id="protocolDisplay"></div>
+    </div>
+
+    <h3 style="margin:26px 0 14px; font-size:1.3rem;">🛠️ مشاريع Raspberry Pi متكاملة خطوة بخطوة</h3>
+    <div class="grid-3" id="projectsGrid"></div>
+
+    <div class="card" id="projectCodeViewer" style="margin-top:20px; display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h4 id="projectCodeTitle">كود المشروع</h4>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-sm btn-primary" onclick="copyProjectCode()">📋 نسخ الكود</button>
+          <button class="btn btn-sm" onclick="document.getElementById('projectCodeViewer').style.display='none'">إغلاق</button>
+        </div>
+      </div>
+      <p id="projectWiringInfo" style="color:var(--text-muted); font-size:0.88rem; margin:8px 0;"></p>
+      <pre id="projectCodeBlock" style="background:#090e1a; color:#38bdf8; padding:14px; border-radius:10px; font-size:0.84rem; overflow-x:auto;"></pre>
+    </div>
+  </section>
+
+  <!-- SECTION 4: GUIDE & REFERENCE -->
+  <section id="guide" class="section">
+    <div class="section-header">
+      <div>
+        <h2>دليل الاستخدام، المجالات، وأساسيات البرمجة بـ Python</h2>
+        <p>المرجع السريع لتشغيل نظام Raspberry Pi OS والتحكم بمنافذ GPIO</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>🚀 خطوات البدء العملية (Workflow)</h3>
+        <ol style="padding-right:20px; margin-top:10px; display:flex; flex-direction:column; gap:8px;">
+          <li><strong>حرق النظام:</strong> استخدام أداة <code>Raspberry Pi Imager</code> لتثبيت نظام Raspberry Pi OS على بطاقة microSD أو NVMe.</li>
+          <li><strong>توصيل الدائرة (3.3V):</strong> توصيل الحساسات والمكونات على Breadboard مع الانتباه لأن إشارات GPIO تعمل على <strong>3.3V</strong> وليس 5V.</li>
+          <li><strong>تفعيل الواجهات:</strong> تفعيل SSH وI2C وSPI من <code>sudo raspi-config</code> أو إعدادات النظام.</li>
+          <li><strong>كتابة الكود وتشغيله:</strong> كتابة سكربت Python واستخدام مكتبة <code>gpiozero</code> وتشغيله عبر <code>python3 app.py</code>.</li>
+          <li><strong>المراقبة والخدمة:</strong> متابعة المخرجات في الطرفية (Terminal) أو تشغيل السكربت كخدمة تلقائية مع الإقلاع.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>🧩 هيكلية برنامج GPIO بلغة Python</h3>
+        <pre style="background:#090e1a; color:#e2e8f0; padding:12px; border-radius:10px; font-size:0.84rem; margin-top:10px;">
+from gpiozero import LED, Button
+from time import sleep
+
+led = LED(17)      # GPIO17 كمخرج LED
+button = Button(2) # GPIO2 كزر إدخال
+
+while True:
+    if button.is_pressed:
+        led.on()
+    else:
+        led.off()
+    sleep(0.1)</pre>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:20px;">
+      <div class="card">
+        <h4>🤖 الذكاء الاصطناعي والرؤية الحاسوبية</h4>
+        <p style="color:var(--text-muted); font-size:0.9rem;">تشغيل نماذج التعرف على الصور والكائنات باستخدام كاميرا Raspberry Pi ومكتبات OpenCV وTensorFlow Lite.</p>
+      </div>
+      <div class="card">
+        <h4>🏠 المنزل الذكي والخوادم المحلية</h4>
+        <p style="color:var(--text-muted); font-size:0.9rem;">استضافة خوادم Home Assistant وMQTT وDocker ومراقبة الحساسات عبر الشبكة المحلية أو السحاب.</p>
+      </div>
+      <div class="card">
+        <h4>⚙️ الأتمتة الصناعية والتحكم</h4>
+        <p style="color:var(--text-muted); font-size:0.9rem;">بناء أنظمة مراقبة عن بُعد، لوحات معلومات ويب، وروبوتات متعددة المهام مع اتصال Wi-Fi وEthernet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: QUIZZES, DEBUGGING MISSIONS & BADGES -->
+  <section id="challenges" class="section">
+    <div class="section-header">
+      <div>
+        <h2>الاختبارات التفاعلية وتحديات إصلاح الأعطال (Debugging)</h2>
+        <p>اختبر معلوماتك في Raspberry Pi وأصلح الأخطاء البرمجية لكسب النقاط والشارات</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <h3 style="margin-bottom:12px;">🏅 شارات الإنجاز المكتسبة</h3>
+      <div class="grid-3" id="badgesGrid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3>📝 الاختبارات التقييمية</h3>
+          <select id="quizCategorySelect" onchange="startQuiz()">
+            <option value="basics">1. أساسيات اللوحات والمواصفات</option>
+            <option value="pins">2. منافذ GPIO والخصائص الكهربائية</option>
+            <option value="code">3. برمجة Python والبروتوكولات</option>
+          </select>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:12px;">🐞 تحديات إصلاح الأعطال البرمجية</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:12px;">اختر تحدياً لتعديل كود Python وتصحيح الخطأ مباشرة والتحقق من الحل:</p>
+        <div id="missionsList" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-credits">
+      © 2026 <strong>أكاديمية المعرفة</strong> — جميع حقوق التطوير والتصميم محفوظة لـ <strong>هيثم زيدان (Haytham Zeidan)</strong>
+    </div>
+    <div>
+      <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="github-link" title="زيارة حساب المطور على GitHub">
+        <svg height="20" width="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+        </svg>
+        <span>GitHub | @wazefapress</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ================= SHARE & PWA INSTALL ================= */
+  let deferredPrompt = null;
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    const installBtn = document.getElementById('installBtn');
+    if (installBtn) installBtn.style.display = 'inline-flex';
+  });
+
+  async function installApp() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        deferredPrompt = null;
+      }
+    } else {
+      alert('لتثبيت التطبيق على جهازك:\n• في متصفح Chrome / Edge: اضغط على قائمة المتصفح (⋮) ثم اختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".\n• في Safari (iOS): اضغط على زر المشاركة ثم "إضافة إلى الصفحة الرئيسية".');
+    }
+  }
+
+  async function shareApp() {
+    const shareData = {
+      title: 'أكاديمية المعرفة | راسبيري باي',
+      text: 'منصة تعليمية تفاعلية شاملة حول لوحات Raspberry Pi وخرائط GPIO والمشاريع والاختبارات!',
+      url: window.location.href
+    };
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+      } catch (err) {
+        if (err.name !== 'AbortError') copyAppLink();
+      }
+    } else {
+      copyAppLink();
+    }
+  }
+
+  function copyAppLink() {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      alert('✅ تم نسخ رابط التطبيق إلى الحافظة لمشاركته!');
+    }).catch(() => {
+      alert('رابط التطبيق: ' + window.location.href);
+    });
+  }
+
+  /* ================= STATE & GAMIFICATION ================= */
+  const defaultState = {
+    xp: 0,
+    completedMissions: [],
+    completedQuizzes: [],
+    badges: [],
+    theme: 'dark'
+  };
+  let appState = JSON.parse(localStorage.getItem('rpiAcademyState')) || defaultState;
+
+  function saveState() {
+    localStorage.setItem('rpiAcademyState', JSON.stringify(appState));
+    updateGamificationUI();
+  }
+
+  function addXP(points, badgeId = null) {
+    appState.xp += points;
+    if (badgeId && !appState.badges.includes(badgeId)) {
+      appState.badges.push(badgeId);
+    }
+    saveState();
+    renderBadges();
+  }
+
+  function updateGamificationUI() {
+    document.getElementById('xpDisplay').textContent = appState.xp;
+    const totalDone = appState.completedMissions.length + appState.completedQuizzes.length;
+    document.getElementById('tasksDisplay').textContent = `${totalDone}/7`;
+
+    let rank = 'متدرب راسبيري باي';
+    if (appState.xp >= 500) rank = 'مهندس أنظمة لينكس وعتاد 🏆';
+    else if (appState.xp >= 250) rank = 'مطور Raspberry Pi متقدم ⚡';
+    else if (appState.xp >= 100) rank = 'صانع مشاريع نشط 🔧';
+    document.getElementById('rankDisplay').textContent = rank;
+
+    document.documentElement.setAttribute('data-theme', appState.theme);
+    document.getElementById('themeBtn').textContent = appState.theme === 'dark' ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي';
+  }
+
+  function toggleTheme() {
+    appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+    saveState();
+  }
+
+  function resetProgress() {
+    if (confirm('هل تريد إعادة ضبط جميع النقاط والشارات؟')) {
+      appState = { ...defaultState, theme: appState.theme };
+      saveState();
+      renderBadges();
+      renderMissions();
+      startQuiz();
+    }
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  /* ================= 1. BOARDS DATA ================= */
+  const boardsData = [
+    {
+      name: 'Raspberry Pi 5', cat: 'advanced', badge: 'الأعلى أداءً',
+      soc: 'Broadcom BCM2712 (Quad-Core Cortex-A76)', volt: '3.3V GPIO', clock: '2.4 GHz',
+      mem: '4GB / 8GB / 16GB LPDDR4X', gpio: '40-Pin Header', io: '2x 4K HDMI، PCIe، USB 3.0، Gigabit Eth',
+      wireless: 'Wi-Fi 5 + Bluetooth 5.0',
+      use: 'مثالي للذكاء الاصطناعي الطرفي، معالجة الفيديو، الخوادم المنزلية، وتطبيقات سطح المكتب الثقيلة.'
+    },
+    {
+      name: 'Raspberry Pi 4 Model B', cat: 'beginner', badge: 'الأكثر انتشاراً',
+      soc: 'Broadcom BCM2711 (Quad-Core Cortex-A72)', volt: '3.3V GPIO', clock: '1.8 GHz',
+      mem: '2GB / 4GB / 8GB LPDDR4', gpio: '40-Pin Header', io: '2x Micro HDMI، USB 3.0، Gigabit Eth',
+      wireless: 'Wi-Fi + Bluetooth 5.0',
+      use: 'خيار ممتاز ومستقر لتعلم Linux وPython وبناء المشاريع التعليمية والخوادم.'
+    },
+    {
+      name: 'Raspberry Pi Zero 2 W', cat: 'iot', badge: 'مدمج ومنخفض الطاقة',
+      soc: 'RP3A0 (Quad-Core Cortex-A53)', volt: '3.3V GPIO', clock: '1.0 GHz',
+      mem: '512 MB LPDDR2', gpio: '40-Pin Header (غير ملحوم أحياناً)', io: 'Mini HDMI، Micro USB OTG',
+      wireless: 'Wi-Fi 802.11n + Bluetooth 4.2',
+      use: 'حجم صغير جداً واستهلاك طاقة منخفض لتطبيقات IoT والمراقبة والحساسات المتصلة بالشبكة.'
+    },
+    {
+      name: 'Raspberry Pi Pico 2 W', cat: 'iot', badge: 'متحكم دقيق + Wi-Fi',
+      soc: 'RP2350 (Dual-Core ARM / RISC-V)', volt: '3.3V GPIO', clock: '150 MHz',
+      mem: '520 KB SRAM / 4 MB Flash', gpio: '26 GPIO + 3 ADC', io: 'USB، PIO، UART، I2C، SPI',
+      wireless: 'Wi-Fi 4 + Bluetooth 5.2',
+      use: 'لوحة متحكم دقيق (Microcontroller) وليس حاسوباً كاملاً؛ مثالية للتحكم الفوري وتطبيقات IoT بـ MicroPython أو C/C++.'
+    },
+    {
+      name: 'Raspberry Pi Pico', cat: 'beginner', badge: 'متحكم دقيق اقتصادي',
+      soc: 'RP2040 (Dual-Core Cortex-M0+)', volt: '3.3V GPIO', clock: '133 MHz',
+      mem: '264 KB SRAM / 2 MB Flash', gpio: '26 GPIO + 3 ADC', io: 'USB، 8x PIO State Machines',
+      wireless: 'لا يوجد',
+      use: 'منافس مباشر للأردوينو مع قدرة برمجية مرنة بوحدات PIO للتحكم الدقيق بالبروتوكولات.'
+    },
+    {
+      name: 'Raspberry Pi 3 Model B+', cat: 'beginner', badge: 'كلاسيكي موثوق',
+      soc: 'Broadcom BCM2837B0 (Quad-Core Cortex-A53)', volt: '3.3V GPIO', clock: '1.4 GHz',
+      mem: '1 GB LPDDR2', gpio: '40-Pin Header', io: 'HDMI، 4x USB 2.0، Ethernet',
+      wireless: 'Dual-Band Wi-Fi + Bluetooth 4.2',
+      use: 'مناسب لتعلم أنظمة التشغيل المدمجة، خوادم الطباعة، ومشاريع الأتمتة المنزلية الخفيفة.'
+    }
+  ];
+
+  function renderBoards(filter = 'all') {
+    const grid = document.getElementById('boardsGrid');
+    const tbody = document.getElementById('boardsTableBody');
+    grid.innerHTML = '';
+    tbody.innerHTML = '';
+
+    boardsData.filter(b => filter === 'all' || b.cat === filter).forEach(b => {
+      const badgeClass = b.cat === 'iot' ? 'badge-iot' : (b.cat === 'advanced' ? 'badge-pro' : '');
+      grid.innerHTML += `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge ${badgeClass}">${b.badge}</span>
+            <span style="font-size:0.8rem; color:var(--text-muted);">${b.volt} | ${b.clock}</span>
+          </div>
+          <h3 style="margin:10px 0 6px;">${b.name}</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">${b.use}</p>
+          <div style="font-size:0.82rem; background:var(--bg-elevated); padding:10px; border-radius:10px;">
+            <div><strong>المعالج:</strong> ${b.soc}</div>
+            <div><strong>الذاكرة:</strong> ${b.mem} | <strong>المنافذ:</strong> ${b.gpio}</div>
+          </div>
+        </div>
+      `;
+      tbody.innerHTML += `
+        <tr>
+          <td><strong>${b.name}</strong></td>
+          <td>${b.soc}</td>
+          <td>${b.volt}</td>
+          <td>${b.clock}</td>
+          <td>${b.mem}</td>
+          <td>${b.gpio}</td>
+          <td>${b.io}</td>
+          <td>${b.wireless}</td>
+        </tr>
+      `;
+    });
+  }
+  function filterBoards(cat) { renderBoards(cat); }
+
+  /* ================= 2. INTERACTIVE PINOUTS ================= */
+  const pinDetailsDB = {
+    'GPIO17': {
+      title: 'منفذ GPIO17 (Digital I/O & PWM)',
+      elec: 'جهد منطقي 3.3V (لا يتحمل 5V مباشرة) | تيار معتدل لكل منفذ',
+      desc: 'منفذ عام للإدخال والإخراج يدعم PWM البرمجي أو العتادي للتحكم في إضاءة LED، المحركات، أو قراءة الأزرار والحساسات الرقمية.',
+      code: 'from gpiozero import LED\nled = LED(17)\nled.on()'
+    },
+    'I2C_PINS': {
+      title: 'منافذ I2C (GPIO2 = SDA1, GPIO3 = SCL1)',
+      elec: 'جهد منطقي 3.3V | مزودة بمقاومات سحب Pull-up مدمجة على اللوحة',
+      desc: 'تُستخدم لربط حساسات الحرارة والضغط وشاشات OLED/LCD عبر عناوين I2C مثل 0x27 أو 0x76.',
+      code: 'import smbus2\nbus = smbus2.SMBus(1)\n# قراءة سجل من جهاز بعنوان 0x27'
+    },
+    'SPI_PINS': {
+      title: 'منافذ SPI0 (GPIO10 MOSI, GPIO9 MISO, GPIO11 SCLK, GPIO8 CE0)',
+      elec: 'جهد منطقي 3.3V | نقل بيانات عالي السرعة',
+      desc: 'مثالية لتوصيل شاشات SPI، محولات ADC الخارجية، وقارئات RFID/NFC بسرعة عالية.',
+      code: 'import spidev\nspi = spidev.SpiDev()\nspi.open(0, 0)\nspi.max_speed_hz = 1000000'
+    },
+    'UART_PINS': {
+      title: 'منافذ UART (GPIO14 = TXD, GPIO15 = RXD)',
+      elec: 'جهد منطقي 3.3V TTL Serial',
+      desc: 'تُستخدم للاتصال التسلسلي مع وحدات GPS أو متحكمات خارجية أو الوصول إلى Serial Console.',
+      code: 'import serial\nser = serial.Serial("/dev/serial0", baudrate=9600, timeout=1)\nser.write(b"Hello Pi\\n")'
+    },
+    'POWER_PINS': {
+      title: 'منافذ الطاقة (3.3V, 5V, GND)',
+      elec: '3.3V (لإشارات GPIO والحساسات منخفضة الجهد) | 5V (من مصدر الطاقة) | GND',
+      desc: 'انتبه: عدم توصيل جهد 5V مباشرة إلى دبابيس GPIO لأنها تعمل عند 3.3V فقط، واحرص على توحيد الأرضي GND.',
+      code: '# توصيل الطرف السالب للحساس مع GND\n# توصيل إشارة الحساس المتوافق مع 3.3V إلى GPIO'
+    },
+    'SOC': {
+      title: 'معالج النظام (SoC / RP2350)',
+      elec: 'معالجة متعددة الأنوية + وحدات تحكم طرفية',
+      desc: 'ينفذ نظام التشغيل (في Raspberry Pi 5/4/Zero) أو كود المتحكم الدقيق (في Pico) ويدير الذاكرة والواجهات.',
+      code: '# عرض معلومات المعالج والحرارة في Raspberry Pi OS\n# vcgencmd measure_temp'
+    }
+  };
+
+  function showPinInfo(key) {
+    const info = pinDetailsDB[key];
+    if (!info) return;
+    document.getElementById('pinTitle').textContent = info.title;
+    document.getElementById('pinDesc').textContent = info.desc;
+    document.getElementById('pinElec').textContent = info.elec;
+    document.getElementById('pinCode').textContent = info.code;
+    document.getElementById('pinSpecsBox').style.display = 'block';
+  }
+
+  function renderPinoutSVG() {
+    const type = document.getElementById('pinoutBoardSelect').value;
+    const title = type === 'pi5'
+      ? 'RASPBERRY PI 5 / 4 (40-PIN GPIO)'
+      : (type === 'zero' ? 'RASPBERRY PI ZERO 2 W' : 'RASPBERRY PI PICO / PICO 2 W');
+    const width = 460;
+
+    document.getElementById('pinoutSvgContainer').innerHTML = `
+      <svg width="${width}" height="280" viewBox="0 0 ${width} 280">
+        <rect x="20" y="20" width="${width-40}" height="240" rx="16" fill="#881337" stroke="#f43f5e" stroke-width="3"/>
+        <rect x="10" y="55" width="35" height="50" rx="4" fill="#94a3b8"/>
+        <text x="15" y="84" fill="#0f172a" font-size="10" font-weight="bold">USB</text>
+        <rect x="10" y="185" width="40" height="40" rx="4" fill="#1e293b"/>
+        <text x="14" y="209" fill="#fff" font-size="9">PWR</text>
+
+        <text x="${width/2}" y="138" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">${title}</text>
+
+        <g class="pin-node" onclick="showPinInfo('GPIO17')">
+          <rect x="95" y="28" width="75" height="24" rx="5" fill="#10b981"/>
+          <text x="132" y="44" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">GPIO17 / PWM</text>
+        </g>
+        <g class="pin-node" onclick="showPinInfo('I2C_PINS')">
+          <rect x="178" y="28" width="85" height="24" rx="5" fill="#06b6d4"/>
+          <text x="220" y="44" fill="#111" font-size="10" font-weight="bold" text-anchor="middle">GPIO2/3 I2C</text>
+        </g>
+        <g class="pin-node" onclick="showPinInfo('UART_PINS')">
+          <rect x="271" y="28" width="95" height="24" rx="5" fill="#3b82f6"/>
+          <text x="318" y="44" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">GPIO14/15 UART</text>
+        </g>
+
+        <g class="pin-node" onclick="showPinInfo('SOC')">
+          <rect x="${width/2 - 70}" y="155" width="140" height="36" rx="6" fill="#0f172a" stroke="#64748b"/>
+          <text x="${width/2}" y="177" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">PROCESSOR / SoC</text>
+        </g>
+
+        <g class="pin-node" onclick="showPinInfo('POWER_PINS')">
+          <rect x="85" y="226" width="115" height="24" rx="5" fill="#ef4444"/>
+          <text x="142" y="242" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">3.3V / 5V / GND</text>
+        </g>
+        <g class="pin-node" onclick="showPinInfo('SPI_PINS')">
+          <rect x="210" y="226" width="135" height="24" rx="5" fill="#8b5cf6"/>
+          <text x="277" y="242" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">GPIO8-11 SPI0</text>
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ================= 3. PROTOCOLS & PROJECTS ================= */
+  const protocolsDB = {
+    uart: {
+      title: 'بروتوكول UART (Universal Asynchronous Receiver-Transmitter)',
+      wires: 'خطان متقاطعان: TXD (GPIO14) ➔ RX، و RXD (GPIO15) ➔ TX + سلك الأرضي GND.',
+      speed: 'سرعات قياسية (Baud Rate): 9600، 115200 بت/ثانية.',
+      desc: 'اتصال تسلسلي يربط Raspberry Pi مع وحدات GPS، متحكمات خارجية، أو واجهة Serial Console مع الحفاظ على مستوى جهد 3.3V.'
+    },
+    i2c: {
+      title: 'بروتوكول I2C (Inter-Integrated Circuit)',
+      wires: 'خطان للبيانات والساعة: SDA (GPIO2) و SCL (GPIO3) + الأرضي GND.',
+      speed: '100 kHz (قياسي) إلى 400 kHz (سريع).',
+      desc: 'يسمح بتوصيل عدة حساسات وشاشات على نفس الخطين عبر عنوان I2C لكل جهاز؛ يمكن فحص العناوين بالأمر i2cdetect -y 1.'
+    },
+    spi: {
+      title: 'بروتوكول SPI (Serial Peripheral Interface)',
+      wires: 'MOSI (GPIO10)، MISO (GPIO9)، SCLK (GPIO11)، وخط اختيار الشريحة CE0 (GPIO8).',
+      speed: 'سرعات عالية تصل إلى عدة ميغاهرتز.',
+      desc: 'مناسب للأجهزة التي تحتاج سرعة نقل بيانات أعلى مثل شاشات SPI، محولات ADC، وبطاقات أو وحدات الاتصال السريعة.'
+    }
+  };
+
+  function showProtocol(key) {
+    const p = protocolsDB[key];
+    document.getElementById('protocolDisplay').innerHTML = `
+      <h4 style="color:var(--primary);">${p.title}</h4>
+      <p style="margin:8px 0; font-size:0.92rem;">${p.desc}</p>
+      <div style="background:var(--bg-card); padding:10px; border-radius:8px; font-size:0.86rem;">
+        <div><strong>الأسلاك المطلوبة:</strong> ${p.wires}</div>
+        <div><strong>السرعة:</strong> ${p.speed}</div>
+      </div>
+      <div class="wire-anim"><div class="wire-pulse"></div></div>
+      <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted);">
+        <span>Master (Raspberry Pi)</span>
+        <span>نقل حزم البيانات (Data Frames)</span>
+        <span>Slave (Sensor / Display)</span>
+      </div>
+    `;
+  }
+
+  const projectsDB = [
+    {
+      title: 'مراقبة الحرارة وتشغيل مروحة تلقائياً',
+      level: 'مبتدئ',
+      parts: 'Raspberry Pi + مروحة 5V/12V عبر ترانزستور/Relay + حساس حرارة',
+      wiring: 'Fan Control ➔ GPIO18 | GND ➔ GND',
+      desc: 'قراءة حرارة المعالج في Raspberry Pi وتشغيل مروحة التبريد تلقائياً عند تجاوز الحرارة 55 درجة مئوية.',
+      code: `from gpiozero import OutputDevice
+from time import sleep
+
+fan = OutputDevice(18, active_high=True, initial_value=False)
+
+def get_cpu_temp():
+    with open("/sys/class/thermal/thermal_zone0/temp", "r") as f:
+        return int(f.read().strip()) / 1000.0
+
+while True:
+    temp = get_cpu_temp()
+    print(f"CPU Temp: {temp:.1f} C")
+    fan.on() if temp >= 55.0 else fan.off()
+    sleep(3)`
+    },
+    {
+      title: 'نظام إنذار المسافة بحساس HC-SR04',
+      level: 'متوسط',
+      parts: 'Raspberry Pi + حساس HC-SR04 (مع مقسم جهد لخط Echo إلى 3.3V) + Buzzer',
+      wiring: 'Trig ➔ GPIO23 | Echo (3.3V) ➔ GPIO24 | Buzzer ➔ GPIO25',
+      desc: 'قياس المسافة بالموجات فوق الصوتية باستخدام مكتبة gpiozero وتشغيل جرس تنبيه عند اقتراب جسم لأقل من 15 سم.',
+      code: `from gpiozero import DistanceSensor, Buzzer
+from time import sleep
+
+sensor = DistanceSensor(echo=24, trigger=23, max_distance=2.0)
+buzzer = Buzzer(25)
+
+while True:
+    dist_cm = sensor.distance * 100
+    print(f"Distance: {dist_cm:.1f} cm")
+    buzzer.on() if dist_cm < 15 else buzzer.off()
+    sleep(0.25)`
+    },
+    {
+      title: 'التحكم بزاوية محرك Servo عبر PWM',
+      level: 'مبتدئ',
+      parts: 'Raspberry Pi + محرك SG90 Servo + مصدر طاقة مناسب للمحرك',
+      wiring: 'Servo PWM Signal ➔ GPIO12 | GND (مشترك) ➔ GND',
+      desc: 'تحريك ذراع محرك السيرفو بين وضعيات مختلفة بسلاسة باستخدام AngularServo في مكتبة gpiozero.',
+      code: `from gpiozero import AngularServo
+from time import sleep
+
+servo = AngularServo(12, min_angle=-90, max_angle=90)
+
+while True:
+    for angle in [-60, 0, 60, 0]:
+        servo.angle = angle
+        sleep(1)`
+    }
+  ];
+
+  function renderProjects() {
+    const grid = document.getElementById('projectsGrid');
+    grid.innerHTML = projectsDB.map((pr, idx) => `
+      <div class="card">
+        <span class="badge">${pr.level}</span>
+        <h4 style="margin:10px 0 6px;">${pr.title}</h4>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:10px;">${pr.desc}</p>
+        <div style="font-size:0.8rem; background:var(--bg-elevated); padding:8px; border-radius:8px; margin-bottom:12px;">
+          <strong>القطع:</strong> ${pr.parts}
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openProjectCode(${idx})">
+          💻 عرض الكود والتوصيل
+        </button>
+      </div>
+    `).join('');
+  }
+
+  function openProjectCode(idx) {
+    const pr = projectsDB[idx];
+    const viewer = document.getElementById('projectCodeViewer');
+    document.getElementById('projectCodeTitle').textContent = `كود مشروع: ${pr.title}`;
+    document.getElementById('projectWiringInfo').textContent = `مخطط التوصيل: ${pr.wiring}`;
+    document.getElementById('projectCodeBlock').textContent = pr.code;
+    viewer.style.display = 'block';
+    viewer.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function copyProjectCode() {
+    const text = document.getElementById('projectCodeBlock').textContent;
+    navigator.clipboard.writeText(text);
+    alert('تم نسخ الكود إلى الحافظة!');
+  }
+
+  /* ================= 4. QUIZZES, DEBUGGING MISSIONS & BADGES ================= */
+  const badgesList = [
+    { id: 'first_quiz', icon: '🎓', title: 'باحث المعرفة', desc: 'اجتياز أول اختبار تفاعلي' },
+    { id: 'bug_hunter', icon: '🐞', title: 'صائد الأعطال', desc: 'إصلاح أول عطل برمجي' },
+    { id: 'master_engineer', icon: '🏆', title: 'مهندس Raspberry Pi', desc: 'الوصول إلى 250 نقطة خبرة XP' }
+  ];
+
+  function renderBadges() {
+    document.getElementById('badgesGrid').innerHTML = badgesList.map(b => {
+      const unlocked = appState.badges.includes(b.id) || (b.id === 'master_engineer' && appState.xp >= 250);
+      return `
+        <div class="badge-card ${unlocked ? 'unlocked' : ''}">
+          <div style="font-size:2rem;">${b.icon}</div>
+          <strong>${b.title}</strong>
+          <div style="font-size:0.78rem; color:var(--text-muted);">${b.desc}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const quizzesDB = {
+    basics: [
+      { q: 'ما الفرق الأساسي بين Raspberry Pi 5 ولوحة Raspberry Pi Pico 2 W؟', opts: ['Pi 5 حاسوب لوحة واحدة يشغل Linux بينما Pico متحكم دقيق', 'كلاهما لا يدعم الاتصال اللاسلكي', 'Pico يعمل على جهد 12V'], ans: 0, exp: 'Raspberry Pi 5 حاسوب كامل يشغل أنظمة مثل Raspberry Pi OS، بينما Pico متحكم دقيق مخصص للتحكم المباشر والمشاريع المدمجة.' },
+      { q: 'أي لوحة مناسبة أكثر لتطبيقات الذكاء الاصطناعي وتشغيل نماذج الرؤية الحاسوبية محلياً؟', opts: ['Raspberry Pi Pico', 'Raspberry Pi 5', 'Raspberry Pi Zero 2 W'], ans: 1, exp: 'يتميز Raspberry Pi 5 بمعالج أسرع وذاكرة أكبر ومنافذ حديثة تناسب مهام المعالجة والذكاء الاصطناعي.' }
+    ],
+    pins: [
+      { q: 'ما الجهد المنطقي القياسي لمنافذ GPIO في Raspberry Pi؟', opts: ['5V', '3.3V', '9V'], ans: 1, exp: 'تعمل دبابيس GPIO في Raspberry Pi على مستوى 3.3V، ويجب الحذر من إدخال 5V مباشرة عليها.' },
+      { q: 'أي منفذين يُستخدمان عادةً لبروتوكول I2C في Raspberry Pi؟', opts: ['GPIO2 (SDA) و GPIO3 (SCL)', 'GPIO14 و GPIO15', 'GPIO8 و GPIO9'], ans: 0, exp: 'يعمل GPIO2 كخط بيانات SDA وGPIO3 كخط نبضة ساعة SCL في واجهة I2C القياسية.' }
+    ],
+    code: [
+      { q: 'أي مكتبة بايثون تُعد من أسهل المكتبات الرسمية للتحكم بـ LED والأزرار والحساسات في Raspberry Pi؟', opts: ['gpiozero', 'tkinter', 'pygame'], ans: 0, exp: 'توفر مكتبة gpiozero واجهة بسيطة وواضحة للتحكم بمنافذ GPIO والحساسات بلغة Python.' },
+      { q: 'ما الأمر الطرفي المستخدم لفحص عناوين أجهزة I2C المتصلة على القناة 1؟', opts: ['i2cdetect -y 1', 'lsusb', 'ping localhost'], ans: 0, exp: 'يعرض الأمر i2cdetect -y 1 العناوين السداسية عشرية للأجهزة المكتشفة على ناقل I2C رقم 1.' }
+    ]
+  };
+
+  let currentQuizIdx = 0;
+  function startQuiz() {
+    currentQuizIdx = 0;
+    renderQuizQuestion();
+  }
+
+  function renderQuizQuestion() {
+    const cat = document.getElementById('quizCategorySelect').value;
+    const questions = quizzesDB[cat];
+    const container = document.getElementById('quizContainer');
+
+    if (currentQuizIdx >= questions.length) {
+      if (!appState.completedQuizzes.includes(cat)) {
+        appState.completedQuizzes.push(cat);
+        addXP(80, 'first_quiz');
+      }
+      container.innerHTML = `
+        <div style="text-align:center; padding:20px;">
+          <h4>🎉 أحسنت! أكملت اختبار هذا المسار</h4>
+          <p style="color:var(--text-muted); margin:8px 0;">تم تحديث نقاط الخبرة والشارات الخاصة بك.</p>
+          <button class="btn btn-primary btn-sm" onclick="startQuiz()">إعادة الاختبار</button>
+        </div>
+      `;
+      return;
+    }
+
+    const qObj = questions[currentQuizIdx];
+    container.innerHTML = `
+      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:6px;">سؤال ${currentQuizIdx + 1} من ${questions.length}</div>
+      <h4 style="margin-bottom:10px;">${qObj.q}</h4>
+      <div>
+        ${qObj.opts.map((opt, idx) => `<button class="quiz-option" onclick="answerQuiz(${idx}, this)">${opt}</button>`).join('')}
+      </div>
+      <div id="quizFeedback" style="margin-top:10px; font-size:0.9rem;"></div>
+    `;
+  }
+
+  function answerQuiz(selectedIdx, btnEl) {
+    const cat = document.getElementById('quizCategorySelect').value;
+    const qObj = quizzesDB[cat][currentQuizIdx];
+    const fb = document.getElementById('quizFeedback');
+    document.querySelectorAll('.quiz-option').forEach(b => b.disabled = true);
+
+    if (selectedIdx === qObj.ans) {
+      btnEl.classList.add('correct');
+      fb.innerHTML = `<span style="color:var(--success); font-weight:700;">✔️ إجابة صحيحة! (+25 XP)</span> — ${qObj.exp}`;
+      addXP(25);
+    } else {
+      btnEl.classList.add('wrong');
+      document.querySelectorAll('.quiz-option')[qObj.ans].classList.add('correct');
+      fb.innerHTML = `<span style="color:var(--danger); font-weight:700;">❌ إجابة غير دقيقة.</span> — ${qObj.exp}`;
+    }
+    fb.innerHTML += `<div style="margin-top:10px;"><button class="btn btn-primary btn-sm" onclick="currentQuizIdx++; renderQuizQuestion();">السؤال التالي ➔</button></div>`;
+  }
+
+  const missionsDB = [
+    {
+      id: 'm1', title: '1. تشغيل المصباح على GPIO17',
+      desc: 'أكمل استدعاء دالة تشغيل المصباح لتضيء على المنفذ GPIO17.',
+      hint: 'استخدم led.on() لتشغيل المصباح.',
+      code: `from gpiozero import LED\nfrom time import sleep\n\nled = LED(17)\n# شغّل المصباح هنا\nsleep(2)`,
+      check: (code) => /led\.on\s*\(\s*\)/.test(code)
+    },
+    {
+      id: 'm2', title: '2. تنبيه المسافة القريبة',
+      desc: 'صحّح شرط المسافة ليتم تشغيل التنبيه عندما تكون المسافة أقل من 15 سم.',
+      hint: 'غيّر (>) في distance_cm > 15 لتصبح (<).',
+      code: `distance_cm = 10\nif distance_cm > 15:\n    print("Alert: Too close!")\nelse:\n    print("Safe distance")`,
+      check: (code) => /distance_cm\s*<\s*15/.test(code)
+    }
+  ];
+
+  function renderMissions() {
+    document.getElementById('missionsList').innerHTML = missionsDB.map((m, idx) => {
+      const done = appState.completedMissions.includes(m.id);
+      return `
+        <div style="background:var(--bg-elevated); padding:14px; border-radius:12px; border:1px solid ${done ? 'var(--success)' : 'var(--border)'};">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>${m.title} ${done ? '✅' : ''}</strong>
+            <button class="btn btn-sm" onclick="alert('💡 تلميح: ${m.hint}')">💡 تلميح</button>
+          </div>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;">${m.desc}</p>
+          <textarea class="mission-code" id="missionArea_${idx}">${m.code}</textarea>
+          <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+            <span id="missionStatus_${idx}" style="font-size:0.85rem; font-weight:700;"></span>
+            <button class="btn btn-sm btn-accent" onclick="checkMission(${idx})">✔️ فحص الحل</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function checkMission(idx) {
+    const m = missionsDB[idx];
+    const code = document.getElementById(`missionArea_${idx}`).value;
+    const st = document.getElementById(`missionStatus_${idx}`);
+    if (m.check(code)) {
+      st.style.color = 'var(--success)';
+      st.textContent = '🎉 تم إصلاح العطل بنجاح (+100 XP)';
+      if (!appState.completedMissions.includes(m.id)) {
+        appState.completedMissions.push(m.id);
+        addXP(100, 'bug_hunter');
+      }
+    } else {
+      st.style.color = 'var(--danger)';
+      st.textContent = '❌ العطل ما زال موجوداً، راجع الكود.';
+    }
+  }
+
+  window.onload = () => {
+    updateGamificationUI();
+    renderBoards();
+    renderPinoutSVG();
+    showProtocol('uart');
+    renderProjects();
+    renderBadges();
+    startQuiz();
+    renderMissions();
+  };
+</script>
+</body>
+</html>

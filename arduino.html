@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية المعرفة | الأردوينو | Arduino Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- SEO Meta Tags -->
+  <meta name="description" content="منصة أكاديمية المعرفة التفاعلية لتعلم الأردوينو (Arduino): استكشف مواصفات اللوحات الكلاسيكية ولوحات إنترنت الأشياء UNO R4 WiFi وNano ESP32، خرائط المنافذ التفاعلية، بروتوكولات الاتصال UART وI2C وSPI، المشاريع التطبيقية، والاختبارات وتحديات إصلاح الأعطال." />
+  <meta name="keywords" content="أردوينو, Arduino, Arduino Uno R3, Arduino UNO R4 WiFi, Arduino Nano ESP32, خرائط المنافذ, Pinout, I2C, SPI, UART, مشاريع أردوينو, برمجة أردوينو, اختبارات أردوينو, أكاديمية المعرفة, هيثم زيدان" />
+  <meta name="author" content="هيثم زيدان - Haytham Zeidan" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="language" content="Arabic" />
+  <meta name="theme-color" content="#00979d" />
+  <link rel="canonical" href="https://arduino.haythamzeidan.workers.dev/" />
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:site_name" content="أكاديمية المعرفة | الأردوينو" />
+  <meta property="og:title" content="أكاديمية المعرفة | الأردوينو — دليل اللوحات، خرائط المنافذ، البروتوكولات، والمشاريع" />
+  <meta property="og:description" content="تطبيق ويب تعليمي تفاعلي يشمل أنواع لوحات الأردوينو ومواصفاتها، خرائط المنافذ، بروتوكولات الاتصال، مشاريع خطوة بخطوة، واختبارات وتحديات إصلاح الأعطال." />
+  <meta property="og:url" content="https://arduino.haythamzeidan.workers.dev/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="أكاديمية المعرفة | الأردوينو" />
+  <meta name="twitter:description" content="منصة تعليمية تفاعلية متكاملة حول الأردوينو، خرائط المنافذ، بروتوكولات الاتصال، المشاريع، والاختبارات." />
+  <meta name="twitter:creator" content="@wazefapress" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "أكاديمية المعرفة | الأردوينو",
+    "alternateName": "Arduino Academy - Knowledge Academy",
+    "url": "https://arduino.haythamzeidan.workers.dev/",
+    "inLanguage": "ar",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "description": "دليل تفاعلي شامل للوحات الأردوينو، خرائط المنافذ، بروتوكولات UART وI2C وSPI، مشاريع أردوينو متكاملة، واختبارات وتحديات إصلاح الأعطال البرمجية.",
+    "author": {
+      "@type": "Person",
+      "name": "هيثم زيدان",
+      "alternateName": "Haytham Zeidan",
+      "url": "https://github.com/wazefapress"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "أكاديمية المعرفة",
+      "url": "https://electronics.haythamzeidan.workers.dev/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #131c31;
+      --bg-elevated: #1b2640;
+      --bg-input: #090e1a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #263452;
+      --primary: #00979d;
+      --primary-hover: #00b4bc;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg-main: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-elevated: #eef3f9;
+      --bg-input: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #008287;
+      --primary-hover: #009ca3;
+      --accent: #d97706;
+      --success: #059669;
+      --danger: #dc2626;
+      --purple: #7c3aed;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.65;
+      transition: background-color 0.25s, color 0.25s;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    code, pre, textarea.mission-code {
+      font-family: 'Fira Code', monospace;
+      direction: ltr;
+      text-align: left;
+    }
+
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+    .header-top {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--primary), #00666b);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 20px;
+    }
+    .brand h1 { font-size: 1.25rem; font-weight: 800; }
+    .brand span { font-size: 0.8rem; color: var(--text-muted); display: block; }
+
+    .gamification-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .stat-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .xp-val { color: var(--accent); }
+    .rank-val { color: var(--primary); }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-accent { background: var(--accent); color: #111; border-color: var(--accent); }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; border-radius: 8px; }
+
+    .main-nav {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px 10px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+    .nav-tab:hover { background: var(--bg-elevated); color: var(--text-main); }
+    .nav-tab.active {
+      background: rgba(0, 151, 157, 0.15);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Home Link Bar after Header */
+    .home-nav-bar {
+      max-width: 1400px;
+      width: 100%;
+      margin: 16px auto 0;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .home-link-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: all 0.2s ease;
+    }
+    .home-link-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    main { max-width: 1400px; width: 100%; margin: 18px auto; padding: 0 20px 50px; flex: 1; }
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-header {
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-header h2 { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .section-header p { color: var(--text-muted); font-size: 0.95rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(0, 151, 157, 0.15);
+      color: var(--primary);
+    }
+    .badge-iot { background: rgba(139, 92, 246, 0.18); color: var(--purple); }
+    .badge-pro { background: rgba(245, 158, 11, 0.18); color: var(--accent); }
+
+    .table-wrap { overflow-x: auto; margin-top: 24px; border-radius: 14px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; background: var(--bg-card); font-size: 0.9rem; }
+    th, td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-elevated); font-weight: 800; color: var(--primary); white-space: nowrap; }
+    tr:hover td { background: rgba(0, 151, 157, 0.05); }
+
+    .pinout-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+    @media (max-width: 960px) { .pinout-layout, .grid-2 { grid-template-columns: 1fr; } }
+    .svg-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+    .pin-node { cursor: pointer; transition: 0.15s; }
+    .pin-node:hover { opacity: 0.8; stroke: #fff; stroke-width: 2px; }
+
+    .proto-bus {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+    .wire-anim {
+      height: 4px;
+      background: var(--primary);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .wire-pulse {
+      width: 30%;
+      height: 100%;
+      background: var(--accent);
+      position: absolute;
+      animation: packetMove 1.4s infinite linear;
+    }
+    @keyframes packetMove { from { right: -30%; } to { right: 100%; } }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: right;
+      padding: 12px 16px;
+      margin: 8px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .quiz-option:hover { border-color: var(--primary); }
+    .quiz-option.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--success); }
+    .quiz-option.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); }
+
+    .badge-card {
+      text-align: center;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      opacity: 0.45;
+      transition: 0.3s;
+    }
+    .badge-card.unlocked {
+      opacity: 1;
+      border-style: solid;
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    textarea.mission-code {
+      width: 100%;
+      min-height: 140px;
+      background: #090e1a;
+      color: #38bdf8;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.84rem;
+      margin-top: 8px;
+    }
+
+    select {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 22px 20px;
+      margin-top: auto;
+    }
+    .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .footer-credits strong {
+      color: var(--text-main);
+    }
+    .github-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.2s ease;
+    }
+    .github-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-logo">∞</div>
+      <div>
+        <h1>أكاديمية المعرفة | الأردوينو</h1>
+        <span>دليل اللوحات، خرائط المنافذ، البروتوكولات، المشاريع، والاختبارات</span>
+      </div>
+    </div>
+
+    <div class="gamification-bar">
+      <div class="stat-pill">🏆 النقاط: <span class="xp-val" id="xpDisplay">0</span> XP</div>
+      <div class="stat-pill">🎖️ الرتبة: <span class="rank-val" id="rankDisplay">متدرب أردوينو</span></div>
+      <div class="stat-pill">✅ المهام: <span id="tasksDisplay">0/7</span></div>
+      <button class="btn btn-sm btn-primary" onclick="shareApp()" title="مشاركة التطبيق">📤 مشاركة</button>
+      <button class="btn btn-sm btn-success" id="installBtn" onclick="installApp()" title="تثبيت التطبيق على الجهاز">📲 تثبيت</button>
+      <button class="btn btn-sm" onclick="toggleTheme()" id="themeBtn">☀️ الوضع النهاري</button>
+      <button class="btn btn-sm" onclick="resetProgress()" title="إعادة ضبط النقاط">🔄</button>
+    </div>
+  </div>
+
+  <nav class="main-nav">
+    <button class="nav-tab active" onclick="switchTab('boards', this)">1. أنواع اللوحات والمواصفات</button>
+    <button class="nav-tab" onclick="switchTab('pinouts', this)">2. خرائط المنافذ التفاعلية</button>
+    <button class="nav-tab" onclick="switchTab('protocols', this)">3. بروتوكولات الاتصال والمشاريع</button>
+    <button class="nav-tab" onclick="switchTab('guide', this)">4. دليل الاستخدام والبرمجة</button>
+    <button class="nav-tab" onclick="switchTab('challenges', this)">5. الاختبارات وتحديات الأعطال 🎯</button>
+  </nav>
+</header>
+
+<div class="home-nav-bar">
+  <a href="https://electronics.haythamzeidan.workers.dev/" class="home-link-btn">
+    <span>🏠</span>
+    <span>إلى الصفحة الرئيسية</span>
+  </a>
+</div>
+
+<main>
+  <!-- SECTION 1: BOARDS & SPECS -->
+  <section id="boards" class="section active">
+    <div class="section-header">
+      <div>
+        <h2>أنواع لوحات الأردوينو والمواصفات الهندسية</h2>
+        <p>استكشف الفروقات بين اللوحات الكلاسيكية ولوحات الجيل الجديد لإنترنت الأشياء (IoT)</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary" onclick="filterBoards('all')">الكل (8)</button>
+        <button class="btn btn-sm" onclick="filterBoards('beginner')">للمبتدئين</button>
+        <button class="btn btn-sm" onclick="filterBoards('iot')">إنترنت الأشياء IoT</button>
+        <button class="btn btn-sm" onclick="filterBoards('advanced')">مشاريع متقدمة</button>
+      </div>
+    </div>
+
+    <div class="grid-3" id="boardsGrid"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>اسم اللوحة</th>
+            <th>المعالج (MCU)</th>
+            <th>جهد التشغيل</th>
+            <th>التردد</th>
+            <th>الذاكرة Flash / SRAM</th>
+            <th>منافذ رقمية / PWM</th>
+            <th>مداخل تماثلية</th>
+            <th>الاتصال اللاسلكي</th>
+          </tr>
+        </thead>
+        <tbody id="boardsTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 2: INTERACTIVE PINOUTS -->
+  <section id="pinouts" class="section">
+    <div class="section-header">
+      <div>
+        <h2>خرائط المنافذ التفاعلية (Interactive Pinout Maps)</h2>
+        <p>انقر على أي منفذ ملون أو وحدة على اللوحة لمعرفة وظيفته، تياره الأقصى، وكيفية برمجته</p>
+      </div>
+      <div>
+        <select id="pinoutBoardSelect" onchange="renderPinoutSVG()">
+          <option value="uno">Arduino Uno R3 / R4</option>
+          <option value="nano">Arduino Nano / Nano ESP32</option>
+          <option value="mega">Arduino Mega 2560</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="pinout-layout">
+      <div class="svg-box" id="pinoutSvgContainer"></div>
+      <div class="card" id="pinDetailsCard">
+        <span class="badge">مستكشف المنافذ</span>
+        <h3 style="margin:10px 0;" id="pinTitle">اختر منفذاً من الخريطة</h3>
+        <p id="pinDesc" style="color:var(--text-muted);">مرّر المؤشر أو انقر على أي منفذ في الرسم الهندسي لعرض تفاصيل الجهد، البروتوكولات المدعومة (PWM, I2C, SPI, UART)، ومثال الكود.</p>
+        <div id="pinSpecsBox" style="margin-top:14px; display:none;">
+          <div style="background:var(--bg-elevated); padding:10px; border-radius:10px; margin-bottom:10px; font-size:0.9rem;">
+            <strong>الخصائص الكهربائية:</strong> <span id="pinElec"></span>
+          </div>
+          <pre style="background:#090e1a; color:#38bdf8; padding:12px; border-radius:10px; font-size:0.85rem;" id="pinCode"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: PROTOCOLS & PROJECTS -->
+  <section id="protocols" class="section">
+    <div class="section-header">
+      <div>
+        <h2>مختبر بروتوكولات الاتصال ومكتبة المشاريع المتكاملة</h2>
+        <p>افهم آلية نقل البيانات بين المتحكمات والحساسات، واستعرض أكواد المشاريع الهندسية الكاملة</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📡 المحاكي المرئي لبروتوكولات الاتصال (UART / I2C / SPI)</h3>
+      <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary" onclick="showProtocol('uart')">UART (Serial)</button>
+        <button class="btn btn-sm" onclick="showProtocol('i2c')">I2C (TWI - سلكان)</button>
+        <button class="btn btn-sm" onclick="showProtocol('spi')">SPI (عالي السرعة)</button>
+      </div>
+      <div class="proto-bus" id="protocolDisplay"></div>
+    </div>
+
+    <h3 style="margin:26px 0 14px; font-size:1.3rem;">🛠️ مشاريع أردوينو متكاملة خطوة بخطوة</h3>
+    <div class="grid-3" id="projectsGrid"></div>
+
+    <div class="card" id="projectCodeViewer" style="margin-top:20px; display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h4 id="projectCodeTitle">كود المشروع</h4>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-sm btn-primary" onclick="copyProjectCode()">📋 نسخ الكود</button>
+          <button class="btn btn-sm" onclick="document.getElementById('projectCodeViewer').style.display='none'">إغلاق</button>
+        </div>
+      </div>
+      <p id="projectWiringInfo" style="color:var(--text-muted); font-size:0.88rem; margin:8px 0;"></p>
+      <pre id="projectCodeBlock" style="background:#090e1a; color:#38bdf8; padding:14px; border-radius:10px; font-size:0.84rem; overflow-x:auto;"></pre>
+    </div>
+  </section>
+
+  <!-- SECTION 4: GUIDE & REFERENCE -->
+  <section id="guide" class="section">
+    <div class="section-header">
+      <div>
+        <h2>دليل الاستخدام، المجالات، وأساسيات البرمجة</h2>
+        <p>المرجع السريع لبدء أي مشروع من الصفر وفهم بنية لغة Arduino C++</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>🚀 خطوات البدء العملية (Workflow)</h3>
+        <ol style="padding-right:20px; margin-top:10px; display:flex; flex-direction:column; gap:8px;">
+          <li><strong>تجهيز البيئة:</strong> تثبيت برنامج <code>Arduino IDE 2.x</code> أو استخدام محرر الأكواد السحابي.</li>
+          <li><strong>توصيل الدائرة:</strong> بناء التوصيلات على لوحة التجارب (Breadboard) مع التأكد من توحيد الأرضي <code>GND</code>.</li>
+          <li><strong>اختيار اللوحة والمنفذ:</strong> تحديد نوع اللوحة ومنفذ الاتصال <code>COM / ttyUSB</code> من قائمة Tools.</li>
+          <li><strong>كتابة الكود والرفع:</strong> التحقق من الكود (Verify ✓) ثم رفعه إلى الذاكرة الفلاشية (Upload ➔).</li>
+          <li><strong>التنقيح والمراقبة:</strong> استخدام <code>Serial.println()</code> لمراقبة قراءات الحساسات وتصحيح الأخطاء.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>🧩 هيكلية البرنامج والدوال الجوهرية</h3>
+        <pre style="background:#090e1a; color:#e2e8f0; padding:12px; border-radius:10px; font-size:0.84rem; margin-top:10px;">
+void setup() {
+  // يُنفذ مرة واحدة عند التشغيل
+  pinMode(13, OUTPUT);      // تهيئة المنفذ كمخرج
+  Serial.begin(9600);       // بدء الاتصال التسلسلي
+}
+
+void loop() {
+  // يتكرر باستمرار طالما اللوحة متصلة بالطاقة
+  int val = analogRead(A0); // قراءة تماثلية (0 - 1023)
+  analogWrite(9, val / 4);  // إخراج PWM (0 - 255)
+  digitalWrite(13, HIGH);   // إخراج جهد 5V
+  delay(500);               // انتظار 500 مللي ثانية
+}</pre>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:20px;">
+      <div class="card">
+        <h4>🏠 الأتمتة المنزلية والذكية</h4>
+        <p style="color:var(--text-muted); font-size:0.9rem;">التحكم بالإضاءة، الستائر، أنظمة الإنذار، وأقفال الأبواب الذكية باستخدام المرحلات (Relays) والبلوتوث والواي فاي.</p>
+      </div>
+      <div class="card">
+        <h4>🤖 الروبوتات والتحكم بالمحركات</h4>
+        <p style="color:var(--text-muted); font-size:0.9rem;">بناء سيارات ذاتية القيادة، أذرع روبوتية، وطائرات مسيّرة عبر محركات السيرفو والخطوة (Stepper) وحساسات التوازن.</p>
+      </div>
+      <div class="card">
+        <h4>🌱 الزراعة الذكية والبيئة</h4>
+        <p style="color:var(--text-muted); font-size:0.9rem;">مراقبة رطوبة التربة ودرجة الحرارة وتشغيل مضخات الري تلقائياً مع إرسال التنبيهات عبر لوحات ESP32 وUNO R4 WiFi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: QUIZZES, DEBUGGING MISSIONS & BADGES -->
+  <section id="challenges" class="section">
+    <div class="section-header">
+      <div>
+        <h2>الاختبارات التفاعلية وتحديات إصلاح الأعطال (Debugging)</h2>
+        <p>اختبر معلوماتك الهندسية وأصلح الأعطال البرمجية والكهربائية لكسب النقاط والشارات</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <h3 style="margin-bottom:12px;">🏅 شارات الإنجاز المكتسبة</h3>
+      <div class="grid-3" id="badgesGrid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3>📝 الاختبارات التقييمية</h3>
+          <select id="quizCategorySelect" onchange="startQuiz()">
+            <option value="basics">1. أساسيات اللوحات والمواصفات</option>
+            <option value="pins">2. المنافذ والخصائص الكهربائية</option>
+            <option value="code">3. البرمجة والدوال الأساسية</option>
+          </select>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:12px;">🐞 تحديات إصلاح الأعطال البرمجية</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:12px;">اختر تحدياً لتعديل الكود وتصحيح الخطأ مباشرة والتحقق من الحل:</p>
+        <div id="missionsList" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-credits">
+      © 2026 <strong>أكاديمية المعرفة</strong> — جميع حقوق التطوير والتصميم محفوظة لـ <strong>هيثم زيدان (Haytham Zeidan)</strong>
+    </div>
+    <div>
+      <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="github-link" title="زيارة حساب المطور على GitHub">
+        <svg height="20" width="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+        </svg>
+        <span>GitHub | @wazefapress</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ================= SHARE & PWA INSTALL ================= */
+  let deferredPrompt = null;
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    const installBtn = document.getElementById('installBtn');
+    if (installBtn) installBtn.style.display = 'inline-flex';
+  });
+
+  async function installApp() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        deferredPrompt = null;
+      }
+    } else {
+      alert('لتثبيت التطبيق على جهازك:\n• في متصفح Chrome / Edge: اضغط على قائمة المتصفح (⋮) ثم اختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".\n• في Safari (iOS): اضغط على زر المشاركة ثم "إضافة إلى الصفحة الرئيسية".');
+    }
+  }
+
+  async function shareApp() {
+    const shareData = {
+      title: 'أكاديمية المعرفة | الأردوينو',
+      text: 'منصة تعليمية تفاعلية شاملة حول لوحات الأردوينو وخرائط المنافذ والمشاريع والاختبارات!',
+      url: window.location.href
+    };
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+      } catch (err) {
+        if (err.name !== 'AbortError') copyAppLink();
+      }
+    } else {
+      copyAppLink();
+    }
+  }
+
+  function copyAppLink() {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      alert('✅ تم نسخ رابط التطبيق إلى الحافظة لمشاركته!');
+    }).catch(() => {
+      alert('رابط التطبيق: ' + window.location.href);
+    });
+  }
+
+  /* ================= STATE & GAMIFICATION ================= */
+  const defaultState = {
+    xp: 0,
+    completedMissions: [],
+    completedQuizzes: [],
+    badges: [],
+    theme: 'dark'
+  };
+  let appState = JSON.parse(localStorage.getItem('arduinoAcademyState')) || defaultState;
+
+  function saveState() {
+    localStorage.setItem('arduinoAcademyState', JSON.stringify(appState));
+    updateGamificationUI();
+  }
+
+  function addXP(points, badgeId = null) {
+    appState.xp += points;
+    if (badgeId && !appState.badges.includes(badgeId)) {
+      appState.badges.push(badgeId);
+    }
+    saveState();
+    renderBadges();
+  }
+
+  function updateGamificationUI() {
+    document.getElementById('xpDisplay').textContent = appState.xp;
+    const totalDone = appState.completedMissions.length + appState.completedQuizzes.length;
+    document.getElementById('tasksDisplay').textContent = `${totalDone}/7`;
+
+    let rank = 'متدرب أردوينو';
+    if (appState.xp >= 500) rank = 'مهندس أنظمة مدمجة 🏆';
+    else if (appState.xp >= 250) rank = 'مطور إلكترونيات متقدم ⚡';
+    else if (appState.xp >= 100) rank = 'صانع مشاريع نشط 🔧';
+    document.getElementById('rankDisplay').textContent = rank;
+
+    document.documentElement.setAttribute('data-theme', appState.theme);
+    document.getElementById('themeBtn').textContent = appState.theme === 'dark' ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي';
+  }
+
+  function toggleTheme() {
+    appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+    saveState();
+  }
+
+  function resetProgress() {
+    if (confirm('هل تريد إعادة ضبط جميع النقاط والشارات؟')) {
+      appState = { ...defaultState, theme: appState.theme };
+      saveState();
+      renderBadges();
+      renderMissions();
+      startQuiz();
+    }
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  /* ================= 1. BOARDS DATA ================= */
+  const boardsData = [
+    {
+      name: 'Arduino Uno R3', cat: 'beginner', badge: 'الأكثر شهرة',
+      mcu: 'ATmega328P (8-bit)', volt: '5V', clock: '16 MHz', mem: '32 KB / 2 KB',
+      digital: '14 (6 PWM)', analog: '6', wireless: 'لا يوجد',
+      use: 'اللوحة القياسية المثالية لتعلم الأساسيات وبناء النماذج الأولية.'
+    },
+    {
+      name: 'Arduino UNO R4 WiFi', cat: 'iot', badge: 'الجيل الجديد IoT',
+      mcu: 'Renesas RA4M1 + ESP32-S3', volt: '5V (3.3V ESP32)', clock: '48 MHz', mem: '256 KB / 32 KB',
+      digital: '14 (6 PWM)', analog: '6 (14-bit ADC)', wireless: 'Wi-Fi + BLE (ESP32-S3)',
+      use: 'تجمع بين توافق Uno R3 ومعالج 32-bit ومصفوفة LED مدمجة 12x8 واتصال Wi-Fi.'
+    },
+    {
+      name: 'Arduino Nano ESP32', cat: 'iot', badge: 'قوة IoT و MicroPython',
+      mcu: 'ESP32-S3 (Dual-Core)', volt: '3.3V', clock: '240 MHz', mem: '16 MB Flash / 512 KB SRAM',
+      digital: '14 (جميعها PWM)', analog: '8', wireless: 'Wi-Fi + Bluetooth LE',
+      use: 'مثالية لتطبيقات إنترنت الأشياء السحابية والبرمجة بـ C++ أو MicroPython.'
+    },
+    {
+      name: 'Arduino Mega 2560', cat: 'advanced', badge: 'منافذ ضخمة',
+      mcu: 'ATmega2560 (8-bit)', volt: '5V', clock: '16 MHz', mem: '256 KB / 8 KB',
+      digital: '54 (15 PWM)', analog: '16', wireless: 'لا يوجد',
+      use: 'مصممة للطابعات ثلاثية الأبعاد، الروبوتات المعقدة، والمشاريع متعددة الحساسات.'
+    },
+    {
+      name: 'Arduino Nano', cat: 'beginner', badge: 'حجم مصغر',
+      mcu: 'ATmega328P (8-bit)', volt: '5V', clock: '16 MHz', mem: '32 KB / 2 KB',
+      digital: '22 (6 PWM)', analog: '8', wireless: 'لا يوجد',
+      use: 'نفس قدرات Uno R3 بحجم صغير يُركّب مباشرة على لوحة التجارب (Breadboard).'
+    },
+    {
+      name: 'Arduino Leonardo', cat: 'advanced', badge: 'محاكاة USB HID',
+      mcu: 'ATmega32u4 (8-bit)', volt: '5V', clock: '16 MHz', mem: '32 KB / 2.5 KB',
+      digital: '20 (7 PWM)', analog: '12', wireless: 'لا يوجد',
+      use: 'تعمل كلوحة مفاتيح أو فأرة أو ذراع ألعاب عند توصيلها بالحاسوب.'
+    },
+    {
+      name: 'Arduino Due', cat: 'advanced', badge: 'أداء ARM فائق',
+      mcu: 'AT91SAM3X8E (32-bit)', volt: '3.3V', clock: '84 MHz', mem: '512 KB / 96 KB',
+      digital: '54 (12 PWM)', analog: '12 + 2 DAC', wireless: 'لا يوجد',
+      use: 'معالجة الإشارات الصوتية والعمليات الحسابية السريعة مع مخرجات تماثلية حقيقية DAC.'
+    },
+    {
+      name: 'Arduino Micro', cat: 'beginner', badge: 'مدمجة + HID',
+      mcu: 'ATmega32u4 (8-bit)', volt: '5V', clock: '16 MHz', mem: '32 KB / 2.5 KB',
+      digital: '20 (7 PWM)', analog: '12', wireless: 'لا يوجد',
+      use: 'أصغر لوحة تدعم USB HID المدمج للمشاريع القابلة للارتداء وأجهزة التحكم المخصصة.'
+    }
+  ];
+
+  function renderBoards(filter = 'all') {
+    const grid = document.getElementById('boardsGrid');
+    const tbody = document.getElementById('boardsTableBody');
+    grid.innerHTML = '';
+    tbody.innerHTML = '';
+
+    boardsData.filter(b => filter === 'all' || b.cat === filter).forEach(b => {
+      const badgeClass = b.cat === 'iot' ? 'badge-iot' : (b.cat === 'advanced' ? 'badge-pro' : '');
+      grid.innerHTML += `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge ${badgeClass}">${b.badge}</span>
+            <span style="font-size:0.8rem; color:var(--text-muted);">${b.volt} | ${b.clock}</span>
+          </div>
+          <h3 style="margin:10px 0 6px;">${b.name}</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">${b.use}</p>
+          <div style="font-size:0.82rem; background:var(--bg-elevated); padding:10px; border-radius:10px;">
+            <div><strong>المعالج:</strong> ${b.mcu}</div>
+            <div><strong>المنافذ:</strong> ${b.digital} رقمي | ${b.analog} تماثلي</div>
+          </div>
+        </div>
+      `;
+      tbody.innerHTML += `
+        <tr>
+          <td><strong>${b.name}</strong></td>
+          <td>${b.mcu}</td>
+          <td>${b.volt}</td>
+          <td>${b.clock}</td>
+          <td>${b.mem}</td>
+          <td>${b.digital}</td>
+          <td>${b.analog}</td>
+          <td>${b.wireless}</td>
+        </tr>
+      `;
+    });
+  }
+  function filterBoards(cat) { renderBoards(cat); }
+
+  /* ================= 2. INTERACTIVE PINOUTS ================= */
+  const pinDetailsDB = {
+    'D13': { title: 'المنفذ الرقمي D13 (Built-in LED)', elec: 'جهد 5V | تيار أقصى 20mA (40mA حد مطلق)', desc: 'منفذ رقمي للإدخال والإخراج متصل داخلياً بمقاومة ومصباح LED على اللوحة، ويعمل أيضاً كخط SCK في بروتوكول SPI.', code: 'pinMode(13, OUTPUT);\ndigitalWrite(13, HIGH);' },
+    'D9': { title: 'المنفذ الرقمي D9 (~PWM)', elec: 'جهد 5V | تردد PWM ~490Hz | دقة 8-bit (0-255)', desc: 'يدعم تعديل عرض النبضة (PWM) للتحكم في سطوع المصابيح أو سرعة المحركات أو زاوية محرك السيرفو.', code: 'analogWrite(9, 128); // 50% Duty Cycle' },
+    'A0': { title: 'المدخل التماثلي A0 (ADC 10-bit)', elec: 'نطاق الجهد 0V إلى 5V | دقة 1024 مستوى (0-1023)', desc: 'يحوّل الجهد التماثلي القادم من الحساسات والمقاومات المتغيرة إلى قيمة رقمية.', code: 'int sensor = analogRead(A0);\nfloat volt = sensor * (5.0 / 1023.0);' },
+    'A4_A5': { title: 'منافذ I2C (A4 = SDA, A5 = SCL)', elec: 'جهد 5V | اتصال تسلسلي متزامن ثنائي الأسلاك', desc: 'تُستخدم لربط شاشات OLED/LCD وحساسات الحرارة والتسارع عبر عنوان فريد لكل جهاز.', code: '#include <Wire.h>\nWire.begin();' },
+    'D0_D1': { title: 'منافذ UART (D0 = RX, D1 = TX)', elec: 'جهد 5V TTL Serial', desc: 'مسؤولة عن الاتصال التسلسلي مع الحاسوب أو وحدات البلوتوث والواي فاي. تجنب استخدامها أثناء رفع الكود.', code: 'Serial.begin(9600);\nSerial.println("Hello!");' },
+    'POWER': { title: 'منافذ الطاقة (5V, 3.3V, GND, VIN)', elec: '5V (حتى 500mA عبر USB) | 3.3V (حتى 50mA)', desc: 'تزود الحساسات والدوائر الخارجية بالطاقة. يجب ربط جميع الأطراف السالبة معاً في GND.', code: '// تأكد من عدم قصر 5V مع GND مباشرة!' },
+    'MCU': { title: 'المتحكم الدقيق (Microcontroller)', elec: 'ذاكرة Flash + SRAM + EEPROM', desc: 'العقل المدبر للوحة الذي ينفذ التعليمات البرمجية ويعالج الإشارات الرقمية والتماثلية.', code: '// يخزن الكود في Flash حتى عند فصل الطاقة' }
+  };
+
+  function showPinInfo(key) {
+    const info = pinDetailsDB[key];
+    if (!info) return;
+    document.getElementById('pinTitle').textContent = info.title;
+    document.getElementById('pinDesc').textContent = info.desc;
+    document.getElementById('pinElec').textContent = info.elec;
+    document.getElementById('pinCode').textContent = info.code;
+    document.getElementById('pinSpecsBox').style.display = 'block';
+  }
+
+  function renderPinoutSVG() {
+    const type = document.getElementById('pinoutBoardSelect').value;
+    const title = type === 'uno' ? 'ARDUINO UNO R3 / R4' : (type === 'nano' ? 'ARDUINO NANO / ESP32' : 'ARDUINO MEGA 2560');
+    const width = type === 'mega' ? 540 : 440;
+
+    document.getElementById('pinoutSvgContainer').innerHTML = `
+      <svg width="${width}" height="280" viewBox="0 0 ${width} 280">
+        <rect x="20" y="20" width="${width-40}" height="240" rx="16" fill="#00666b" stroke="#00b4bc" stroke-width="3"/>
+        <rect x="10" y="55" width="35" height="50" rx="4" fill="#94a3b8"/>
+        <text x="16" y="84" fill="#0f172a" font-size="10" font-weight="bold">USB</text>
+        <rect x="10" y="185" width="40" height="40" rx="4" fill="#1e293b"/>
+        <text x="14" y="209" fill="#fff" font-size="9">7-12V</text>
+
+        <text x="${width/2}" y="145" fill="#fff" font-size="15" font-weight="bold" text-anchor="middle">${title}</text>
+
+        <g class="pin-node" onclick="showPinInfo('D13')">
+          <rect x="110" y="28" width="55" height="24" rx="5" fill="#10b981"/>
+          <text x="137" y="44" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">D13/SCK</text>
+        </g>
+        <g class="pin-node" onclick="showPinInfo('D9')">
+          <rect x="175" y="28" width="60" height="24" rx="5" fill="#f59e0b"/>
+          <text x="205" y="44" fill="#111" font-size="11" font-weight="bold" text-anchor="middle">D9 ~PWM</text>
+        </g>
+        <g class="pin-node" onclick="showPinInfo('D0_D1')">
+          <rect x="245" y="28" width="75" height="24" rx="5" fill="#3b82f6"/>
+          <text x="282" y="44" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">D0/D1 UART</text>
+        </g>
+
+        <g class="pin-node" onclick="showPinInfo('MCU')">
+          <rect x="${width/2 - 65}" y="160" width="130" height="36" rx="6" fill="#0f172a" stroke="#64748b"/>
+          <text x="${width/2}" y="182" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">MCU PROCESSOR</text>
+        </g>
+
+        <g class="pin-node" onclick="showPinInfo('POWER')">
+          <rect x="90" y="226" width="95" height="24" rx="5" fill="#ef4444"/>
+          <text x="137" y="242" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">5V / 3.3V / GND</text>
+        </g>
+        <g class="pin-node" onclick="showPinInfo('A0')">
+          <rect x="195" y="226" width="65" height="24" rx="5" fill="#8b5cf6"/>
+          <text x="227" y="242" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">A0 - A3</text>
+        </g>
+        <g class="pin-node" onclick="showPinInfo('A4_A5')">
+          <rect x="270" y="226" width="80" height="24" rx="5" fill="#06b6d4"/>
+          <text x="310" y="242" fill="#111" font-size="11" font-weight="bold" text-anchor="middle">A4/A5 I2C</text>
+        </g>
+      </svg>
+    `;
+  }
+
+  /* ================= 3. PROTOCOLS & PROJECTS ================= */
+  const protocolsDB = {
+    uart: {
+      title: 'بروتوكول UART (Universal Asynchronous Receiver-Transmitter)',
+      wires: 'سلكان متقاطعان: TX (إرسال) ➔ RX (استقبال)، و RX ➔ TX + سلك الأرضي GND.',
+      speed: 'سرعات قياسية (Baud Rate): 9600، 115200 بت/ثانية.',
+      desc: 'اتصال غير متزامن (بدون سلك نبضة ساعة Clock) يربط جهازين فقط (نقطة لنقطة) مثل الأردوينو والحاسوب أو وحدة البلوتوث HC-05.'
+    },
+    i2c: {
+      title: 'بروتوكول I2C (Inter-Integrated Circuit)',
+      wires: 'سلكان فقط لجميع الأجهزة: SDA (البيانات) + SCL (نبضة الساعة) + مقاومات رفع Pull-up.',
+      speed: '100 kHz (قياسي) إلى 400 kHz (سريع).',
+      desc: 'يدعم ربط حتى 127 جهازاً (شاشات LCD، حساسات حرارة، ساعة زمن حقيقي) على نفس السلكين، حيث يمتلك كل جهاز عنواناً سداسي عشري مثل 0x27.'
+    },
+    spi: {
+      title: 'بروتوكول SPI (Serial Peripheral Interface)',
+      wires: '4 أسلاك رئيسية: MOSI, MISO, SCK + سلك اختيار الشريحة SS/CS لكل جهاز تابع.',
+      speed: 'سريع جداً (يصل إلى عدة ميغاهرتز MHz).',
+      desc: 'مثالي لنقل البيانات الضخمة بسرعة عالية مثل بطاقات الذاكرة SD Cards، شاشات TFT الملونة، ووحدات الاتصال اللاسلكي nRF24L01.'
+    }
+  };
+
+  function showProtocol(key) {
+    const p = protocolsDB[key];
+    document.getElementById('protocolDisplay').innerHTML = `
+      <h4 style="color:var(--primary);">${p.title}</h4>
+      <p style="margin:8px 0; font-size:0.92rem;">${p.desc}</p>
+      <div style="background:var(--bg-card); padding:10px; border-radius:8px; font-size:0.86rem;">
+        <div><strong>الأسلاك المطلوبة:</strong> ${p.wires}</div>
+        <div><strong>السرعة:</strong> ${p.speed}</div>
+      </div>
+      <div class="wire-anim"><div class="wire-pulse"></div></div>
+      <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted);">
+        <span>Master (Arduino)</span>
+        <span>نقل حزم البيانات (Data Frames)</span>
+        <span>Slave (Sensor / Display)</span>
+      </div>
+    `;
+  }
+
+  const projectsDB = [
+    {
+      title: 'محطة طقس ذكية بشاشة LCD',
+      level: 'متوسط',
+      parts: 'Arduino Uno + حساس DHT11 + شاشة LCD 16x2 I2C',
+      wiring: 'DHT11 Data ➔ D2 | LCD SDA ➔ A4 | LCD SCL ➔ A5 | مروحة ➔ D7',
+      desc: 'قياس درجة الحرارة والرطوبة لحظياً وعرضها على الشاشة مع تشغيل مروحة تبريد تلقائياً عند تجاوز 30 درجة مئوية.',
+      code: `#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n#include <DHT.h>\n\n#define DHTPIN 2\n#define DHTTYPE DHT11\nDHT dht(DHTPIN, DHTTYPE);\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nvoid setup() {\n  pinMode(7, OUTPUT);\n  dht.begin();\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  float t = dht.readTemperature();\n  float h = dht.readHumidity();\n  lcd.setCursor(0, 0);\n  lcd.print("Temp: "); lcd.print(t); lcd.print(" C");\n  lcd.setCursor(0, 1);\n  lcd.print("Hum:  "); lcd.print(h); lcd.print(" %");\n  digitalWrite(7, t > 30 ? HIGH : LOW);\n  delay(2000);\n}`
+    },
+    {
+      title: 'نظام رادار وإنذار المسافة',
+      level: 'مبتدئ',
+      parts: 'Arduino Uno + حساس HC-SR04 + جرس Buzzer',
+      wiring: 'Trig ➔ D9 | Echo ➔ D10 | Buzzer ➔ D8',
+      desc: 'قياس المسافة بالموجات فوق الصوتية وإطلاق إنذار صوتي عند اقتراب أي جسم لمسافة أقل من 15 سم.',
+      code: `const int trigPin = 9;\nconst int echoPin = 10;\nconst int buzzer = 8;\n\nvoid setup() {\n  pinMode(trigPin, OUTPUT);\n  pinMode(echoPin, INPUT);\n  pinMode(buzzer, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  digitalWrite(trigPin, LOW);\n  delayMicroseconds(2);\n  digitalWrite(trigPin, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(trigPin, LOW);\n  long duration = pulseIn(echoPin, HIGH);\n  int distance = duration * 0.034 / 2;\n  Serial.println(distance);\n  digitalWrite(buzzer, distance < 15 ? HIGH : LOW);\n  delay(250);\n}`
+    },
+    {
+      title: 'ذراع توجيه ذكية بمحرك سيرفو',
+      level: 'مبتدئ',
+      parts: 'Arduino Uno + محرك SG90 Servo + مقاومة متغيرة 10KΩ',
+      wiring: 'Servo Signal ➔ D9 | Potentiometer Wiper ➔ A0',
+      desc: 'قراءة الجهد التماثلي من المقاومة المتغيرة وتحويله بدالة map() للتحكم بزاوية المحرك من 0 إلى 180 درجة.',
+      code: `#include <Servo.h>\nServo myServo;\n\nvoid setup() {\n  myServo.attach(9);\n}\n\nvoid loop() {\n  int raw = analogRead(A0);\n  int angle = map(raw, 0, 1023, 0, 180);\n  myServo.write(angle);\n  delay(50);\n}`
+    }
+  ];
+
+  function renderProjects() {
+    const grid = document.getElementById('projectsGrid');
+    grid.innerHTML = projectsDB.map((pr, idx) => `
+      <div class="card">
+        <span class="badge">${pr.level}</span>
+        <h4 style="margin:10px 0 6px;">${pr.title}</h4>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:10px;">${pr.desc}</p>
+        <div style="font-size:0.8rem; background:var(--bg-elevated); padding:8px; border-radius:8px; margin-bottom:12px;">
+          <strong>القطع:</strong> ${pr.parts}
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openProjectCode(${idx})">
+          💻 عرض الكود والتوصيل
+        </button>
+      </div>
+    `).join('');
+  }
+
+  function openProjectCode(idx) {
+    const pr = projectsDB[idx];
+    const viewer = document.getElementById('projectCodeViewer');
+    document.getElementById('projectCodeTitle').textContent = `كود مشروع: ${pr.title}`;
+    document.getElementById('projectWiringInfo').textContent = `مخطط التوصيل: ${pr.wiring}`;
+    document.getElementById('projectCodeBlock').textContent = pr.code;
+    viewer.style.display = 'block';
+    viewer.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function copyProjectCode() {
+    const text = document.getElementById('projectCodeBlock').textContent;
+    navigator.clipboard.writeText(text);
+    alert('تم نسخ الكود إلى الحافظة!');
+  }
+
+  /* ================= 4. QUIZZES, DEBUGGING MISSIONS & BADGES ================= */
+  const badgesList = [
+    { id: 'first_quiz', icon: '🎓', title: 'باحث المعرفة', desc: 'اجتياز أول اختبار تفاعلي' },
+    { id: 'bug_hunter', icon: '🐞', title: 'صائد الأعطال', desc: 'إصلاح أول عطل برمجي' },
+    { id: 'master_engineer', icon: '🏆', title: 'مهندس الأردوينو', desc: 'الوصول إلى 250 نقطة خبرة XP' }
+  ];
+
+  function renderBadges() {
+    document.getElementById('badgesGrid').innerHTML = badgesList.map(b => {
+      const unlocked = appState.badges.includes(b.id) || (b.id === 'master_engineer' && appState.xp >= 250);
+      return `
+        <div class="badge-card ${unlocked ? 'unlocked' : ''}">
+          <div style="font-size:2rem;">${b.icon}</div>
+          <strong>${b.title}</strong>
+          <div style="font-size:0.78rem; color:var(--text-muted);">${b.desc}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const quizzesDB = {
+    basics: [
+      { q: 'أي لوحة أردوينو تحتوي على اتصال Wi-Fi مدمج ومصفوفة LED ومعالج 32-bit؟', opts: ['Arduino Uno R3', 'Arduino UNO R4 WiFi', 'Arduino Nano الكلاسيكية'], ans: 1, exp: 'لوحة UNO R4 WiFi مزودة بمعالج Renesas RA4M1 32-bit وشريحة ESP32-S3 للواي فاي.' },
+      { q: 'كم يبلغ جهد التشغيل القياسي للوحة Arduino Nano ESP32؟', opts: ['5V', '3.3V', '12V'], ans: 1, exp: 'تعمل منافذ GPIO في لوحة Nano ESP32 بجهد منطقي 3.3V.' }
+    ],
+    pins: [
+      { q: 'ما وظيفة دالة analogWrite(9, 128) على المنفذ D9؟', opts: ['إخراج جهد تماثلي حقيقي 2.5V', 'توليد إشارة PWM بنسبة تشغيل 50%', 'قراءة قيمة الحساس'], ans: 1, exp: 'منافذ ~PWM تولّد موجة مربعة سريعة بنبضات متغيرة العرض لمحاكاة الجهد المتوسط.' },
+      { q: 'أي منفذين يُستخدمان لبروتوكول I2C في لوحة Arduino Uno؟', opts: ['D0 و D1', 'A4 (SDA) و A5 (SCL)', 'D11 و D12'], ans: 1, exp: 'في لوحة Uno، يعمل A4 كخط بيانات SDA و A5 كخط نبضة ساعة SCL.' }
+    ],
+    code: [
+      { q: 'كم مرة يتم تنفيذ دالة setup() عند تشغيل لوحة الأردوينو؟', opts: ['مرة واحدة فقط عند البدء', 'بشكل متكرر لا نهائي', 'عند الضغط على زر Reset فقط'], ans: 0, exp: 'تُنفذ setup() مرة واحدة لتهيئة المنافذ والاتصال التسلسلي، ثم تنتقل اللوحة إلى loop().' },
+      { q: 'ما الدالة المستخدمة لتحويل نطاق قراءة تماثلية (0-1023) إلى زاوية سيرفو (0-180)؟', opts: ['constrain()', 'map()', 'analogRead()'], ans: 1, exp: 'تقوم دالة map(value, 0, 1023, 0, 180) بإعادة تحجيم القيم خطياً بين نطاقين.' }
+    ]
+  };
+
+  let currentQuizIdx = 0;
+  function startQuiz() {
+    currentQuizIdx = 0;
+    renderQuizQuestion();
+  }
+
+  function renderQuizQuestion() {
+    const cat = document.getElementById('quizCategorySelect').value;
+    const questions = quizzesDB[cat];
+    const container = document.getElementById('quizContainer');
+
+    if (currentQuizIdx >= questions.length) {
+      if (!appState.completedQuizzes.includes(cat)) {
+        appState.completedQuizzes.push(cat);
+        addXP(80, 'first_quiz');
+      }
+      container.innerHTML = `
+        <div style="text-align:center; padding:20px;">
+          <h4>🎉 أحسنت! أكملت اختبار هذا المسار</h4>
+          <p style="color:var(--text-muted); margin:8px 0;">تم تحديث نقاط الخبرة والشارات الخاصة بك.</p>
+          <button class="btn btn-primary btn-sm" onclick="startQuiz()">إعادة الاختبار</button>
+        </div>
+      `;
+      return;
+    }
+
+    const qObj = questions[currentQuizIdx];
+    container.innerHTML = `
+      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:6px;">سؤال ${currentQuizIdx + 1} من ${questions.length}</div>
+      <h4 style="margin-bottom:10px;">${qObj.q}</h4>
+      <div>
+        ${qObj.opts.map((opt, idx) => `<button class="quiz-option" onclick="answerQuiz(${idx}, this)">${opt}</button>`).join('')}
+      </div>
+      <div id="quizFeedback" style="margin-top:10px; font-size:0.9rem;"></div>
+    `;
+  }
+
+  function answerQuiz(selectedIdx, btnEl) {
+    const cat = document.getElementById('quizCategorySelect').value;
+    const qObj = quizzesDB[cat][currentQuizIdx];
+    const fb = document.getElementById('quizFeedback');
+    document.querySelectorAll('.quiz-option').forEach(b => b.disabled = true);
+
+    if (selectedIdx === qObj.ans) {
+      btnEl.classList.add('correct');
+      fb.innerHTML = `<span style="color:var(--success); font-weight:700;">✔️ إجابة صحيحة! (+25 XP)</span> — ${qObj.exp}`;
+      addXP(25);
+    } else {
+      btnEl.classList.add('wrong');
+      document.querySelectorAll('.quiz-option')[qObj.ans].classList.add('correct');
+      fb.innerHTML = `<span style="color:var(--danger); font-weight:700;">❌ إجابة غير دقيقة.</span> — ${qObj.exp}`;
+    }
+    fb.innerHTML += `<div style="margin-top:10px;"><button class="btn btn-primary btn-sm" onclick="currentQuizIdx++; renderQuizQuestion();">السؤال التالي ➔</button></div>`;
+  }
+
+  const missionsDB = [
+    {
+      id: 'm1', title: '1. لغز المصباح الخافت',
+      desc: 'أضف سطر تعريف المنفذ 13 كمخرج داخل setup() ليضيء المصباح بشكل صحيح.',
+      hint: 'أضف pinMode(13, OUTPUT); داخل دالة setup().',
+      code: `void setup() {\n  // أضف تعريف المنفذ 13 هنا\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(500);\n}`,
+      check: (code) => /pinMode\s*\(\s*13\s*,\s*OUTPUT\s*\)/.test(code)
+    },
+    {
+      id: 'm2', title: '2. إنذار الحساس المعكوس',
+      desc: 'صحّح شرط المقارنة ليكون الإنذار عندما تكون المسافة أقل من 15 سم.',
+      hint: 'غيّر (>) في if (distance > 15) لتصبح (<).',
+      code: `if (distance > 15) {\n  digitalWrite(buzzer, HIGH);\n} else {\n  digitalWrite(buzzer, LOW);\n}`,
+      check: (code) => /distance\s*<\s*15/.test(code)
+    }
+  ];
+
+  function renderMissions() {
+    document.getElementById('missionsList').innerHTML = missionsDB.map((m, idx) => {
+      const done = appState.completedMissions.includes(m.id);
+      return `
+        <div style="background:var(--bg-elevated); padding:14px; border-radius:12px; border:1px solid ${done ? 'var(--success)' : 'var(--border)'};">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>${m.title} ${done ? '✅' : ''}</strong>
+            <button class="btn btn-sm" onclick="alert('💡 تلميح: ${m.hint}')">💡 تلميح</button>
+          </div>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;">${m.desc}</p>
+          <textarea class="mission-code" id="missionArea_${idx}">${m.code}</textarea>
+          <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+            <span id="missionStatus_${idx}" style="font-size:0.85rem; font-weight:700;"></span>
+            <button class="btn btn-sm btn-accent" onclick="checkMission(${idx})">✔️ فحص الحل</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function checkMission(idx) {
+    const m = missionsDB[idx];
+    const code = document.getElementById(`missionArea_${idx}`).value;
+    const st = document.getElementById(`missionStatus_${idx}`);
+    if (m.check(code)) {
+      st.style.color = 'var(--success)';
+      st.textContent = '🎉 تم إصلاح العطل بنجاح (+100 XP)';
+      if (!appState.completedMissions.includes(m.id)) {
+        appState.completedMissions.push(m.id);
+        addXP(100, 'bug_hunter');
+      }
+    } else {
+      st.style.color = 'var(--danger)';
+      st.textContent = '❌ العطل ما زال موجوداً، راجع الكود.';
+    }
+  }
+
+  window.onload = () => {
+    updateGamificationUI();
+    renderBoards();
+    renderPinoutSVG();
+    showProtocol('uart');
+    renderProjects();
+    renderBadges();
+    startQuiz();
+    renderMissions();
+  };
+</script>
+</body>
+</html>
