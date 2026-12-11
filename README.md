@@ -3,6 +3,8 @@
 <img width="720" height="1451" alt="Screenshot_٢٠٢٦١٢١٠_١٠١١٣٢_Chrome" src="https://github.com/user-attachments/assets/8a7075bb-65ac-4309-9410-4be6ed7bae6f" />
 <img width="720" height="1343" alt="Screenshot_٢٠٢٦١٢١٠_١٠١٠٥٠_Chrome" src="https://github.com/user-attachments/assets/4a9f2026-40d4-44f5-b5ce-edfd893ab3bc" />
 
+<img width="707" height="514" alt="Screenshot_٢٠٢٦١٢١١_١٠٠٦٢٤_Chrome" src="https://github.com/user-attachments/assets/08cf11e6-168a-4d31-92aa-515a96daff76" />
+
 منصة Electronics التعليمية التفاعلية للإلكترونيات
 
 <p align="center">
