@@ -1,5 +1,37 @@
 ⚡ Electronics – Interactive Electronics Learning Platform
 
+<!-- GitHub Community & Project Badges -->
+
+[![MIT License](https://img.shields.io/github/license/wazefapress/-Electronics-Interactive-Electronics-Learning-Platform?style=for-the-badge&color=blue)](LICENSE)
+
+[![GitHub Stars](https://img.shields.io/github/stars/wazefapress/-Electronics-Interactive-Electronics-Learning-Platform?style=for-the-badge)](https://github.com/wazefapress/-Electronics-Interactive-Electronics-Learning-Platform/stargazers)
+
+[![GitHub Forks](https://img.shields.io/github/forks/wazefapress/-Electronics-Interactive-Electronics-Learning-Platform?style=for-the-badge)](https://github.com/wazefapress/-Electronics-Interactive-Electronics-Learning-Platform/network/members)
+
+[![GitHub Issues](https://img.shields.io/github/issues/wazefapress/-Electronics-Interactive-Electronics-Learning-Platform?style=for-the-badge&color=orange)](https://github.com/wazefapress/-Electronics-Interactive-Electronics-Learning-Platform/issues)
+
+[![Pull Requests](https://img.shields.io/github/issues-pr/wazefapress/-Electronics-Interactive-Electronics-Learning-Platform?style=for-the-badge&color=green)](https://github.com/wazefapress/-Electronics-Interactive-Electronics-Learning-Platform/pulls)
+
+[![Last Commit](https://img.shields.io/github/last-commit/wazefapress/-Electronics-Interactive-Electronics-Learning-Platform?style=for-the-badge)](https://github.com/wazefapress/-Electronics-Interactive-Electronics-Learning-Platform/commits/main)
+
+[![Contributors](https://img.shields.io/github/contributors/wazefapress/-Electronics-Interactive-Electronics-Learning-Platform?style=for-the-badge)](https://github.com/wazefapress/-Electronics-Interactive-Electronics-Learning-Platform/graphs/contributors)
+
+<!-- Community Badges -->
+
+[![Contributions Welcome](https://img.shields.io/badge/Contributions-Welcome-brightgreen?style=for-the-badge)](CONTRIBUTING.md)
+
+[![Code of Conduct](https://img.shields.io/badge/Code_of_Conduct-Community-blue?style=for-the-badge)](CODE_OF_CONDUCT.md)
+
+[![Security Policy](https://img.shields.io/badge/Security-Policy-red?style=for-the-badge)](SECURITY.md)
+
+[![Support](https://img.shields.io/badge/Support-Available-informational?style=for-the-badge)](SUPPORT.md)
+
+<!-- Live Demo & Repository -->
+
+[![Live Demo](https://img.shields.io/badge/Live-Demo-success?style=for-the-badge)](https://electronics.haythamzeidan.workers.dev/)
+
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)](https://github.com/wazefapress/-Electronics-Interactive-Electronics-Learning-Platform)
+
 <img width="720" height="1451" alt="Screenshot_٢٠٢٦١٢١٠_١٠١١٣٢_Chrome" src="https://github.com/user-attachments/assets/8a7075bb-65ac-4309-9410-4be6ed7bae6f" />
 <img width="720" height="1343" alt="Screenshot_٢٠٢٦١٢١٠_١٠١٠٥٠_Chrome" src="https://github.com/user-attachments/assets/4a9f2026-40d4-44f5-b5ce-edfd893ab3bc" />
 
