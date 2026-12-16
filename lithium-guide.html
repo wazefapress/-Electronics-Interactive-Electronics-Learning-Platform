@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- وسوم تحسين محركات البحث (SEO Meta Tags) -->
+    <title>دليل تجميع بطاريات الليثيوم 18650 | الشرح الشامل للمعدات والفحص والصيانة</title>
+    <meta name="description" content="الدليل التعليمي التفاعلي الشامل لتجميع بطاريات الليثيوم أيون 18650: قواعد السلامة، المعدات والأدوات اللازمة، خطوات اللحام النقطي وتوصيل لوحة الحماية BMS، الفحص، والصيانة.">
+    <meta name="keywords" content="بطاريات الليثيوم 18650, تجميع بطاريات الليثيوم, اللحام النقطي, Spot Welder, لوحة حماية BMS, شرائح النيكل, قياس المقاومة الداخلية, صيانة بطاريات الليثيوم, إلكترونيات, هيثم زيدان">
+    <meta name="author" content="هيثم زيدان - Haytham Zeidan">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="language" content="Arabic">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="canonical" href="https://lithium-guide.haythamzeidan.workers.dev/">
+
+    <!-- وسوم Open Graph لمشاركة الروابط باحترافية -->
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:title" content="دليل تجميع بطاريات الليثيوم 18650 | الدليل التعليمي التفاعلي الشامل">
+    <meta property="og:description" content="تعلم خطوة بخطوة كيفية فرز وتجميع ولحام وفحص وصيانة حزم بطاريات الليثيوم 18650 بأعلى معايير الأمان والاحترافية.">
+    <meta property="og:site_name" content="موسوعة الإلكترونيات - هيثم زيدان">
+
+    <!-- وسوم Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="دليل تجميع بطاريات الليثيوم 18650">
+    <meta name="twitter:description" content="دليل تفاعلي متكامل يشمل المعدات، اللحام النقطي، توصيل BMS، الفحص، والصيانة لخلايا 18650.">
+
+    <!-- دعم تطبيقات الويب التقدمية (PWA Manifest) -->
+    <link rel="manifest" id="pwa-manifest">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='18' width='44' height='28' rx='6' fill='%2310b981'/%3E%3Crect x='52' y='25' width='6' height='14' rx='2' fill='%2334d399'/%3E%3Cpath d='M32 23L24 33h7l-2 8 9-10h-7l1-8z' fill='%230f172a'/%3E%3C/svg%3E">
+
+    <!-- البيانات المنظمة لمحركات البحث (JSON-LD Schema.org) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "دليل تجميع بطاريات الليثيوم 18650",
+      "description": "دليل شامل ومفصل لتجميع بطاريات الليثيوم أيون 18650 يشمل قواعد السلامة، المعدات والأدوات اللازمة، خطوات التجميع واللحام النقطي، توصيل BMS، الفحص، والصيانة.",
+      "inLanguage": "ar",
+      "author": {
+        "@type": "Person",
+        "name": "هيثم زيدان",
+        "url": "https://github.com/wazefapress"
+      },
+      "supply": [
+        { "@type": "HowToSupply", "name": "خلايا ليثيوم 18650 متطابقة السعة والمقاومة" },
+        { "@type": "HowToSupply", "name": "شرائح النيكل النقي 99.6%" },
+        { "@type": "HowToSupply", "name": "حوامل البطاريات البلاستيكية (Spacers)" },
+        { "@type": "HowToSupply", "name": "حلقات عزل ورقية (Fish Paper)" },
+        { "@type": "HowToSupply", "name": "لوحة إدارة البطارية (BMS)" },
+        { "@type": "HowToSupply", "name": "غلاف انكماش حراري (Heat Shrink)" }
+      ],
+      "tool": [
+        { "@type": "HowToTool", "name": "جهاز اللحام النقطي (Spot Welder)" },
+        { "@type": "HowToTool", "name": "جهاز قياس المقاومة الداخلية (YR1035+)" },
+        { "@type": "HowToTool", "name": "شاحن ومحلل سعة ذكي" },
+        { "@type": "HowToTool", "name": "جهاز قياس متعدد (Multimeter)" },
+        { "@type": "HowToTool", "name": "كاوية لحام بالقصدير ومسدس هواء ساخن" }
+      ],
+      "step": [
+        { "@type": "HowToStep", "name": "الفرز والمطابقة", "text": "شحن الخلايا بالكامل وقياس السعة والمقاومة الداخلية والتأكد أن فرق الجهد أقل من 0.05 فولت." },
+        { "@type": "HowToStep", "name": "تصميم التوصيل (S و P)", "text": "تحديد عدد الخلايا على التوازي لزيادة السعة وعلى التوالي لزيادة الجهد." },
+        { "@type": "HowToStep", "name": "العزل والترتيب", "text": "وضع حلقات العزل على القطب الموجب وترتيب الخلايا في الحوامل البلاستيكية." },
+        { "@type": "HowToStep", "name": "اللحام النقطي", "text": "لحام شرائح النيكل النقي على المجموعات المتوازية ثم المتوالية وتغطيتها بالعازل." },
+        { "@type": "HowToStep", "name": "توصيل لوحة الحماية BMS", "text": "توصيل السالب الرئيسي ثم أسلاك الموازنة بالترتيب وفحص تدرج الفولت قبل شبك اللوحة." },
+        { "@type": "HowToStep", "name": "التغليف النهائي والفحص", "text": "عزل الجوانب بألواح FR4 وتقليص الغلاف الحراري ثم اختبار الجهد والشحن والحمل." }
+      ]
+    }
+    </script>
+
+    <!-- خط Cairo العربي العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0b1120;
+            color: #f1f5f9;
+        }
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+        /* إخفاء شريط التمرير في قائمة التبويبات مع إبقاء التمرير */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* تأثير التوهج الخفيف للبطاقات */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+        .glass-card:hover {
+            border-color: rgba(16, 185, 129, 0.35);
+        }
+        /* حركة شريط التقدم */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 12px rgba(16, 185, 129, 0.25); }
+            50% { box-shadow: 0 0 22px rgba(16, 185, 129, 0.5); }
+        }
+        .glow-btn {
+            animation: pulseGlow 3s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-slate-950">
+
+    <!-- شريط تقدم القراءة العلوي -->
+    <div class="fixed top-0 left-0 right-0 h-1 bg-slate-800 z-50">
+        <div id="reading-progress" class="h-full bg-gradient-to-l from-emerald-400 via-teal-400 to-cyan-400 transition-all duration-150" style="width: 0%;"></div>
+    </div>
+
+    <!-- الرأس الرئيسي (Header) -->
+    <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- شعار وعنوان التطبيق -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
+                        <!-- أيقونة بطارية 18650 مع شرارة -->
+                        <svg class="w-7 h-7 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="7" width="16" height="10" rx="2" ry="2" fill="currentColor" fill-opacity="0.2"></rect>
+                            <line x1="22" y1="11" x2="22" y2="13" stroke-width="3"></line>
+                            <polyline points="11 9 8 12 12 12 9 15"></polyline>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
+                            دليل تجميع بطاريات الليثيوم 18650
+                        </h1>
+                        <p class="text-xs sm:text-sm text-emerald-400 font-medium">
+                            المرجع التفاعلي الشامل للتجميع، اللحام النقطي، الفحص، والصيانة
+                        </p>
+                    </div>
+                </div>
+
+                <!-- أزرار المشاركة والتثبيت -->
+                <div class="flex items-center gap-2 sm:gap-3 mr-auto sm:mr-0">
+                    <!-- زر مشاركة -->
+                    <button id="share-btn" type="button" aria-label="مشاركة التطبيق"
+                        class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-100 border border-slate-700 hover:border-emerald-500/50 text-sm font-bold transition-all cursor-pointer shadow-sm">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                        </svg>
+                        <span>مشاركة</span>
+                    </button>
+
+                    <!-- زر تثبيت -->
+                    <button id="install-btn" type="button" aria-label="تثبيت التطبيق"
+                        class="glow-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-l from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 active:scale-95 text-slate-950 text-sm font-extrabold transition-all cursor-pointer shadow-md shadow-emerald-500/20">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        <span>تثبيت</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- شريط الأزرار والروابط التشعبية أسفل الـ Header مباشرة -->
+    <div class="bg-slate-900/90 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+            <nav aria-label="روابط سريعة خارجية" class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                <!-- الزر الأول: إلى الصفحة الرئيسية -->
+                <a href="https://electronics.haythamzeidan.workers.dev/" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 text-slate-100 hover:text-emerald-300 border border-slate-700 hover:border-emerald-500/50 text-sm font-bold transition-all shadow-sm w-full sm:w-auto">
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    <span>إلى الصفحة الرئيسية</span>
+                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    </svg>
+                </a>
+
+                <!-- الزر الثاني: حاسبة بطاريات الليثيوم -->
+                <a href="https://bmscalculator.haythamzeidan.workers.dev/" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl bg-gradient-to-l from-cyan-500/15 to-emerald-500/15 hover:from-cyan-500/25 hover:to-emerald-500/25 text-emerald-300 hover:text-emerald-200 border border-emerald-500/40 hover:border-emerald-400 text-sm font-bold transition-all shadow-sm w-full sm:w-auto">
+                    <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <rect x="4" y="2" width="16" height="20" rx="2"/>
+                        <line x1="8" y1="6" x2="16" y2="6"/>
+                        <line x1="8" y1="10" x2="8" y2="10.01"/>
+                        <line x1="12" y1="10" x2="12" y2="10.01"/>
+                        <line x1="16" y1="10" x2="16" y2="10.01"/>
+                        <line x1="8" y1="14" x2="8" y2="14.01"/>
+                        <line x1="12" y1="14" x2="12" y2="14.01"/>
+                        <line x1="16" y1="14" x2="16" y2="14.01"/>
+                        <line x1="8" y1="18" x2="12" y2="18"/>
+                        <line x1="16" y1="18" x2="16" y2="18.01"/>
+                    </svg>
+                    <span>حاسبة بطاريات الليثيوم</span>
+                    <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    </svg>
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- قسم المقدمة ولوحة التقدم التفاعلية -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-slate-900 via-slate-900/95 to-[#0b1120] border-b border-slate-800/80">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.12),transparent_50%)] pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-8 space-y-3">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        منهج عملي متكامل • السلامة • المعدات • التجميع • الفحص • الصيانة
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">
+                        دليلك الهندسي والعملي لبناء حزم بطاريات <span class="text-transparent bg-clip-text bg-gradient-to-l from-emerald-400 to-cyan-400">Lithium-Ion 18650</span> باحترافية وأمان
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        تحتوي هذه المنصة التفاعلية على الشرح الكامل والمفصل لتجميع بطاريات الليثيوم 18650، بدءاً من إجراءات السلامة الصارمة، مروراً بقائمة التجهيز الذكية للمعدات، ومحاكاة توصيل الخلايا (S & P)، وصولاً إلى اللحام النقطي، ربط لوحة الحماية BMS، الفحص، والصيانة الدورية.
+                    </p>
+                </div>
+
+                <!-- بطاقة متتبع الإنجاز التفاعلي -->
+                <div class="lg:col-span-4">
+                    <div class="glass-card rounded-2xl p-5 shadow-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-bold text-slate-200">مؤشر إتقان وتجهيز الدليل</span>
+                            <span id="overall-progress-text" class="text-lg font-black text-emerald-400">0%</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden mb-3">
+                            <div id="overall-progress-bar" class="h-full bg-gradient-to-l from-emerald-400 to-cyan-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                        </div>
+                        <p id="progress-status-msg" class="text-xs text-slate-400 leading-relaxed">
+                            استخدم مربعات التحقق داخل الأقسام لتتبع تجهيز معداتك وإتمام خطوات التجميع والفحص.
+                        </p>
+                        <button id="reset-progress-btn" type="button" class="mt-3 text-xs text-slate-400 hover:text-rose-400 underline transition-colors cursor-pointer">
+                            إعادة ضبط جميع علامات الإنجاز
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط التنقل السريع بين الأقسام الخمسة -->
+            <div class="mt-8 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="navigation" aria-label="أقسام الدليل">
+                <a href="#section-safety" class="nav-pill shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs sm:text-sm font-bold transition-all">
+                    <span>⚠️ أولاً: قواعد السلامة</span>
+                </a>
+                <a href="#section-tools" class="nav-pill shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-bold transition-all">
+                    <span>🛠️ ثانياً: المعدات والأدوات</span>
+                </a>
+                <a href="#section-assembly" class="nav-pill shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-bold transition-all">
+                    <span>⚡ ثالثاً: خطوات التجميع</span>
+                </a>
+                <a href="#section-testing" class="nav-pill shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-bold transition-all">
+                    <span>🔍 رابعاً: الفحص والاختبار</span>
+                </a>
+                <a href="#section-maintenance" class="nav-pill shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-bold transition-all">
+                    <span>🔋 خامساً: الصيانة وإطالة العمر</span>
+                </a>
+                <a href="#section-quiz" class="nav-pill shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs sm:text-sm font-bold transition-all">
+                    <span>🎯 اختبر معلوماتك</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- المحتوى الرئيسي للدليل -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14">
+
+        <!-- ========================================================= -->
+        <!-- أولاً: قواعد السلامة الأساسية -->
+        <!-- ========================================================= -->
+        <section id="section-safety" class="scroll-mt-24 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-r-4 border-rose-500 pr-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-rose-400">المرحلة التأسيسية الإلزامية</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">أولاً: قواعد السلامة الأساسية (الأهم قبل البدء)</h2>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-bold self-start">
+                    تحذير: طاقة كيميائية عالية
+                </span>
+            </div>
+
+            <div class="p-4 sm:p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30 text-rose-100 text-sm sm:text-base leading-relaxed">
+                بطاريات الليثيوم 18650 تخزن طاقة عالية جداً؛ وأي خطأ بسيط (مثل قصر الدائرة <span class="font-mono text-rose-300 bg-rose-950 px-1.5 py-0.5 rounded">Short Circuit</span>) قد يؤدي إلى انفجار أو حريق كيميائي يصعب إطفاؤه. التزم بالقواعد الأربع التالية قبل لمس أي خلية:
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- قاعدة 1 -->
+                <div class="glass-card rounded-2xl p-5 border-r-4 border-r-rose-500 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-extrabold">القاعدة 01</span>
+                            <span class="text-xl">🚫🔥</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">تجنب اللحام بالقصدير (Soldering) المباشر</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            حرارة الكاوية العالية تتلف الكيمياء الداخلية للخلية وقد تسبب انفجارها أو تسرب الغازات السامة. يُستخدم <strong class="text-emerald-400">اللحام النقطي (Spot Welding)</strong> حصراً لتوصيل الخلايا بشرائح النيكل.
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-3 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-5 h-5 rounded accent-emerald-500 cursor-pointer" data-id="safety-1">
+                        <span class="text-xs font-bold text-slate-300">أدركت خطورة اللحام المباشر وسأستخدم اللحام النقطي فقط</span>
+                    </label>
+                </div>
+
+                <!-- قاعدة 2 -->
+                <div class="glass-card rounded-2xl p-5 border-r-4 border-r-amber-500 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-extrabold">القاعدة 02</span>
+                            <span class="text-xl">🪵💨</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">بيئة العمل الآمنة</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            اعمل على طاولة غير موصلة للكهرباء (خشب جاف أو حصيرة سيليكون عازلة)، وفي مكان جيد التهوية، وبعيداً تماماً عن المواد القابلة للاشتعال أو الأسطح المعدنية المكشوفة.
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-3 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-5 h-5 rounded accent-emerald-500 cursor-pointer" data-id="safety-2">
+                        <span class="text-xs font-bold text-slate-300">طاولة العمل معزولة وجيدة التهوية</span>
+                    </label>
+                </div>
+
+                <!-- قاعدة 3 -->
+                <div class="glass-card rounded-2xl p-5 border-r-4 border-r-amber-500 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-extrabold">القاعدة 03</span>
+                            <span class="text-xl">🧰⚡</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">أدوات معزولة بالكامل</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            غلف الأجزاء المعدنية المكشوفة من الكماشات والمفكات والمقصات بشريط عازل (Heat Shrink ) لتجنب تلامس الأقطاب الموجبة والسالبة بالخطأ أثناء العمل.
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-3 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-5 h-5 rounded accent-emerald-500 cursor-pointer" data-id="safety-3">
+                        <span class="text-xs font-bold text-slate-300">تم عزل الأدوات المعدنية المستخدمة</span>
+                    </label>
+                </div>
+
+                <!-- قاعدة 4 -->
+                <div class="glass-card rounded-2xl p-5 border-r-4 border-r-rose-500 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-extrabold">القاعدة 04</span>
+                            <span class="text-xl">🥽🧯</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">معدات الحماية الشخصية والطوارئ</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            ارتدِ نظارات واقية لحماية العينين وقفازات عازلة، واحتفظ بدلو من الرمل الجاف أو طفاية حريق مناسبة (Class D أو ABC) في متناول يدك طوال فترة العمل.
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-3 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-5 h-5 rounded accent-emerald-500 cursor-pointer" data-id="safety-4">
+                        <span class="text-xs font-bold text-slate-300">النظارات الواقية ووسائل الإطفاء جاهزة</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ثانياً: المعدات والأدوات اللازمة -->
+        <!-- ========================================================= -->
+        <section id="section-tools" class="scroll-mt-24 space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-r-4 border-emerald-500 pr-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">قائمة التجهيز الهندسي</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">ثانياً: المعدات والأدوات اللازمة</h2>
+                </div>
+
+                <!-- مربع بحث وتصفية المعدات -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <input id="tools-search" type="search" placeholder="ابحث عن أداة (مثل: نيكل، YR1035، BMS)..."
+                        class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm text-white placeholder-slate-400 w-full sm:w-64">
+                </div>
+            </div>
+
+            <!-- أزرار تصفية الفئات الأربع -->
+            <div class="flex flex-wrap gap-2" role="tablist" aria-label="تصنيف المعدات">
+                <button type="button" data-filter="all" class="tool-filter-btn active px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs sm:text-sm font-extrabold transition-all cursor-pointer">
+                    الكل (14)
+                </button>
+                <button type="button" data-filter="welding" class="tool-filter-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-bold transition-all cursor-pointer">
+                    1. التجميع واللحام (4)
+                </button>
+                <button type="button" data-filter="insulation" class="tool-filter-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-bold transition-all cursor-pointer">
+                    2. العزل والتثبيت (4)
+                </button>
+                <button type="button" data-filter="electronics" class="tool-filter-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-bold transition-all cursor-pointer">
+                    3. المكونات الإلكترونية (3)
+                </button>
+                <button type="button" data-filter="testing" class="tool-filter-btn px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-bold transition-all cursor-pointer">
+                    4. الفحص والقياس (3)
+                </button>
+            </div>
+
+            <!-- شبكة بطاقات المعدات -->
+            <div id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- الفئة 1: أدوات التجميع واللحام -->
+                <article class="tool-card glass-card rounded-2xl p-5 flex flex-col justify-between" data-category="welding">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 text-xs font-bold">التجميع واللحام</span>
+                            <span class="text-xs font-mono text-slate-400">Spot Welder</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white mb-2">جهاز اللحام النقطي (Spot Welder)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            لربط شرائح النيكل بأقطاب البطاريات عبر نبضة كهربائية سريعة لا تسخن الخلية (يفضل الأنواع المزودة بمكثفات فائقة أو بطاريات ليثيوم بوليمر عالية التفريغ، وتجنب الأنواع الرخيصة التي تعمل ببطارية السيارة إن أمكن).
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="tool-1">
+                        <span class="text-xs text-slate-300 font-semibold">متوفر في الورشة</span>
+                    </label>
+                </article>
+
+                <article class="tool-card glass-card rounded-2xl p-5 flex flex-col justify-between" data-category="welding">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 text-xs font-bold">التجميع واللحام</span>
+                            <span class="text-xs font-mono text-slate-400">99.6% Pure Nickel</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white mb-2">شرائح النيكل النقي (Pure Nickel Strips)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            يُفضل النيكل النقي بنسبة <strong class="text-emerald-400">99.6%</strong> (وليس الفولاذ المطلي بالنيكل Nickel-plated steel) لأنه أقل مقاومة وأفضل في توصيل التيار ولا يصدأ. السماكة الشائعة تتراوح بين <span class="font-mono text-emerald-300">0.15mm</span> إلى <span class="font-mono text-emerald-300">0.20mm للتيارات العالية</span>.
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="tool-2">
+                        <span class="text-xs text-slate-300 font-semibold">متوفر في الورشة</span>
+                    </label>
+                </article>
+
+                <article class="tool-card glass-card rounded-2xl p-5 flex flex-col justify-between" data-category="welding">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 text-xs font-bold">التجميع واللحام</span>
+                            <span class="text-xs font-mono text-slate-400">60W+ Soldering</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white mb-2">كاوية لحام بالقصدير (Soldering Iron)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            بقدرة 60 واط على الأقل مع قصدير عالي الجودة و«فلاكس» (Flux)، وتُستخدم <strong class="text-amber-300">فقط</strong> لتلحيم الأسلاك بلوحة الحماية (BMS) أو بشرائح النيكل بعيداً عن جسم البطارية.
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="tool-3">
+                        <span class="text-xs text-slate-300 font-semibold">متوفر في الورشة</span>
+                    </label>
+                </article>
+
+                <article class="tool-card glass-card rounded-2xl p-5 flex flex-col justify-between" data-category="welding">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 text-xs font-bold">التجميع واللحام</span>
+                            <span class="text-xs font-mono text-slate-400">Heat Gun</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white mb-2">مسدس هواء ساخن (Heat Gun)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            لتقليص الغلاف الحراري (Heat Shrink) وتثبيت العوازل بشكل متساوٍ ومحكم حول حزمة البطاريات دون تعريض الخلايا لحرارة مفرطة.
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="tool-4">
+                        <span class="text-xs text-slate-300 font-semibold">متوفر في الورشة</span>
+                    </label>
+                </article>
+
+                <!-- الفئة 2: المواد العازلة والتثبيت -->
+                <article class="tool-card glass-card rounded-2xl p-5 flex flex-col justify-between" data-category="insulation">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-purple-500/15 text-purple-300 text-xs font-bold">العزل والتثبيت</span>
+                            <span class="text-xs font-mono text-slate-400">Cell Holders</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white mb-2">حوامل البطاريات البلاستيكية (Spacers)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            لتثبيت الخلايا ميكانيكياً ومنع احتكاكها ببعضها، وتوفير مسافة أمان وتهوية بينها لتشتيت الحرارة.
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="tool-5">
+                        <span class="text-xs text-slate-300 font-semibold">متوفر في الورشة</span>
+                    </label>
+                </article>
+
+                <article class="tool-card glass-card rounded-2xl p-5 flex flex-col justify-between" data-category="insulation">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-purple-500/15 text-purple-300 text-xs font-bold">العزل والتثبيت</span>
+                            <span class="text-xs font-mono text-slate-400">Fish Paper Rings</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white mb-2">حلقات عزل ورقية (Fish / Barley Paper)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            تُلصق على القطب الموجب (+) لكل خلية لمنع حدوث تماس بين القطب الموجب وجسم الخلية الخارجي (الذي هو بالكامل قطب سالب).
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="tool-6">
+                        <span class="text-xs text-slate-300 font-semibold">متوفر في الورشة</span>
+                    </label>
+                </article>
+
+                <article class="tool-card glass-card rounded-2xl p-5 flex flex-col justify-between" data-category="insulation">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-purple-500/15 text-purple-300 text-xs font-bold">العزل والتثبيت</span>
+                            <span class="text-xs font-mono text-slate-400">Kapton Tape</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white mb-2">شريط كابتون (Kapton) أو ألياف زجاجية</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            شريط لاصق مقاوم للحرارة العالية والعزل الكهربائي، يُستخدم لتثبيت الأسلاك والمجسات الحرارية وعزل نقاط اللحام.
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="tool-7">
+                        <span class="text-xs text-slate-300 font-semibold">متوفر في الورشة</span>
+                    </label>
+                </article>
+
+                <article class="tool-card glass-card rounded-2xl p-5 flex flex-col justify-between" data-category="insulation">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-purple-500/15 text-purple-300 text-xs font-bold">العزل والتثبيت</span>
+                            <span class="text-xs font-mono text-slate-400">PVC Heat Shrink</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white mb-2">غلاف انكماش حراري كبير (Heat Shrink)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            لتغليف حزمة البطاريات بالكامل وحمايتها من الرطوبة والغبار والصدمات الميكانيكية.
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="tool-8">
+                        <span class="text-xs text-slate-300 font-semibold">متوفر في الورشة</span>
+                    </label>
+                </article>
+
+                <!-- الفئة 3: المكونات الإلكترونية -->
+                <article class="tool-card glass-card rounded-2xl p-5 flex flex-col justify-between" data-category="electronics">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 text-xs font-bold">المكونات الإلكترونية</span>
+                            <span class="text-xs font-mono text-slate-400">BMS Board</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white mb-2">لوحة إدارة البطارية (BMS)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            ضرورية جداً لحماية البطارية من الشحن الزائد، التفريغ الزائد، قصر الدائرة، ولموازنة الجهد بين الخلايا (Balancing). تُختار حسب عدد الخلايا على التوالي (مثلاً 3S, 4S, 13S) وأقصى تيار سحب (أمبير).
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="tool-9">
+                        <span class="text-xs text-slate-300 font-semibold">متوفر في الورشة</span>
+                    </label>
+                </article>
+
+                <article class="tool-card glass-card rounded-2xl p-5 flex flex-col justify-between" data-category="electronics">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 text-xs font-bold">المكونات الإلكترونية</span>
+                            <span class="text-xs font-mono text-slate-400">10AWG - 14AWG</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white mb-2">أسلاك سيليكون مرنة (Silicone Wires)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            تتحمل درجات الحرارة العالية والتيارات الكبيرة بمرونة ممتازة (مقاس <span class="font-mono text-emerald-300">10AWG</span> إلى <span class="font-mono text-emerald-300">14AWG</span> لمخارج الطاقة الرئيسية).
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="tool-10">
+                        <span class="text-xs text-slate-300 font-semibold">متوفر في الورشة</span>
+                    </label>
+                </article>
+
+                <article class="tool-card glass-card rounded-2xl p-5 flex flex-col justify-between" data-category="electronics">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 text-xs font-bold">المكونات الإلكترونية</span>
+                            <span class="text-xs font-mono text-slate-400">XT60 / XT90</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white mb-2">مقابس توصيل (Connectors)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            مثل مقابس <span class="font-mono text-emerald-300">XT60</span> أو <span class="font-mono text-emerald-300">XT90</span> أو <span class="font-mono text-emerald-300">Anderson</span> حسب شدة التيار المطلوب للحمل الكهربائي.
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="tool-11">
+                        <span class="text-xs text-slate-300 font-semibold">متوفر في الورشة</span>
+                    </label>
+                </article>
+
+                <!-- الفئة 4: أدوات الفحص والقياس -->
+                <article class="tool-card glass-card rounded-2xl p-5 flex flex-col justify-between" data-category="testing">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-300 text-xs font-bold">الفحص والقياس</span>
+                            <span class="text-xs font-mono text-slate-400">Multimeter</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white mb-2">جهاز قياس متعدد (Multimeter)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            لقياس الجهد (الفولت) بدقة عالية قبل وبعد التجميع، وفحص الاستمرارية والتأكد من عدم وجود قصر في الدائرة.
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="tool-12">
+                        <span class="text-xs text-slate-300 font-semibold">متوفر في الورشة</span>
+                    </label>
+                </article>
+
+                <article class="tool-card glass-card rounded-2xl p-5 flex flex-col justify-between" data-category="testing">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-300 text-xs font-bold">الفحص والقياس</span>
+                            <span class="text-xs font-mono text-slate-400">YR1035+ / RC3563</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white mb-2">جهاز قياس المقاومة الداخلية (IR Tester)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            مثل <span class="font-mono text-amber-300">YR1035+</span> أو <span class="font-mono text-amber-300">RC3563</span> (بتقنية القياس رباعي الأسلاك). أداة حاسمة لفرز الخلايا والتأكد من تطابقها وصلاحيتها.
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="tool-13">
+                        <span class="text-xs text-slate-300 font-semibold">متوفر في الورشة</span>
+                    </label>
+                </article>
+
+                <article class="tool-card glass-card rounded-2xl p-5 flex flex-col justify-between" data-category="testing">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-300 text-xs font-bold">الفحص والقياس</span>
+                            <span class="text-xs font-mono text-slate-400">Lii-500 / BT-C3100</span>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white mb-2">شاحن ومحلل سعة ذكي (Capacity Tester)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            مثل <span class="font-mono text-amber-300">LiitoKala Lii-500</span> أو <span class="font-mono text-amber-300">Opus BT-C3100</span> لقياس السعة الحقيقية لكل خلية (بالملي أمبير ساعة <span class="font-mono">mAh</span>) قبل التجميع.
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="tool-14">
+                        <span class="text-xs text-slate-300 font-semibold">متوفر في الورشة</span>
+                    </label>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ثالثاً: خطوات التجميع بالتفصيل -->
+        <!-- ========================================================= -->
+        <section id="section-assembly" class="scroll-mt-24 space-y-6">
+            <div class="border-r-4 border-cyan-500 pr-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">التنفيذ العملي الدقيق</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">ثالثاً: خطوات التجميع بالتفصيل</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- الخطوة 1: الفرز والمطابقة -->
+                <div class="glass-card rounded-2xl p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-cyan-500 text-slate-950 font-black flex items-center justify-center text-base shrink-0">1</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-white">الخطوة 1: الفرز والمطابقة (الأهم لنجاح الحزمة)</h3>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700">
+                            <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="step-1">
+                            <span class="text-xs font-bold text-slate-200">تم إتمام الخطوة</span>
+                        </label>
+                    </div>
+                    <ul class="space-y-2.5 text-slate-300 text-sm sm:text-base list-disc list-inside leading-relaxed">
+                        <li>لا تخلط أبداً خلايا ذات سعات مختلفة أو مقاومة داخلية متفاوتة، ولا تخلط خلايا جديدة مع مستعملة.</li>
+                        <li>اشحن جميع الخلايا بالكامل (إلى <strong class="text-emerald-400">4.2 فولت</strong>) ثم أجرِ اختبار السعة والمقاومة الداخلية.</li>
+                        <li>اجمع الخلايا المتقاربة جداً في السعة والمقاومة، وتأكد أن <strong class="text-amber-300">فرق الجهد بين جميع الخلايا قبل التوصيل أقل من 0.05 فولت</strong> (لتجنب تدفق تيار مفاجئ وعنيف بين الخلايا عند ربطها على التوازي).</li>
+                    </ul>
+                </div>
+
+                <!-- الخطوة 2: تصميم التوصيل (S و P) + محاكي تفاعلي -->
+                <div class="glass-card rounded-2xl p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-cyan-500 text-slate-950 font-black flex items-center justify-center text-base shrink-0">2</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-white">الخطوة 2: تصميم التوصيل (S و P)</h3>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700">
+                            <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="step-2">
+                            <span class="text-xs font-bold text-slate-200">تم إتمام الخطوة</span>
+                        </label>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <div class="lg:col-span-6 space-y-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+                            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+                                <strong class="text-emerald-400 block mb-1">• التوصيل على التوازي (Parallel - P):</strong>
+                                ربط الموجب بالموجب والسالب بالسالب لزيادة <strong>السعة (Ah)</strong> والتيار المتاح مع بقاء الجهد ثابتاً.
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+                                <strong class="text-cyan-400 block mb-1">• التوصيل على التوالي (Series - S):</strong>
+                                ربط موجب مجموعة بسالب المجموعة التي تليها لزيادة <strong>الجهد (Volt)</strong> (كل خلية تعطي 3.7V جهد اسمي و 4.2V مشحونة بالكامل).
+                            </div>
+                            <p class="text-xs sm:text-sm text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl p-3">
+                                💡 <strong>مثال:</strong> حزمة <span class="font-mono font-bold">10S4P</span> تعني 10 مجموعات على التوالي (36V اسمي)، وكل مجموعة تحتوي على 4 خلايا على التوازي (إجمالي 40 خلية).
+                            </p>
+                        </div>
+
+                        <!-- محاكي تفاعلي سريع لتجربة S و P -->
+                        <div class="lg:col-span-6 bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-sm font-extrabold text-emerald-400">⚡ معاينة سريعة لتكوين الحزمة (S / P)</h4>
+                                <a href="https://bmscalculator.haythamzeidan.workers.dev/" target="_blank" rel="noopener noreferrer" class="text-xs text-cyan-400 hover:underline">الحاسبة المتقدمة ↗</a>
+                            </div>
+                            <div class="grid grid-cols-3 gap-3 mb-4">
+                                <div>
+                                    <label for="sim-s" class="block text-xs text-slate-400 mb-1">التوالي (S)</label>
+                                    <input id="sim-s" type="number" min="1" max="30" value="10" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white font-mono text-sm font-bold text-center focus:border-emerald-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="sim-p" class="block text-xs text-slate-400 mb-1">التوازي (P)</label>
+                                    <input id="sim-p" type="number" min="1" max="30" value="4" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white font-mono text-sm font-bold text-center focus:border-emerald-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="sim-mah" class="block text-xs text-slate-400 mb-1">سعة الخلية (mAh)</label>
+                                    <input id="sim-mah" type="number" min="500" max="5000" step="100" value="2500" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white font-mono text-sm font-bold text-center focus:border-emerald-500 focus:outline-none">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                                <div class="p-2.5 rounded-xl bg-slate-800/90 border border-slate-700/60">
+                                    <span class="block text-[11px] text-slate-400">الجهد الاسمي</span>
+                                    <span id="out-v-nom" class="font-mono font-extrabold text-sm text-white">37.0 V</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-slate-800/90 border border-slate-700/60">
+                                    <span class="block text-[11px] text-slate-400">جهد الشحن الكامل</span>
+                                    <span id="out-v-max" class="font-mono font-extrabold text-sm text-emerald-400">42.0 V</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-slate-800/90 border border-slate-700/60">
+                                    <span class="block text-[11px] text-slate-400">السعة الكلية</span>
+                                    <span id="out-cap" class="font-mono font-extrabold text-sm text-cyan-400">10.0 Ah</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-slate-800/90 border border-slate-700/60">
+                                    <span class="block text-[11px] text-slate-400">إجمالي الخلايا</span>
+                                    <span id="out-cells" class="font-mono font-extrabold text-sm text-amber-300">40 خلية</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الخطوة 3: العزل والترتيب -->
+                <div class="glass-card rounded-2xl p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-cyan-500 text-slate-950 font-black flex items-center justify-center text-base shrink-0">3</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-white">الخطوة 3: العزل والترتيب</h3>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700">
+                            <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="step-3">
+                            <span class="text-xs font-bold text-slate-200">تم إتمام الخطوة</span>
+                        </label>
+                    </div>
+                    <ol class="space-y-2.5 text-slate-300 text-sm sm:text-base list-decimal list-inside leading-relaxed">
+                        <li>ضع حلقات العزل الورقية (<span class="text-emerald-300 font-semibold">Fish Paper</span>) على القطب الموجب (+) لكل خلية؛ وتأكد أيضاً من سلامة الغلاف الأصلي (Sleeve) لكل خلية وعدم وجود أي خدوش تكشف المعدن.</li>
+                        <li>رتب الخلايا داخل الحوامل البلاستيكية (<span class="text-emerald-300 font-semibold">Spacers</span>) وفقاً للمخطط الذي رسمته (مع الانتباه الشديد لاتجاه الأقطاب <span class="font-mono text-emerald-400">+</span> و <span class="font-mono text-rose-400">-</span> لكل مجموعة متوالية ومراجعتها مرتين قبل اللحام).</li>
+                    </ol>
+                </div>
+
+                <!-- الخطوة 4: اللحام النقطي -->
+                <div class="glass-card rounded-2xl p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-cyan-500 text-slate-950 font-black flex items-center justify-center text-base shrink-0">4</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-white">الخطوة 4: اللحام النقطي (Spot Welding)</h3>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700">
+                            <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="step-4">
+                            <span class="text-xs font-bold text-slate-200">تم إتمام الخطوة</span>
+                        </label>
+                    </div>
+                    <ol class="space-y-2.5 text-slate-300 text-sm sm:text-base list-decimal list-inside leading-relaxed">
+                        <li>قص شرائح النيكل النقي بالأطوال المناسبة مع ترك زوائد بسيطة عند الأطراف لتسهيل لحام أسلاك الموازنة لاحقاً.</li>
+                        <li>اضبط قوة نبضة جهاز اللحام على خلية تالفة أو شريحة تجريبية أولاً (يجب أن يثبت النيكل بقوة بحيث يتمزق الشريط عند شده بالكماشة بدلاً من أن ينفصل بسهولة عن الخلية، ودون إحداث ثقوب أو شرار زائد).</li>
+                        <li>قم بلحام المجموعات المتوازية (<span class="font-mono text-emerald-400">P</span>) أولاً، ثم التوصيلات المتوالية (<span class="font-mono text-cyan-400">S</span>).</li>
+                        <li>غطِّ جميع الوصلات بشريط الكابتون أو ورق الشعير العازل بعد الانتهاء من اللحام لحمايتها من أي تماس عرضي.</li>
+                    </ol>
+                </div>
+
+                <!-- الخطوة 5: توصيل لوحة الحماية BMS -->
+                <div class="glass-card rounded-2xl p-5 sm:p-6 border border-amber-500/30">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 font-black flex items-center justify-center text-base shrink-0">5</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-white">الخطوة 5: توصيل لوحة الحماية (BMS)</h3>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700">
+                            <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="step-5">
+                            <span class="text-xs font-bold text-slate-200">تم إتمام الخطوة</span>
+                        </label>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-200 text-sm font-bold mb-4">
+                        🏆 قاعدة ذهبية: افصل كابل موازنة الجهد (Balance Leads) عن لوحة الـ BMS تماماً أثناء لحام الأسلاك بالبطارية؛ ولا توصله باللوحة إلا بعد فحص تدرج الفولت بالملتيميتر!
+                    </div>
+
+                    <ol class="space-y-2.5 text-slate-300 text-sm sm:text-base list-decimal list-inside leading-relaxed">
+                        <li>الحم السلك الأسود الرئيسي السميك (<span class="font-mono text-rose-400 font-bold">B-</span>) بالقطب السالب الرئيسي لحزمة البطاريات.</li>
+                        <li>الحم أسلاك الموازنة الرقيقة بالترتيب الدقيق (<span class="font-mono text-cyan-300">B0/B-</span>, <span class="font-mono text-cyan-300">B1</span>, <span class="font-mono text-cyan-300">B2</span>, <span class="font-mono text-cyan-300">B3</span>... وصولاً إلى الموجب الرئيسي <span class="font-mono text-emerald-400 font-bold">B+</span>) عند نقاط التوصيل بين المجموعات المتوالية.</li>
+                        <li>افحص ترتيب الأسلاك وقياس الجهد على مقبس كابل الموازنة باستخدام الملتيميتر للتأكد من تدرج الفولت بشكل صحيح (مثلاً: <span class="font-mono text-emerald-300">3.7V</span> ثم <span class="font-mono text-emerald-300">7.4V</span> ثم <span class="font-mono text-emerald-300">11.1V</span>...) قبل إدخال المقبس في لوحة الـ BMS.</li>
+                        <li>ثبت الحساس الحراري (<span class="font-mono text-amber-300">NTC</span>) الخاص بالـ BMS في منتصف حزمة البطاريات باستخدام شريط الكابتون.</li>
+                    </ol>
+                </div>
+
+                <!-- الخطوة 6: التغليف النهائي -->
+                <div class="glass-card rounded-2xl p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-cyan-500 text-slate-950 font-black flex items-center justify-center text-base shrink-0">6</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-white">الخطوة 6: التغليف النهائي</h3>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700">
+                            <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="step-6">
+                            <span class="text-xs font-bold text-slate-200">تم إتمام الخطوة</span>
+                        </label>
+                    </div>
+                    <ol class="space-y-2.5 text-slate-300 text-sm sm:text-base list-decimal list-inside leading-relaxed">
+                        <li>ضع ألواح عازلة صلبة (مثل ألواح الإيبوكسي <span class="font-mono text-emerald-300">FR4</span> أو ورق الشعير السميك) على جوانب وأطراف البطارية لحمايتها من الصدمات والضغط الميكانيكي.</li>
+                        <li>أدخل الحزمة داخل الغلاف الحراري (<span class="font-mono text-emerald-300">PVC Heat Shrink</span>) ومرر الهواء الساخن بشكل متساوٍ حتى ينكمش الغلاف ويغلق بإحكام (مع إغلاق الأطراف جيداً بالسيليكون أو الشريط العازل لمنع تسرب المياه والرطوبة).</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- رابعاً: الفحص والاختبار بعد التجميع -->
+        <!-- ========================================================= -->
+        <section id="section-testing" class="scroll-mt-24 space-y-6">
+            <div class="border-r-4 border-amber-500 pr-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">ضمان الجودة والأداء</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">رابعاً: الفحص والاختبار بعد التجميع</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- اختبار 1 -->
+                <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 font-black flex items-center justify-center mb-3">01</div>
+                        <h3 class="text-lg font-extrabold text-white mb-2">فحص الجهد الكلي</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            قس الجهد بين <span class="font-mono text-rose-400 font-bold">P-</span> (مخرج السالب من لوحة الـ BMS) و <span class="font-mono text-emerald-400 font-bold">B+</span> (الموجب الرئيسي)؛ يجب أن يطابق الجهد الكلي للخلايا. (ملاحظة: بعض لوحات الـ BMS تحتاج لوصلة شحن سريعة لتفعيل الخرج لأول مرة).
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="test-1">
+                        <span class="text-xs font-bold text-slate-300">اجتاز فحص الجهد الكلي</span>
+                    </label>
+                </div>
+
+                <!-- اختبار 2 -->
+                <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 font-black flex items-center justify-center mb-3">02</div>
+                        <h3 class="text-lg font-extrabold text-white mb-2">اختبار الشحن والحماية</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            وصل الشاحن المخصص وتأكد من أن تيار الشحن يمر بشكل طبيعي، وأن لوحة الـ BMS تفصل الشحن تلقائياً عند وصول الخلايا إلى <strong class="text-emerald-400">4.2V</strong> للخلية الواحدة دون ارتفاع غير طبيعي في الحرارة.
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="test-2">
+                        <span class="text-xs font-bold text-slate-300">اجتاز اختبار الشحن والفصل</span>
+                    </label>
+                </div>
+
+                <!-- اختبار 3 -->
+                <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 font-black flex items-center justify-center mb-3">03</div>
+                        <h3 class="text-lg font-extrabold text-white mb-2">اختبار التفريغ والحمل (Load Test)</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            شغل الحمل المطلوب وراقب حرارة البطارية وحرارة شرائح النيكل والأسلاك؛ أي سخونة غير طبيعية تعني ضعفاً في اللحام النقطي أو صغر مقطع السلك أو شريحة النيكل.
+                        </p>
+                    </div>
+                    <label class="mt-4 pt-3 border-t border-slate-700/60 flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" class="track-check w-4 h-4 rounded accent-emerald-500 cursor-pointer" data-id="test-3">
+                        <span class="text-xs font-bold text-slate-300">اجتاز اختبار الحمل الحراري</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- خامساً: الصيانة وإطالة عمر البطارية -->
+        <!-- ========================================================= -->
+        <section id="section-maintenance" class="scroll-mt-24 space-y-6">
+            <div class="border-r-4 border-emerald-500 pr-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">استدامة الأداء لأكثر من 1000 دورة</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">خامساً: الصيانة وإطالة عمر البطارية</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="flex items-center gap-3 mb-2.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-mono text-xs font-extrabold">20% - 80%</span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white">تجنب التفريغ العميق والشحن الكامل الدائم</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        لإطالة عمر خلايا 18650 لأكثر من <strong>1000 دورة شحن</strong>، يُفضل شحنها حتى <strong class="text-emerald-400">80% - 90%</strong> وعدم تفريغها لأقل من <strong class="text-amber-300">20%</strong> إلا عند الحاجة القصوى.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="flex items-center gap-3 mb-2.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-400 font-mono text-xs font-extrabold">3.7V - 3.85V</span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white">التخزين الصحيح طويل الأمد</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        إذا كنت لن تستخدم البطارية لفترة طويلة (أكثر من شهر)، اشحنها أو فرغها لتصل إلى <strong>جهد التخزين (Storage Voltage)</strong> وهو <strong class="text-cyan-300">3.7V إلى 3.85V</strong> للخلية الواحدة، واحفظها في مكان بارد وجاف.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="flex items-center gap-3 mb-2.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-400 font-mono text-xs font-extrabold">كل 6 أشهر</span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white">الفحص الدوري وتوازن المجموعات</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        كل 6 أشهر، افحص الجهد الكلي للحزمة؛ إذا لاحظت انخفاضاً ملحوظاً في مدة التشغيل أو عدم اكتمال الشحن، فهذا يعني غالباً وجود مجموعة واحدة فقدت توازنها وتحتاج إلى إعادة موازنة يدوية أو استبدال خلاياها.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="flex items-center gap-3 mb-2.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 font-mono text-xs font-extrabold">CC / CV</span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white">استخدام الشاحن الصحيح</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        استخدم دائماً شاحناً مخصصاً لبطاريات الليثيوم أيون (<strong class="text-amber-300">CC/CV</strong>: تيار ثابت / جهد ثابت) مطابقاً لعدد الخلايا المتوالية (S)، ولا تعتمد على الـ BMS كمنظم للشحن بل كخط دفاع أخير للحماية.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- قسم تفاعلي: اختبر معلوماتك السريع -->
+        <!-- ========================================================= -->
+        <section id="section-quiz" class="scroll-mt-24">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-emerald-500/30 bg-gradient-to-br from-slate-900/90 to-emerald-950/20">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span class="text-xs font-bold text-emerald-400">مراجعة تفاعلية سريعة</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">🎯 اختبر جاهزيتك لتجميع حزمة 18650</h2>
+                    </div>
+                    <span id="quiz-score-badge" class="px-3.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-emerald-300">
+                        النتيجة: 0 / 3
+                    </span>
+                </div>
+
+                <div id="quiz-container" class="space-y-6">
+                    <!-- سؤال 1 -->
+                    <div class="quiz-item space-y-2.5" data-answer="1">
+                        <p class="font-bold text-white text-sm sm:text-base">1. ما هو أقصى فرق جهد مسموح به بين خلايا 18650 قبل توصيلها معاً على التوازي؟</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button type="button" data-opt="0" class="quiz-opt text-right px-4 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-sm text-slate-200 transition-all cursor-pointer">أ) 0.50 فولت</button>
+                            <button type="button" data-opt="1" class="quiz-opt text-right px-4 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-sm text-slate-200 transition-all cursor-pointer">ب) أقل من 0.05 فولت</button>
+                            <button type="button" data-opt="2" class="quiz-opt text-right px-4 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-sm text-slate-200 transition-all cursor-pointer">ج) 1.00 فولت</button>
+                        </div>
+                    </div>
+
+                    <!-- سؤال 2 -->
+                    <div class="quiz-item space-y-2.5" data-answer="2">
+                        <p class="font-bold text-white text-sm sm:text-base">2. ما هي القاعدة الذهبية عند توصيل لوحة الحماية (BMS) بالبطارية؟</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button type="button" data-opt="0" class="quiz-opt text-right px-4 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-sm text-slate-200 transition-all cursor-pointer">أ) توصيل الموجب الرئيسي أولاً</button>
+                            <button type="button" data-opt="1" class="quiz-opt text-right px-4 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-sm text-slate-200 transition-all cursor-pointer">ب) لحام الكابل وهو مشبوك باللوحة</button>
+                            <button type="button" data-opt="2" class="quiz-opt text-right px-4 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-sm text-slate-200 transition-all cursor-pointer">ج) فصل كابل الموازنة عن اللوحة وفحص تدرج الفولت قبل توصيله</button>
+                        </div>
+                    </div>
+
+                    <!-- سؤال 3 -->
+                    <div class="quiz-item space-y-2.5" data-answer="0">
+                        <p class="font-bold text-white text-sm sm:text-base">3. ما هو جهد التخزين المثالي للخلية الواحدة عند ترك البطارية لأكثر من شهر؟</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button type="button" data-opt="0" class="quiz-opt text-right px-4 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-sm text-slate-200 transition-all cursor-pointer">أ) 3.7V إلى 3.85V</button>
+                            <button type="button" data-opt="1" class="quiz-opt text-right px-4 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-sm text-slate-200 transition-all cursor-pointer">ب) 4.20V (مشحونة بالكامل)</button>
+                            <button type="button" data-opt="2" class="quiz-opt text-right px-4 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-sm text-slate-200 transition-all cursor-pointer">ج) 2.50V (مفرغة تماماً)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- التذييل الاحترافي (Footer) -->
+    <footer class="bg-slate-950 border-t border-slate-800/90 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-right">
+                <div class="space-y-1.5">
+                    <p class="text-sm sm:text-base font-bold text-slate-200">
+                        دليل تجميع بطاريات الليثيوم 18650 — تطبيق تعليمي تفاعلي
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-400">
+                        جميع حقوق التطوير والتصميم محفوظة © <span id="current-year">2026</span> للمطور <span class="text-emerald-400 font-bold">هيثم زيدان (Haytham Zeidan)</span>
+                    </p>
+                </div>
+
+                <!-- رابط GitHub الاحترافي -->
+                <div class="flex items-center gap-3">
+                    <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" aria-label="حساب GitHub للمطور"
+                       class="group inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700/80 hover:border-emerald-500/50 transition-all shadow-md">
+                        <div class="w-8 h-8 rounded-xl bg-slate-800 group-hover:bg-emerald-500/20 flex items-center justify-center transition-colors">
+                            <svg class="w-5 h-5 text-white group-hover:text-emerald-400 transition-colors" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-[11px] text-slate-400 leading-none">تابع المشاريع البرمجية على</span>
+                            <span class="block text-sm font-extrabold font-mono text-emerald-400 group-hover:text-emerald-300 mt-0.5">github.com/wazefapress</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة منبثقة لتعليمات التثبيت (Modal) عند عدم دعم التثبيت التلقائي -->
+    <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+        <div class="glass-card max-w-md w-full rounded-3xl p-6 shadow-2xl border border-emerald-500/40 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="install-modal-title" class="text-lg font-extrabold text-white">📲 تثبيت التطبيق على جهازك</h3>
+                <button id="close-install-modal" type="button" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                يمكنك تثبيت <strong>دليل تجميع بطاريات الليثيوم 18650</strong> كتطبيق مستقل على هاتفك أو حاسوبك للوصول السريع:
+            </p>
+            <div class="space-y-2.5 text-xs sm:text-sm text-slate-200 bg-slate-900/90 p-4 rounded-2xl border border-slate-800">
+                <p>🍏 <strong>على آيفون وآيباد (Safari):</strong> اضغط على أيقونة المشاركة <span class="text-emerald-400 font-bold">Share</span> في الأسفل، ثم اختر <span class="text-emerald-400 font-bold">إضافة إلى الشاشة الرئيسية (Add to Home Screen)</span>.</p>
+                <p>🤖 <strong>على أندرويد والكمبيوتر (Chrome / Edge):</strong> افتح قائمة المتصفح (⋮) واختر <span class="text-emerald-400 font-bold">تثبيت التطبيق (Install App)</span>.</p>
+            </div>
+            <button id="ok-install-modal" type="button" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition-colors cursor-pointer">
+                حسناً، فهمت
+            </button>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق (Toast Notification) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900 text-white border border-emerald-500/50 shadow-2xl text-sm font-bold transition-all">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span id="toast-msg">تم نسخ الرابط بنجاح!</span>
+    </div>
+
+    <!-- البرمجة التفاعلية للتطبيق -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // تحديث السنة الحالية في التذييل
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // 1. توليد ملف Manifest ديناميكي لدعم PWA
+            try {
+                const manifestData = {
+                    name: "دليل تجميع بطاريات الليثيوم 18650",
+                    short_name: "دليل 18650",
+                    description: "دليل تعليمي تفاعلي شامل لتجميع وفحص وصيانة بطاريات الليثيوم 18650",
+                    start_url: window.location.href,
+                    display: "standalone",
+                    background_color: "#0b1120",
+                    theme_color: "#10b981",
+                    dir: "rtl",
+                    lang: "ar",
+                    icons: [{
+                        src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230f172a'/%3E%3Crect x='32' y='60' width='116' height='72' rx='14' fill='%2310b981'/%3E%3Crect x='148' y='78' width='14' height='36' rx='5' fill='%2334d399'/%3E%3Cpath d='M94 72L74 98h18l-5 22 23-26H92l2-22z' fill='%230f172a'/%3E%3C/svg%3E",
+                        sizes: "192x192",
+                        type: "image/svg+xml"
+                    }]
+                };
+                const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+                const manifestURL = URL.createObjectURL(manifestBlob);
+                document.getElementById('pwa-manifest').setAttribute('href', manifestURL);
+            } catch (e) {
+                console.warn('PWA Manifest setup skipped:', e);
+            }
+
+            // 2. دالة إظهار إشعار Toast
+            const toastEl = document.getElementById('toast');
+            const toastMsgEl = document.getElementById('toast-msg');
+            let toastTimer;
+            function showToast(message) {
+                toastMsgEl.textContent = message;
+                toastEl.classList.remove('hidden');
+                toastEl.classList.add('flex');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.add('hidden');
+                    toastEl.classList.remove('flex');
+                }, 3200);
+            }
+
+            // 3. زر المشاركة (Web Share API + Fallback نسخ الرابط)
+            const shareBtn = document.getElementById('share-btn');
+            shareBtn.addEventListener('click', async () => {
+                const shareData = {
+                    title: 'دليل تجميع بطاريات الليثيوم 18650',
+                    text: 'تعرف على الدليل التعليمي التفاعلي الشامل لتجميع وفحص وصيانة بطاريات الليثيوم 18650:',
+                    url: window.location.href
+                };
+
+                if (navigator.share) {
+                    try {
+                        await navigator.share(shareData);
+                        showToast('تمت مشاركة الدليل بنجاح!');
+                    } catch (err) {
+                        if (err.name !== 'AbortError') {
+                            fallbackCopyText(window.location.href);
+                        }
+                    }
+                } else {
+                    fallbackCopyText(window.location.href);
+                }
+            });
+
+            function fallbackCopyText(text) {
+                const tempInput = document.createElement('input');
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('تم نسخ رابط الدليل إلى الحافظة!');
+                } catch (err) {
+                    showToast('تعذر نسخ الرابط تلقائياً.');
+                }
+                document.body.removeChild(tempInput);
+            }
+
+            // 4. زر تثبيت التطبيق (PWA Install Prompt + Modal تعليمات)
+            let deferredPrompt = null;
+            const installBtn = document.getElementById('install-btn');
+            const installModal = document.getElementById('install-modal');
+            const closeInstallModal = document.getElementById('close-install-modal');
+            const okInstallModal = document.getElementById('ok-install-modal');
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+            });
+
+            installBtn.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    if (outcome === 'accepted') {
+                        showToast('جاري تثبيت التطبيق على جهازك...');
+                    }
+                    deferredPrompt = null;
+                } else {
+                    installModal.classList.remove('hidden');
+                    installModal.classList.add('flex');
+                }
+            });
+
+            [closeInstallModal, okInstallModal].forEach(btn => {
+                btn.addEventListener('click', () => {
+                    installModal.classList.add('hidden');
+                    installModal.classList.remove('flex');
+                });
+            });
+
+            installModal.addEventListener('click', (e) => {
+                if (e.target === installModal) {
+                    installModal.classList.add('hidden');
+                    installModal.classList.remove('flex');
+                }
+            });
+
+            // 5. شريط تقدم القراءة عند التمرير
+            const readingProgress = document.getElementById('reading-progress');
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+                readingProgress.style.width = percent + '%';
+            });
+
+            // 6. نظام تتبع الإنجاز وحفظه في LocalStorage
+            const checkboxes = document.querySelectorAll('.track-check');
+            const progressBar = document.getElementById('overall-progress-bar');
+            const progressText = document.getElementById('overall-progress-text');
+            const progressMsg = document.getElementById('progress-status-msg');
+            const STORAGE_KEY = 'lithium_18650_guide_progress_v1';
+
+            function loadProgress() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+                    checkboxes.forEach(cb => {
+                        if (saved[cb.dataset.id]) {
+                            cb.checked = true;
+                        }
+                    });
+                } catch (e) {}
+                updateProgressUI();
+            }
+
+            function saveProgress() {
+                try {
+                    const state = {};
+                    checkboxes.forEach(cb => {
+                        state[cb.dataset.id] = cb.checked;
+                    });
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (e) {}
+            }
+
+            function updateProgressUI() {
+                const total = checkboxes.length;
+                const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+                const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+
+                progressBar.style.width = pct + '%';
+                progressText.textContent = pct + '%';
+
+                if (pct === 0) {
+                    progressMsg.textContent = 'استخدم مربعات التحقق داخل الأقسام لتتبع تجهيز معداتك وإتمام خطوات التجميع والفحص.';
+                } else if (pct < 50) {
+                    progressMsg.textContent = `بداية رائعة! أنجزت ${checked} من أصل ${total} بنداً من بنود السلامة والتجهيز.`;
+                } else if (pct < 100) {
+                    progressMsg.textContent = `تقدم ممتاز (${checked}/${total})! اقتربت من إتمام جميع خطوات التجميع والفحص بنجاح.`;
+                } else {
+                    progressMsg.textContent = '🎉 تهانينا! لقد أتممت جميع قواعد السلامة والمعدات وخطوات التجميع والفحص بنجاح.';
+                }
+            }
+
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', () => {
+                    saveProgress();
+                    updateProgressUI();
+                });
+            });
+
+            document.getElementById('reset-progress-btn').addEventListener('click', () => {
+                checkboxes.forEach(cb => cb.checked = false);
+                saveProgress();
+                updateProgressUI();
+                showToast('تمت إعادة ضبط مؤشر الإنجاز.');
+            });
+
+            loadProgress();
+
+            // 7. تصفية والبحث في المعدات والأدوات
+            const filterBtns = document.querySelectorAll('.tool-filter-btn');
+            const toolCards = document.querySelectorAll('.tool-card');
+            const searchInput = document.getElementById('tools-search');
+            let currentCategory = 'all';
+
+            function filterTools() {
+                const query = searchInput.value.trim().toLowerCase();
+                toolCards.forEach(card => {
+                    const cat = card.dataset.category;
+                    const text = card.textContent.toLowerCase();
+                    const matchCat = (currentCategory === 'all' || cat === currentCategory);
+                    const matchText = (!query || text.includes(query));
+                    if (matchCat && matchText) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-emerald-500', 'text-slate-950', 'font-extrabold');
+                        b.classList.add('bg-slate-800', 'text-slate-200', 'font-bold');
+                    });
+                    btn.classList.remove('bg-slate-800', 'text-slate-200', 'font-bold');
+                    btn.classList.add('bg-emerald-500', 'text-slate-950', 'font-extrabold');
+                    currentCategory = btn.dataset.filter;
+                    filterTools();
+                });
+            });
+
+            searchInput.addEventListener('input', filterTools);
+
+            // 8. محاكي حساب تكوين الحزمة (S و P)
+            const simS = document.getElementById('sim-s');
+            const simP = document.getElementById('sim-p');
+            const simMah = document.getElementById('sim-mah');
+            const outVNom = document.getElementById('out-v-nom');
+            const outVMax = document.getElementById('out-v-max');
+            const outCap = document.getElementById('out-cap');
+            const outCells = document.getElementById('out-cells');
+
+            function updatePackSimulation() {
+                const s = Math.max(1, parseInt(simS.value, 10) || 1);
+                const p = Math.max(1, parseInt(simP.value, 10) || 1);
+                const mah = Math.max(100, parseInt(simMah.value, 10) || 2500);
+
+                const vNom = (s * 3.7).toFixed(1);
+                const vMax = (s * 4.2).toFixed(1);
+                const capAh = ((p * mah) / 1000).toFixed(1);
+                const totalCells = s * p;
+
+                outVNom.textContent = `${vNom} V`;
+                outVMax.textContent = `${vMax} V`;
+                outCap.textContent = `${capAh} Ah`;
+                outCells.textContent = `${totalCells} خلية`;
+            }
+
+            [simS, simP, simMah].forEach(inp => inp.addEventListener('input', updatePackSimulation));
+            updatePackSimulation();
+
+            // 9. الاختبار التفاعلي السريع
+            const quizItems = document.querySelectorAll('.quiz-item');
+            const scoreBadge = document.getElementById('quiz-score-badge');
+            let score = 0;
+
+            quizItems.forEach(item => {
+                const correctIdx = item.dataset.answer;
+                const options = item.querySelectorAll('.quiz-opt');
+
+                options.forEach(optBtn => {
+                    optBtn.addEventListener('click', () => {
+                        if (item.dataset.answered === 'true') return;
+                        item.dataset.answered = 'true';
+
+                        const chosen = optBtn.dataset.opt;
+                        if (chosen === correctIdx) {
+                            optBtn.classList.remove('bg-slate-800/90', 'border-slate-700');
+                            optBtn.classList.add('bg-emerald-500/20', 'border-emerald-500', 'text-emerald-300', 'font-bold');
+                            score++;
+                            showToast('إجابة صحيحة! أحسنت 👏');
+                        } else {
+                            optBtn.classList.remove('bg-slate-800/90', 'border-slate-700');
+                            optBtn.classList.add('bg-rose-500/20', 'border-rose-500', 'text-rose-300');
+                            // إبراز الإجابة الصحيحة
+                            options[parseInt(correctIdx, 10)].classList.remove('bg-slate-800/90', 'border-slate-700');
+                            options[parseInt(correctIdx, 10)].classList.add('bg-emerald-500/20', 'border-emerald-500', 'text-emerald-300', 'font-bold');
+                            showToast('إجابة غير دقيقة، تم توضيح الإجابة الصحيحة.');
+                        }
+                        scoreBadge.textContent = `النتيجة: ${score} / ${quizItems.length}`;
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
