@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة تصميم اللوحات المطبوعة التفاعلية | PCB Design Workbench</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="منصة تعليمية هندسية تفاعلية باللغة العربية لتصميم اللوحات المطبوعة PCB: مسار من 7 مستويات، مختبر Stackup والأزواج التفاضلية، حاسبة IPC-2221 وهبوط الجهد، قائمة BOM التفاعلية، تشطيبات HASL وENIG، دليل التشغيل الأولي، وقائمة مراجعة شاملة." />
+  <meta name="keywords" content="تصميم PCB, الدوائر المطبوعة, IPC-2221, هبوط الجهد IR Drop, Layer Stackup, Differential Pairs, الأزواج التفاضلية, Crosstalk, BOM, Gerber, DFM, HASL, ENIG, هندسة إلكترونية" />
+  <meta name="author" content="هيثم زيدان - Haytham Zeidan" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#059669" />
+  <link rel="canonical" href="https://electronics-pcb.haythamzeidan.workers.dev/" />
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="منصة تصميم اللوحات المطبوعة التفاعلية | PCB Design Workbench" />
+  <meta property="og:description" content="تعلم تصميم اللوحات المطبوعة PCB عملياً عبر 7 مستويات ومختبر Stackup وحاسبة IPC-2221 وقائمة BOM تفاعلية وقائمة مراجعة شاملة." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://electronics-pcb.haythamzeidan.workers.dev/" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:site_name" content="منصة تصميم اللوحات المطبوعة التفاعلية" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="منصة تصميم اللوحات المطبوعة التفاعلية | PCB Design Workbench" />
+  <meta name="twitter:description" content="تطبيق ويب تعليمي وتطبيقي متكامل لهندسة تصميم لوحات PCB وحسابات القدرة والمعاوقة والفحص قبل التصنيع." />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": "منصة تصميم اللوحات المطبوعة التفاعلية - PCB Design Workbench",
+    "description": "منصة تعليمية تفاعلية متكاملة لتصميم اللوحات المطبوعة PCB تشمل 7 مستويات، مختبر Stackup والأزواج التفاضلية، حاسبة IPC-2221 وهبوط الجهد، مشروع تحكم وقياس، وقائمة مراجعة شاملة.",
+    "inLanguage": "ar",
+    "url": "https://electronics-pcb.haythamzeidan.workers.dev/",
+    "learningResourceType": "Interactive Workbench",
+    "educationalLevel": "Intermediate to Advanced",
+    "author": {
+      "@type": "Person",
+      "name": "هيثم زيدان",
+      "alternateName": "Haytham Zeidan",
+      "url": "https://github.com/wazefapress"
+    }
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            pcb: {
+              dark: '#07130e',
+              card: '#0d1f17',
+              border: '#193829',
+              green: '#10b981',
+              emerald: '#059669',
+              gold: '#f59e0b',
+              copper: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+    }
+    .ltr-num {
+      direction: ltr;
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Custom subtle PCB grid background */
+    .pcb-bg {
+      background-image: radial-gradient(rgba(16, 185, 129, 0.12) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(16, 185, 129, 0.35);
+      border-radius: 9999px;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: white !important;
+        color: black !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-pcb-dark dark:text-slate-100 pcb-bg min-h-screen transition-colors duration-200">
+
+  <!-- Toast Notification Box (Replaces alert) -->
+  <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden transform transition-all duration-300">
+    <div class="flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border border-emerald-500/40 bg-slate-900 text-white text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span id="toast-message">تم الحفظ بنجاح</span>
+    </div>
+  </div>
+
+  <!-- Install App Guide Modal -->
+  <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-xs no-print">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-pcb-border pb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">📲</span>
+          <h3 class="font-extrabold text-base sm:text-lg">تثبيت التطبيق على الجهاز</h3>
+        </div>
+        <button id="close-install-modal" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="إغلاق نافذة التثبيت">✕</button>
+      </div>
+      <p id="install-modal-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        يمكنك تثبيت منصة تصميم اللوحات المطبوعة كتطبيق مستقل للوصول السريع والعمل المريح من سطح المكتب أو الهاتف:
+      </p>
+      <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-pcb-dark p-4 rounded-xl border border-slate-200 dark:border-pcb-border">
+        <li class="flex items-start gap-2">
+          <span class="font-bold text-emerald-600 dark:text-emerald-400">•</span>
+          <span><strong>Chrome / Edge (كمبيوتر):</strong> انقر على أيقونة التثبيت في شريط العنوان أو افتح قائمة المتصفح <span class="font-mono">⋮</span> واختر <strong>تثبيت التطبيق / Install App</strong>.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="font-bold text-amber-600 dark:text-amber-400">•</span>
+          <span><strong>Safari (iPhone / iPad):</strong> اضغط على زر المشاركة ثم اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="font-bold text-emerald-600 dark:text-emerald-400">•</span>
+          <span><strong>متصفحات أندرويد:</strong> افتح قائمة المتصفح واختر <strong>إضافة إلى الشاشة الرئيسية</strong> أو <strong>تثبيت التطبيق</strong>.</span>
+        </li>
+      </ul>
+      <div class="flex justify-end pt-1">
+        <button id="confirm-install-modal" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+          فهمت
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-pcb-dark/90 border-b border-slate-200 dark:border-pcb-border no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-pcb-border hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" aria-label="القائمة">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <!-- Brand Logo -->
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-emerald-600/20 shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+أكاديمية المعرفة | تصميم اللوحات المطبوعة
+          </h1>
+          <p class="text-xs text-emerald-700 dark:text-emerald-400 font-medium hidden sm:block">
+            PCB Design Curriculum &amp; Interactive Engineering Workbench
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+          <span>إنجاز المراجعة:</span>
+          <span id="header-progress-badge" class="ltr-num font-bold text-amber-600 dark:text-amber-400">0%</span>
+        </div>
+
+        
+
+        <!-- Share Button -->
+        <button id="share-app-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-pcb-border bg-slate-100 dark:bg-pcb-card hover:border-emerald-500/50 text-slate-700 dark:text-slate-200 text-xs font-bold transition" title="مشاركة التطبيق">
+          <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span class="hidden sm:inline">مشاركة</span>
+        </button>
+
+        <!-- Install App Button -->
+        <button id="install-app-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-bold transition" title="تثبيت التطبيق">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span class="hidden sm:inline">تثبيت</span>
+        </button>
+
+        <button id="theme-toggle" class="p-2.5 rounded-xl border border-slate-200 dark:border-pcb-border bg-slate-100 dark:bg-pcb-card hover:border-emerald-500/50 transition text-slate-700 dark:text-amber-400" title="تبديل المظهر الداكن/الفاتح">
+          <svg id="sun-icon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="moon-icon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col lg:flex-row gap-6">
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed inset-y-0 right-0 z-50 w-72 bg-white dark:bg-pcb-card border-l border-slate-200 dark:border-pcb-border p-4 transform translate-x-full transition-transform duration-300 lg:translate-x-0 lg:static lg:w-72 lg:shrink-0 lg:rounded-2xl lg:border lg:h-fit lg:sticky lg:top-22 no-print shadow-2xl lg:shadow-none">
+      <div class="flex items-center justify-between lg:hidden pb-4 mb-4 border-b border-slate-200 dark:border-pcb-border">
+        <span class="font-bold text-emerald-600 dark:text-emerald-400">أقسام المنصة الهندسية</span>
+        <button id="close-sidebar-btn" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+
+      <nav class="space-y-1.5" id="nav-menu">
+      <!-- Home Link Button -->
+        <a href="https://electronics.haythamzeidan.workers.dev/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold transition whitespace-nowrap">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span>الصفحة الرئيسية</span>
+        </a>
+        <button data-tab="curriculum" class="nav-btn active w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-right text-sm font-bold transition bg-emerald-600 text-white shadow-md shadow-emerald-600/20">
+          <span class="w-7 h-7 rounded-lg bg-white/15 flex items-center justify-center text-xs font-mono">01</span>
+          <span>مسار المنهاج (7 مستويات)</span>
+        </button>
+
+        <button data-tab="stackup-lab" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-right text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10 transition">
+          <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs font-mono">02</span>
+          <span>مختبر Stackup والأزواج التفاضلية</span>
+        </button>
+
+        <button data-tab="calculator" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-right text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10 transition">
+          <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xs font-mono">03</span>
+          <span>حاسبة IPC-2221 وهبوط الجهد</span>
+        </button>
+
+        <button data-tab="capstone" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-right text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10 transition">
+          <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs font-mono">04</span>
+          <span>المشروع التطبيقي وقائمة BOM</span>
+        </button>
+
+        <button data-tab="finish-bringup" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-right text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10 transition">
+          <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xs font-mono">05</span>
+          <span>التشطيبات والتشغيل الأولي</span>
+        </button>
+
+        <button data-tab="checklist" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-right text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10 transition">
+          <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs font-mono">06</span>
+          <span>قائمة المراجعة الهندسية الشاملة</span>
+        </button>
+      </nav>
+
+      <!-- Golden Engineering Rule Card -->
+      <div class="mt-6 p-4 rounded-xl bg-gradient-to-br from-amber-500/10 to-emerald-500/10 border border-amber-500/30">
+        <div class="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold text-xs mb-1.5">
+          <span>⚡</span>
+          <span>قاعدة التصميم الذهبية</span>
+        </div>
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          المخطط يصف ما يحدث كهربائياً، والتوزيع والطبقات يحددان كيف يحدث فيزيائياً بأقل ضوضاء وحرارة، و<span class="font-mono text-emerald-600 dark:text-emerald-400">DFM</span> يضمن أن المصنع ينفّذه بدقة.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Backdrop for Mobile Sidebar -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-black/60 z-40 hidden lg:hidden no-print"></div>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 space-y-6">
+
+      <!-- ========================================================= -->
+      <!-- SECTION 1: CURRICULUM (7 LEVELS)                          -->
+      <!-- ========================================================= -->
+      <section id="tab-curriculum" class="tab-section space-y-6">
+        <div class="p-6 rounded-2xl bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 mb-2">
+                خارطة الطريق الهندسية المتكاملة
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold">ترابط المستويات السبعة لمنهاج تصميم PCB</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                انقر على أي مستوى لاستعراض المدخل الرئيسي، القرار الهندسي الحاسم، والأثر المباشر على المراحل التالية.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Level Pills -->
+          <div id="levels-selector" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 my-5"></div>
+
+          <!-- Active Level Detailed Card -->
+          <div id="level-detail-card" class="p-5 rounded-2xl bg-slate-50 dark:bg-pcb-dark/80 border border-emerald-500/30 transition-all"></div>
+        </div>
+
+        <!-- Complete 7-Level Summary Table -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border shadow-sm overflow-hidden">
+          <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+            <span class="w-2 h-6 rounded-full bg-amber-500"></span>
+            <span>مصفوفة الترابط السريع عبر مراحل المشروع</span>
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-right border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-pcb-border text-emerald-700 dark:text-emerald-400 bg-slate-100/70 dark:bg-pcb-dark/60">
+                  <th class="py-3 px-4 font-bold">المرحلة</th>
+                  <th class="py-3 px-4 font-bold">المدخل الرئيسي</th>
+                  <th class="py-3 px-4 font-bold">القرار الهندسي الحاسم</th>
+                  <th class="py-3 px-4 font-bold">الأثر المباشر على المراحل التالية</th>
+                </tr>
+              </thead>
+              <tbody id="levels-table-body" class="divide-y divide-slate-200 dark:divide-pcb-border"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 2: STACKUP, IMPEDANCE & DIFFERENTIAL LAB + QUIZ   -->
+      <!-- ========================================================= -->
+      <section id="tab-stackup-lab" class="tab-section hidden space-y-6">
+        <!-- Interactive Layer Stackup Visualizer -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 mb-2">
+                مختبر الطبقات والمعاوقة المحكومة
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold">مقارنة ترتيب الطبقات (<span class="font-mono">Stackup</span>) وعدد الطبقات</h2>
+            </div>
+            <!-- Toggle Stackup View -->
+            <div class="flex flex-wrap gap-2">
+              <button data-stack="4a" class="stack-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition">
+                4 طبقات: الترتيب أ (الموصى به)
+              </button>
+              <button data-stack="4b" class="stack-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-pcb-dark text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-pcb-border transition">
+                4 طبقات: الترتيب ب (غير مفضل)
+              </button>
+              <button data-stack="2l" class="stack-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-pcb-dark text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-pcb-border transition">
+                لوحة بطبقتين (2-Layer)
+              </button>
+            </div>
+          </div>
+
+          <div id="stackup-visual-container" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"></div>
+        </div>
+
+        <!-- Differential Pairs, Length Matching & Crosstalk Rules -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Differential Pair & Serpentine Rules -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border shadow-sm space-y-4">
+            <h3 class="text-lg font-bold text-emerald-700 dark:text-emerald-400">
+              قواعد الأزواج التفاضلية ومطابقة الأطوال (<span class="font-mono">Differential &amp; Tuning</span>)
+            </h3>
+            <div class="space-y-3 text-sm">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border">
+                <div class="font-bold text-amber-600 dark:text-amber-400 mb-1">1. التباعد الثابت والتماثل (<span class="font-mono">Constant Spacing &amp; Symmetry</span>)</div>
+                <p class="text-slate-600 dark:text-slate-300">حافظ على المسافة <span class="font-mono">S</span> بين <span class="font-mono">P</span> و<span class="font-mono">N</span> ثابتة لضبط المعاوقة (<span class="ltr-num">90 Ω</span> لـ USB أو <span class="ltr-num">100 Ω</span> لـ Ethernet)، واجعل الانعطافات متناظرة بزاوية <span class="ltr-num">45°</span>.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border">
+                <div class="font-bold text-amber-600 dark:text-amber-400 mb-1">2. استمرارية المستوى الأرضي (<span class="font-mono">Unbroken GND Plane</span>)</div>
+                <p class="text-slate-600 dark:text-slate-300">يمنع منعاً باتاً عبور شق أو فراغ في مستوى <span class="font-mono">GND</span> أسفل الزوج التفاضلي لتفادي تغيّر المعاوقة المفاجئ وتحوّل الإشارة إلى ضوضاء نمط مشترك (<span class="font-mono">Common-Mode Noise</span>).</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border">
+                <div class="font-bold text-amber-600 dark:text-amber-400 mb-1">3. مطابقة الأطوال (<span class="font-mono">Serpentine / Trombone Tuning</span>)</div>
+                <p class="text-slate-600 dark:text-slate-300">ضع تموجات التعويض قرب مصدر الانحراف (<span class="font-mono">Intra-Pair Skew</span>) واجعل التباعد بين طيات التموج لا يقل عن <span class="font-bold text-emerald-500">3 أضعاف عرض المسار (<span class="font-mono">3W</span>)</span> لتجنب الاقتران الذاتي.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border">
+                <div class="font-bold text-amber-600 dark:text-amber-400 mb-1">4. الانتقال بين الطبقات (<span class="font-mono">Via Transitions</span>)</div>
+                <p class="text-slate-600 dark:text-slate-300">انقل المسارين معاً بنفس عدد الثقوب مع وضع ثقوب أرضية مرافقة (<span class="font-mono">Stitching GND Vias</span>) بجانبها لتأمين مسار العودة.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Crosstalk Reduction Rules -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border shadow-sm space-y-4">
+            <h3 class="text-lg font-bold text-emerald-700 dark:text-emerald-400">
+              قواعد تقليل التداخل المتبادل (<span class="font-mono">Crosstalk Reduction</span>)
+            </h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm text-right border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-pcb-border text-amber-600 dark:text-amber-400">
+                    <th class="py-2.5 px-3 font-bold">الإجراء العملي</th>
+                    <th class="py-2.5 px-3 font-bold">القاعدة الهندسية</th>
+                    <th class="py-2.5 px-3 font-bold">الأثر</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-pcb-border">
+                  <tr>
+                    <td class="py-3 px-3 font-bold">قاعدة <span class="font-mono">3W / 3H</span></td>
+                    <td class="py-3 px-3 text-slate-600 dark:text-slate-300">مسافة لا تقل عن <span class="font-mono">3W</span> من المركز للمركز بين المسارات المتوازية.</td>
+                    <td class="py-3 px-3 text-emerald-600 dark:text-emerald-400">يقلل الاقتران الحثي والسعوي بوضوح.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-3 font-bold">التقاطع المتعامد</td>
+                    <td class="py-3 px-3 text-slate-600 dark:text-slate-300">توجيه طبقتي الإشارة المتجاورتين بزاوية <span class="ltr-num">90°</span>.</td>
+                    <td class="py-3 px-3 text-emerald-600 dark:text-emerald-400">يقلل مساحة التوازي الفعالة للحد الأدنى.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-3 font-bold">تقريب المرجع</td>
+                    <td class="py-3 px-3 text-slate-600 dark:text-slate-300">عازل رقيق بين طبقة الإشارة وطبقة <span class="font-mono">GND</span>.</td>
+                    <td class="py-3 px-3 text-emerald-600 dark:text-emerald-400">يحصر المجال الكهرومغناطيسي أسفل المسار.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-3 font-bold">حذر <span class="font-mono">Guard Traces</span></td>
+                    <td class="py-3 px-3 text-slate-600 dark:text-slate-300">تجنب المسارات الحارسة العائمة؛ اربطها بكثافة عبر <span class="font-mono">Via Stitching</span> إن لزم.</td>
+                    <td class="py-3 px-3 text-emerald-600 dark:text-emerald-400">يمنع عملها كهوائي أو تشويه المعاوقة.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Self-Grading Quiz -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-pcb-card border border-amber-500/40 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 mb-1">
+                تمرين عملي ذاتي التصحيح
+              </span>
+              <h3 class="text-lg sm:text-xl font-extrabold">اختبار مراجعة Stackup والمعاوقة والأزواج التفاضلية (4 أسئلة)</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="quiz-score-badge" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border text-xs font-bold">
+                النتيجة: <span class="ltr-num text-emerald-500" id="quiz-score">0 / 4</span>
+              </span>
+              <button id="reset-quiz-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 hover:bg-amber-500/25 transition">
+                إعادة المحاولة
+              </button>
+            </div>
+          </div>
+          <div id="quiz-container" class="space-y-5"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 3: IPC-2221 & IR DROP INTERACTIVE CALCULATOR      -->
+      <!-- ========================================================= -->
+      <section id="tab-calculator" class="tab-section hidden space-y-6">
+        <div class="p-6 rounded-2xl bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border shadow-sm">
+          <div class="mb-6">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 mb-2">
+              أداة الحساب الهندسي الفوري
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold">حاسبة عرض المسار (<span class="font-mono">IPC-2221</span>) وهبوط الجهد (<span class="font-mono">IR Drop</span>)</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              مضبوطة افتراضياً على معطيات مخرج القدرة في مشروع اللوحة الذكية (<span class="ltr-num">2.5 A</span>، طول <span class="ltr-num">50 mm</span>، نحاس <span class="ltr-num">1 oz</span>، وارتفاع حرارة <span class="ltr-num">15°C</span>).
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Inputs Form -->
+            <div class="lg:col-span-5 space-y-4 p-5 rounded-2xl bg-slate-50 dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border">
+              <div>
+                <label class="block text-xs font-bold mb-1.5">التيار المستمر (<span class="font-mono">Current - I</span>) بالأمبير (<span class="font-mono">A</span>)</label>
+                <input id="calc-current" type="number" step="0.1" min="0.05" max="50" value="2.5" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-pcb-card border border-slate-300 dark:border-pcb-border font-mono text-sm focus:outline-none focus:border-emerald-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1.5">طول المسار (<span class="font-mono">Trace Length - L</span>) بالمليمتر (<span class="font-mono">mm</span>)</label>
+                <input id="calc-length" type="number" step="1" min="1" max="2000" value="50" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-pcb-card border border-slate-300 dark:border-pcb-border font-mono text-sm focus:outline-none focus:border-emerald-500" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">سماكة النحاس (<span class="font-mono">oz</span>)</label>
+                  <select id="calc-oz" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-pcb-card border border-slate-300 dark:border-pcb-border font-mono text-sm focus:outline-none focus:border-emerald-500">
+                    <option value="0.5">0.5 oz (~17.5 µm)</option>
+                    <option value="1" selected>1.0 oz (~35 µm)</option>
+                    <option value="2">2.0 oz (~70 µm)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">ارتفاع الحرارة (<span class="font-mono">ΔT °C</span>)</label>
+                  <input id="calc-dt" type="number" step="1" min="1" max="80" value="15" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-pcb-card border border-slate-300 dark:border-pcb-border font-mono text-sm focus:outline-none focus:border-emerald-500" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1.5">موقع الطبقة (<span class="font-mono">Layer Type</span>)</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-layer="external" class="layer-type-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-emerald-600 text-white transition">
+                    طبقة خارجية (External)
+                  </button>
+                  <button type="button" data-layer="internal" class="layer-type-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-white dark:bg-pcb-card border border-slate-300 dark:border-pcb-border text-slate-700 dark:text-slate-300 transition">
+                    طبقة داخلية (Internal)
+                  </button>
+                </div>
+              </div>
+
+              <button id="calc-preset-btn" type="button" class="w-full py-2 rounded-xl text-xs font-bold border border-amber-500/40 text-amber-700 dark:text-amber-300 hover:bg-amber-500/10 transition">
+                إعادة ضبط على مثال المشروع (2.5A / 50mm / 1oz / 15°C)
+              </button>
+            </div>
+
+            <!-- Results Dashboard -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-600/15 to-emerald-500/5 border border-emerald-500/30">
+                  <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300">عرض المسار الأدنى (<span class="font-mono">IPC-2221</span>)</div>
+                  <div class="mt-2 flex items-baseline gap-3">
+                    <span id="res-width-mm" class="ltr-num text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">0.83 mm</span>
+                    <span id="res-width-mils" class="ltr-num text-sm font-semibold text-slate-500 dark:text-slate-400">(32.6 mils)</span>
+                  </div>
+                  <div class="mt-1.5 text-xs text-slate-600 dark:text-slate-300">
+                    العرض العملي الموصى به: <span id="res-rec-mm" class="ltr-num font-bold text-amber-600 dark:text-amber-400">1.00 mm</span>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-500/15 to-amber-500/5 border border-amber-500/30">
+                  <div class="text-xs font-bold text-amber-700 dark:text-amber-300">هبوط الجهد (<span class="font-mono">IR Drop</span> عند العرض العملي)</div>
+                  <div class="mt-2 flex items-baseline gap-3">
+                    <span id="res-vdrop" class="ltr-num text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400">61.6 mV</span>
+                    <span id="res-res" class="ltr-num text-sm font-semibold text-slate-500 dark:text-slate-400">(24.6 mΩ)</span>
+                  </div>
+                  <div class="mt-1.5 text-xs text-slate-600 dark:text-slate-300">
+                    مع ارتفاع حرارة <span id="res-dt-label" class="ltr-num">15°C</span>: <span id="res-vdrop-hot" class="ltr-num font-bold">65.2 mV</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Visual Cross-Section & Trace Scale -->
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border">
+                <div class="flex items-center justify-between text-xs font-bold mb-2">
+                  <span>تمثيل بصري نسبي لعرض المسار ومساحة المقطع (<span id="res-area" class="ltr-num text-emerald-500">45.0 mils²</span>)</span>
+                  <span class="text-slate-500">مقارنة بمسار إشارة قياسي 0.2mm</span>
+                </div>
+                <div class="space-y-2.5 py-2">
+                  <div>
+                    <div class="text-[11px] text-slate-500 mb-1">مسار إشارة قياسي (<span class="ltr-num">0.20 mm</span>)</div>
+                    <div class="h-2 w-8 rounded-full bg-slate-400/60"></div>
+                  </div>
+                  <div>
+                    <div class="text-[11px] text-amber-600 dark:text-amber-400 font-bold mb-1">مسار القدرة العملي الموصى به (<span id="bar-label-mm" class="ltr-num">1.00 mm</span>)</div>
+                    <div id="trace-visual-bar" class="h-4 rounded-full bg-gradient-to-r from-amber-500 to-emerald-500 transition-all duration-300" style="width: 35%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Engineering Ground Return Alert -->
+              <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs sm:text-sm space-y-1.5">
+                <div class="font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
+                  <span>⚠️ تنبيه هندسي لمسار العودة الأرضي (<span class="font-mono">Return Path</span>)</span>
+                </div>
+                <p id="calc-advice" class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                  تيار <span class="ltr-num font-bold">2.5 A</span> يعود عبر الأرضي؛ احرص على أن يكون مسار العودة (<span class="font-mono">GND</span>) عريضاً ومتصلاً ولا يمر أسفل الدائرة التناظرية (<span class="font-mono">ADC</span>)، مع توفير فتحات/مناطق نحاسية كافية عند وسادات <span class="font-mono">MOSFET</span> والموصل الطرفي.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 4: CAPSTONE PROJECT & INTERACTIVE BOM             -->
+      <!-- ========================================================= -->
+      <section id="tab-capstone" class="tab-section hidden space-y-6">
+        <!-- Block Diagram & Net Naming -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border shadow-sm space-y-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 mb-2">
+              المشروع التطبيقي المتكامل (Capstone Project)
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold">لوحة التحكم والقياس البيئي والقدرة (<span class="font-mono">Smart Sensor &amp; Power Controller</span>)</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              مخطط الكتل الوظيفية من اليسار إلى اليمين ومن الأعلى إلى الأسفل لتنظيم تدفق القدرة والإشارة.
+            </p>
+          </div>
+
+          <!-- Visual Block Flow (LTR flow representation) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4" dir="ltr">
+            <!-- Left Column: Power Stage -->
+            <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2.5 text-left">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">1. Input &amp; Power Rails</div>
+              <div class="p-2.5 rounded-xl bg-white dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border text-xs">
+                <div class="font-bold">12V–24V DC Input + Protection</div>
+                <div class="text-slate-500 font-mono text-[11px]">+24V_IN → Schottky / TVS → +24V_SW</div>
+              </div>
+              <div class="text-center text-amber-500 font-bold">↓</div>
+              <div class="p-2.5 rounded-xl bg-white dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border text-xs">
+                <div class="font-bold">Step-Down Buck Converter (5V)</div>
+                <div class="text-slate-500 font-mono text-[11px]">+5V_BUCK (Compact SW Node)</div>
+              </div>
+              <div class="text-center text-amber-500 font-bold">↓</div>
+              <div class="p-2.5 rounded-xl bg-white dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border text-xs">
+                <div class="font-bold">3.3V Regulator (LDO / Buck)</div>
+                <div class="text-slate-500 font-mono text-[11px]">+3V3_DIG &amp; Filtered +3V3_ANA</div>
+              </div>
+            </div>
+
+            <!-- Middle Column: MCU Core -->
+            <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex flex-col justify-between space-y-2.5 text-left">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">2. MCU Core &amp; Debug</div>
+              <div class="p-3.5 rounded-xl bg-white dark:bg-pcb-dark border-2 border-emerald-500/50 text-xs space-y-1.5 my-auto">
+                <div class="font-extrabold text-sm text-emerald-600 dark:text-emerald-400">MCU (LQFP-48 / TQFP-64)</div>
+                <ul class="text-slate-600 dark:text-slate-300 space-y-1 font-mono text-[11px]">
+                  <li>• Decoupling: 100nF per VDD pin</li>
+                  <li>• Clock: Short Crystal/Oscillator</li>
+                  <li>• Debug: MCU_SWDIO, MCU_SWCLK, nRST</li>
+                  <li>• Status: STAT_LED_GRN</li>
+                </ul>
+              </div>
+              <div class="text-[11px] text-slate-500 text-right" dir="rtl">
+                يوضع في منتصف اللوحة لموازنة المسارات وعزل الضوضاء.
+              </div>
+            </div>
+
+            <!-- Right Column: Peripherals & Output -->
+            <div class="p-4 rounded-2xl bg-slate-100 dark:bg-pcb-dark/90 border border-slate-300 dark:border-pcb-border space-y-2.5 text-left">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">3. Peripherals &amp; Power Out</div>
+              <div class="p-2.5 rounded-xl bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border text-xs">
+                <div class="font-bold text-emerald-600 dark:text-emerald-400">Analog Sensing (ADC)</div>
+                <div class="text-slate-500 font-mono text-[11px]">ANA_TEMP_OUT → RC Filter → ADC0_SENSE</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border text-xs">
+                <div class="font-bold text-emerald-600 dark:text-emerald-400">Differential Interface</div>
+                <div class="text-slate-500 font-mono text-[11px]">USB_DP / USB_DM or RS485_A / RS485_B</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white dark:bg-pcb-card border border-amber-500/40 text-xs">
+                <div class="font-bold text-amber-600 dark:text-amber-400">Power Output Stage (2.5A)</div>
+                <div class="text-slate-500 font-mono text-[11px]">CTRL_FET_PWM → MOSFET + Flyback Diode</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Net Naming Conventions -->
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border">
+            <h4 class="font-bold text-sm mb-2.5 text-amber-600 dark:text-amber-400">قواعد تسمية الشبكات القياسية (<span class="font-mono">Net Naming Conventions</span>)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="p-2.5 rounded-lg bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border">
+                <div class="font-bold mb-1">خطوط القدرة (<span class="font-mono">Power Rails</span>)</div>
+                <div class="font-mono text-emerald-600 dark:text-emerald-400">+24V_IN, +5V_BUCK, +3V3_DIG, +3V3_ANA</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border">
+                <div class="font-bold mb-1">الأرضي (<span class="font-mono">Ground Nets</span>)</div>
+                <div class="font-mono text-emerald-600 dark:text-emerald-400">GND, AGND (نقطة ربط محددة)</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border">
+                <div class="font-bold mb-1">الإشارات التناظرية (<span class="font-mono">Analog</span>)</div>
+                <div class="font-mono text-emerald-600 dark:text-emerald-400">ANA_TEMP_OUT, ADC0_SENSE</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border">
+                <div class="font-bold mb-1">الأزواج التفاضلية (<span class="font-mono">Diff Pairs</span>)</div>
+                <div class="font-mono text-emerald-600 dark:text-emerald-400">USB_DP / USB_DM, RS485_A / B</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive BOM Table -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-extrabold">قائمة المكونات الأولية التفاعلية (<span class="font-mono">Initial BOM</span>)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">ابحث بالمرجع أو الوصف، صفِّ حسب القسم الوظيفي، أو صدّر القائمة كملف CSV.</p>
+            </div>
+            <button id="export-bom-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow transition flex items-center gap-2">
+              <span>📥 تصدير BOM بصيغة CSV</span>
+            </button>
+          </div>
+
+          <!-- Filter & Search Controls -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input id="bom-search" type="text" placeholder="ابحث بالمرجع (مثل U1, Q1) أو الوصف أو الغلاف..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border text-sm focus:outline-none focus:border-emerald-500" />
+            <select id="bom-filter" class="px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border text-sm focus:outline-none focus:border-emerald-500">
+              <option value="all">جميع الأقسام الوظيفية</option>
+              <option value="التغذية والحماية">التغذية والحماية</option>
+              <option value="منظمات القدرة">منظمات القدرة</option>
+              <option value="المتحكم وفك الارتباط">المتحكم وفك الارتباط</option>
+              <option value="القياس التناظري">القياس التناظري</option>
+              <option value="الاتصال ومخرج القدرة">الاتصال ومخرج القدرة</option>
+            </select>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-right border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-pcb-border text-emerald-700 dark:text-emerald-400 bg-slate-100/70 dark:bg-pcb-dark/60">
+                  <th class="py-3 px-3 font-bold">القسم الوظيفي</th>
+                  <th class="py-3 px-3 font-bold">المرجع (<span class="font-mono">RefDes</span>)</th>
+                  <th class="py-3 px-3 font-bold">الوصف / القيمة</th>
+                  <th class="py-3 px-3 font-bold">الغلاف (<span class="font-mono">Footprint</span>)</th>
+                  <th class="py-3 px-3 font-bold">ملاحظات هندسية</th>
+                </tr>
+              </thead>
+              <tbody id="bom-table-body" class="divide-y divide-slate-200 dark:divide-pcb-border"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 5: SURFACE FINISH & BRING-UP TROUBLESHOOTER       -->
+      <!-- ========================================================= -->
+      <section id="tab-finish-bringup" class="tab-section hidden space-y-6">
+        <!-- HASL vs ENIG Comparison -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border shadow-sm space-y-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 mb-2">
+              مواصفات التصنيع والتجميع
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold">مقارنة تشطيبات الأسطح (<span class="font-mono">HASL vs ENIG</span>)</h2>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-right border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-pcb-border bg-slate-100/70 dark:bg-pcb-dark/60">
+                  <th class="py-3 px-4 font-bold text-slate-700 dark:text-slate-200">المعيار العملي</th>
+                  <th class="py-3 px-4 font-bold text-amber-600 dark:text-amber-400">HASL (التسوية بالقصدير الساخن)</th>
+                  <th class="py-3 px-4 font-bold text-emerald-600 dark:text-emerald-400">ENIG (النيكل الكيميائي والذهب بالغمر)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-pcb-border">
+                <tr>
+                  <td class="py-3 px-4 font-bold">استواء السطح (<span class="font-mono">Flatness</span>)</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">أقل استواءً؛ القصدير المنصهر يترك تفاوتاً طفيفاً في السماكة.</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">مسطح جداً ومستوٍ بدقة عالية؛ مثالي للوسادات الدقيقة.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold">حزم <span class="font-mono">Fine-Pitch / BGA / QFN</span></td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">قد يسبب جسور لحام أو عدم انتظام في الأرجل المتقاربة جداً.</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">ممتاز لحزم <span class="font-mono">QFN</span> و<span class="font-mono">BGA</span> والمكونات دقيقة الخطوة.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold">التكلفة والتوافر</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">الأقل تكلفة؛ مثالي للنماذج الأولية السريعة والخطوات القياسية.</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">أعلى تكلفة؛ شائع في المنتجات التجارية والاحترافية.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold">التخزين ونقاط الاختبار</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">غير مناسب لملامسات الأزرار أو الحواف التلامسية.</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">صلاحية تخزين طويلة ومثالي لنقاط الاختبار (<span class="font-mono">Test Points</span>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30">
+              <div class="font-bold text-amber-700 dark:text-amber-300 mb-1">⚠️ تنبيه ظاهرة الوسادة السوداء (<span class="font-mono">Black Pad</span>)</div>
+              <p class="text-slate-700 dark:text-slate-300">عيب نادر في <span class="font-mono">ENIG</span> يحدث عند تآكل النيكل تحت طبقة الذهب أثناء المعالجة الكيميائية مما يضعف اللحام؛ لذا اختر مصنعاً موثوقاً يضبط كيمياء الحمامات بدقة.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+              <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">⚠️ تنبيه الاحتكاك الميكانيكي (<span class="font-mono">Hard Gold</span>)</div>
+              <p class="text-slate-700 dark:text-slate-300">طبقة الذهب في <span class="font-mono">ENIG</span> رقيقة جداً (<span class="ltr-num">~0.05–0.1 µm</span>) مخصصة لقابلية اللحام وليست للاحتكاك المتكرر مثل <span class="font-mono">Card Edge Connectors</span> التي تتطلب طلاء <span class="font-mono">Hard Gold</span>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Safe Bring-Up Steps -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border shadow-sm space-y-4">
+          <h3 class="text-lg font-extrabold">خطوات التشغيل الأولي الآمن (<span class="font-mono">Safe Bring-Up Sequence</span>)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border">
+              <div class="text-xs font-mono font-bold text-emerald-500 mb-1">STEP 01</div>
+              <div class="font-bold mb-1">الفحص البصري الدقيق</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">فحص جسور اللحام، الوصلات الباردة، اتجاه <span class="font-mono">Pin 1</span>، وقطبية الدايودات والمكثفات تحت العدسة.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border">
+              <div class="text-xs font-mono font-bold text-emerald-500 mb-1">STEP 02</div>
+              <div class="font-bold mb-1">قياس المقاومة والاستمرارية</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">قياس المقاومة بالأفوميتر بين كل خط تغذية (<span class="font-mono">+24V, +5V, +3V3</span>) و<span class="font-mono">GND</span> للتأكد من عدم وجود قصر.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border">
+              <div class="text-xs font-mono font-bold text-amber-500 mb-1">STEP 03</div>
+              <div class="font-bold mb-1">التشغيل بحد تيار (<span class="font-mono">Current Limit</span>)</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">استخدام مزود مخبري بحد تيار منخفض (<span class="ltr-num">50–150 mA</span>)، قياس الجهود عند <span class="font-mono">Test Points</span> وفحص الحرارة.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border">
+              <div class="text-xs font-mono font-bold text-amber-500 mb-1">STEP 04</div>
+              <div class="font-bold mb-1">فحص الواجهات ثم الأحمال</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400">اختبار مبرمج <span class="font-mono">SWD</span> وقراءة <span class="font-mono">ADC</span> أولاً، ثم توصيل أحمال القدرة تدريجياً مع مراقبة <span class="font-mono">IR Drop</span>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Troubleshooting Assistant -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-pcb-card border border-emerald-500/40 shadow-sm space-y-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 mb-1">
+              أداة التشخيص السريع للأعطال
+            </span>
+            <h3 class="text-lg font-extrabold">اختر العرض الظاهر عند التشغيل الأولي لعرض خطة التشخيص</h3>
+          </div>
+
+          <div id="troubleshoot-buttons" class="flex flex-wrap gap-2"></div>
+          <div id="troubleshoot-result" class="p-5 rounded-2xl bg-slate-50 dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 6: INTERACTIVE MASTER PCB CHECKLIST               -->
+      <!-- ========================================================= -->
+      <section id="tab-checklist" class="tab-section hidden space-y-6">
+        <div class="p-6 rounded-2xl bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 mb-2">
+                حفظ تلقائي في المتصفح (LocalStorage)
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold">قائمة المراجعة الهندسية الشاملة (<span class="font-mono">Master PCB Checklist</span>)</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                تتبع جاهزية لوحتك من الفكرة والمخطط وحتى ملفات <span class="font-mono">Gerber / Drill / BOM / DFM</span> والتشغيل الأولي.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 no-print">
+              <button id="print-checklist-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                🖨️ طباعة / حفظ التقرير PDF
+              </button>
+              <button id="reset-checklist-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-pcb-dark border border-slate-300 dark:border-pcb-border hover:border-amber-500 transition">
+                إعادة ضبط القائمة
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border">
+            <div class="flex items-center justify-between text-sm font-bold mb-2">
+              <span>نسبة اكتمال المراجعة الهندسية</span>
+              <span id="checklist-stats" class="ltr-num text-emerald-600 dark:text-emerald-400">0 / 26 (0%)</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div id="checklist-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Checklist Stages Container -->
+          <div id="checklist-container" class="space-y-5"></div>
+        </div>
+      </section>
+
+      <!-- Footer with Author Credits & GitHub Link -->
+      <footer class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm no-print">
+        <div class="text-center sm:text-right space-y-1">
+          <p class="font-bold text-slate-800 dark:text-slate-100">
+            تطوير وتصميم: <span class="text-emerald-600 dark:text-emerald-400 font-extrabold">هيثم زيدان</span> <span class="text-slate-500 dark:text-slate-400 font-mono text-xs">(Haytham Zeidan)</span>
+          </p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            منصة تصميم اللوحات المطبوعة التفاعلية — جميع الحقوق محفوظة © <span class="ltr-num">2026</span>
+          </p>
+        </div>
+
+        <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-pcb-dark text-white border border-slate-700 dark:border-pcb-border hover:border-emerald-500/60 hover:shadow-lg hover:shadow-emerald-500/10 transition font-bold shrink-0">
+          <svg class="w-5 h-5 text-amber-400 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+          </svg>
+          <span>GitHub (@wazefapress)</span>
+          <svg class="w-4 h-4 text-emerald-400 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA DEFINITIONS (FROM CURRICULUM & CONVERSATION)
+    // =========================================================================
+
+    const curriculumLevels = [
+      {
+        num: 1,
+        title: "الأساسيات الهندسية",
+        enTitle: "Engineering Foundations",
+        input: "متطلبات النظام، القدرة الكهربائية، والإشارات",
+        decision: "اختيار بنية النظام، الفولتيات، الحدود الحرارية (ΔT)، ومعايير IPC",
+        impact: "يحدد نوع المكونات، سماكة النحاس (oz)، ومتطلبات العزل منذ البداية.",
+        details: "فهم خصائص المكونات، التيارات القصوى، الضوضاء الكهرومغناطيسية، والمراجع القياسية (IPC-2221) قبل رسم أي خط يمنع اختيار مكونات غير متوافقة أو إغفال متطلبات القدرة والحرارة."
+      },
+      {
+        num: 2,
+        title: "المكتبات والبصمات",
+        enTitle: "EDA & Libraries",
+        input: "صحائف البيانات (Datasheets) ومعايير IPC",
+        decision: "دقة أبعاد الوسادات (Pads)، الثقوب (Drills)، ومحيط المكون (Courtyard)",
+        impact: "يمنع أخطاء اللحام أو عدم تطابق أرقام الأرجل عند التجميع الفعلي.",
+        details: "بناء رموز مخطط دقيقة (Symbols) وبصمات فيزيائية (Footprints) وموديلات 3D مطابقة لصحيفة البيانات يضمن سلامة الربط المنطقي والفيزيائي."
+      },
+      {
+        num: 3,
+        title: "المخطط الكهربائي و ERC",
+        enTitle: "Schematic Capture & ERC",
+        input: "البنية المنطقية وقوائم الشبكات (Netlists)",
+        decision: "تنظيم الكتل، تسمية الشبكات، ضبط فك الارتباط (Decoupling)، واجتياز ERC",
+        impact: "يضمن انتقالاً نظيفاً وموثوقاً إلى محرر PCB دون شبكات معلّقة أو متعارضة.",
+        details: "تقسيم المخطط إلى كتل وظيفية واضحة، وضع مكثفات 100nF قرب دبابيس التغذية، تسمية الشبكات بوضوح (+24V, +5V, +3V3, GND, AGND)، وتصفير أخطاء ERC."
+      },
+      {
+        num: 4,
+        title: "التخطيط الميكانيكي والتوزيع",
+        enTitle: "Mechanical & Placement",
+        input: "الغلاف الميكانيكي (Enclosure) والمخطط المعتمد",
+        decision: "تثبيت حدود اللوحة، ثقوب التثبيت، خلوص الغلاف، وتقسيم الكتل الوظيفية",
+        impact: "يقلل أطوال المسارات الحرجة ويفصل ضوضاء القدرة عن الحساسات التناظرية.",
+        details: "تثبيت الأبعاد وثقوب البراغي ومناطق Keep-out والمنافذ أولاً مع مراعاة إجهاد السحب وارتفاع المكونات 3D، ثم عزل منظمات التبديل عن دوائر ADC."
+      },
+      {
+        num: 5,
+        title: "التوصيل وسلامة القدرة والأرضي",
+        enTitle: "Routing & Power Integrity",
+        input: "التوزيع المعتمد وحسابات التيار والجهد",
+        decision: "حساب عرض المسارات (IPC-2221)، ضبط IR Drop، واستمرارية مستوى GND",
+        impact: "يؤمّن استقرار الجهد، التبريد السليم، ومسارات عودة قصيرة ومنخفضة الضوضاء.",
+        details: "حساب عرض مسارات القدرة وفق التيار وΔT، مراقبة هبوط الجهد IR Drop، والحفاظ على مستوى أرضي متصل دون شقوق أسفل الإشارات الحساسة."
+      },
+      {
+        num: 6,
+        title: "التصميم المتقدم والطبقات",
+        enTitle: "Stackup & High-Speed Design",
+        input: "متطلبات السرعة والمعاوقة والأزواج التفاضلية",
+        decision: "اختيار Stackup متناظر، ضبط المعاوقة، التماثل، مطابقة الأطوال، وقاعدة 3W",
+        impact: "يحافظ على سلامة الإشارات السريعة ويمنع الانعكاسات والتداخل Crosstalk.",
+        details: "تثبيت Stackup مع المصنع، توجيه الأزواج التفاضلية بتباعد ثابت وفوق مستوى GND متصل، تعويض الطول بتموجات Serpentine بمسافة 3W، وتقليل التداخل المتبادل."
+      },
+      {
+        num: 7,
+        title: "التصنيع و DFM والمخرجات",
+        enTitle: "Fabrication, DFM & Bring-Up",
+        input: "اللوحة المكتملة وقائمة القطع",
+        decision: "فحص DRC و DFM/DFA، توليد Gerber/Drill/BOM/CPL، واختيار تشطيب السطح",
+        impact: "يضمن تصنيعاً دقيقاً وتجميعاً سلساً بأقل تكلفة وتشغيل أولي آمن.",
+        details: "مراجعة ملفات Gerber وDrill في عارض مستقل، اختيار التشطيب المناسب (HASL أو ENIG)، واتباع خطوات التشغيل الآمن بمصدر محدد التيار."
+      }
+    ];
+
+    const stackupConfigs = {
+      "4a": {
+        badge: "الاختيار الهندسي الأمثل لـ 4 طبقات",
+        badgeClass: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
+        title: "الترتيب أ: Top (Signal) — Inner 1 (GND) — Inner 2 (Power) — Bottom (Signal)",
+        layers: [
+          { name: "Layer 1: Top (Signal & Components)", desc: "إشارات سريعة، أزواج تفاضلية، ومكونات", color: "bg-emerald-600 text-white" },
+          { name: "Dielectric (Thin Prepreg)", desc: "عازل رقيق يحصر المجال الكهرومغناطيسي", color: "bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs" },
+          { name: "Layer 2: Inner 1 (Solid GND Plane)", desc: "مستوى أرضي متصل — مرجع مباشر لإشارات Top", color: "bg-amber-500 text-slate-950 font-extrabold" },
+          { name: "Core Dielectric", desc: "قلب عازل مركزي (FR-4 Core)", color: "bg-slate-300 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs" },
+          { name: "Layer 3: Inner 2 (Power Plane)", desc: "مستوى تغذية (+3.3V / +5V / +24V)", color: "bg-amber-600/90 text-white" },
+          { name: "Dielectric (Thin Prepreg)", desc: "عازل رقيق بين Bottom و Inner 2", color: "bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs" },
+          { name: "Layer 4: Bottom (Signal)", desc: "إشارات ثانوية مع ربط GND Vias", color: "bg-emerald-700 text-white" }
+        ],
+        reasons: [
+          "قرب طبقة الإشارات العلوية (Top) من مستوى أرضي متصل (Inner 1 GND) يوفر مسار عودة قصيراً ومستقراً.",
+          "يقلل المحاثة الحلقية والإشعاع الكهرومغناطيسي (EMI) ويسهّل ضبط المعاوقة المحكومة (50Ω / 90Ω).",
+          "يفصل التغذية في طبقة داخلية مستقلة دون تقطيع المستوى الأرضي."
+        ]
+      },
+      "4b": {
+        badge: "ترتيب ضعيف لسلامة الإشارة (تجنّبه)",
+        badgeClass: "bg-rose-500/15 text-rose-600 dark:text-rose-400",
+        title: "الترتيب ب: Top (Power) — Inner 1 (Signal) — Inner 2 (Signal) — Bottom (GND)",
+        layers: [
+          { name: "Layer 1: Top (Power)", desc: "تغذية ومكونات — تبتعد الإشارات عن السطح", color: "bg-amber-600/80 text-white" },
+          { name: "Dielectric", desc: "عازل", color: "bg-slate-200 dark:bg-slate-800 text-slate-500 text-xs" },
+          { name: "Layer 2: Inner 1 (Signal)", desc: "طبقة إشارات مجاورة مباشرة لطبقة إشارات أخرى!", color: "bg-rose-600/90 text-white" },
+          { name: "Core Dielectric", desc: "لا يوجد مستوى مرجعي عازل بين طبقتي الإشارة", color: "bg-rose-500/20 text-rose-600 dark:text-rose-300 text-xs" },
+          { name: "Layer 3: Inner 2 (Signal)", desc: "تداخل عالٍ (Crosstalk) مع Inner 1", color: "bg-rose-600/90 text-white" },
+          { name: "Dielectric", desc: "عازل", color: "bg-slate-200 dark:bg-slate-800 text-slate-500 text-xs" },
+          { name: "Layer 4: Bottom (GND)", desc: "بعيد جداً عن الطبقات العلوية", color: "bg-slate-600 text-white" }
+        ],
+        reasons: [
+          "وجود طبقتي إشارة متجاورتين (Inner 1 و Inner 2) دون مستوى أرضي بينهما يرفع التداخل المتبادل (Crosstalk).",
+          "بعد مستوى GND عن الطبقات العلوية يزيد مساحة حلقات العودة ويرفع الإشعاع الكهرومغناطيسي (EMI).",
+          "صعوبة الحفاظ على معاوقة ثابتة للإشارات السريعة والأزواج التفاضلية."
+        ]
+      },
+      "2l": {
+        badge: "خيار النماذج الأولية الاقتصادية",
+        badgeClass: "bg-amber-500/15 text-amber-600 dark:text-amber-400",
+        title: "لوحة بطبقتين: Top (Signals & Power) — Bottom (Ground Pour)",
+        layers: [
+          { name: "Layer 1: Top (Signals, Power & Components)", desc: "معظم التوجيه والمكونات ومسارات القدرة", color: "bg-emerald-600 text-white" },
+          { name: "Thick FR-4 Core (~1.5 mm)", desc: "عازل سميك نسبياً بين الطبقتين", color: "bg-slate-300 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs" },
+          { name: "Layer 2: Bottom (Ground Plane + Short Jumpers)", desc: "يُخصص قدر الإمكان كمستوى GND متصل مع تقليل الجسور", color: "bg-amber-500 text-slate-950 font-bold" }
+        ],
+        reasons: [
+          "الأقل تكلفة ومناسبة للنماذج الأولية والترددات المنخفضة والمتوسطة.",
+          "تتطلب حذراً شديداً لعدم تقطيع طبقة Bottom (GND) بمسارات عابرة، خاصة أسفل مسار ADC_IN.",
+          "العازل السميك (~1.5mm) يجعل ضبط معاوقة 50Ω أو 90Ω يتطلب مسارات عريضة جداً مقارنة بـ 4 طبقات."
+        ]
+      }
+    };
+
+    const quizQuestions = [
+      {
+        q: "1. أي ترتيب من الترتيبين التاليين تختار للوحة 4 طبقات ذات إشارات سريعة وتغذية متعددة؟",
+        options: [
+          "الترتيب أ: Top (Signal) — Inner 1 (GND) — Inner 2 (Power) — Bottom (Signal)",
+          "الترتيب ب: Top (Power) — Inner 1 (Signal) — Inner 2 (Signal) — Bottom (GND)"
+        ],
+        correct: 0,
+        explanation: "الترتيب أ هو الأفضل عملياً؛ لأن قرب طبقة الإشارات من مستوى أرضي متصل (Inner 1 GND) يوفر مرجعاً مستقراً وقريباً لتيارات العودة ويقلل المحاثة الحلقية و EMI، بينما الترتيب ب يضع طبقتي إشارة متجاورتين دون عزل مرجعي."
+      },
+      {
+        q: "2. إذا قرر المصنّع جعل العازل بين Top و Inner 1 (GND) أرقّ مما افترضته في حسابات 50 Ω الأحادية، كيف يتأثر عرض المسار المطلوب للحفاظ على نفس المعاوقة 50 Ω؟",
+        options: [
+          "يجب تعريض المسار (زيادة Trace Width)",
+          "يجب تضييق عرض المسار (تقليل Trace Width)",
+          "لا يتأثر عرض المسار بسماكة العازل"
+        ],
+        correct: 1,
+        explanation: "عندما يصبح العازل أرقّ، تزداد السعة بين المسار والأرضي وتنخفض المحاثة فتقل المعاوقة؛ لذا للحفاظ على نفس المعاوقة 50 Ω يجب تضييق عرض المسار (Trace Width)."
+      },
+      {
+        q: "3. مسارا USB (D+ و D-) يمران فوق شق في مستوى GND، وأحدهما أطول من الآخر مع انعطافات غير متماثلة. ما المشاكل الثلاث الناتجة؟",
+        options: [
+          "ارتفاع تيار التغذية، احتراق المنظم، وتوقف المبرمج",
+          "تغيّر المعاوقة وتحوّل الإشارة لضوضاء نمط مشترك (EMI)، انحراف زمني (Skew)، وزيادة الانعكاسات",
+          "زيادة استواء سطح HASL وتقشر قناع اللحام"
+        ],
+        correct: 1,
+        explanation: "العبور فوق شق في GND يغيّر المعاوقة ويعطّل مسار العودة ويزيد ضوضاء النمط المشترك؛ واختلاف الطول يسبب انحرافاً زمنياً (Skew) يشوّه نقطة التقاطع؛ وعدم التماثل يخل بالمعاوقة التفاضلية ويزيد الانعكاسات."
+      },
+      {
+        q: "4. مسار إشارة سريع على Top يتقاطع مع مسار إشارة سريع آخر على Bottom بطول موازٍ طويل. كيف تحسّن الوضع لتقليل Crosstalk؟",
+        options: [
+          "زيادة طول التوازي بينهما ووضع مسار أرضي عائم غير موصول بينهما",
+          "تقليل الطول المتوازي، جعل التقاطع متعامداً (~90°)، وزيادة التباعد (3W) مع وجود مستوى مرجعي سليم",
+          "تقليل عرض المسارات إلى الحد الأدنى للمصنع"
+        ],
+        correct: 1,
+        explanation: "لتقليل التداخل المتبادل (Crosstalk) نلغي التوازي الطويل، نجعل التقاطع بين الطبقات متعامداً (~90°)، ونطبّق قاعدة التباعد (3W) مع الحفاظ على مستوى مرجعي أرضي سليم."
+      }
+    ];
+
+    const bomItems = [
+      { category: "التغذية والحماية", ref: "J1", desc: "موصل طرفي (Screw Terminal / Barrel Jack) لمدخل 12V–24V DC", footprint: "TerminalBlock / BarrelJack", notes: "راعِ خلوص الغلاف ومقاومة السحب الميكانيكي (Strain Relief)." },
+      { category: "التغذية والحماية", ref: "D1", desc: "دايود حماية عكس القطبية (Schottky) + حماية TVS", footprint: "SMA / SMB / SOD-123", notes: "اختر تياراً يتحمل التيار الأقصى مع هامش أمان." },
+      { category: "منظمات القدرة", ref: "U1", desc: "منظم جهد خافض (Buck Converter) لتوليد 5V من 12V–24V", footprint: "SOIC-8 / DFN / SOT-23-6", notes: "اجعل عقدة التبديل SW قصيرة ومدمجة وبعيدة عن ADC." },
+      { category: "منظمات القدرة", ref: "L1, D2, C_in, C_out", desc: "ملف تخزين قدرة + دايود حر + مكثفات دخل وخرج منخفضة ESR", footprint: "Inductor_SMD, 0805/1210", notes: "ضعها بأقرب مسار ممكن لدبابيس U1 لتقليل حلقة التبديل." },
+      { category: "منظمات القدرة", ref: "U2", desc: "منظم خطي (LDO) أو Buck صغير لتوليد 3.3V للمنطق والحساسات", footprint: "SOT-223 / SOT-23-5", notes: "راعِ تبديد الحرارة P = (5V - 3.3V) × I في الـ LDO." },
+      { category: "المتحكم وفك الارتباط", ref: "U3", desc: "متحكم دقيق (ARM Cortex-M / AVR / ESP) مع ADC وواجهات اتصال", footprint: "LQFP-48 / TQFP-64", notes: "وفّر دبابيس كافية لـ ADC و SWD والواجهة التفاضلية." },
+      { category: "المتحكم وفك الارتباط", ref: "C_dec", desc: "مكثفات خزفية (MLCC X5R/X7R) 100nF + 1µF–10µF لفك الارتباط", footprint: "0402 / 0603 / 0805", notes: "ضع 100nF ملاصقاً لكل دبوس تغذية VDD و AVDD بأقصر وصلة." },
+      { category: "المتحكم وفك الارتباط", ref: "Y1, SW1", desc: "كريستالة/مذبذب ساعة + زر إعادة ضبط (Reset)", footprint: "Crystal_SMD, PushButton_SMD", notes: "أبقِ مسارات الكريستالة قصيرة وبعيدة عن ضوضاء التبديل." },
+      { category: "القياس التناظري", ref: "U4, R_flt, C_flt", desc: "حساس تناظري (حرارة/جهد/تيار) + مرشح RC منخفض التمرير لـ ADC_IN", footprint: "SMD, 0603", notes: "حافظ على استمرارية المستوى الأرضي أسفل مسار الحساس." },
+      { category: "الاتصال ومخرج القدرة", ref: "J2, U5", desc: "منفذ USB أو مرسل/مستقبل RS-485/CAN + حماية ESD تفاضلية", footprint: "USB_Type-C / TerminalBlock", notes: "وجّه الزوج التفاضلي بتباعد متساوٍ ومطابقة أطوال." },
+      { category: "الاتصال ومخرج القدرة", ref: "Q1, R_g, D_fly", desc: "ترانزستور قدرة N-Channel MOSFET منخفض Rds(on) + مقاومة بوابة + دايود تفريغ", footprint: "SOT-223 / TO-252 (DPAK)", notes: "احسب عرض المسار لتيار 2.5A وفق IPC-2221 وراقب IR Drop." },
+      { category: "المتحكم وفك الارتباط", ref: "J3, LED1–2, R_led", desc: "موصل برمجة (SWD/JTAG) + مؤشرات حالة LED + نقاط اختبار Test Points", footprint: "PinHeader / JST, 0603", notes: "ضع Test Points واضحة لـ 3.3V و 5V و GND و ADC_IN." }
+    ];
+
+    const troubleshootCases = [
+      {
+        id: "overcurrent",
+        label: "سحب تيار مرتفع فوراً (Current Limit Hit)",
+        causes: [
+          "قصر مباشر بين خط تغذية (+24V, +5V, +3V3) و GND.",
+          "جسر لحام (Solder Bridge) بين أرجل متقاربة (Fine-Pitch IC / USB).",
+          "مكثف مستقطب أو دايود حماية/شوتكي مقلوب القطبية.",
+          "خطأ في ترقيم الدبابيس داخل البصمة (Footprint Pinout Error)."
+        ],
+        steps: [
+          "افصل الطاقة فوراً لحماية المسارات والمكونات.",
+          "قِس المقاومة بالأفوميتر بين كل خط تغذية و GND لتحديد الخط المتأثر.",
+          "افحص بصرياً اللحام والقطبية تحت العدسة.",
+          "افصل جسر/مقاومة ربط بين المراحل (إن وُجدت) لعزل مكان القصر."
+        ]
+      },
+      {
+        id: "novolt",
+        label: "غياب جهد الخرج أو انخفاضه بشدة",
+        causes: [
+          "عدم وصول جهد الدخل (VIN) بسبب انقطاع مسار أو دايود معكوس.",
+          "حالة دبوس التمكين (Enable / EN) غير مفعّلة أو معلّقة.",
+          "تلف منظم الجهد أو وجود قصر جزئي على خط الخرج (VOUT).",
+          "خطأ في قيم مقاومات مقسّم التغذية الراجعة (Feedback Divider)."
+        ],
+        steps: [
+          "قِس جهد الدخل (VIN) وحالة دبوس EN مباشرة على أرجل المنظم.",
+          "تأكد من عدم وجود قصر على الخرج (VOUT) قبل إعادة التشغيل.",
+          "تحقق من تطابق ترتيب الدبابيس وقيم مقاومات Feedback مع صحيفة البيانات."
+        ]
+      },
+      {
+        id: "buckripple",
+        label: "تموج عالٍ أو عدم استقرار في خرج Buck",
+        causes: [
+          "بعد مكثفات الدخل أو الخرج عن المنظم أو ارتفاع مقاومتها المكافئة (ESR).",
+          "ملف تخزين (Inductor) غير مناسب أو دخل في حالة تشبّع (Saturation).",
+          "مسار التغذية الراجعة (Feedback) يمر قرب عقدة التبديل الصاخبة (SW Node)."
+        ],
+        steps: [
+          "افحص شكل الموجة بالراسم (Oscilloscope) على VOUT وعقدة SW.",
+          "تأكد من سلامة لحام الملف ومكثفات الدخل/الخرج وقربها الفيزيائي.",
+          "افحص مستوى الأرضي أسفل دائرة التبديل."
+        ]
+      },
+      {
+        id: "hotspot",
+        label: "سخونة سريعة في مكون معين (Hot Spot)",
+        causes: [
+          "تبديد قدرة زائد في منظم خطي LDO بسبب فرق جهد وتيار مرتفعين.",
+          "قصر موضعي أو تحميل زائد غير متوقع على أحد المخارج.",
+          "عدم كفاية فتحات التبريد الحرارية (Thermal Vias) أسفل المكون."
+        ],
+        steps: [
+          "افصل الطاقة فور رصد المكون الساخن.",
+          "قِس مقاومة الفرع المغذّى من ذلك المكون للتأكد من عدم وجود قصر.",
+          "احسب القدرة المبددة الفعلية P = (VIN - VOUT) × I وقارنها بحدود الغلاف."
+        ]
+      },
+      {
+        id: "swdfail",
+        label: "عدم تعرف المبرمج على المتحكم (SWD Fail)",
+        causes: [
+          "غياب أو انخفاض جهد التغذية الرقمية (+3.3V) عن المتحكم.",
+          "عكس خطوط SWDIO و SWCLK أو عدم اتصال GND المشترك.",
+          "خط إعادة الضبط (nRST) مسحوب للأسفل باستمرار أو وجود مكثف كبير عليه."
+        ],
+        steps: [
+          "قِس 3.3V و GND وخط nRST عند موصل البرمجة (J3).",
+          "تحقق من ترتيب دبابيس موصل SWD في المخطط والبصمة.",
+          "تأكد من عدم وجود مقاومات سحب خاطئة تعيق الإشارة."
+        ]
+      },
+      {
+        id: "adcnoise",
+        label: "قراءات تناظرية (ADC) مشوّشة",
+        causes: [
+          "تسرب ضوضاء التبديل (Buck SW / PWM) إلى خط ADC_IN أو مرجع AVDD.",
+          "انقطاع مسار العودة الأرضي أو مرور تيار قدرة أسفل المسار التناظري.",
+          "غياب أو عدم فعالية مرشح RC أو مكثف فك الارتباط التناظري."
+        ],
+        steps: [
+          "قِس استقرار جهد المرجع AVDD / VREF بالراسم.",
+          "اختبر قراءة ADC مع إيقاف حمل القدرة (PWM) مؤقتاً لعزل مصدر الضوضاء.",
+          "راجع مسار الإشارة التناظرية ومسار عودتها الأرضي."
+        ]
+      }
+    ];
+
+    const checklistData = [
+      {
+        stage: "1. مرحلة المتطلبات والمكتبات (Requirements & Libraries)",
+        items: [
+          "تحديد جهود التغذية (Rails)، التيار الأقصى لكل فرع، ارتفاع الحرارة المسموح (ΔT)، وعدد الطبقات.",
+          "توثيق القيود الميكانيكية مبكراً: أبعاد اللوحة، الغلاف، مواقع ثقوب التثبيت، وارتفاع المكونات 3D.",
+          "التحقق من صحة كل رمز (Symbol) وبصمة (Footprint) وموديل 3D مقابل صحيفة البيانات ومعايير IPC.",
+          "التأكد من مطابقة ترقيم الدبابيس (Pin Mapping) بين الرمز الكهربائي والبصمة الفيزيائية."
+        ]
+      },
+      {
+        stage: "2. مرحلة المخطط الكهربائي (Schematic Capture & ERC)",
+        items: [
+          "تقسيم المخطط إلى كتل وظيفية واضحة (التغذية، المعالجة، القياس، الاتصال، مخرج القدرة).",
+          "تسمية جميع شبكات التغذية (+24V, +5V, +3V3, GND, AGND) والإشارات المهمة بأسماء موحّدة.",
+          "وضع مكثفات فك الارتباط (Decoupling) لكل دبوس تغذية، ومرشحات RC وحمايات القطبية.",
+          "وضع علامات عدم التوصيل (No-Connect) على الدبابيس غير المستخدمة، وتمييز القطع غير المركّبة (DNP).",
+          "تشغيل فحص القواعد الكهربائية (ERC) وتصفير جميع الأخطاء ومراجعة كل تحذير."
+        ]
+      },
+      {
+        stage: "3. مرحلة التخطيط الميكانيكي والتوزيع (Mechanical & Placement)",
+        items: [
+          "رسم حدود اللوحة (Edge.Cuts) وتثبيت ثقوب التثبيت ومناطق الخلوص (Keep-out) حول البراغي والحواف.",
+          "تثبيت الموصلات الخارجية والأزرار ومؤشرات LED مع مراعاة إجهاد السحب الميكانيكي.",
+          "عزل قسم القدرة والتبديل (Buck / MOSFET) عن القسم التناظري الحساس (ADC).",
+          "وضع مكثفات 100nF ملاصقة لدبابيس التغذية، وتقريب عناصر حلقة الـ Buck من المنظم.",
+          "التحقق من التباعد الكافي بين المكونات لتسهيل اللحام والتجميع (DFA)."
+        ]
+      },
+      {
+        stage: "4. مرحلة التوصيل والسلامة الكهربائية (Routing, Power & High-Speed)",
+        items: [
+          "حساب عرض مسارات القدرة وفق معيار IPC-2221، والتحقق من هبوط الجهد (IR Drop).",
+          "الحفاظ على مستوى أرضي متصل (Solid GND Plane) وتجنب شق مسار العودة أسفل الإشارات الحساسة.",
+          "وضع فتحات ربط أرضية (GND Stitching Vias) قرب مكثفات فك الارتباط ونقاط انتقال الطبقات.",
+          "ضبط المعاوقة، التباعد الثابت، مطابقة الأطوال (Serpentine)، وقاعدة 3W للأزواج التفاضلية والإشارات السريعة.",
+          "إضافة نقاط اختبار (Test Points) للجهود الرئيسية (+5V, +3V3, GND) والإشارات الحساسة."
+        ]
+      },
+      {
+        stage: "5. مرحلة التحقق والتصنيع (DRC, DFM & Manufacturing Package)",
+        items: [
+          "تحديث جميع مناطق النحاس (Refill Copper Pours) وإزالة أي جزر نحاسية عائمة غير مرغوبة.",
+          "تشغيل فحص DRC بعد ضبط قيود المصنع (Min Trace, Min Clearance, Min Drill, Annular Ring).",
+          "مراجعة الطباعة الحريرية (Silkscreen): وضوح الأسماء وعلامات القطبية، وخلو الوسادات من الحبر.",
+          "توليد حزمة التصنيع الكاملة: Gerber و Drill (Excellon) و BOM و CPL، واختيار التشطيب (HASL / ENIG).",
+          "فتح ملفات Gerber و Drill في برنامج عارض مستقل (Gerber Viewer) ومراجعتها بصرياً قبل الإرسال."
+        ]
+      },
+      {
+        stage: "6. مرحلة الاستلام والتشغيل الأولي (Bring-Up Safety)",
+        items: [
+          "إجراء فحص بصري دقيق للوحة واللحام والقطبية قبل توصيل الطاقة.",
+          "قياس المقاومة بين كل خط تغذية و GND بالأفوميتر للتأكد من عدم وجود قصر.",
+          "التشغيل بمزود طاقة مخبري مع تحديد التيار (Current Limit)، وقياس الجهود وفحص الحرارة قبل وصل الأحمال."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. UI HELPERS & NAVIGATION
+    // =========================================================================
+
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      const text = document.getElementById("toast-message");
+      text.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 2800);
+    }
+
+    // Dynamic Web App Manifest & Install Prompt Handling
+    let deferredInstallPrompt = null;
+    const installModal = document.getElementById("install-modal");
+    const installModalDesc = document.getElementById("install-modal-desc");
+
+    function injectDynamicManifest() {
+      try {
+        const manifestData = {
+          name: "منصة تصميم اللوحات المطبوعة التفاعلية",
+          short_name: "PCB Workbench",
+          description: "منصة تعليمية وتطبيقية متكاملة لهندسة تصميم اللوحات المطبوعة PCB",
+          start_url: "https://electronics.haythamzeidan.workers.dev/",
+          display: "standalone",
+          background_color: "#07130e",
+          theme_color: "#059669",
+          dir: "rtl",
+          lang: "ar"
+        };
+        const blob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
+        const manifestUrl = URL.createObjectURL(blob);
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = manifestUrl;
+        document.head.appendChild(link);
+      } catch (err) {
+        // Ignore manifest injection errors in restricted sandboxes
+      }
+    }
+
+    injectDynamicManifest();
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      showToast("التطبيق جاهز للتثبيت على جهازك");
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      showToast("تم تثبيت التطبيق بنجاح");
+    });
+
+    function openInstallModal(customMessage) {
+      if (customMessage) {
+        installModalDesc.textContent = customMessage;
+      }
+      installModal.classList.remove("hidden");
+      installModal.classList.add("flex");
+    }
+
+    function closeInstallModal() {
+      installModal.classList.add("hidden");
+      installModal.classList.remove("flex");
+    }
+
+    document.getElementById("install-app-btn").addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (choice && choice.outcome === "accepted") {
+          showToast("جاري تثبيت التطبيق...");
+        } else {
+          openInstallModal("يمكنك أيضاً تثبيت التطبيق يدوياً عبر خطوات المتصفح التالية:");
+        }
+      } else {
+        openInstallModal("التثبيت التلقائي غير متاح حالياً في هذا المتصفح أو تم تثبيته مسبقاً؛ اتبع الخطوات التالية لتثبيته:");
+      }
+    });
+
+    document.getElementById("close-install-modal").addEventListener("click", closeInstallModal);
+    document.getElementById("confirm-install-modal").addEventListener("click", closeInstallModal);
+    installModal.addEventListener("click", (e) => {
+      if (e.target === installModal) closeInstallModal();
+    });
+
+    // Share Button Logic (Web Share API + Clipboard Fallback)
+    async function copyTextFallback(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {
+        // Fallback to execCommand
+      }
+      const tempInput = document.createElement("input");
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      return true;
+    }
+
+    document.getElementById("share-app-btn").addEventListener("click", async () => {
+      const shareUrl = "https://electronics-pcb.haythamzeidan.workers.dev/";
+      const shareData = {
+        title: "منصة تصميم اللوحات المطبوعة التفاعلية | PCB Design Workbench",
+        text: "تطبيق تعليمي وتفاعلي شامل لتصميم اللوحات المطبوعة PCB وحسابات IPC-2221 وقائمة BOM.",
+        url: shareUrl
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          showToast("تمت مشاركة رابط التطبيق بنجاح");
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") {
+            await copyTextFallback(shareUrl);
+            showToast("تم نسخ رابط التطبيق إلى الحافظة");
+            return;
+          }
+        }
+      }
+
+      await copyTextFallback(shareUrl);
+      showToast("تم نسخ رابط التطبيق إلى الحافظة");
+    });
+
+    // Theme Toggle
+    const themeToggleBtn = document.getElementById("theme-toggle");
+    themeToggleBtn.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      const isDark = document.documentElement.classList.contains("dark");
+      localStorage.setItem("pcb_workbench_theme", isDark ? "dark" : "light");
+    });
+
+    if (localStorage.getItem("pcb_workbench_theme") === "light") {
+      document.documentElement.classList.remove("dark");
+    }
+
+    // Mobile Sidebar Toggle
+    const sidebar = document.getElementById("sidebar");
+    const backdrop = document.getElementById("sidebar-backdrop");
+    const openSidebar = () => {
+      sidebar.classList.remove("translate-x-full");
+      backdrop.classList.remove("hidden");
+    };
+    const closeSidebar = () => {
+      sidebar.classList.add("translate-x-full");
+      backdrop.classList.add("hidden");
+    };
+    document.getElementById("mobile-menu-btn").addEventListener("click", openSidebar);
+    document.getElementById("close-sidebar-btn").addEventListener("click", closeSidebar);
+    backdrop.addEventListener("click", closeSidebar);
+
+    // Tab Navigation
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const tabSections = document.querySelectorAll(".tab-section");
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+
+        navButtons.forEach((b) => {
+          b.classList.remove("active", "bg-emerald-600", "text-white", "shadow-md", "shadow-emerald-600/20", "font-bold");
+          b.classList.add("text-slate-700", "dark:text-slate-300", "hover:bg-emerald-500/10", "font-semibold");
+        });
+
+        btn.classList.add("active", "bg-emerald-600", "text-white", "shadow-md", "shadow-emerald-600/20", "font-bold");
+        btn.classList.remove("text-slate-700", "dark:text-slate-300", "hover:bg-emerald-500/10", "font-semibold");
+
+        tabSections.forEach((sec) => {
+          sec.classList.toggle("hidden", sec.id !== `tab-${target}`);
+        });
+
+        closeSidebar();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // =========================================================================
+    // 3. RENDER CURRICULUM (SECTION 1)
+    // =========================================================================
+
+    let activeLevelIndex = 0;
+
+    function renderCurriculum() {
+      const selector = document.getElementById("levels-selector");
+      const detailCard = document.getElementById("level-detail-card");
+      const tableBody = document.getElementById("levels-table-body");
+
+      selector.innerHTML = curriculumLevels.map((lvl, idx) => {
+        const isActive = idx === activeLevelIndex;
+        return `
+          <button onclick="selectLevel(${idx})" class="p-3 rounded-xl border text-right transition flex flex-col justify-between ${
+            isActive
+              ? "bg-emerald-600 text-white border-emerald-500 shadow-lg shadow-emerald-600/20"
+              : "bg-slate-50 dark:bg-pcb-dark border-slate-200 dark:border-pcb-border hover:border-emerald-500/50"
+          }">
+            <span class="font-mono text-xs font-bold ${isActive ? "text-amber-300" : "text-emerald-600 dark:text-emerald-400"}">LEVEL 0${lvl.num}</span>
+            <span class="text-xs sm:text-sm font-bold mt-1 leading-snug">${lvl.title}</span>
+          </button>
+        `;
+      }).join("");
+
+      const current = curriculumLevels[activeLevelIndex];
+      detailCard.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200 dark:border-pcb-border">
+          <div>
+            <span class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">LEVEL 0${current.num} — ${current.enTitle}</span>
+            <h3 class="text-lg sm:text-xl font-extrabold mt-0.5">${current.title}</h3>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="selectLevel(${Math.max(0, activeLevelIndex - 1)})" ${activeLevelIndex === 0 ? "disabled" : ""} class="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-pcb-border disabled:opacity-40">السابق</button>
+            <button onclick="selectLevel(${Math.min(curriculumLevels.length - 1, activeLevelIndex + 1)})" ${activeLevelIndex === curriculumLevels.length - 1 ? "disabled" : ""} class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white disabled:opacity-40">التالي</button>
+          </div>
+        </div>
+        <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-4">${current.details}</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-xl bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border">
+            <div class="font-bold text-slate-500 dark:text-slate-400 mb-1">المدخل الرئيسي</div>
+            <div class="font-semibold">${current.input}</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white dark:bg-pcb-card border border-amber-500/30">
+            <div class="font-bold text-amber-600 dark:text-amber-400 mb-1">القرار الهندسي الحاسم</div>
+            <div class="font-semibold">${current.decision}</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white dark:bg-pcb-card border border-emerald-500/30">
+            <div class="font-bold text-emerald-600 dark:text-emerald-400 mb-1">الأثر المباشر على المراحل التالية</div>
+            <div class="font-semibold">${current.impact}</div>
+          </div>
+        </div>
+      `;
+
+      tableBody.innerHTML = curriculumLevels.map((lvl) => `
+        <tr class="hover:bg-emerald-500/5 transition">
+          <td class="py-3 px-4 font-bold whitespace-nowrap text-emerald-700 dark:text-emerald-400">${lvl.num}. ${lvl.title}</td>
+          <td class="py-3 px-4 text-slate-600 dark:text-slate-300">${lvl.input}</td>
+          <td class="py-3 px-4 font-semibold">${lvl.decision}</td>
+          <td class="py-3 px-4 text-slate-600 dark:text-slate-300">${lvl.impact}</td>
+        </tr>
+      `).join("");
+    }
+
+    window.selectLevel = function (idx) {
+      activeLevelIndex = idx;
+      renderCurriculum();
+    };
+
+    // =========================================================================
+    // 4. RENDER STACKUP VISUALIZER & QUIZ (SECTION 2)
+    // =========================================================================
+
+    function renderStackup(key) {
+      const cfg = stackupConfigs[key];
+      const container = document.getElementById("stackup-visual-container");
+
+      document.querySelectorAll(".stack-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-stack") === key;
+        btn.className = active
+          ? "stack-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition shadow"
+          : "stack-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-pcb-dark text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-pcb-border transition";
+      });
+
+      container.innerHTML = `
+        <div class="lg:col-span-6 space-y-2 p-4 rounded-2xl bg-slate-50 dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border">
+          <div class="text-xs font-bold text-slate-500 mb-2">المقطع العرضي للطبقات (<span class="font-mono">Cross-Section</span>)</div>
+          ${cfg.layers.map((l) => `
+            <div class="px-4 py-2.5 rounded-xl ${l.color} flex flex-wrap items-center justify-between gap-2 shadow-sm">
+              <span class="font-mono text-xs font-bold" dir="ltr">${l.name}</span>
+              <span class="text-xs opacity-90">${l.desc}</span>
+            </div>
+          `).join("")}
+        </div>
+        <div class="lg:col-span-6 space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold ${cfg.badgeClass}">${cfg.badge}</span>
+          <h3 class="text-base sm:text-lg font-extrabold leading-snug">${cfg.title}</h3>
+          <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+            ${cfg.reasons.map((r) => `
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-500 font-bold mt-0.5">✔</span>
+                <span>${r}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll(".stack-btn").forEach((btn) => {
+      btn.addEventListener("click", () => renderStackup(btn.getAttribute("data-stack")));
+    });
+
+    // Quiz Logic
+    let userQuizAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      let score = 0;
+
+      container.innerHTML = quizQuestions.map((item, qIdx) => {
+        const chosen = userQuizAnswers[qIdx];
+        const answered = chosen !== undefined;
+        if (answered && chosen === item.correct) score++;
+
+        return `
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border space-y-3">
+            <div class="font-bold text-sm sm:text-base">${item.q}</div>
+            <div class="space-y-2">
+              ${item.options.map((opt, oIdx) => {
+                let btnClass = "bg-white dark:bg-pcb-card border-slate-200 dark:border-pcb-border hover:border-emerald-500";
+                if (answered) {
+                  if (oIdx === item.correct) {
+                    btnClass = "bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold";
+                  } else if (oIdx === chosen) {
+                    btnClass = "bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300 font-bold";
+                  } else {
+                    btnClass = "bg-white dark:bg-pcb-card border-slate-200 dark:border-pcb-border opacity-60";
+                  }
+                }
+                return `
+                  <button onclick="answerQuiz(${qIdx}, ${oIdx})" class="w-full text-right p-3 rounded-xl border text-xs sm:text-sm transition flex items-center justify-between gap-2 ${btnClass}">
+                    <span>${opt}</span>
+                    ${answered && oIdx === item.correct ? "<span>✅</span>" : ""}
+                    ${answered && oIdx === chosen && oIdx !== item.correct ? "<span>❌</span>" : ""}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            ${answered ? `
+              <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                <span class="font-bold text-amber-600 dark:text-amber-400">التحليل الهندسي: </span>${item.explanation}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("quiz-score").textContent = `${score} / ${quizQuestions.length}`;
+    }
+
+    window.answerQuiz = function (qIdx, oIdx) {
+      userQuizAnswers[qIdx] = oIdx;
+      renderQuiz();
+    };
+
+    document.getElementById("reset-quiz-btn").addEventListener("click", () => {
+      userQuizAnswers = {};
+      renderQuiz();
+      showToast("تمت إعادة ضبط التمرين التفاعلي");
+    });
+
+    // =========================================================================
+    // 5. IPC-2221 & IR DROP CALCULATOR (SECTION 3)
+    // =========================================================================
+
+    let calcLayerType = "external";
+
+    function updateCalculator() {
+      const I = Math.max(0.01, parseFloat(document.getElementById("calc-current").value) || 2.5);
+      const L_mm = Math.max(0.5, parseFloat(document.getElementById("calc-length").value) || 50);
+      const oz = parseFloat(document.getElementById("calc-oz").value) || 1;
+      const dT = Math.max(1, parseFloat(document.getElementById("calc-dt").value) || 15);
+
+      // IPC-2221 constants: External k=0.048, Internal k=0.024
+      const k = calcLayerType === "external" ? 0.048 : 0.024;
+      const areaMils2 = Math.pow(I / (k * Math.pow(dT, 0.44)), 1 / 0.725);
+
+      // Thickness in mils: 1 oz ≈ 1.378 mils (35 µm)
+      const thicknessMils = oz * 1.378;
+      const widthMils = areaMils2 / thicknessMils;
+      const widthMm = widthMils * 0.0254;
+
+      // Practical rounded width (round up to nearest 0.05 mm with small safety margin)
+      const recMm = Math.max(0.2, Math.ceil((widthMm * 1.15) * 20) / 20);
+
+      // Resistance & IR Drop using practical width
+      const rho = 1.724e-8; // Ohm*m at 20°C
+      const L_m = L_mm / 1000;
+      const t_m = oz * 35e-6;
+      const w_m = recMm / 1000;
+      const R_ohm = (rho * L_m) / (w_m * t_m);
+      const R_mohm = R_ohm * 1000;
+
+      const vDrop_mV = I * R_mohm;
+      // Temperature coefficient of copper ~ 0.00393 / °C
+      const tempFactor = 1 + 0.00393 * dT;
+      const vDropHot_mV = vDrop_mV * tempFactor;
+
+      document.getElementById("res-area").textContent = `${areaMils2.toFixed(1)} mils²`;
+      document.getElementById("res-width-mm").textContent = `${widthMm.toFixed(2)} mm`;
+      document.getElementById("res-width-mils").textContent = `(${widthMils.toFixed(1)} mils)`;
+      document.getElementById("res-rec-mm").textContent = `${recMm.toFixed(2)} mm`;
+      document.getElementById("res-res").textContent = `(${R_mohm.toFixed(1)} mΩ)`;
+      document.getElementById("res-vdrop").textContent = `${vDrop_mV.toFixed(1)} mV`;
+      document.getElementById("res-dt-label").textContent = `${dT}°C`;
+      document.getElementById("res-vdrop-hot").textContent = `${vDropHot_mV.toFixed(1)} mV`;
+      document.getElementById("bar-label-mm").textContent = `${recMm.toFixed(2)} mm`;
+
+      const barPercent = Math.min(100, Math.max(8, (recMm / 3.0) * 100));
+      document.getElementById("trace-visual-bar").style.width = `${barPercent}%`;
+
+      document.getElementById("calc-advice").innerHTML = `
+        تيار <span class="ltr-num font-bold">${I.toFixed(2)} A</span> يعود عبر الأرضي؛ احرص على أن يكون مسار العودة (<span class="font-mono">GND</span>) بعرض لا يقل عن <span class="ltr-num font-bold">${recMm.toFixed(2)} mm</span> (أو عبر مستوى أرضي متصل) ولا يمر أسفل الدائرة التناظرية (<span class="font-mono">ADC</span>)، مع توفير فتحات/مناطق نحاسية كافية عند وسادات المكونات.
+      `;
+    }
+
+    ["calc-current", "calc-length", "calc-oz", "calc-dt"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateCalculator);
+    });
+
+    document.querySelectorAll(".layer-type-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        calcLayerType = btn.getAttribute("data-layer");
+        document.querySelectorAll(".layer-type-btn").forEach((b) => {
+          const isAct = b.getAttribute("data-layer") === calcLayerType;
+          b.className = isAct
+            ? "layer-type-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-emerald-600 text-white transition"
+            : "layer-type-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-white dark:bg-pcb-card border border-slate-300 dark:border-pcb-border text-slate-700 dark:text-slate-300 transition";
+        });
+        updateCalculator();
+      });
+    });
+
+    document.getElementById("calc-preset-btn").addEventListener("click", () => {
+      document.getElementById("calc-current").value = "2.5";
+      document.getElementById("calc-length").value = "50";
+      document.getElementById("calc-oz").value = "1";
+      document.getElementById("calc-dt").value = "15";
+      calcLayerType = "external";
+      document.querySelectorAll(".layer-type-btn")[0].click();
+      showToast("تمت استعادة معطيات المشروع (2.5A / 50mm)");
+    });
+
+    // =========================================================================
+    // 6. BOM FILTER & CSV EXPORT (SECTION 4)
+    // =========================================================================
+
+    function getFilteredBom() {
+      const q = document.getElementById("bom-search").value.trim().toLowerCase();
+      const cat = document.getElementById("bom-filter").value;
+      return bomItems.filter((item) => {
+        const matchCat = cat === "all" || item.category === cat;
+        const matchQuery =
+          !q ||
+          item.ref.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.footprint.toLowerCase().includes(q) ||
+          item.notes.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+    }
+
+    function renderBom() {
+      const tbody = document.getElementById("bom-table-body");
+      const items = getFilteredBom();
+      if (items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-500">لا توجد مكونات مطابقة لبحثك.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = items.map((item) => `
+        <tr class="hover:bg-emerald-500/5 transition">
+          <td class="py-3 px-3 whitespace-nowrap">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">${item.category}</span>
+          </td>
+          <td class="py-3 px-3 font-mono font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap" dir="ltr">${item.ref}</td>
+          <td class="py-3 px-3 font-medium">${item.desc}</td>
+          <td class="py-3 px-3 font-mono text-xs text-slate-600 dark:text-slate-300" dir="ltr">${item.footprint}</td>
+          <td class="py-3 px-3 text-xs text-slate-600 dark:text-slate-400">${item.notes}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("bom-search").addEventListener("input", renderBom);
+    document.getElementById("bom-filter").addEventListener("change", renderBom);
+
+    document.getElementById("export-bom-btn").addEventListener("click", () => {
+      const items = getFilteredBom();
+      const headers = ["Category", "Designator", "Description", "Footprint", "Engineering Notes"];
+      const rows = items.map((i) =>
+        [i.category, i.ref, i.desc, i.footprint, i.notes]
+          .map((val) => `"${String(val).replace(/"/g, '""')}"`)
+          .join(",")
+      );
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Smart_Sensor_Power_Controller_BOM.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("تم تصدير قائمة المكونات BOM بنجاح");
+    });
+
+    // =========================================================================
+    // 7. TROUBLESHOOTING ASSISTANT (SECTION 5)
+    // =========================================================================
+
+    let activeSymptomId = troubleshootCases[0].id;
+
+    function renderTroubleshooter() {
+      const btnWrap = document.getElementById("troubleshoot-buttons");
+      const resWrap = document.getElementById("troubleshoot-result");
+
+      btnWrap.innerHTML = troubleshootCases.map((c) => {
+        const isAct = c.id === activeSymptomId;
+        return `
+          <button onclick="selectSymptom('${c.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${
+            isAct
+              ? "bg-emerald-600 text-white border-emerald-500 shadow"
+              : "bg-slate-50 dark:bg-pcb-dark text-slate-700 dark:text-slate-300 border-slate-200 dark:border-pcb-border hover:border-emerald-500"
+          }">
+            ${c.label}
+          </button>
+        `;
+      }).join("");
+
+      const activeCase = troubleshootCases.find((c) => c.id === activeSymptomId);
+      resWrap.innerHTML = `
+        <h4 class="font-extrabold text-base text-amber-600 dark:text-amber-400 mb-3">${activeCase.label}</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-xl bg-white dark:bg-pcb-card border border-slate-200 dark:border-pcb-border">
+            <div class="font-bold text-rose-600 dark:text-rose-400 mb-2">الاحتمالات الهندسية الأكثر شيوعاً:</div>
+            <ul class="space-y-1.5 text-slate-700 dark:text-slate-300 list-disc list-inside">
+              ${activeCase.causes.map((cause) => `<li>${cause}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white dark:bg-pcb-card border border-emerald-500/30">
+            <div class="font-bold text-emerald-600 dark:text-emerald-400 mb-2">خطوات التشخيص السريع:</div>
+            <ol class="space-y-1.5 text-slate-700 dark:text-slate-300 list-decimal list-inside">
+              ${activeCase.steps.map((step) => `<li>${step}</li>`).join("")}
+            </ol>
+          </div>
+        </div>
+      `;
+    }
+
+    window.selectSymptom = function (id) {
+      activeSymptomId = id;
+      renderTroubleshooter();
+    };
+
+    // =========================================================================
+    // 8. INTERACTIVE MASTER CHECKLIST WITH LOCALSTORAGE (SECTION 6)
+    // =========================================================================
+
+    const STORAGE_KEY = "pcb_master_checklist_v1";
+    let checkedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    function renderChecklist() {
+      const container = document.getElementById("checklist-container");
+      let total = 0;
+      let completed = 0;
+
+      container.innerHTML = checklistData.map((group, gIdx) => {
+        const itemsHtml = group.items.map((text, iIdx) => {
+          const id = `chk_${gIdx}_${iIdx}`;
+          total++;
+          const isChecked = !!checkedMap[id];
+          if (isChecked) completed++;
+
+          return `
+            <label for="${id}" class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
+              isChecked
+                ? "bg-emerald-500/10 border-emerald-500/40 text-slate-500 dark:text-slate-400 line-through"
+                : "bg-white dark:bg-pcb-card border-slate-200 dark:border-pcb-border hover:border-emerald-500/50"
+            }">
+              <input id="${id}" type="checkbox" ${isChecked ? "checked" : ""} onchange="toggleCheckItem('${id}')" class="mt-1 w-4 h-4 accent-emerald-600 rounded cursor-pointer shrink-0" />
+              <span class="text-xs sm:text-sm leading-relaxed">${text}</span>
+            </label>
+          `;
+        }).join("");
+
+        return `
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-pcb-dark border border-slate-200 dark:border-pcb-border space-y-2.5">
+            <h3 class="font-extrabold text-sm sm:text-base text-emerald-700 dark:text-emerald-400">${group.stage}</h3>
+            <div class="space-y-2">${itemsHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+      document.getElementById("checklist-stats").textContent = `${completed} / ${total} (${pct}%)`;
+      document.getElementById("checklist-progress-bar").style.width = `${pct}%`;
+      document.getElementById("header-progress-badge").textContent = `${pct}%`;
+    }
+
+    window.toggleCheckItem = function (id) {
+      checkedMap[id] = !checkedMap[id];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap));
+      renderChecklist();
+    };
+
+    document.getElementById("reset-checklist-btn").addEventListener("click", () => {
+      checkedMap = {};
+      localStorage.removeItem(STORAGE_KEY);
+      renderChecklist();
+      showToast("تمت إعادة ضبط قائمة المراجعة الهندسية");
+    });
+
+    document.getElementById("print-checklist-btn").addEventListener("click", () => {
+      window.print();
+    });
+
+    // =========================================================================
+    // 9. INITIALIZE ALL MODULES ON LOAD
+    // =========================================================================
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderCurriculum();
+      renderStackup("4a");
+      renderQuiz();
+      updateCalculator();
+      renderBom();
+      renderTroubleshooter();
+      renderChecklist();
+    });
+  </script>
+</body>
+</html>

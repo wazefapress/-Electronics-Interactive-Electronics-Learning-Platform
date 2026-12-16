@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تصميم الدوائر الإلكترونية | Electronic Circuit Design Studio</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="منهاج هندسي متكامل لتصميم الدوائر الإلكترونية (7 وحدات)، 16 حاسبة تفاعلية، ومحاكي الدوائر وملتيميتر رقمي وراسم إشارة." />
+  <meta name="keywords" content="تصميم الدوائر الإلكترونية, Electronic Circuit Design, قانون أوم, مقاومة LED, NE555, MOSFET, LM317, PCB, راسم إشارة, ملتيميتر رقمي, حاسبات إلكترونية" />
+  <meta name="author" content="Haytham Zeidan" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#06b6d4" />
+  <link rel="canonical" href="https://electronics-design.haythamzeidan.workers.dev/" />
+
+  <!-- Open Graph / Social SEO -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:site_name" content="أكاديمية المعرفة | تصميم الدوائر الإلكترونية" />
+  <meta property="og:title" content="تصميم الدوائر الإلكترونية | Electronic Circuit Design Studio" />
+  <meta property="og:description" content="منهاج هندسي متكامل، 16 حاسبة تفاعلية، ومحاكي الدوائر وملتيميتر رقمي وراسم إشارة." />
+  <meta property="og:url" content="https://electronics-design.haythamzeidan.workers.dev/" />
+
+  <!-- Twitter Card SEO -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="تصميم الدوائر الإلكترونية | Electronic Circuit Design Studio" />
+  <meta name="twitter:description" content="منهاج هندسي متكامل، 16 حاسبة تفاعلية، ومحاكي الدوائر وملتيميتر رقمي وراسم إشارة." />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Electronic Circuit Design Studio - تصميم الدوائر الإلكترونية",
+    "url": "https://electronics-design.haythamzeidan.workers.dev/",
+    "inLanguage": "ar",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "author": {
+      "@type": "Person",
+      "name": "Haytham Zeidan",
+      "url": "https://github.com/wazefapress"
+    },
+    "description": "منهاج هندسي متكامل، 16 حاسبة تفاعلية، ومحاكي الدوائر وملتيميتر رقمي وراسم إشارة."
+  }
+  </script>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo for Arabic UI & JetBrains Mono for Equations and Numbers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            circuit: {
+              darkBg: '#070b14',
+              darkCard: '#0e1626',
+              darkElevated: '#152036',
+              lightBg: '#f4f7fb',
+              lightCard: '#ffffff',
+              lightElevated: '#eef2f8',
+              cyan: '#06b6d4',
+              emerald: '#10b981',
+              amber: '#f59e0b',
+              rose: '#f43f5e',
+              violet: '#8b5cf6',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pcb-grid-dark {
+      background-image:
+        linear-gradient(to right, rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .pcb-grid-light {
+      background-image:
+        linear-gradient(to right, rgba(14, 116, 144, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 116, 144, 0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    @keyframes flowDash {
+      to {
+        stroke-dashoffset: -48;
+      }
+    }
+    .electron-flow {
+      stroke-dasharray: 6 10;
+      animation: flowDash 1.1s linear infinite;
+    }
+
+    input[type="range"].circuit-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.28);
+      outline: none;
+    }
+    input[type="range"].circuit-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #06b6d4;
+      border: 2px solid #ffffff;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].circuit-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(6, 182, 212, 0.6);
+    }
+  </style>
+</head>
+
+<body class="bg-circuit-lightBg text-slate-900 dark:bg-circuit-darkBg dark:text-slate-100 pcb-grid-light dark:pcb-grid-dark min-h-screen transition-colors duration-200">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-circuit-darkCard/85 border-b border-slate-200/80 dark:border-slate-800/90 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-500 via-teal-500 to-emerald-500 flex items-center justify-center text-white shadow-lg shadow-cyan-500/25 shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                أكاديمية المعرفة | تصميم الدوائر الإلكترونية
+              </h1>
+              <span class="text-[11px] sm:text-xs font-mono-num px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30 font-semibold">
+                Electronic Circuit Design Studio
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
+              منهاج هندسي متكامل، 16 حاسبة تفاعلية، ومحاكي الدوائر وملتيميتر رقمي وراسم إشارة
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+          <div class="hidden md:flex items-center gap-2.5 bg-slate-100 dark:bg-circuit-darkElevated px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700/70">
+            <span class="text-xs text-slate-600 dark:text-slate-300 font-semibold">تقدم المنهاج:</span>
+            <div class="w-24 h-2 bg-slate-300 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div id="header-progress-bar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="header-progress-text" class="text-xs font-mono-num font-bold text-cyan-600 dark:text-cyan-400">0%</span>
+          </div>
+
+          <!-- Share Button -->
+          <button id="share-app-btn" onclick="shareApp()" title="مشاركة التطبيق"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-circuit-darkElevated dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/70 text-xs font-bold transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            <span>مشاركة</span>
+          </button>
+
+          <!-- Install Button -->
+          <button id="install-app-btn" onclick="installApp()" title="تثبيت التطبيق"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white text-xs font-bold shadow-sm transition-all cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>تثبيت</span>
+          </button>
+
+          <button id="sound-toggle-btn" onclick="toggleSound()" title="تشغيل أو كتم المؤثرات الصوتية"
+            class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-circuit-darkElevated dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/70 transition-all cursor-pointer">
+            <span id="sound-icon-on" class="block">
+              <svg class="w-5 h-5 text-cyan-600 dark:text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              </svg>
+            </span>
+            <span id="sound-icon-off" class="hidden">
+              <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+              </svg>
+            </span>
+          </button>
+
+          <button id="theme-toggle-btn" onclick="toggleTheme()" title="تبديل الوضع الليلي والنهاري"
+            class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-circuit-darkElevated dark:hover:bg-slate-700/80 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700/70 transition-all cursor-pointer">
+            <svg id="sun-icon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="moon-icon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 mt-3 overflow-x-auto pb-1" aria-label="الأقسام الرئيسية">
+        <button data-tab="curriculum" onclick="switchTab('curriculum')"
+          class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer">
+          <span>📘</span>
+          <span>المنهاج المتكامل (7 وحدات)</span>
+        </button>
+
+        <button data-tab="calculators" onclick="switchTab('calculators')"
+          class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer">
+          <span>🧮</span>
+          <span>مختبر الحاسبات (16 حاسبة)</span>
+        </button>
+
+        <button data-tab="simulator" onclick="switchTab('simulator')"
+          class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer">
+          <span>⚡</span>
+          <span>محاكي الدوائر وملتيميتر DMM</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hyperlink Button Directly Below Header -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-4">
+    <a href="https://electronics.haythamzeidan.workers.dev/" rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-cyan-50 dark:bg-circuit-darkCard dark:hover:bg-circuit-darkElevated text-cyan-700 dark:text-cyan-400 border border-cyan-500/30 text-xs sm:text-sm font-extrabold shadow-sm transition-all">
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+      </svg>
+      <span>إلى الصفحة الرئيسية</span>
+    </a>
+  </div>
+
+  <!-- Main Workspace Container -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5">
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: INTEGRATED CURRICULUM (7 UNITS)                            -->
+    <!-- ===================================================================== -->
+    <section id="tab-curriculum" class="workspace-section space-y-6">
+      <div class="rounded-3xl bg-white dark:bg-circuit-darkCard border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30 mb-2">
+              منهاج هندسي متدرج من الأساسيات إلى المشاريع التطبيقية
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+              المنهاج المتكامل لتصميم الدوائر الإلكترونية (7 وحدات)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              استعرض الدروس والمعادلات والأمثلة المحلولة وملاحظات PCB، وسجّل تقدمك أو انتقل مباشرة إلى الحاسبات والمحاكي.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3 bg-slate-50 dark:bg-circuit-darkElevated px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700/70 w-full lg:w-72 shrink-0">
+            <div class="flex-1 space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-slate-600 dark:text-slate-300">الدروس المكتملة</span>
+                <span id="curriculum-stats-text" class="font-mono-num text-emerald-600 dark:text-emerald-400">0 / 0</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div id="curriculum-progress-bar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <button onclick="resetProgress()" title="إعادة ضبط تقدم المنهاج"
+              class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-rose-500/15 text-slate-600 dark:text-slate-300 hover:text-rose-500 border border-slate-200 dark:border-slate-700 text-xs font-bold transition-all cursor-pointer shrink-0">
+              إعادة ضبط
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <input type="text" id="curriculum-search" oninput="renderCurriculum()"
+            placeholder="ابحث في الوحدات والدروس أو المعادلات (مثل: أوم، LED، 555، MOSFET، LM317، PCB)..."
+            class="flex-1 rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500" />
+          <select id="curriculum-unit-filter" onchange="renderCurriculum()"
+            class="rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-cyan-500">
+            <option value="all">جميع الوحدات (7 وحدات)</option>
+            <option value="1">الوحدة 1: الأساسيات وأوم والقدرة والمجزئ</option>
+            <option value="2">الوحدة 2: المكونات والدايودات والتغذية</option>
+            <option value="3">الوحدة 3: الزمن والمرشحات و 555 و Op-Amp</option>
+            <option value="4">الوحدة 4: الترانزستورات BJT و MOSFET</option>
+            <option value="5">الوحدة 5: منظمات الجهد والحرارة والبطاريات</option>
+            <option value="6">الوحدة 6: المحاكاة و PCB واللحام</option>
+            <option value="7">الوحدة 7: الأعطال والمشاريع التطبيقية</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="curriculum-container" class="space-y-6"></div>
+    </section>
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: ENGINEERING CALCULATORS LAB (16 INTERACTIVE CALCULATORS)   -->
+    <!-- ===================================================================== -->
+    <section id="tab-calculators" class="workspace-section hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <aside class="lg:col-span-4 rounded-3xl bg-white dark:bg-circuit-darkCard border border-slate-200 dark:border-slate-800 p-4 sm:p-5 h-fit lg:sticky lg:top-28 shadow-sm">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">مختبر الحاسبات الـ 16</h2>
+            <span class="text-xs font-mono-num text-cyan-600 dark:text-cyan-400">16 Tools</span>
+          </div>
+          <div id="calculator-selector-list" class="mt-3 space-y-1.5 max-h-[68vh] overflow-y-auto pl-1"></div>
+        </aside>
+
+        <div class="lg:col-span-8">
+          <div id="active-calculator-panel" class="rounded-3xl bg-white dark:bg-circuit-darkCard border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: INTERACTIVE CIRCUIT SIMULATOR, DMM & OSCILLOSCOPE          -->
+    <!-- ===================================================================== -->
+    <section id="tab-simulator" class="workspace-section hidden space-y-6">
+      <div class="rounded-3xl bg-white dark:bg-circuit-darkCard border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30 mb-2">
+            محاكاة حية + راسم إشارة + ملتيميتر رقمي
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+            محاكي الدوائر الإلكترونية وملتيميتر DMM وراسم الإشارة
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            اختر الدائرة التفاعلية، غيّر القيم، وراقب تدفق التيار وقراءات الملتيميتر والموجة الزمنية لحظياً.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="selectSimCircuit(1)" id="sim-circuit-btn-1" class="sim-circuit-tab px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer">1. LED</button>
+          <button onclick="selectSimCircuit(2)" id="sim-circuit-btn-2" class="sim-circuit-tab px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer">2. إضاءة LDR</button>
+          <button onclick="selectSimCircuit(3)" id="sim-circuit-btn-3" class="sim-circuit-tab px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer">3. وماض 555</button>
+          <button onclick="selectSimCircuit(4)" id="sim-circuit-btn-4" class="sim-circuit-tab px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer">4. مجزئ جهد</button>
+          <button onclick="selectSimCircuit(5)" id="sim-circuit-btn-5" class="sim-circuit-tab px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer">5. MOSFET + ملف</button>
+          <button onclick="selectSimCircuit(6)" id="sim-circuit-btn-6" class="sim-circuit-tab px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer">6. منظم وحرارة</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 rounded-3xl bg-white dark:bg-circuit-darkCard border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 id="sim-circuit-title" class="text-sm sm:text-base font-extrabold text-cyan-600 dark:text-cyan-400"></h3>
+            <span id="sim-circuit-status" class="px-3 py-1 rounded-full text-xs font-bold"></span>
+          </div>
+
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 flex items-center justify-center min-h-[280px]">
+            <svg id="sim-svg-stage" viewBox="0 0 520 280" class="w-full h-auto max-h-[320px]"></svg>
+          </div>
+
+          <div id="sim-controls-container" class="rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700/70 p-4 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-5">
+          <!-- Digital Multimeter -->
+          <div class="rounded-3xl bg-white dark:bg-circuit-darkCard border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-extrabold text-amber-600 dark:text-amber-400 flex items-center gap-2">
+                <span>📟</span>
+                <span>الملتيميتر الرقمي DMM</span>
+              </h3>
+              <span class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">AUTO-RANGE</span>
+            </div>
+
+            <div class="rounded-2xl bg-[#102218] border-4 border-slate-700 p-4 shadow-inner space-y-2.5">
+              <div class="flex items-baseline justify-between border-b border-emerald-900/70 pb-2">
+                <span class="text-xs font-bold text-emerald-400/80">الجهد (DC V)</span>
+                <span id="sim-dmm-v" class="text-xl font-mono-num font-extrabold text-emerald-400" dir="ltr">0.00 V</span>
+              </div>
+              <div class="flex items-baseline justify-between border-b border-emerald-900/70 pb-2">
+                <span class="text-xs font-bold text-emerald-400/80">التيار (DC mA)</span>
+                <span id="sim-dmm-i" class="text-xl font-mono-num font-extrabold text-cyan-400" dir="ltr">0.0 mA</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs font-bold text-emerald-400/80">القدرة (Power)</span>
+                <span id="sim-dmm-p" class="text-lg font-mono-num font-bold text-amber-400" dir="ltr">0.0 mW</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated p-3.5 border border-slate-200 dark:border-slate-700/70 space-y-1">
+              <div class="text-xs font-extrabold text-cyan-600 dark:text-cyan-400">التحليل الهندسي اللحظي:</div>
+              <p id="sim-analysis-text" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Oscilloscope Panel -->
+          <div class="rounded-3xl bg-white dark:bg-circuit-darkCard border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-cyan-600 dark:text-cyan-400 flex items-center gap-2">
+                <span>📈</span>
+                <span>راسم الإشارة (Oscilloscope)</span>
+              </h3>
+              <span id="sim-scope-label" class="text-[11px] font-mono-num text-slate-500" dir="ltr">CH1: Vout</span>
+            </div>
+            <div class="rounded-2xl bg-[#07131a] border-2 border-slate-800 p-2.5 overflow-hidden">
+              <svg id="sim-oscilloscope-svg" viewBox="0 0 320 120" class="w-full h-28"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Professional Footer with Developer Rights & GitHub Hyperlink -->
+  <footer class="border-t border-slate-200 dark:border-slate-800/90 bg-white/85 dark:bg-circuit-darkCard/85 backdrop-blur-md mt-12 py-6 text-xs text-slate-600 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-right space-y-1">
+        <p class="font-bold text-slate-800 dark:text-slate-200">
+          © <span id="copyright-year" class="font-mono-num">2026</span> جميع حقوق التطوير والتصميم محفوظة — Electronic Circuit Design Studio
+        </p>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">
+          تم التطوير والتصميم بواسطة <span class="font-bold text-cyan-600 dark:text-cyan-400">Haytham Zeidan</span>
+        </p>
+      </div>
+
+      <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-circuit-darkElevated dark:hover:bg-slate-700/80 text-white border border-slate-700/80 font-bold shadow-sm transition-all">
+        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+        </svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </footer>
+  <script>
+    const STORAGE_KEYS = {
+      THEME: 'ecds_theme_v2',
+      SOUND: 'ecds_sound_v2',
+      PROGRESS: 'ecds_curriculum_progress_v2',
+      TAB: 'ecds_active_tab_v2',
+      CALC: 'ecds_active_calc_v2'
+    };
+
+    const VALID_TABS = ['curriculum', 'calculators', 'simulator'];
+
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    async function shareApp() {
+      playTone(620, 0.06, 'sine', 0.05);
+      const shareUrl = 'https://electronics-design.haythamzeidan.workers.dev/';
+      const shareData = {
+        title: document.title,
+        text: 'منهاج هندسي متكامل، 16 حاسبة تفاعلية، ومحاكي الدوائر وملتيميتر رقمي وراسم إشارة',
+        url: shareUrl
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          showToast('تمت مشاركة التطبيق بنجاح', 'success');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast('تم نسخ رابط التطبيق إلى الحافظة', 'success');
+      } catch (_) {
+        showToast(shareUrl, 'info');
+      }
+    }
+
+    async function installApp() {
+      playTone(680, 0.07, 'triangle', 0.05);
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('جاري تثبيت التطبيق...', 'success');
+        }
+        deferredInstallPrompt = null;
+      } else {
+        showToast('لتثبيت التطبيق: افتح قائمة المتصفح واختر "إضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق"', 'info');
+      }
+    }
+
+    const CURRICULUM_UNITS = [
+      {
+        unit: 1,
+        title: 'الوحدة 1: الأساسيات الكهربائية، قوانين أوم والقدرة، والتوصيل والمجزئ',
+        subtitle: 'الجهد والتيار والمقاومة، الملتيميتر و Breadboard، أوم والقدرة وقاعدة الأمان ×2، التوالي والتوازي، ومجزئ الجهد مع تأثير الحمل',
+        lessons: [
+          {
+            id: 'u1-l1',
+            title: 'الجهد (V)، التيار (I)، والمقاومة (R) والقياس بالملتيميتر والـ Breadboard',
+            tag: 'الأساسيات والقياس العملي',
+            summary: 'الجهد هو فرق الكمون الكهربائي (فولت)، والتيار هو معدل تدفق الشحنات (أمبير)، والمقاومة هي إعاقة هذا التدفق (أوم). يقاس الجهد بالتوازي والتيار بالتوالي مع قطع الدائرة.',
+            formula: 'I = ΔQ / Δt   |   V = W / Q   |   R = ρ·L / A',
+            workedExample: 'إذا مرّ تيار مقداره 0.25 A لمدة 120 ثانية، فإن الشحنة الكلية Q = 0.25 × 120 = 30 C.',
+            pcbNote: 'على لوحة التجارب Breadboard تتصل الصفوف الأفقية في المنتصف (a-e و f-j) بينما تتصل خطوط التغذية (+ / -) طولياً.',
+            actionLabel: 'فتح حاسبة أوم والقدرة',
+            actionTarget: { tab: 'calculators', calcId: 1 }
+          },
+          {
+            id: 'u1-l2',
+            title: 'قانون أوم، القدرة الكهربائية (P)، وقاعدة الأمان الحراري ×2',
+            tag: 'حسابات القدرة والأمان',
+            summary: 'يربط قانون أوم الجهد والتيار والمقاومة، بينما تحسب القدرة المبددة P = V·I = I²·R = V²/R. يُنصح باختيار مقاومة ذات قدرة اسمية لا تقل عن ضعف القدرة المحسوبة.',
+            formula: 'V = I × R   |   P = V × I = I² × R = V² / R   |   P_rated ≥ 2 × P_actual',
+            workedExample: 'مقاومة 220 Ω يمر بها 30 mA: القدرة الفعلية P = (0.03)² × 220 = 0.198 W فنختار مقاومة 0.5 W أو 1 W.',
+            pcbNote: 'اترك فراغاً هوائياً حول المقاومات عالية القدرة على لوحة PCB لتقليل السخونة الموضعية.',
+            actionLabel: 'حاسبة ألوان المقاومات (13)',
+            actionTarget: { tab: 'calculators', calcId: 13 }
+          },
+          {
+            id: 'u1-l3',
+            title: 'التوصيل على التوالي والتوازي للمقاومات والمكثفات والملفات (R / C / L)',
+            tag: 'الشبكات الخطية',
+            summary: 'تُجمع مقاومات وملفات التوالي جمعاً مباشراً بينما تُجمع سعات التوازي جمعاً مباشراً، وتُحسب المكافئات العكسية بالمقلوب.',
+            formula: 'R_s = ΣR_i ,  1/R_p = Σ(1/R_i)   |   1/C_s = Σ(1/C_i) ,  C_p = ΣC_i   |   L_s = ΣL_i ,  1/L_p = Σ(1/L_i)',
+            workedExample: 'مقاومتان 1 kΩ على التوازي تعطي 500 Ω، ومكثفان 10 µF على التوالي يعطيان 5 µF.',
+            pcbNote: 'ضع مكثف سيراميكي 100 nF قريباً من أرجل تغذية IC لفصل الضوضاء عالية التردد.',
+            actionLabel: 'فتح حاسبة التوالي والتوازي',
+            actionTarget: { tab: 'calculators', calcId: 2 }
+          },
+          {
+            id: 'u1-l4',
+            title: 'مجزئ الجهد وتأثير الحمل (Loading Effect)',
+            tag: 'تقسيم الجهد والمعاوقة',
+            summary: 'توصيل حمل R_L على الخرج يوازي R2 فيُخفض الجهد الفعلي عن القيمة النظرية ما لم تكن مقاومة الحمل أكبر بكثير من R2.',
+            formula: 'V_out(no load) = V_in × R2 / (R1 + R2)   |   R_eq = (R2 × R_L) / (R2 + R_L)',
+            workedExample: 'مجزئ 10k / 10k على دخل 10 V يعطي 5.0 V بدون حمل، ومع حمل 10 kΩ يهبط إلى 3.33 V.',
+            pcbNote: 'استخدم متبع جهد (Voltage Follower) بـ Op-Amp إذا كان الحمل منخفض المعاوقة.',
+            actionLabel: 'فتح حاسبة مجزئ الجهد',
+            actionTarget: { tab: 'calculators', calcId: 3 }
+          }
+        ]
+      },
+      {
+        unit: 2,
+        title: 'الوحدة 2: المكونات الخاملة والنشطة وحسابات التغذية والدايودات',
+        subtitle: 'المقاومات والمكثفات والملفات، مقاومة حماية LED واختيار القيمة القياسية E24، منظم الزينر، وتوحيد التيار ومكثف التنعيم',
+        lessons: [
+          {
+            id: 'u2-l1',
+            title: 'المقاومات والمكثفات والملفات والمفاعلات والرنين',
+            tag: 'العناصر الأساسية',
+            summary: 'تعتمد مفاعلة المكثف والملف على التردد، وعند تساوي المفاعلتين الحثية والسعوية يحدث الرنين الكهربائي.',
+            formula: 'X_C = 1/(2πfC)   |   X_L = 2πfL   |   f_0 = 1/(2π√(LC))',
+            workedExample: 'مكثف 100 nF عند 10 kHz له مفاعلة سعوية تقارب 159.15 Ω.',
+            pcbNote: 'انتبه لقطبية المكثفات الإلكتروليتية قبل توصيل الطاقة.',
+            actionLabel: 'حاسبة المفاعلات والرنين (14)',
+            actionTarget: { tab: 'calculators', calcId: 14 }
+          },
+          {
+            id: 'u2-l2',
+            title: 'مقاومة حماية LED واختيار القيمة القياسية E24',
+            tag: 'قيادة الدايودات الباعثة للضوء',
+            summary: 'تُحسب مقاومة التحديد بناءً على فرق الجهد والتيار المطلوب ثم تُقرب لقيمة قياسية E24 آمنة.',
+            formula: 'R_calc = (V_source - V_F) / I_F   |   P_R = (V_source - V_F) × I_F',
+            workedExample: 'لـ LED أحمر (VF = 2.0 V) بتيار 15 mA من 5 V: R_calc = 200 Ω.',
+            pcbNote: 'تجنب توصيل عدة LEDs على التوازي المباشر بمقاومة واحدة مشتركة.',
+            actionLabel: 'فتح حاسبة مقاومة LED',
+            actionTarget: { tab: 'calculators', calcId: 4 }
+          },
+          {
+            id: 'u2-l3',
+            title: 'منظم الجهد بزينر ومكثف التنعيم',
+            tag: 'تنظيم وتوحيد الجهد',
+            summary: 'يثبت الزينر الجهد في منطقة الانهيار العكسي، ويقلل مكثف التنعيم تموج الجهد الناتج عن التوحيد.',
+            formula: 'V_peak = V_rms × √2   |   ΔV_pp ≈ I_load / (2 × f_line × C)',
+            workedExample: 'محول 12 V RMS عند 50 Hz مع 200 mA ومكثف 1000 µF يعطي تموجاً يقارب 2.0 V.',
+            pcbNote: 'اختر جهد تحمل المكثف أعلى بـ 30%–50% من ذروة الجهد المستمر.',
+            actionLabel: 'فتح حاسبة زينر والتنعيم',
+            actionTarget: { tab: 'calculators', calcId: 5 }
+          }
+        ]
+      },
+      {
+        unit: 3,
+        title: 'الوحدة 3: الدوائر المتكاملة التناظرية والرقمية وحسابات الزمن والمرشحات',
+        subtitle: 'ثابت الزمن RC/RL، مرشحات الترددات fc، المؤقت الشهير 555، ومضخمات العمليات Op-Amp',
+        lessons: [
+          {
+            id: 'u3-l1',
+            title: 'ثابت الزمن (RC / RL) ومرشحات الترددات (Cutoff Frequency fc)',
+            tag: 'الاستجابة الزمنية والترددية',
+            summary: 'يحدد ثابت الزمن سرعة الشحن والتفريغ، بينما يحدد fc نقطة القطع (-3 dB) للمرشح.',
+            formula: 'τ_RC = R × C   |   τ_RL = L / R   |   f_c = 1 / (2 × π × R × C)',
+            workedExample: 'مرشح بـ R = 1 kΩ و C = 159 nF يعطي تردد قطع يقارب 1 kHz.',
+            pcbNote: 'أضف مكثف 10 nF على Pin 5 في دائرة 555 لتقليل الضوضاء.',
+            actionLabel: 'فتح حاسبة الزمن والمرشحات',
+            actionTarget: { tab: 'calculators', calcId: 6 }
+          },
+          {
+            id: 'u3-l2',
+            title: 'المؤقت 555 ومضخمات العمليات Op-Amp',
+            tag: 'النبضات والتكبير التناظري',
+            summary: 'يولد 555 نبضات متكررة أو أحادية، ويضبط Op-Amp الكسب عبر مقاومتي التغذية العكسية.',
+            formula: 'f = 1.44 / ((R1 + 2·R2) × C)   |   A_v(Non-Inv) = 1 + (R_f / R_in)',
+            workedExample: 'مضخم غير عاكس بـ Rin = 10k و Rf = 47k يعطي كسباً 5.7×.',
+            pcbNote: 'راقب الموجة مباشرة عبر راسم الإشارة في تبويب المحاكي.',
+            actionLabel: 'تجربة محاكي 555 وراسم الإشارة',
+            actionTarget: { tab: 'simulator', calcId: null }
+          }
+        ]
+      },
+      {
+        unit: 4,
+        title: 'الوحدة 4: الترانزستورات BJT و MOSFET وحسابات القدرة والتبديل',
+        subtitle: 'الترانزستور BJT كمفتاح تشبع، وموسفت MOSFET والخسائر الحرارية R_DS(on) ومقاومة البوابة',
+        lessons: [
+          {
+            id: 'u4-l1',
+            title: 'الترانزستور BJT كمفتاح وموسفت MOSFET مع الأحمال التحريضية',
+            tag: 'التبديل والقدرة',
+            summary: 'يعمل BJT في التشبع لتقليل الفقد، بينما يعتمد MOSFET على V_GS و R_DS(on) مع الحاجة لدايود حماية عند الأحمال التحريضية.',
+            formula: 'I_B(req) = (I_C / h_FE) × SF   |   P_cond = I_D² × R_DS(on)',
+            workedExample: 'موسفت بـ 25 mΩ و 8 A يبدد 1.6 W توصيلياً فقط.',
+            pcbNote: 'ضع دايود Flyback بالتوازي مع الملف أو المحرك لحماية المفتاح.',
+            actionLabel: 'تجربة محاكي MOSFET + ملف',
+            actionTarget: { tab: 'simulator', calcId: null }
+          }
+        ]
+      },
+      {
+        unit: 5,
+        title: 'الوحدة 5: منظمات الجهد الخطية والتبديلية والحرارة والـ ADC',
+        subtitle: 'منظمات LM317، القدرة الحرارية P_heat، حرارة الوصلة TJ، زمن البطاريات، ومحولات Buck و ADC',
+        lessons: [
+          {
+            id: 'u5-l1',
+            title: 'المنظم الخطي LM317، القدرة الحرارية، ومحولات Buck',
+            tag: 'إدارة الطاقة والحرارة',
+            summary: 'يبدد المنظم الخطي فرق الجهد ضرب التيار كحرارة، بينما تحوّل محولات Buck الجهد بكفاءة أعلى عبر التبديل.',
+            formula: 'P_heat = (V_in - V_out) × I_out   |   T_J = T_A + P_heat × θ_JA',
+            workedExample: 'دخل 14 V وخرج 5 V بتيار 0.5 A يولد 4.5 W حرارة.',
+            pcbNote: 'استخدم مشتتاً حرارياً مناسباً وتأكد من بقاء T_J ضمن الحدود الآمنة.',
+            actionLabel: 'حاسبة محول Buck (16)',
+            actionTarget: { tab: 'calculators', calcId: 16 }
+          },
+          {
+            id: 'u5-l2',
+            title: 'دقة محول التناظري إلى رقمي (ADC Resolution)',
+            tag: 'القياس الرقمي',
+            summary: 'تُقسم دقة الـ ADC جهد المرجع V_ref على 2^n لتحديد أصغر خطوة جهد قابلة للتمييز.',
+            formula: 'Step_Size = V_ref / 2^n   |   V_in ≈ (ADC_Raw / 2^n) × V_ref',
+            workedExample: 'ADC بدقة 12-bit (4096 مستوى) ومرجع 3.3 V يعطي خطوة تقارب 0.806 mV.',
+            pcbNote: 'افصل تغذية المرجع والجزء التناظري قدر الإمكان عن الضوضاء الرقمية.',
+            actionLabel: 'حاسبة دقة الـ ADC (15)',
+            actionTarget: { tab: 'calculators', calcId: 15 }
+          }
+        ]
+      },
+      {
+        unit: 6,
+        title: 'الوحدة 6: المحاكاة، تصميم اللوحات المطبوعة PCB، واللحام العملي',
+        subtitle: 'Schematic و Footprints، عرض المسار النحاسي IPC-2221، Gerber، اللحام وفك اللحام',
+        lessons: [
+          {
+            id: 'u6-l1',
+            title: 'تصميم PCB وعرض المسار النحاسي واللحام العملي',
+            tag: 'تنفيذ اللوحات',
+            summary: 'يُحسب عرض المسار حسب التيار وارتفاع الحرارة المسموح، وتُفحص الملفات والوسادات بدقة قبل التصنيع.',
+            formula: 'IPC-2221:  I = k · ΔT^b · A^c',
+            workedExample: 'تيار 2 A وارتفاع حرارة 10°C يتطلب عرض مسار مناسباً حسب سماكة النحاس.',
+            pcbNote: 'راجع تطابق الـ Footprint مع أبعاد القطعة الفعلية دائماً.',
+            actionLabel: 'حاسبة عرض مسار PCB (12)',
+            actionTarget: { tab: 'calculators', calcId: 12 }
+          }
+        ]
+      },
+      {
+        unit: 7,
+        title: 'الوحدة 7: تتبع الأعطال، التشخيص، والمشاريع التطبيقية المتكاملة',
+        subtitle: 'الفحص قبل التشغيل، راسم الإشارة، الأعطال الحرارية، والمشاريع العملية',
+        lessons: [
+          {
+            id: 'u7-l1',
+            title: 'التشخيص المنهجي وراسم الإشارة والمشاريع التطبيقية',
+            tag: 'الاختبار والتشخيص',
+            summary: 'ابدأ بفحص عدم وجود قصر قبل التغذية، ثم راقب الإشارات والتموج والحرارة أثناء التشغيل.',
+            formula: 'V_pp = V_max - V_min   |   Duty(%) = (T_on / T_period) × 100',
+            workedExample: 'مراقبة موجة 555 أو خرج المجزئ على راسم الإشارة تكشف التشوه أو التردد الفعلي.',
+            pcbNote: 'وفّر نقاط اختبار Test Points للشبكات الحيوية.',
+            actionLabel: 'فتح المحاكي وراسم الإشارة',
+            actionTarget: { tab: 'simulator', calcId: null }
+          }
+        ]
+      }
+    ];
+
+    const ALL_LESSON_IDS = new Set(CURRICULUM_UNITS.flatMap(u => u.lessons.map(l => l.id)));
+
+    const savedTab = localStorage.getItem(STORAGE_KEYS.TAB);
+    const savedProgressRaw = JSON.parse(localStorage.getItem(STORAGE_KEYS.PROGRESS) || '[]');
+    const cleanProgress = Array.isArray(savedProgressRaw)
+      ? savedProgressRaw.filter(id => ALL_LESSON_IDS.has(id))
+      : [];
+
+    const appState = {
+      theme: localStorage.getItem(STORAGE_KEYS.THEME) || 'dark',
+      soundEnabled: localStorage.getItem(STORAGE_KEYS.SOUND) !== 'false',
+      completedLessons: cleanProgress,
+      activeTab: VALID_TABS.includes(savedTab) ? savedTab : 'curriculum',
+      activeCalc: Number(localStorage.getItem(STORAGE_KEYS.CALC) || 13),
+      simCircuit: 3,
+      simState: {
+        ledSwitch: true,
+        ledPotOhm: 470,
+        ldrLightPct: 25,
+        f555R1k: 10,
+        f555R2k: 22,
+        f555CuF: 4.7,
+        divVin: 12,
+        divR1k: 6.8,
+        divR2k: 3.3,
+        mosVgs: 5,
+        mosRg: 47,
+        mosId: 2.5,
+        regVin: 14,
+        regVout: 5,
+        regIout: 500
+      }
+    };
+
+    let audioCtx = null;
+
+    function playTone(freq = 520, duration = 0.06, type = 'sine', gainVal = 0.05) {
+      if (!appState.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colorMap = {
+        info: 'bg-slate-900 text-white border-cyan-500/60',
+        success: 'bg-emerald-950 text-emerald-100 border-emerald-500',
+        warn: 'bg-amber-950 text-amber-100 border-amber-500'
+      };
+      const el = document.createElement('div');
+      el.className = `px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold shadow-xl transition-all duration-300 ${colorMap[type] || colorMap.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 250);
+      }, 2800);
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', appState.theme === 'dark');
+      localStorage.setItem(STORAGE_KEYS.THEME, appState.theme);
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      playTone(640, 0.06, 'triangle', 0.05);
+    }
+
+    function updateSoundUI() {
+      document.getElementById('sound-icon-on').classList.toggle('hidden', !appState.soundEnabled);
+      document.getElementById('sound-icon-off').classList.toggle('hidden', appState.soundEnabled);
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      localStorage.setItem(STORAGE_KEYS.SOUND, String(appState.soundEnabled));
+      updateSoundUI();
+      if (appState.soundEnabled) playTone(700, 0.08, 'sine', 0.06);
+      showToast(appState.soundEnabled ? 'تم تفعيل المؤثرات الصوتية' : 'تم كتم المؤثرات الصوتية', 'info');
+    }
+
+    function formatSi(value, unit, decimals = 2) {
+      if (!isFinite(value) || isNaN(value)) return `— ${unit}`;
+      const abs = Math.abs(value);
+      if (abs === 0) return `0 ${unit}`;
+      if (abs >= 1e6) return `${(value / 1e6).toFixed(decimals)} M${unit}`;
+      if (abs >= 1e3) return `${(value / 1e3).toFixed(decimals)} k${unit}`;
+      if (abs >= 1) return `${value.toFixed(decimals)} ${unit}`;
+      if (abs >= 1e-3) return `${(value * 1e3).toFixed(decimals)} m${unit}`;
+      if (abs >= 1e-6) return `${(value * 1e6).toFixed(decimals)} µ${unit}`;
+      return `${(value * 1e9).toFixed(decimals)} n${unit}`;
+    }
+
+    const E24_BASE = [10, 11, 12, 13, 15, 16, 18, 20, 22, 24, 27, 30, 33, 36, 39, 43, 47, 51, 56, 62, 68, 75, 82, 91];
+
+    function findNearestE24(targetOhm) {
+      if (targetOhm <= 0 || !isFinite(targetOhm)) return 100;
+      let best = Infinity;
+      let bestDiff = Infinity;
+      const decades = [0.1, 1, 10, 100, 1000, 10000, 100000, 1000000];
+      for (const dec of decades) {
+        for (const base of E24_BASE) {
+          const val = base * dec;
+          const diff = Math.abs(val - targetOhm);
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            best = val;
+          }
+        }
+      }
+      return best;
+    }
+
+    function findNextSafeE24(targetOhm) {
+      if (targetOhm <= 0) return 10;
+      const decades = [0.1, 1, 10, 100, 1000, 10000, 100000, 1000000];
+      for (const dec of decades) {
+        for (const base of E24_BASE) {
+          const val = base * dec;
+          if (val >= targetOhm - 1e-9) return val;
+        }
+      }
+      return 1000000;
+    }
+
+    function renderCurriculum() {
+      const searchEl = document.getElementById('curriculum-search');
+      const filterEl = document.getElementById('curriculum-unit-filter');
+      const container = document.getElementById('curriculum-container');
+      if (!container) return;
+
+      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const unitFilter = filterEl ? filterEl.value : 'all';
+
+      const totalLessons = ALL_LESSON_IDS.size;
+      const completedCount = appState.completedLessons.length;
+      const pct = totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
+
+      document.getElementById('header-progress-bar').style.width = `${pct}%`;
+      document.getElementById('header-progress-text').textContent = `${pct}%`;
+      document.getElementById('curriculum-progress-bar').style.width = `${pct}%`;
+      document.getElementById('curriculum-stats-text').textContent = `${completedCount} / ${totalLessons}`;
+
+      localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(appState.completedLessons));
+
+      container.innerHTML = '';
+      let visibleLessonsCount = 0;
+
+      CURRICULUM_UNITS.forEach(unitObj => {
+        if (unitFilter !== 'all' && String(unitObj.unit) !== String(unitFilter)) return;
+
+        const matchingLessons = unitObj.lessons.filter(lesson => {
+          if (!q) return true;
+          const haystack = `${unitObj.title} ${lesson.title} ${lesson.tag} ${lesson.summary} ${lesson.formula} ${lesson.workedExample} ${lesson.pcbNote}`.toLowerCase();
+          return haystack.includes(q);
+        });
+
+        if (matchingLessons.length === 0) return;
+        visibleLessonsCount += matchingLessons.length;
+
+        const unitDoneCount = unitObj.lessons.filter(l => appState.completedLessons.includes(l.id)).length;
+
+        const unitCard = document.createElement('div');
+        unitCard.className = 'rounded-3xl bg-white dark:bg-circuit-darkCard border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4';
+
+        unitCard.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono-num font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">
+                  UNIT 0${unitObj.unit}
+                </span>
+                <span class="text-xs font-mono-num text-slate-500 dark:text-slate-400">
+                  مكتمل: ${unitDoneCount} / ${unitObj.lessons.length}
+                </span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-1">${unitObj.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">${unitObj.subtitle}</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4" id="unit-lessons-${unitObj.unit}"></div>
+        `;
+
+        container.appendChild(unitCard);
+        const lessonsGrid = unitCard.querySelector(`#unit-lessons-${unitObj.unit}`);
+
+        matchingLessons.forEach(lesson => {
+          const isDone = appState.completedLessons.includes(lesson.id);
+          const lCard = document.createElement('article');
+          lCard.className = `rounded-2xl p-4 sm:p-5 border transition-all flex flex-col justify-between gap-4 ${
+            isDone
+              ? 'bg-emerald-500/5 dark:bg-emerald-500/10 border-emerald-500/40'
+              : 'bg-slate-50/80 dark:bg-circuit-darkElevated/70 border-slate-200 dark:border-slate-700/70'
+          }`;
+
+          lCard.innerHTML = `
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                  ${lesson.tag}
+                </span>
+                <button onclick="toggleLessonComplete('${lesson.id}')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer shrink-0 ${
+                    isDone
+                      ? 'bg-emerald-500 text-white border-emerald-500'
+                      : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:border-emerald-500'
+                  }">
+                  ${isDone ? '✓ مكتمل' : 'تحديد كمكتمل'}
+                </button>
+              </div>
+
+              <h4 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">${lesson.title}</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${lesson.summary}</p>
+
+              <div class="rounded-xl bg-slate-900 text-cyan-300 px-3.5 py-2.5 font-mono-num text-xs overflow-x-auto border border-slate-800" dir="ltr">
+                ${lesson.formula}
+              </div>
+
+              <div class="rounded-xl bg-amber-500/10 border border-amber-500/25 p-3">
+                <div class="text-xs font-extrabold text-amber-700 dark:text-amber-300 mb-1">مثال عملي محلول:</div>
+                <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">${lesson.workedExample}</p>
+              </div>
+
+              <div class="rounded-xl bg-violet-500/10 border border-violet-500/25 p-3">
+                <div class="text-xs font-extrabold text-violet-700 dark:text-violet-300 mb-1">ملاحظة PCB والتنفيذ العملي:</div>
+                <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">${lesson.pcbNote}</p>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between gap-2">
+              <button onclick="openLinkedTool('${lesson.actionTarget.tab}', ${lesson.actionTarget.calcId})"
+                class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white text-xs sm:text-sm font-bold shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <span>⚡</span>
+                <span>${lesson.actionLabel}</span>
+              </button>
+            </div>
+          `;
+
+          lessonsGrid.appendChild(lCard);
+        });
+      });
+
+      if (visibleLessonsCount === 0) {
+        container.innerHTML = `
+          <div class="rounded-3xl bg-white dark:bg-circuit-darkCard border border-slate-200 dark:border-slate-800 p-10 text-center">
+            <p class="text-base font-bold text-slate-600 dark:text-slate-300">لا توجد دروس مطابقة لبحثك الحالي.</p>
+            <button onclick="clearCurriculumFilters()" class="mt-3 px-4 py-2 rounded-xl bg-cyan-600 text-white text-xs font-bold cursor-pointer">
+              إظهار جميع الدروس
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function toggleLessonComplete(lessonId) {
+      if (!ALL_LESSON_IDS.has(lessonId)) return;
+      const idx = appState.completedLessons.indexOf(lessonId);
+      if (idx >= 0) {
+        appState.completedLessons.splice(idx, 1);
+        playTone(380, 0.06, 'sine', 0.04);
+      } else {
+        appState.completedLessons.push(lessonId);
+        playTone(760, 0.09, 'triangle', 0.06);
+        showToast('تم تسجيل إكمال الدرس بنجاح', 'success');
+      }
+      renderCurriculum();
+    }
+
+    function resetProgress() {
+      appState.completedLessons = [];
+      renderCurriculum();
+      playTone(320, 0.08, 'sawtooth', 0.04);
+      showToast('تمت إعادة ضبط تقدم المنهاج', 'info');
+    }
+
+    function clearCurriculumFilters() {
+      document.getElementById('curriculum-search').value = '';
+      document.getElementById('curriculum-unit-filter').value = 'all';
+      renderCurriculum();
+    }
+
+    function openLinkedTool(tab, calcId) {
+      playTone(600, 0.07, 'sine', 0.05);
+      if (calcId) {
+        appState.activeCalc = calcId;
+        localStorage.setItem(STORAGE_KEYS.CALC, String(calcId));
+      }
+      switchTab(tab);
+    }
+
+    const CALCULATORS_LIST = [
+      { id: 1, unit: 'وحدة 1', title: '1. قانون أوم والقدرة وقاعدة الأمان ×2' },
+      { id: 2, unit: 'وحدة 1', title: '2. التوصيل التوالي والتوازي (R / C / L)' },
+      { id: 3, unit: 'وحدة 1', title: '3. مجزئ الجهد وتأثير الحمل Loading' },
+      { id: 4, unit: 'وحدة 2', title: '4. مقاومة حماية LED واختيار القيمة القياسية E24' },
+      { id: 5, unit: 'وحدة 2', title: '5. منظم الزينر ومكثف التنعيم' },
+      { id: 6, unit: 'وحدة 3', title: '6. ثابت الزمن RC/RL ومرشح القطع fc' },
+      { id: 7, unit: 'وحدة 3', title: '7. المؤقت 555 (Astable & Monostable)' },
+      { id: 8, unit: 'وحدة 4', title: '8. الترانزستور BJT كمفتاح تشبع' },
+      { id: 9, unit: 'وحدة 4', title: '9. قدرة الموسفت MOSFET والبوابة' },
+      { id: 10, unit: 'وحدة 5', title: '10. منظم الجهد LM317 والقدرة الحرارية' },
+      { id: 11, unit: 'وحدة 5', title: '11. مضخمات العمليات Op-Amp' },
+      { id: 12, unit: 'وحدة 6', title: '12. عرض مسار PCB و TJ والبطارية' },
+      { id: 13, unit: 'جديد', title: '13. ألوان المقاومات (4-Band & 5-Band)' },
+      { id: 14, unit: 'جديد', title: '14. المفاعلات والرنين (XL / XC / Z / f0)' },
+      { id: 15, unit: 'جديد', title: '15. دقة الـ ADC والجهد المقابل' },
+      { id: 16, unit: 'جديد', title: '16. محول Buck التبديلي (L و C)' }
+    ];
+
+    function renderCalculatorSelector() {
+      const container = document.getElementById('calculator-selector-list');
+      if (!container) return;
+      container.innerHTML = CALCULATORS_LIST.map(c => {
+        const active = c.id === appState.activeCalc;
+        return `
+          <button onclick="selectCalculator(${c.id})"
+            class="w-full text-right px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-between gap-2 cursor-pointer ${
+              active
+                ? 'bg-gradient-to-r from-cyan-600 to-teal-600 text-white shadow-sm'
+                : 'bg-slate-50 dark:bg-circuit-darkElevated text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/80'
+            }">
+            <span>${c.title}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-md ${active ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-500'}">${c.unit}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCalculator(id) {
+      appState.activeCalc = id;
+      localStorage.setItem(STORAGE_KEYS.CALC, String(id));
+      playTone(580, 0.05, 'sine', 0.04);
+      renderCalculatorSelector();
+      renderActiveCalculator();
+    }
+
+    function renderActiveCalculator() {
+      const panel = document.getElementById('active-calculator-panel');
+      if (!panel) return;
+      const id = appState.activeCalc;
+
+      if (id === 1) {
+        panel.innerHTML = `
+          <h3 class="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">1. حاسبة قانون أوم والقدرة وقاعدة الأمان ×2</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+            <div><label class="block text-xs font-bold mb-1">الجهد V (Volt)</label><input type="number" id="ec-1-v" value="12" step="0.1" oninput="updateCalc1()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">المقاومة R (Ω)</label><input type="number" id="ec-1-r" value="220" step="1" min="0.1" oninput="updateCalc1()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">أو التيار I (mA)</label><input type="number" id="ec-1-i" placeholder="يُحسب من V/R" oninput="updateCalc1(true)" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+          </div>
+          <div id="ec-1-res" class="mt-5 space-y-3"></div>
+        `;
+        updateCalc1(false);
+      } else if (id === 2) {
+        panel.innerHTML = `
+          <h3 class="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">2. حاسبة التوصيل التوالي والتوازي (R / C / L)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+            <div><label class="block text-xs font-bold mb-1">نوع العنصر</label><select id="ec-2-type" onchange="updateCalc2()" class="w-full rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"><option value="R">مقاومات (Ω)</option><option value="C">مكثفات (µF)</option><option value="L">ملفات (mH)</option></select></div>
+            <div class="sm:col-span-2"><label class="block text-xs font-bold mb-1">القيم</label><input type="text" id="ec-2-vals" value="1000, 1000, 2200" oninput="updateCalc2()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" dir="ltr" /></div>
+          </div>
+          <div id="ec-2-res" class="mt-5 space-y-3"></div>
+        `;
+        updateCalc2();
+      } else if (id === 3) {
+        panel.innerHTML = `
+          <h3 class="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">3. حاسبة مجزئ الجهد وتأثير الحمل (Loading Effect)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+            <div><label class="block text-xs font-bold mb-1">جهد الدخل Vin (V)</label><input type="number" id="ec-3-vin" value="12" step="0.1" oninput="updateCalc3()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">مقاومة الحمل R_L (Ω - اختياري)</label><input type="number" id="ec-3-rl" placeholder="اتركه فارغاً لعدم وجود حمل" oninput="updateCalc3()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">المقاومة العلوية R1 (Ω)</label><input type="number" id="ec-3-r1" value="10000" step="100" oninput="updateCalc3()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">المقاومة السفلية R2 (Ω)</label><input type="number" id="ec-3-r2" value="4700" step="100" oninput="updateCalc3()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+          </div>
+          <div id="ec-3-res" class="mt-5 space-y-3"></div>
+        `;
+        updateCalc3();
+      } else if (id === 4) {
+        panel.innerHTML = `
+          <h3 class="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">4. حاسبة مقاومة حماية LED واختيار القيمة القياسية E24</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+            <div><label class="block text-xs font-bold mb-1">جهد المصدر V_source (V)</label><input type="number" id="ec-4-vs" value="5" step="0.5" oninput="updateCalc4()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">الجهد الأمامي V_F (V)</label><input type="number" id="ec-4-vf" value="2.0" step="0.1" oninput="updateCalc4()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">التيار المطلوب I_F (mA)</label><input type="number" id="ec-4-if" value="15" step="1" oninput="updateCalc4()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">عدد LEDs على التوالي</label><input type="number" id="ec-4-n" value="1" min="1" max="10" oninput="updateCalc4()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+          </div>
+          <div id="ec-4-res" class="mt-5 space-y-3"></div>
+        `;
+        updateCalc4();
+      } else if (id === 5) {
+        panel.innerHTML = `
+          <h3 class="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">5. حاسبة منظم الزينر ومكثف التنعيم</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 space-y-3">
+              <h4 class="text-xs font-extrabold text-amber-600 dark:text-amber-400">أ) منظم الزينر</h4>
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="text-[11px] block">Vin (V)</label><input type="number" id="ec-5-vin" value="12" oninput="updateCalc5()" class="w-full font-mono-num rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs" /></div>
+                <div><label class="text-[11px] block">Vz (V)</label><input type="number" id="ec-5-vz" value="5.1" oninput="updateCalc5()" class="w-full font-mono-num rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs" /></div>
+                <div><label class="text-[11px] block">I_L (mA)</label><input type="number" id="ec-5-il" value="20" oninput="updateCalc5()" class="w-full font-mono-num rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs" /></div>
+              </div>
+              <div id="ec-5-zener" class="text-xs space-y-1"></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 space-y-3">
+              <h4 class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">ب) مكثف التنعيم</h4>
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="text-[11px] block">V_rms (V)</label><input type="number" id="ec-5-vrms" value="12" oninput="updateCalc5()" class="w-full font-mono-num rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs" /></div>
+                <div><label class="text-[11px] block">I_L (mA)</label><input type="number" id="ec-5-ima" value="200" oninput="updateCalc5()" class="w-full font-mono-num rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs" /></div>
+                <div><label class="text-[11px] block">C (µF)</label><input type="number" id="ec-5-cuf" value="1000" oninput="updateCalc5()" class="w-full font-mono-num rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs" /></div>
+              </div>
+              <div id="ec-5-cap" class="text-xs space-y-1"></div>
+            </div>
+          </div>
+        `;
+        updateCalc5();
+      } else if (id === 6) {
+        panel.innerHTML = `
+          <h3 class="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">6. حاسبة ثابت الزمن RC/RL وتردد القطع fc</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+            <div><label class="block text-xs font-bold mb-1">المقاومة R (Ω)</label><input type="number" id="ec-6-r" value="1000" oninput="updateCalc6()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">المكثف C (nF)</label><input type="number" id="ec-6-c" value="159" oninput="updateCalc6()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">الملف L (mH)</label><input type="number" id="ec-6-l" value="10" oninput="updateCalc6()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+          </div>
+          <div id="ec-6-res" class="mt-5 space-y-3"></div>
+        `;
+        updateCalc6();
+      } else if (id === 7) {
+        panel.innerHTML = `
+          <h3 class="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">7. حاسبة المؤقت 555 (Astable & Monostable)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+            <div><label class="block text-xs font-bold mb-1">R1 (kΩ)</label><input type="number" id="ec-7-r1" value="10" step="0.5" oninput="updateCalc7()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">R2 (kΩ)</label><input type="number" id="ec-7-r2" value="10" step="0.5" oninput="updateCalc7()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">C (µF)</label><input type="number" id="ec-7-c" value="10" step="0.1" oninput="updateCalc7()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+          </div>
+          <div id="ec-7-res" class="mt-5 space-y-3"></div>
+        `;
+        updateCalc7();
+      } else if (id === 8) {
+        panel.innerHTML = `
+          <h3 class="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">8. حاسبة الترانزستور BJT كمفتاح تشبع</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+            <div><label class="block text-xs font-bold mb-1">تيار الحمل Ic (mA)</label><input type="number" id="ec-8-ic" value="200" oninput="updateCalc8()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">معامل التكبير hFE</label><input type="number" id="ec-8-hfe" value="100" oninput="updateCalc8()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">جهد القيادة V_drive (V)</label><input type="number" id="ec-8-vd" value="5" step="0.1" oninput="updateCalc8()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">معامل الأمان SF</label><input type="number" id="ec-8-sf" value="3" step="0.5" oninput="updateCalc8()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+          </div>
+          <div id="ec-8-res" class="mt-5 space-y-3"></div>
+        `;
+        updateCalc8();
+      } else if (id === 9) {
+        panel.innerHTML = `
+          <h3 class="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">9. حاسبة قدرة الموسفت MOSFET وتيار البوابة</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+            <div><label class="block text-xs font-bold mb-1">تيار الحمل I_D (A)</label><input type="number" id="ec-9-id" value="8" step="0.5" oninput="updateCalc9()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">مقاومة القناة R_DS(on) (mΩ)</label><input type="number" id="ec-9-rds" value="25" oninput="updateCalc9()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">جهد البوابة V_drive (V)</label><input type="number" id="ec-9-vg" value="5" step="0.5" oninput="updateCalc9()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">مقاومة البوابة R_G (Ω)</label><input type="number" id="ec-9-rg" value="47" oninput="updateCalc9()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+          </div>
+          <div id="ec-9-res" class="mt-5 space-y-3"></div>
+        `;
+        updateCalc9();
+      } else if (id === 10) {
+        panel.innerHTML = `
+          <h3 class="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">10. حاسبة منظم الجهد LM317 والقدرة الحرارية</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+            <div><label class="block text-xs font-bold mb-1">جهد الدخل Vin (V)</label><input type="number" id="ec-10-vin" value="14" step="0.5" oninput="updateCalc10()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">تيار الحمل I_out (mA)</label><input type="number" id="ec-10-iout" value="500" step="50" oninput="updateCalc10()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">R1 (Ω)</label><input type="number" id="ec-10-r1" value="240" oninput="updateCalc10()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">R2 (Ω)</label><input type="number" id="ec-10-r2" value="720" oninput="updateCalc10()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+          </div>
+          <div id="ec-10-res" class="mt-5 space-y-3"></div>
+        `;
+        updateCalc10();
+      } else if (id === 11) {
+        panel.innerHTML = `
+          <h3 class="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">11. حاسبة مضخمات العمليات Op-Amp</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+            <div><label class="block text-xs font-bold mb-1">التكوين</label><select id="ec-11-mode" onchange="updateCalc11()" class="w-full rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"><option value="noninv">غير عاكس Non-Inverting (1 + Rf/Rin)</option><option value="inv">عاكس Inverting (-Rf/Rin)</option></select></div>
+            <div><label class="block text-xs font-bold mb-1">جهد الدخل Vin (V)</label><input type="number" id="ec-11-vin" value="0.5" step="0.1" oninput="updateCalc11()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">Rin (Ω)</label><input type="number" id="ec-11-rin" value="10000" oninput="updateCalc11()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">Rf (Ω)</label><input type="number" id="ec-11-rf" value="47000" oninput="updateCalc11()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+          </div>
+          <div id="ec-11-res" class="mt-5 space-y-3"></div>
+        `;
+        updateCalc11();
+      } else if (id === 12) {
+        panel.innerHTML = `
+          <h3 class="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">12. حاسبة عرض مسار PCB ودرجة حرارة TJ وعمر البطارية</h3>
+          <div class="space-y-4 mt-4">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-extrabold text-amber-600 dark:text-amber-400 mb-2">أ) عرض المسار النحاسي (IPC-2221)</div>
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="text-[11px] block">التيار (A)</label><input type="number" id="ec-12-i" value="2" step="0.2" oninput="updateCalc12()" class="w-full font-mono-num rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs" /></div>
+                <div><label class="text-[11px] block">النحاس (oz)</label><select id="ec-12-oz" onchange="updateCalc12()" class="w-full rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs"><option value="1">1 oz</option><option value="2">2 oz</option></select></div>
+                <div><label class="text-[11px] block">ΔT (°C)</label><input type="number" id="ec-12-dt" value="10" oninput="updateCalc12()" class="w-full font-mono-num rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs" /></div>
+              </div>
+              <div id="ec-12-pcb" class="mt-2 text-xs font-bold"></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-extrabold text-rose-600 dark:text-rose-400 mb-2">ب) درجة حرارة الوصلة TJ</div>
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="text-[11px] block">T_A (°C)</label><input type="number" id="ec-12-ta" value="25" oninput="updateCalc12()" class="w-full font-mono-num rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs" /></div>
+                <div><label class="text-[11px] block">P_heat (W)</label><input type="number" id="ec-12-p" value="4.5" step="0.5" oninput="updateCalc12()" class="w-full font-mono-num rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs" /></div>
+                <div><label class="text-[11px] block">θ_JA (°C/W)</label><input type="number" id="ec-12-rth" value="18" oninput="updateCalc12()" class="w-full font-mono-num rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs" /></div>
+              </div>
+              <div id="ec-12-tj" class="mt-2 text-xs font-bold"></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 mb-2">ج) زمن تشغيل البطارية</div>
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="text-[11px] block">السعة (mAh)</label><input type="number" id="ec-12-mah" value="2500" oninput="updateCalc12()" class="w-full font-mono-num rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs" /></div>
+                <div><label class="text-[11px] block">التيار (mA)</label><input type="number" id="ec-12-ma" value="250" oninput="updateCalc12()" class="w-full font-mono-num rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs" /></div>
+                <div><label class="text-[11px] block">الكفاءة η (%)</label><input type="number" id="ec-12-eff" value="85" oninput="updateCalc12()" class="w-full font-mono-num rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs" /></div>
+              </div>
+              <div id="ec-12-bat" class="mt-2 text-xs font-bold"></div>
+            </div>
+          </div>
+        `;
+        updateCalc12();
+      } else if (id === 13) {
+        panel.innerHTML = `
+          <h3 class="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">13. حاسبة ألوان المقاومات (4-Band & 5-Band)</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-4">
+            <div><label class="block text-xs font-bold mb-1">الرقم 1</label><select id="ec-13-b1" onchange="updateCalc13()" class="w-full rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-2 py-2 text-xs"></select></div>
+            <div><label class="block text-xs font-bold mb-1">الرقم 2</label><select id="ec-13-b2" onchange="updateCalc13()" class="w-full rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-2 py-2 text-xs"></select></div>
+            <div><label class="block text-xs font-bold mb-1">الرقم 3 (5-Band)</label><select id="ec-13-b3" onchange="updateCalc13()" class="w-full rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-2 py-2 text-xs"></select></div>
+            <div><label class="block text-xs font-bold mb-1">المضاعف</label><select id="ec-13-mult" onchange="updateCalc13()" class="w-full rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-2 py-2 text-xs"></select></div>
+            <div><label class="block text-xs font-bold mb-1">التسامح</label><select id="ec-13-tol" onchange="updateCalc13()" class="w-full rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-2 py-2 text-xs"></select></div>
+          </div>
+          <div id="ec-13-res" class="mt-5"></div>
+        `;
+        initCalc13Options();
+        updateCalc13();
+      } else if (id === 14) {
+        panel.innerHTML = `
+          <h3 class="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">14. حاسبة المفاعلات والرنين (XL / XC / Z / f0)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+            <div><label class="block text-xs font-bold mb-1">التردد f (Hz)</label><input type="number" id="ec-14-f" value="1000" min="1" oninput="updateCalc14()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">المقاومة R (Ω)</label><input type="number" id="ec-14-r" value="100" min="0" oninput="updateCalc14()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">الملف L (mH)</label><input type="number" id="ec-14-l" value="10" min="0" oninput="updateCalc14()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">المكثف C (µF)</label><input type="number" id="ec-14-c" value="1" min="0.001" step="0.1" oninput="updateCalc14()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+          </div>
+          <div id="ec-14-res" class="mt-5"></div>
+        `;
+        updateCalc14();
+      } else if (id === 15) {
+        panel.innerHTML = `
+          <h3 class="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">15. حاسبة دقة الـ ADC والجهد المقابل</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+            <div><label class="block text-xs font-bold mb-1">الدقة (Bits)</label><select id="ec-15-bits" onchange="updateCalc15()" class="w-full rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs"><option value="8">8-bit (256)</option><option value="10">10-bit (1024)</option><option value="12" selected>12-bit (4096)</option><option value="16">16-bit (65536)</option></select></div>
+            <div><label class="block text-xs font-bold mb-1">جهد المرجع V_ref (V)</label><input type="number" id="ec-15-vref" value="3.3" step="0.1" oninput="updateCalc15()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">القراءة الرقمية Raw</label><input type="number" id="ec-15-raw" value="2048" min="0" oninput="updateCalc15()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+          </div>
+          <div id="ec-15-res" class="mt-5"></div>
+        `;
+        updateCalc15();
+      } else if (id === 16) {
+        panel.innerHTML = `
+          <h3 class="text-lg font-extrabold text-cyan-600 dark:text-cyan-400">16. حاسبة محول Buck التبديلي (L و C)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4">
+            <div><label class="block text-xs font-bold mb-1">جهد الدخل Vin (V)</label><input type="number" id="ec-16-vin" value="12" step="0.5" oninput="updateCalc16()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">جهد الخرج Vout (V)</label><input type="number" id="ec-16-vout" value="5" step="0.5" oninput="updateCalc16()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">تيار الحمل Iout (A)</label><input type="number" id="ec-16-iout" value="2" step="0.2" oninput="updateCalc16()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">تردد التبديل f_sw (kHz)</label><input type="number" id="ec-16-fsw" value="100" step="10" oninput="updateCalc16()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">تموج الخرج ΔVout (mV)</label><input type="number" id="ec-16-dv" value="50" step="5" oninput="updateCalc16()" class="w-full font-mono-num rounded-xl bg-slate-50 dark:bg-circuit-darkElevated border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm" /></div>
+          </div>
+          <div id="ec-16-res" class="mt-5"></div>
+        `;
+        updateCalc16();
+      }
+    }
+
+    const COLOR_DIGITS = [
+      { label: 'أسود (0)', val: 0 },
+      { label: 'بني (1)', val: 1 },
+      { label: 'أحمر (2)', val: 2 },
+      { label: 'برتقالي (3)', val: 3 },
+      { label: 'أصفر (4)', val: 4 },
+      { label: 'أخضر (5)', val: 5 },
+      { label: 'أزرق (6)', val: 6 },
+      { label: 'بنفسجي (7)', val: 7 },
+      { label: 'رمادي (8)', val: 8 },
+      { label: 'أبيض (9)', val: 9 }
+    ];
+
+    const COLOR_MULTS = [
+      { label: 'أسود (×1)', val: 1 },
+      { label: 'بني (×10)', val: 10 },
+      { label: 'أحمر (×100)', val: 100 },
+      { label: 'برتقالي (×1k)', val: 1000 },
+      { label: 'أصفر (×10k)', val: 10000 },
+      { label: 'أخضر (×100k)', val: 100000 },
+      { label: 'ذهبي (×0.1)', val: 0.1 },
+      { label: 'فضي (×0.01)', val: 0.01 }
+    ];
+
+    const COLOR_TOLS = [
+      { label: 'بني (±1%)', val: 1 },
+      { label: 'أحمر (±2%)', val: 2 },
+      { label: 'ذهبي (±5%)', val: 5 },
+      { label: 'فضي (±10%)', val: 10 }
+    ];
+
+    function initCalc13Options() {
+      const b1 = document.getElementById('ec-13-b1');
+      const b2 = document.getElementById('ec-13-b2');
+      const b3 = document.getElementById('ec-13-b3');
+      const mult = document.getElementById('ec-13-mult');
+      const tol = document.getElementById('ec-13-tol');
+      if (!b1) return;
+
+      b1.innerHTML = COLOR_DIGITS.slice(1).map(d => `<option value="${d.val}" ${d.val === 2 ? 'selected' : ''}>${d.label}</option>`).join('');
+      b2.innerHTML = COLOR_DIGITS.map(d => `<option value="${d.val}" ${d.val === 2 ? 'selected' : ''}>${d.label}</option>`).join('');
+      b3.innerHTML = `<option value="-1">بلا (4 ألوان)</option>` + COLOR_DIGITS.map(d => `<option value="${d.val}">${d.label}</option>`).join('');
+      mult.innerHTML = COLOR_MULTS.map(m => `<option value="${m.val}" ${m.val === 10 ? 'selected' : ''}>${m.label}</option>`).join('');
+      tol.innerHTML = COLOR_TOLS.map(t => `<option value="${t.val}" ${t.val === 5 ? 'selected' : ''}>${t.label}</option>`).join('');
+    }
+
+    function updateCalc13() {
+      const d1 = parseInt(document.getElementById('ec-13-b1').value, 10) || 2;
+      const d2 = parseInt(document.getElementById('ec-13-b2').value, 10) || 0;
+      const d3 = parseInt(document.getElementById('ec-13-b3').value, 10);
+      const mult = parseFloat(document.getElementById('ec-13-mult').value) || 1;
+      const tol = parseFloat(document.getElementById('ec-13-tol').value) || 5;
+
+      const base = d3 >= 0 ? (d1 * 100 + d2 * 10 + d3) : (d1 * 10 + d2);
+      const ohm = base * mult;
+      const e24 = findNearestE24(ohm);
+
+      document.getElementById('ec-13-res').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-xs text-slate-500">القيمة المحسوبة</div><div class="text-lg font-mono-num font-extrabold text-cyan-600 dark:text-cyan-400 mt-1" dir="ltr">${formatSi(ohm, 'Ω')}</div></div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-xs text-slate-500">نسبة التسامح</div><div class="text-lg font-mono-num font-extrabold text-amber-500 mt-1" dir="ltr">±${tol}%</div></div>
+          <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center"><div class="text-xs text-emerald-600 dark:text-emerald-400">أقرب E24</div><div class="text-lg font-mono-num font-extrabold text-emerald-600 dark:text-emerald-400 mt-1" dir="ltr">${formatSi(e24, 'Ω')}</div></div>
+        </div>
+      `;
+    }
+
+    function updateCalc14() {
+      const f = Math.max(1, parseFloat(document.getElementById('ec-14-f').value) || 1000);
+      const r = Math.max(0, parseFloat(document.getElementById('ec-14-r').value) || 0);
+      const l = Math.max(0, (parseFloat(document.getElementById('ec-14-l').value) || 0) * 1e-3);
+      const c = Math.max(1e-12, (parseFloat(document.getElementById('ec-14-c').value) || 1) * 1e-6);
+
+      const xl = 2 * Math.PI * f * l;
+      const xc = 1 / (2 * Math.PI * f * c);
+      const z = Math.sqrt(r * r + Math.pow(xl - xc, 2));
+      const f0 = l > 0 ? 1 / (2 * Math.PI * Math.sqrt(l * c)) : 0;
+
+      document.getElementById('ec-14-res').innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-[11px] text-slate-500">X_L</div><div class="font-mono-num font-extrabold text-amber-500" dir="ltr">${formatSi(xl, 'Ω')}</div></div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-[11px] text-slate-500">X_C</div><div class="font-mono-num font-extrabold text-cyan-500" dir="ltr">${formatSi(xc, 'Ω')}</div></div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-[11px] text-slate-500">المعاوقة Z</div><div class="font-mono-num font-extrabold text-emerald-500" dir="ltr">${formatSi(z, 'Ω')}</div></div>
+          <div class="p-3 rounded-2xl bg-violet-500/10 border border-violet-500/30 text-center"><div class="text-[11px] text-violet-500">الرنين f_0</div><div class="font-mono-num font-extrabold text-violet-500" dir="ltr">${f0 > 0 ? formatSi(f0, 'Hz') : '—'}</div></div>
+        </div>
+      `;
+    }
+
+    function updateCalc15() {
+      const bits = parseInt(document.getElementById('ec-15-bits').value, 10) || 12;
+      const vref = Math.max(0.1, parseFloat(document.getElementById('ec-15-vref').value) || 3.3);
+      const maxSteps = Math.pow(2, bits);
+      const raw = Math.max(0, Math.min(maxSteps - 1, parseInt(document.getElementById('ec-15-raw').value, 10) || 0));
+      const stepV = vref / maxSteps;
+      const vMeas = (raw / maxSteps) * vref;
+
+      document.getElementById('ec-15-res').innerHTML = `
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-[11px] text-slate-500">الخطوة Step</div><div class="font-mono-num font-extrabold text-cyan-500" dir="ltr">${formatSi(stepV, 'V')}</div></div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-[11px] text-slate-500">الجهد المقابل</div><div class="font-mono-num font-extrabold text-emerald-500" dir="ltr">${vMeas.toFixed(3)} V</div></div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-[11px] text-slate-500">المدى الرقمي</div><div class="font-mono-num font-bold text-amber-500" dir="ltr">0 .. ${maxSteps - 1}</div></div>
+        </div>
+      `;
+    }
+
+    function updateCalc16() {
+      const vin = Math.max(1, parseFloat(document.getElementById('ec-16-vin').value) || 12);
+      const vout = Math.max(0.5, Math.min(vin - 0.5, parseFloat(document.getElementById('ec-16-vout').value) || 5));
+      const iout = Math.max(0.1, parseFloat(document.getElementById('ec-16-iout').value) || 2);
+      const fsw = Math.max(10, (parseFloat(document.getElementById('ec-16-fsw').value) || 100) * 1000);
+      const dv = Math.max(1, (parseFloat(document.getElementById('ec-16-dv').value) || 50) / 1000);
+
+      const duty = vout / vin;
+      const di = 0.3 * iout;
+      const lReq = ((vin - vout) * duty) / (fsw * di);
+      const cReq = di / (8 * fsw * dv);
+
+      document.getElementById('ec-16-res').innerHTML = `
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-[11px] text-slate-500">Duty Cycle</div><div class="font-mono-num font-extrabold text-cyan-500" dir="ltr">${(duty * 100).toFixed(1)}%</div></div>
+          <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center"><div class="text-[11px] text-emerald-500">الملف L المقترح</div><div class="font-mono-num font-extrabold text-emerald-500" dir="ltr">${formatSi(lReq, 'H')}</div></div>
+          <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-center"><div class="text-[11px] text-amber-500">المكثف C المقترح</div><div class="font-mono-num font-extrabold text-amber-500" dir="ltr">${formatSi(cReq, 'F')}</div></div>
+        </div>
+      `;
+    }
+
+    function updateCalc1(fromCurrent = false) {
+      const v = parseFloat(document.getElementById('ec-1-v').value) || 0;
+      let r = Math.max(0.1, parseFloat(document.getElementById('ec-1-r').value) || 0.1);
+      const iInput = parseFloat(document.getElementById('ec-1-i').value);
+      let iAmp = v / r;
+      if (fromCurrent && !isNaN(iInput) && iInput > 0) {
+        iAmp = iInput / 1000;
+        r = Math.max(0.1, v / iAmp);
+        document.getElementById('ec-1-r').value = r.toFixed(1);
+      }
+      const p = v * iAmp;
+      const safeP = p * 2;
+      let recW = '0.25 W';
+      if (safeP > 2) recW = '5 W';
+      else if (safeP > 1) recW = '2 W';
+      else if (safeP > 0.5) recW = '1 W';
+      else if (safeP > 0.25) recW = '0.5 W';
+
+      document.getElementById('ec-1-res').innerHTML = `
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-[11px] text-slate-500">التيار I</div><div class="font-mono-num font-extrabold text-cyan-600 dark:text-cyan-400" dir="ltr">${formatSi(iAmp, 'A')}</div></div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-[11px] text-slate-500">القدرة P</div><div class="font-mono-num font-extrabold text-rose-500" dir="ltr">${formatSi(p, 'W')}</div></div>
+          <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center"><div class="text-[11px] text-emerald-600 dark:text-emerald-400">القدرة الآمنة (×2)</div><div class="font-mono-num font-extrabold text-emerald-600 dark:text-emerald-400" dir="ltr">${recW}</div></div>
+        </div>
+      `;
+    }
+
+    function updateCalc2() {
+      const type = document.getElementById('ec-2-type').value;
+      const vals = document.getElementById('ec-2-vals').value.split(',').map(v => parseFloat(v.trim())).filter(n => !isNaN(n) && n > 0);
+      if (!vals.length) return;
+      const sum = vals.reduce((a, b) => a + b, 0);
+      const par = 1 / vals.reduce((a, b) => a + 1 / b, 0);
+      const series = type === 'C' ? par : sum;
+      const parallel = type === 'C' ? sum : par;
+      const unit = type === 'R' ? 'Ω' : type === 'C' ? 'µF' : 'mH';
+      document.getElementById('ec-2-res').innerHTML = `
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated"><div class="text-xs text-slate-500">التوالي (Series)</div><div class="text-lg font-mono-num font-extrabold text-cyan-600 dark:text-cyan-400 mt-1" dir="ltr">${type === 'R' ? formatSi(series, 'Ω') : series.toFixed(2) + ' ' + unit}</div></div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated"><div class="text-xs text-slate-500">التوازي (Parallel)</div><div class="text-lg font-mono-num font-extrabold text-emerald-600 dark:text-emerald-400 mt-1" dir="ltr">${type === 'R' ? formatSi(parallel, 'Ω') : parallel.toFixed(2) + ' ' + unit}</div></div>
+        </div>
+      `;
+    }
+
+    function updateCalc3() {
+      const vin = parseFloat(document.getElementById('ec-3-vin').value) || 0;
+      const r1 = Math.max(0.1, parseFloat(document.getElementById('ec-3-r1').value) || 1);
+      const r2 = Math.max(0.1, parseFloat(document.getElementById('ec-3-r2').value) || 1);
+      const rl = parseFloat(document.getElementById('ec-3-rl').value);
+      const vNoLoad = vin * (r2 / (r1 + r2));
+      let vLoaded = vNoLoad;
+      if (!isNaN(rl) && rl > 0) {
+        const req = (r2 * rl) / (r2 + rl);
+        vLoaded = vin * (req / (r1 + req));
+      }
+      document.getElementById('ec-3-res').innerHTML = `
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated"><div class="text-xs text-slate-500">الخرج بدون حمل</div><div class="text-lg font-mono-num font-extrabold text-cyan-600 dark:text-cyan-400 mt-1" dir="ltr">${vNoLoad.toFixed(2)} V</div></div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated"><div class="text-xs text-slate-500">الخرج مع الحمل R_L</div><div class="text-lg font-mono-num font-extrabold text-emerald-600 dark:text-emerald-400 mt-1" dir="ltr">${vLoaded.toFixed(2)} V</div></div>
+        </div>
+      `;
+    }
+
+    function updateCalc4() {
+      const vs = parseFloat(document.getElementById('ec-4-vs').value) || 0;
+      const vf = Math.max(0.1, parseFloat(document.getElementById('ec-4-vf').value) || 2);
+      const ifMa = Math.max(0.1, parseFloat(document.getElementById('ec-4-if').value) || 15);
+      const n = Math.max(1, parseInt(document.getElementById('ec-4-n').value) || 1);
+      const vTotal = vf * n;
+      if (vs <= vTotal) {
+        document.getElementById('ec-4-res').innerHTML = `<div class="p-3 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-bold">جهد المصدر (${vs}V) أقل من أو يساوي جهد الدايودات (${vTotal.toFixed(1)}V).</div>`;
+        return;
+      }
+      const rExact = (vs - vTotal) / (ifMa / 1000);
+      const rStd = findNextSafeE24(rExact);
+      const iActual = ((vs - vTotal) / rStd) * 1000;
+      const pwr = (vs - vTotal) * (iActual / 1000);
+      document.getElementById('ec-4-res').innerHTML = `
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-[11px] text-slate-500">المحسوبة</div><div class="font-mono-num font-bold text-cyan-600 dark:text-cyan-400" dir="ltr">${rExact.toFixed(1)} Ω</div></div>
+          <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center"><div class="text-[11px] text-emerald-600 dark:text-emerald-400">القياسية الآمنة E24</div><div class="font-mono-num font-extrabold text-emerald-600 dark:text-emerald-400" dir="ltr">${formatSi(rStd, 'Ω')}</div></div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-[11px] text-slate-500">القدرة المبددة</div><div class="font-mono-num font-bold text-amber-500" dir="ltr">${formatSi(pwr, 'W')}</div></div>
+        </div>
+      `;
+    }
+
+    function updateCalc5() {
+      const vin = parseFloat(document.getElementById('ec-5-vin').value) || 12;
+      const vz = Math.max(0.1, parseFloat(document.getElementById('ec-5-vz').value) || 5.1);
+      const il = Math.max(0, parseFloat(document.getElementById('ec-5-il').value) || 20);
+      if (vin > vz) {
+        const rs = (vin - vz) / ((il + 5) / 1000);
+        const rsStd = findNearestE24(rs);
+        const pz = vz * ((vin - vz) / rsStd);
+        document.getElementById('ec-5-zener').innerHTML = `<div>R_s = <strong class="font-mono-num text-cyan-500" dir="ltr">${formatSi(rsStd, 'Ω')}</strong> | P_Z(max) = <strong class="font-mono-num text-rose-500" dir="ltr">${formatSi(pz, 'W')}</strong></div>`;
+      } else {
+        document.getElementById('ec-5-zener').innerHTML = `<div class="text-rose-500">يجب أن يكون Vin أكبر من Vz.</div>`;
+      }
+      const vrms = parseFloat(document.getElementById('ec-5-vrms').value) || 12;
+      const ima = Math.max(0, parseFloat(document.getElementById('ec-5-ima').value) || 200);
+      const cuf = Math.max(0.1, parseFloat(document.getElementById('ec-5-cuf').value) || 1000);
+      const vpeak = Math.max(0, vrms * Math.SQRT2 - 1.4);
+      const ripple = (ima / 1000) / (100 * (cuf * 1e-6));
+      document.getElementById('ec-5-cap').innerHTML = `<div>V_peak = <strong class="font-mono-num text-cyan-500" dir="ltr">${vpeak.toFixed(2)} V</strong> | ΔV_pp = <strong class="font-mono-num text-emerald-500" dir="ltr">${ripple.toFixed(2)} V</strong></div>`;
+    }
+
+    function updateCalc6() {
+      const r = Math.max(0.1, parseFloat(document.getElementById('ec-6-r').value) || 1000);
+      const c = Math.max(1e-12, (parseFloat(document.getElementById('ec-6-c').value) || 159) * 1e-9);
+      const l = Math.max(0, (parseFloat(document.getElementById('ec-6-l').value) || 10) * 1e-3);
+      const tauRc = r * c;
+      const tauRl = l / r;
+      const fc = 1 / (2 * Math.PI * r * c);
+      document.getElementById('ec-6-res').innerHTML = `
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-[11px] text-slate-500">τ_RC</div><div class="font-mono-num font-extrabold text-cyan-600 dark:text-cyan-400" dir="ltr">${formatSi(tauRc, 's')}</div></div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-[11px] text-slate-500">τ_RL</div><div class="font-mono-num font-extrabold text-amber-500" dir="ltr">${formatSi(tauRl, 's')}</div></div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-[11px] text-slate-500">تردد القطع f_c</div><div class="font-mono-num font-extrabold text-emerald-600 dark:text-emerald-400" dir="ltr">${formatSi(fc, 'Hz')}</div></div>
+        </div>
+      `;
+    }
+
+    function updateCalc7() {
+      const r1 = Math.max(0.1, (parseFloat(document.getElementById('ec-7-r1').value) || 10) * 1000);
+      const r2 = Math.max(0.1, (parseFloat(document.getElementById('ec-7-r2').value) || 10) * 1000);
+      const c = Math.max(1e-9, (parseFloat(document.getElementById('ec-7-c').value) || 10) * 1e-6);
+      const th = 0.693 * (r1 + r2) * c;
+      const tl = 0.693 * r2 * c;
+      const f = 1 / (th + tl);
+      const duty = (th / (th + tl)) * 100;
+      const tMono = 1.1 * r1 * c;
+      document.getElementById('ec-7-res').innerHTML = `
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-[11px] text-slate-500">التردد Astable</div><div class="font-mono-num font-extrabold text-cyan-600 dark:text-cyan-400" dir="ltr">${formatSi(f, 'Hz')}</div></div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-[11px] text-slate-500">Duty Cycle</div><div class="font-mono-num font-extrabold text-emerald-600 dark:text-emerald-400" dir="ltr">${duty.toFixed(1)}%</div></div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-[11px] text-slate-500">Monostable T</div><div class="font-mono-num font-extrabold text-amber-500" dir="ltr">${formatSi(tMono, 's')}</div></div>
+        </div>
+      `;
+    }
+
+    function updateCalc8() {
+      const ic = Math.max(0.1, parseFloat(document.getElementById('ec-8-ic').value) || 200);
+      const hfe = Math.max(1, parseFloat(document.getElementById('ec-8-hfe').value) || 100);
+      const vd = parseFloat(document.getElementById('ec-8-vd').value) || 5;
+      const sf = Math.max(1, parseFloat(document.getElementById('ec-8-sf').value) || 3);
+      const ib = (ic / hfe) * sf;
+      const rb = vd > 0.7 ? (vd - 0.7) / (ib / 1000) : 0;
+      const rbStd = findNearestE24(rb);
+      document.getElementById('ec-8-res').innerHTML = `
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-[11px] text-slate-500">تيار القاعدة I_B</div><div class="font-mono-num font-extrabold text-cyan-600 dark:text-cyan-400" dir="ltr">${ib.toFixed(2)} mA</div></div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated text-center"><div class="text-[11px] text-slate-500">R_B المحسوبة</div><div class="font-mono-num font-bold text-amber-500" dir="ltr">${formatSi(rb, 'Ω')}</div></div>
+          <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center"><div class="text-[11px] text-emerald-600 dark:text-emerald-400">E24 المقترحة</div><div class="font-mono-num font-extrabold text-emerald-600 dark:text-emerald-400" dir="ltr">${formatSi(rbStd, 'Ω')}</div></div>
+        </div>
+      `;
+    }
+
+    function updateCalc9() {
+      const id = parseFloat(document.getElementById('ec-9-id').value) || 8;
+      const rds = Math.max(0, (parseFloat(document.getElementById('ec-9-rds').value) || 25) / 1000);
+      const vg = parseFloat(document.getElementById('ec-9-vg').value) || 5;
+      const rg = Math.max(0.1, parseFloat(document.getElementById('ec-9-rg').value) || 47);
+      const pCond = id * id * rds;
+      const igPeak = (vg / rg) * 1000;
+      document.getElementById('ec-9-res').innerHTML = `
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated"><div class="text-xs text-slate-500">الخسائر التوصيلية P_cond</div><div class="text-lg font-mono-num font-extrabold text-rose-500 mt-1" dir="ltr">${formatSi(pCond, 'W')}</div></div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated"><div class="text-xs text-slate-500">ذروة تيار البوابة I_G</div><div class="text-lg font-mono-num font-extrabold text-cyan-600 dark:text-cyan-400 mt-1" dir="ltr">${igPeak.toFixed(1)} mA</div></div>
+        </div>
+      `;
+    }
+
+    function updateCalc10() {
+      const vin = parseFloat(document.getElementById('ec-10-vin').value) || 14;
+      const iout = Math.max(0, (parseFloat(document.getElementById('ec-10-iout').value) || 500) / 1000);
+      const r1 = Math.max(1, parseFloat(document.getElementById('ec-10-r1').value) || 240);
+      const r2 = Math.max(0, parseFloat(document.getElementById('ec-10-r2').value) || 720);
+      const vout = 1.25 * (1 + r2 / r1);
+      const pHeat = Math.max(0, (vin - vout) * iout);
+      document.getElementById('ec-10-res').innerHTML = `
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated"><div class="text-xs text-slate-500">جهد الخرج V_out</div><div class="text-lg font-mono-num font-extrabold text-cyan-600 dark:text-cyan-400 mt-1" dir="ltr">${vout.toFixed(2)} V</div></div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated"><div class="text-xs text-slate-500">القدرة الحرارية P_heat</div><div class="text-lg font-mono-num font-extrabold text-rose-500 mt-1" dir="ltr">${formatSi(pHeat, 'W')}</div></div>
+        </div>
+      `;
+    }
+
+    function updateCalc11() {
+      const mode = document.getElementById('ec-11-mode').value;
+      const vin = parseFloat(document.getElementById('ec-11-vin').value) || 0.5;
+      const rin = Math.max(0.1, parseFloat(document.getElementById('ec-11-rin').value) || 10000);
+      const rf = Math.max(0, parseFloat(document.getElementById('ec-11-rf').value) || 47000);
+      const av = mode === 'noninv' ? 1 + rf / rin : -rf / rin;
+      const vout = vin * av;
+      document.getElementById('ec-11-res').innerHTML = `
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated"><div class="text-xs text-slate-500">الكسب الجهدي A_v</div><div class="text-lg font-mono-num font-extrabold text-cyan-600 dark:text-cyan-400 mt-1" dir="ltr">${av.toFixed(2)}×</div></div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-circuit-darkElevated"><div class="text-xs text-slate-500">جهد الخرج النظري V_out</div><div class="text-lg font-mono-num font-extrabold text-emerald-600 dark:text-emerald-400 mt-1" dir="ltr">${vout.toFixed(2)} V</div></div>
+        </div>
+      `;
+    }
+
+    function updateCalc12() {
+      const amp = Math.max(0.01, parseFloat(document.getElementById('ec-12-i').value) || 2);
+      const oz = Math.max(0.5, parseFloat(document.getElementById('ec-12-oz').value) || 1);
+      const dt = Math.max(1, parseFloat(document.getElementById('ec-12-dt').value) || 10);
+      const areaMil2 = Math.pow(amp / (0.048 * Math.pow(dt, 0.44)), 1 / 0.725);
+      const wMil = areaMil2 / (oz * 1.378);
+      const wMm = wMil * 0.0254;
+      document.getElementById('ec-12-pcb').innerHTML = `العرض: <span class="font-mono-num text-amber-500" dir="ltr">${wMm.toFixed(2)} mm (${wMil.toFixed(1)} mil)</span>`;
+
+      const ta = parseFloat(document.getElementById('ec-12-ta').value) || 25;
+      const p = Math.max(0, parseFloat(document.getElementById('ec-12-p').value) || 4.5);
+      const rth = Math.max(0, parseFloat(document.getElementById('ec-12-rth').value) || 18);
+      const tj = ta + p * rth;
+      document.getElementById('ec-12-tj').innerHTML = `T_J = <span class="font-mono-num ${tj > 125 ? 'text-rose-500' : 'text-emerald-500'}" dir="ltr">${tj.toFixed(1)} °C</span>`;
+
+      const mah = Math.max(0, parseFloat(document.getElementById('ec-12-mah').value) || 2500);
+      const ma = Math.max(0.1, parseFloat(document.getElementById('ec-12-ma').value) || 250);
+      const eff = Math.max(1, Math.min(100, parseFloat(document.getElementById('ec-12-eff').value) || 85)) / 100;
+      const hrs = (mah / ma) * eff;
+      document.getElementById('ec-12-bat').innerHTML = `الزمن التقديري: <span class="font-mono-num text-emerald-500" dir="ltr">${hrs.toFixed(2)} Hours</span>`;
+    }
+
+    let simTimer = null;
+    let simPhase = 0;
+
+    function selectSimCircuit(circuitId) {
+      appState.simCircuit = circuitId;
+      playTone(560, 0.05, 'sine', 0.04);
+
+      document.querySelectorAll('.sim-circuit-tab').forEach(btn => {
+        const isCurrent = btn.id === `sim-circuit-btn-${circuitId}`;
+        btn.className = `sim-circuit-tab px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+          isCurrent
+            ? 'bg-gradient-to-r from-cyan-600 to-teal-600 text-white shadow-sm'
+            : 'bg-slate-100 dark:bg-circuit-darkElevated text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700/80'
+        }`;
+      });
+
+      if (simTimer) {
+        clearInterval(simTimer);
+        simTimer = null;
+      }
+
+      renderSimControls();
+      renderSimulation();
+
+      simTimer = setInterval(() => {
+        if (document.getElementById('tab-simulator').classList.contains('hidden')) return;
+        simPhase += 0.25;
+        renderSimulation();
+      }, 90);
+    }
+
+    function renderSimControls() {
+      const box = document.getElementById('sim-controls-container');
+      if (!box) return;
+      const id = appState.simCircuit;
+      const s = appState.simState;
+
+      if (id === 1) {
+        box.innerHTML = `
+          <div class="flex items-center justify-between bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+            <span class="text-xs font-bold">مفتاح الدائرة:</span>
+            <button onclick="appState.simState.ledSwitch = !appState.simState.ledSwitch; playTone(620, 0.05); renderSimControls(); renderSimulation();"
+              class="px-4 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${s.ledSwitch ? 'bg-emerald-500 text-white' : 'bg-slate-700 text-slate-200'}">
+              ${s.ledSwitch ? 'مغلق (ON)' : 'مفتوح (OFF)'}
+            </button>
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-bold">المقاومة المتغيرة:</span>
+              <span id="sim-lbl-pot" class="font-mono-num text-cyan-500 font-bold" dir="ltr">${s.ledPotOhm} Ω</span>
+            </div>
+            <input type="range" min="100" max="2000" step="10" value="${s.ledPotOhm}"
+              oninput="appState.simState.ledPotOhm = Number(this.value); document.getElementById('sim-lbl-pot').textContent = this.value + ' Ω'; renderSimulation();"
+              class="circuit-slider w-full" />
+          </div>
+        `;
+      } else if (id === 2) {
+        box.innerHTML = `
+          <div class="sm:col-span-2 bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-bold">شدة الإضاءة المحيطة على الحساس LDR:</span>
+              <span id="sim-lbl-ldr" class="font-mono-num text-cyan-500 font-bold" dir="ltr">${s.ldrLightPct}%</span>
+            </div>
+            <input type="range" min="0" max="100" step="1" value="${s.ldrLightPct}"
+              oninput="appState.simState.ldrLightPct = Number(this.value); document.getElementById('sim-lbl-ldr').textContent = this.value + '%'; renderSimulation();"
+              class="circuit-slider w-full" />
+          </div>
+        `;
+      } else if (id === 3) {
+        box.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-bold">المقاومة R2 (kΩ):</span>
+              <span id="sim-lbl-r2" class="font-mono-num text-amber-500 font-bold" dir="ltr">${s.f555R2k} kΩ</span>
+            </div>
+            <input type="range" min="5" max="100" step="1" value="${s.f555R2k}"
+              oninput="appState.simState.f555R2k = Number(this.value); document.getElementById('sim-lbl-r2').textContent = this.value + ' kΩ'; renderSimulation();"
+              class="circuit-slider w-full" />
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-bold">المكثف C (µF):</span>
+              <span id="sim-lbl-c" class="font-mono-num text-cyan-500 font-bold" dir="ltr">${s.f555CuF} µF</span>
+            </div>
+            <input type="range" min="1" max="22" step="0.5" value="${s.f555CuF}"
+              oninput="appState.simState.f555CuF = Number(this.value); document.getElementById('sim-lbl-c').textContent = this.value + ' µF'; renderSimulation();"
+              class="circuit-slider w-full" />
+          </div>
+        `;
+      } else if (id === 4) {
+        box.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-bold">جهد الدخل Vin:</span>
+              <span id="sim-lbl-vin" class="font-mono-num text-cyan-500 font-bold" dir="ltr">${s.divVin} V</span>
+            </div>
+            <input type="range" min="5" max="24" step="1" value="${s.divVin}"
+              oninput="appState.simState.divVin = Number(this.value); document.getElementById('sim-lbl-vin').textContent = this.value + ' V'; renderSimulation();"
+              class="circuit-slider w-full" />
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-bold">المقاومة السفلية R2 (kΩ):</span>
+              <span id="sim-lbl-divr2" class="font-mono-num text-emerald-500 font-bold" dir="ltr">${s.divR2k} kΩ</span>
+            </div>
+            <input type="range" min="1" max="20" step="0.5" value="${s.divR2k}"
+              oninput="appState.simState.divR2k = Number(this.value); document.getElementById('sim-lbl-divr2').textContent = this.value + ' kΩ'; renderSimulation();"
+              class="circuit-slider w-full" />
+          </div>
+        `;
+      } else if (id === 5) {
+        box.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-bold">جهد البوابة V_GS:</span>
+              <span id="sim-lbl-vgs" class="font-mono-num text-cyan-500 font-bold" dir="ltr">${s.mosVgs} V</span>
+            </div>
+            <input type="range" min="0" max="10" step="0.5" value="${s.mosVgs}"
+              oninput="appState.simState.mosVgs = Number(this.value); document.getElementById('sim-lbl-vgs').textContent = this.value + ' V'; renderSimulation();"
+              class="circuit-slider w-full" />
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-bold">تيار الحمل I_D (A):</span>
+              <span id="sim-lbl-mosid" class="font-mono-num text-amber-500 font-bold" dir="ltr">${s.mosId} A</span>
+            </div>
+            <input type="range" min="0.5" max="10" step="0.5" value="${s.mosId}"
+              oninput="appState.simState.mosId = Number(this.value); document.getElementById('sim-lbl-mosid').textContent = this.value + ' A'; renderSimulation();"
+              class="circuit-slider w-full" />
+          </div>
+        `;
+      } else if (id === 6) {
+        box.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-bold">جهد الدخل Vin:</span>
+              <span id="sim-lbl-regvin" class="font-mono-num text-cyan-500 font-bold" dir="ltr">${s.regVin} V</span>
+            </div>
+            <input type="range" min="7" max="24" step="0.5" value="${s.regVin}"
+              oninput="appState.simState.regVin = Number(this.value); document.getElementById('sim-lbl-regvin').textContent = this.value + ' V'; renderSimulation();"
+              class="circuit-slider w-full" />
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-bold">تيار الحمل I_out (mA):</span>
+              <span id="sim-lbl-regi" class="font-mono-num text-rose-500 font-bold" dir="ltr">${s.regIout} mA</span>
+            </div>
+            <input type="range" min="50" max="1500" step="50" value="${s.regIout}"
+              oninput="appState.simState.regIout = Number(this.value); document.getElementById('sim-lbl-regi').textContent = this.value + ' mA'; renderSimulation();"
+              class="circuit-slider w-full" />
+          </div>
+        `;
+      }
+    }
+
+    function renderOscilloscope(mode, params) {
+      const scopeSvg = document.getElementById('sim-oscilloscope-svg');
+      const scopeLbl = document.getElementById('sim-scope-label');
+      if (!scopeSvg) return;
+
+      let pathD = '';
+      let strokeColor = '#22d3ee';
+      const w = 320;
+      const h = 120;
+      const midY = 60;
+
+      if (mode === 'square') {
+        scopeLbl.textContent = `555 OUT | ${params.freq.toFixed(1)} Hz`;
+        strokeColor = '#10b981';
+        const periodPx = Math.max(24, Math.min(140, 180 / Math.max(0.5, params.freq)));
+        const highPx = periodPx * (params.duty / 100);
+        let x = 0;
+        let first = true;
+        while (x < w) {
+          const yHigh = 22;
+          const yLow = 98;
+          const tLocal = (x + simPhase * 12) % periodPx;
+          const y = tLocal < highPx ? yHigh : yLow;
+          pathD += `${first ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)} `;
+          first = false;
+          x += 4;
+        }
+      } else if (mode === 'dc') {
+        scopeLbl.textContent = `DC LEVEL: ${params.v.toFixed(2)} V`;
+        strokeColor = '#38bdf8';
+        const norm = Math.max(0.08, Math.min(0.92, params.v / Math.max(5, params.maxV || 12)));
+        const y = h - norm * (h - 24) - 12;
+        pathD = `M 0 ${y.toFixed(1)} L ${w} ${y.toFixed(1)}`;
+      } else {
+        scopeLbl.textContent = `SIGNAL: ${params.label || 'LIVE'}`;
+        strokeColor = '#f59e0b';
+        const amp = Math.max(8, Math.min(36, params.amp || 22));
+        let pts = [];
+        for (let x = 0; x <= w; x += 6) {
+          const y = midY - Math.sin(x * 0.05 + simPhase) * amp;
+          pts.push(`${x === 0 ? 'M' : 'L'} ${x} ${y.toFixed(1)}`);
+        }
+        pathD = pts.join(' ');
+      }
+
+      scopeSvg.innerHTML = `
+        <line x1="0" y1="30" x2="${w}" y2="30" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="0" y1="60" x2="${w}" y2="60" stroke="#334155" stroke-width="1"/>
+        <line x1="0" y1="90" x2="${w}" y2="90" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
+        <path d="${pathD}" fill="none" stroke="${strokeColor}" stroke-width="2.5"/>
+      `;
+    }
+
+    function renderSimulation() {
+      const svg = document.getElementById('sim-svg-stage');
+      const titleEl = document.getElementById('sim-circuit-title');
+      const statusEl = document.getElementById('sim-circuit-status');
+      const dmmV = document.getElementById('sim-dmm-v');
+      const dmmI = document.getElementById('sim-dmm-i');
+      const dmmP = document.getElementById('sim-dmm-p');
+      const analysisEl = document.getElementById('sim-analysis-text');
+      if (!svg) return;
+
+      const id = appState.simCircuit;
+      const s = appState.simState;
+
+      if (id === 1) {
+        titleEl.textContent = 'الدائرة 1: التحكم بشدة إضاءة LED عبر مقاومة متغيرة (9V)';
+        const isOn = s.ledSwitch;
+        const r = s.ledPotOhm;
+        const iMa = isOn ? ((9 - 2.0) / r) * 1000 : 0;
+        const vLed = isOn ? 2.0 : 0;
+        const pMw = isOn ? 9 * iMa : 0;
+        const glow = Math.min(1, Math.max(0.1, iMa / 25));
+
+        dmmV.textContent = `${vLed.toFixed(2)} V`;
+        dmmI.textContent = `${iMa.toFixed(1)} mA`;
+        dmmP.textContent = `${pMw.toFixed(1)} mW`;
+
+        statusEl.className = isOn
+          ? 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500'
+          : 'px-3 py-1 rounded-full text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-500';
+        statusEl.textContent = isOn ? 'الحالة: نشطة' : 'الحالة: مفتوحة';
+        analysisEl.textContent = isOn
+          ? `التيار الفعلي ${iMa.toFixed(1)} mA والقدرة ${pMw.toFixed(1)} mW.`
+          : 'المفتاح مفتوح ولا يمر تيار في الدائرة.';
+
+        renderOscilloscope('dc', { v: vLed, maxV: 9 });
+
+        svg.innerHTML = `
+          <rect x="45" y="95" width="46" height="90" rx="8" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+          <text x="68" y="145" text-anchor="middle" fill="#22d3ee" font-size="13" font-weight="bold" font-family="JetBrains Mono">9V</text>
+          <polyline points="68,95 68,48 145,48" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <line x1="145" y1="48" x2="200" y2="${isOn ? '48' : '26'}" stroke="#f59e0b" stroke-width="3"/>
+          <line x1="200" y1="48" x2="435" y2="48" stroke="#38bdf8" stroke-width="2.5"/>
+          <line x1="435" y1="48" x2="435" y2="112" stroke="#38bdf8" stroke-width="2.5"/>
+          ${isOn ? `<circle cx="435" cy="135" r="${22 + glow * 14}" fill="#10b981" fill-opacity="${glow * 0.4}"/>` : ''}
+          <polygon points="417,112 453,112 435,146" fill="${isOn ? '#10b981' : '#334155'}"/>
+          <line x1="417" y1="146" x2="453" y2="146" stroke="${isOn ? '#10b981' : '#475569'}" stroke-width="3"/>
+          <polyline points="435,146 435,235 68,235 68,185" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          ${isOn ? `<polyline points="68,95 68,48 435,48 435,235 68,235 68,185" fill="none" stroke="#10b981" stroke-width="2" class="electron-flow"/>` : ''}
+        `;
+      } else if (id === 2) {
+        titleEl.textContent = 'الدائرة 2: إضاءة ليلية تلقائية (LDR + BJT NPN)';
+        const light = s.ldrLightPct;
+        const rLdr = Math.round(1000 + Math.pow((100 - light) / 100, 2) * 75000);
+        const vBase = 9 * (rLdr / (rLdr + 10000));
+        const isLedOn = vBase >= 0.75;
+        const icMa = isLedOn ? 18.0 : 0.0;
+
+        dmmV.textContent = `${vBase.toFixed(2)} V`;
+        dmmI.textContent = `${icMa.toFixed(1)} mA`;
+        dmmP.textContent = `${(9 * icMa).toFixed(1)} mW`;
+
+        statusEl.className = isLedOn
+          ? 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500'
+          : 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-500';
+        statusEl.textContent = isLedOn ? '🌙 ليل: المصباح يعمل' : '☀️ نهار: المصباح مطفأ';
+        analysisEl.textContent = `مقاومة LDR = ${formatSi(rLdr, 'Ω')} وجهد القاعدة Vb = ${vBase.toFixed(2)}V.`;
+
+        renderOscilloscope('dc', { v: vBase, maxV: 9 });
+
+        svg.innerHTML = `
+          <text x="45" y="34" fill="#22d3ee" font-size="13" font-family="JetBrains Mono">+9V</text>
+          <line x1="45" y1="44" x2="465" y2="44" stroke="#ef4444" stroke-width="2.5"/>
+          <rect x="135" y="75" width="20" height="40" fill="#f59e0b" rx="3"/>
+          <text x="90" y="100" fill="#fbbf24" font-size="11" font-family="JetBrains Mono">10kΩ</text>
+          <circle cx="145" cy="180" r="22" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+          <text x="145" y="184" text-anchor="middle" fill="#22d3ee" font-size="11" font-family="JetBrains Mono">LDR</text>
+          <line x1="145" y1="44" x2="145" y2="75" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="145" y1="115" x2="145" y2="158" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="145" y1="202" x2="145" y2="245" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="145" y1="138" x2="310" y2="138" stroke="#10b981" stroke-width="2"/>
+          ${isLedOn ? `<circle cx="335" cy="88" r="26" fill="#fde047" fill-opacity="0.4"/>` : ''}
+          <polygon points="323,70 347,70 335,96" fill="${isLedOn ? '#fde047' : '#334155'}"/>
+          <line x1="335" y1="44" x2="335" y2="70" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="335" y1="96" x2="335" y2="245" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="45" y1="245" x2="465" y2="245" stroke="#94a3b8" stroke-width="2.5"/>
+        `;
+      } else if (id === 3) {
+        titleEl.textContent = 'الدائرة 3: مولد نبضات NE555 Astable + راسم إشارة';
+        const r1 = s.f555R1k * 1000;
+        const r2 = s.f555R2k * 1000;
+        const c = s.f555CuF * 1e-6;
+        const th = 0.693 * (r1 + r2) * c;
+        const tl = 0.693 * r2 * c;
+        const freq = 1 / (th + tl);
+        const duty = (th / (th + tl)) * 100;
+        const isHigh = Math.sin(simPhase * 2) >= 0;
+
+        dmmV.textContent = isHigh ? '8.20 V' : '0.10 V';
+        dmmI.textContent = isHigh ? '14.5 mA' : '0.0 mA';
+        dmmP.textContent = isHigh ? '118.9 mW' : '0.0 mW';
+
+        statusEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-500';
+        statusEl.textContent = `${freq.toFixed(2)} Hz | Duty ${duty.toFixed(0)}%`;
+        analysisEl.textContent = `التردد ${freq.toFixed(2)} Hz ودورة العمل ${duty.toFixed(1)}% مع موجة مربعة على Pin 3.`;
+
+        renderOscilloscope('square', { freq, duty });
+
+        svg.innerHTML = `
+          <rect x="130" y="60" width="120" height="150" rx="12" fill="#0f172a" stroke="#06b6d4" stroke-width="2.5"/>
+          <text x="190" y="140" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="bold" font-family="JetBrains Mono">NE555</text>
+          <line x1="250" y1="135" x2="340" y2="135" stroke="${isHigh ? '#10b981' : '#475569'}" stroke-width="3"/>
+          ${isHigh ? `<circle cx="385" cy="135" r="30" fill="#06b6d4" fill-opacity="0.4"/>` : ''}
+          <circle cx="385" cy="135" r="16" fill="${isHigh ? '#06b6d4' : '#334155'}" stroke="#38bdf8" stroke-width="2"/>
+          <polyline points="401,135 455,135 455,230 190,230 190,210" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        `;
+      } else if (id === 4) {
+        titleEl.textContent = 'الدائرة 4: مجزئ جهد متغير (R1 = 6.8kΩ ثابتة)';
+        const vin = s.divVin;
+        const r1 = s.divR1k * 1000;
+        const r2 = s.divR2k * 1000;
+        const vout = vin * (r2 / (r1 + r2));
+        const iMa = (vin / (r1 + r2)) * 1000;
+
+        dmmV.textContent = `${vout.toFixed(2)} V`;
+        dmmI.textContent = `${iMa.toFixed(2)} mA`;
+        dmmP.textContent = `${(vin * iMa).toFixed(1)} mW`;
+
+        statusEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500';
+        statusEl.textContent = `Vout = ${vout.toFixed(2)} V`;
+        analysisEl.textContent = `نسبة التقسيم ${((vout / vin) * 100).toFixed(1)}% من دخل ${vin}V.`;
+
+        renderOscilloscope('dc', { v: vout, maxV: vin });
+
+        svg.innerHTML = `
+          <text x="175" y="34" fill="#22d3ee" font-size="14" font-family="JetBrains Mono">Vin = +${vin}V</text>
+          <line x1="210" y1="44" x2="210" y2="74" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect x="196" y="74" width="28" height="46" rx="4" fill="#f59e0b"/>
+          <text x="135" y="100" fill="#fbbf24" font-size="12" font-family="JetBrains Mono">R1=${s.divR1k}kΩ</text>
+          <line x1="210" y1="120" x2="210" y2="176" stroke="#38bdf8" stroke-width="2.5"/>
+          <circle cx="210" cy="148" r="5" fill="#10b981"/>
+          <line x1="210" y1="148" x2="345" y2="148" stroke="#10b981" stroke-width="2.5"/>
+          <rect x="335" y="128" width="120" height="38" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
+          <text x="395" y="152" text-anchor="middle" fill="#4ade80" font-size="14" font-weight="bold" font-family="JetBrains Mono">${vout.toFixed(2)} V</text>
+          <rect x="196" y="176" width="28" height="46" rx="4" fill="#06b6d4"/>
+          <text x="135" y="202" fill="#22d3ee" font-size="12" font-family="JetBrains Mono">R2=${s.divR2k}kΩ</text>
+          <line x1="210" y1="222" x2="210" y2="252" stroke="#38bdf8" stroke-width="2.5"/>
+          <line x1="190" y1="252" x2="230" y2="252" stroke="#94a3b8" stroke-width="3"/>
+        `;
+      } else if (id === 5) {
+        titleEl.textContent = 'الدائرة 5: مفتاح MOSFET وحمل تحريضي + Flyback Diode';
+        const isConducting = s.mosVgs >= 3.5;
+        const rds = 0.025;
+        const pCond = isConducting ? s.mosId * s.mosId * rds : 0;
+
+        dmmV.textContent = `${s.mosVgs.toFixed(2)} V`;
+        dmmI.textContent = `${(isConducting ? s.mosId * 1000 : 0).toFixed(0)} mA`;
+        dmmP.textContent = `${(pCond * 1000).toFixed(1)} mW`;
+
+        statusEl.className = isConducting
+          ? 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500'
+          : 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-500';
+        statusEl.textContent = isConducting ? 'MOSFET: موصل (ON)' : 'MOSFET: قاطع (OFF)';
+        analysisEl.textContent = `الخسائر التوصيلية للموسفت عند ${s.mosId}A و Rds=25mΩ تساوي ${(pCond * 1000).toFixed(1)} mW مع دايود حماية عكسي.`;
+
+        renderOscilloscope('sine', { amp: isConducting ? 26 : 4, label: 'INDUCTOR' });
+
+        svg.innerHTML = `
+          <text x="65" y="34" fill="#22d3ee" font-size="13" font-family="JetBrains Mono">+12V</text>
+          <line x1="65" y1="44" x2="430" y2="44" stroke="#ef4444" stroke-width="2.5"/>
+          <path d="M270,44 Q285,44 285,62 Q285,80 270,80 Q285,80 285,98 Q285,116 270,116" fill="none" stroke="#f59e0b" stroke-width="3"/>
+          <text x="310" y="84" fill="#fbbf24" font-size="12" font-family="JetBrains Mono">Coil / Motor</text>
+          <rect x="195" y="62" width="35" height="54" rx="4" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+          <text x="212" y="93" text-anchor="middle" fill="#22d3ee" font-size="10" font-family="JetBrains Mono">D1</text>
+          <line x1="270" y1="116" x2="270" y2="155" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect x="252" y="155" width="36" height="46" rx="6" fill="${isConducting ? '#064e3b' : '#0f172a'}" stroke="#10b981" stroke-width="2"/>
+          <text x="270" y="182" text-anchor="middle" fill="#4ade80" font-size="11" font-family="JetBrains Mono">FET</text>
+          <line x1="270" y1="201" x2="270" y2="245" stroke="#38bdf8" stroke-width="2.5"/>
+          <line x1="65" y1="245" x2="430" y2="245" stroke="#94a3b8" stroke-width="2.5"/>
+        `;
+      } else if (id === 6) {
+        titleEl.textContent = 'الدائرة 6: منظم جهد خطي وحرارة التبديد (P_heat)';
+        const vin = s.regVin;
+        const vout = s.regVout;
+        const iAmp = s.regIout / 1000;
+        const pHeat = Math.max(0, (vin - vout) * iAmp);
+
+        dmmV.textContent = `${vout.toFixed(2)} V`;
+        dmmI.textContent = `${s.regIout.toFixed(0)} mA`;
+        dmmP.textContent = `${(pHeat * 1000).toFixed(0)} mW`;
+
+        statusEl.className = pHeat > 3.5
+          ? 'px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-500'
+          : 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500';
+        statusEl.textContent = `حرارة مبددة: ${pHeat.toFixed(2)} W`;
+        analysisEl.textContent = `فرق الجهد ${(vin - vout).toFixed(1)}V × ${iAmp.toFixed(2)}A = ${pHeat.toFixed(2)}W حرارة تستدعي مشتتاً حرارياً مناسباً.`;
+
+        renderOscilloscope('dc', { v: vout, maxV: 12 });
+
+        svg.innerHTML = `
+          <rect x="175" y="85" width="160" height="90" rx="12" fill="#0f172a" stroke="${pHeat > 3.5 ? '#f43f5e' : '#06b6d4'}" stroke-width="2.5"/>
+          <text x="255" y="125" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="bold" font-family="JetBrains Mono">LINEAR REG</text>
+          <text x="255" y="150" text-anchor="middle" fill="#fbbf24" font-size="13" font-family="JetBrains Mono">P_heat = ${pHeat.toFixed(2)} W</text>
+          <line x1="65" y1="130" x2="175" y2="130" stroke="#38bdf8" stroke-width="3"/>
+          <text x="115" y="118" text-anchor="middle" fill="#38bdf8" font-size="12" font-family="JetBrains Mono">Vin=${vin}V</text>
+          <line x1="335" y1="130" x2="450" y2="130" stroke="#10b981" stroke-width="3"/>
+          <text x="395" y="118" text-anchor="middle" fill="#4ade80" font-size="12" font-family="JetBrains Mono">Vout=${vout}V</text>
+        `;
+      }
+    }
+
+    function switchTab(tabName) {
+      const safeTab = VALID_TABS.includes(tabName) ? tabName : 'curriculum';
+      appState.activeTab = safeTab;
+      localStorage.setItem(STORAGE_KEYS.TAB, safeTab);
+      playTone(540, 0.05, 'sine', 0.04);
+
+      document.querySelectorAll('.workspace-section').forEach(sec => {
+        sec.classList.add('hidden');
+      });
+      const activeSec = document.getElementById(`tab-${safeTab}`);
+      if (activeSec) activeSec.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-tab') === safeTab;
+        btn.className = `nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer ${
+          isCurrent
+            ? 'bg-gradient-to-r from-cyan-600 to-teal-600 text-white shadow-md shadow-cyan-500/20'
+            : 'bg-slate-100 dark:bg-circuit-darkElevated text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700/80'
+        }`;
+      });
+
+      if (safeTab === 'curriculum') renderCurriculum();
+      if (safeTab === 'calculators') {
+        renderCalculatorSelector();
+        renderActiveCalculator();
+      }
+      if (safeTab === 'simulator') selectSimCircuit(appState.simCircuit);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('copyright-year');
+      if (yearEl) yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
+      applyTheme();
+      updateSoundUI();
+      switchTab(appState.activeTab);
+    });
+  </script>
+</body>
+</html>
