@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية المعرفة | ESP32 Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- SEO الأساسية -->
+  <meta name="description" content="دليل تفاعلي شامل لعائلة شرائح ESP32 والفرق بينها وبين Arduino Uno، يشمل خرائط المنافذ، جهد 3.3V، Wi-Fi وBLE، مشاريع عملية، واختبارات تفاعلية." />
+  <meta name="keywords" content="ESP32, Arduino, فرق ESP32 و Arduino, ESP32-S3, ESP32-C3, ESP32-C6, متحكمات دقيقة, إنترنت الأشياء, IoT, خرائط المنافذ, Pinout, Wi-Fi, Bluetooth, 3.3V" />
+  <meta name="author" content="هيثم زيدان" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://esp32.haythamzeidan.workers.dev/" />
+  <meta name="theme-color" content="#e7352c" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:site_name" content="أكاديمية المعرفة | ESP32 Academy" />
+  <meta property="og:title" content="أكاديمية المعرفة | ESP32 Academy — دليل ESP32 والفرق عن Arduino" />
+  <meta property="og:description" content="استكشف شرائح ESP32 والمقارنة العملية مع Arduino، مع خرائط منافذ تفاعلية، مشاريع جاهزة، واختبارات وتحديات إصلاح أعطال." />
+  <meta property="og:url" content="https://esp32.haythamzeidan.workers.dev/" />
+
+  <!-- بطاقات X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="أكاديمية المعرفة | ESP32 Academy" />
+  <meta name="twitter:description" content="دليل تفاعلي لعائلة ESP32 والفرق بينها وبين Arduino، مع خرائط منافذ ومشاريع واختبارات." />
+
+  <!-- بيانات منظمة JSON-LD لمحركات البحث -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "أكاديمية المعرفة | ESP32 Academy",
+    "inLanguage": "ar",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "url": "https://esp32.haythamzeidan.workers.dev/",
+    "description": "منصة تعليمية تفاعلية لشرح شرائح ESP32 والفرق بينها وبين Arduino، تتضمن خرائط المنافذ، بروتوكولات الاتصال، المشاريع، والاختبارات التفاعلية.",
+    "author": {
+      "@type": "Person",
+      "name": "هيثم زيدان",
+      "url": "https://github.com/wazefapress"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #131c31;
+      --bg-elevated: #1b2640;
+      --bg-input: #090e1a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #263452;
+      --primary: #e7352c;
+      --primary-hover: #ff4b42;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
+      --cyan: #06b6d4;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg-main: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-elevated: #eef3f9;
+      --bg-input: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #c8231b;
+      --primary-hover: #e7352c;
+      --accent: #d97706;
+      --success: #059669;
+      --danger: #dc2626;
+      --purple: #7c3aed;
+      --cyan: #0891b2;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.65;
+      transition: background-color 0.25s, color 0.25s;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    code, pre, textarea.mission-code {
+      font-family: 'Fira Code', monospace;
+      direction: ltr;
+      text-align: left;
+    }
+
+    pre {
+      max-width: 100%;
+      overflow-x: auto;
+      white-space: pre;
+      word-wrap: normal;
+    }
+
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+      width: 100%;
+    }
+
+    .header-top {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--primary), #8f1610);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .brand span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .gamification-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .xp-val { color: var(--accent); }
+    .rank-val { color: var(--primary-hover); }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-accent { background: var(--accent); color: #111; border-color: var(--accent); }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; border-radius: 8px; }
+
+    .main-nav {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-tab {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+    }
+
+    .nav-tab:hover { background: var(--bg-elevated); color: var(--text-main); }
+    .nav-tab.active {
+      background: rgba(231, 53, 44, 0.15);
+      color: var(--primary-hover);
+      border-color: var(--primary);
+    }
+
+    main {
+      max-width: 1400px;
+      width: 100%;
+      margin: 22px auto;
+      padding: 0 20px 50px;
+      flex: 1;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+      width: 100%;
+    }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-header {
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
+      font-weight: 800;
+      color: var(--primary-hover);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+      gap: 18px;
+      width: 100%;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 20px;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      width: 100%;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(231, 53, 44, 0.16);
+      color: var(--primary-hover);
+    }
+
+    .badge-iot { background: rgba(139, 92, 246, 0.18); color: var(--purple); }
+    .badge-pro { background: rgba(245, 158, 11, 0.18); color: var(--accent); }
+    .badge-cyan { background: rgba(6, 182, 212, 0.18); color: var(--cyan); }
+    .badge-success { background: rgba(16, 185, 129, 0.18); color: var(--success); }
+
+    .info-banner {
+      background: linear-gradient(135deg, rgba(231, 53, 44, 0.12), rgba(139, 92, 246, 0.12));
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      width: 100%;
+    }
+
+    .banner-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    /* Responsive Tables (No Horizontal Scroll Needed) */
+    .table-wrap {
+      margin-top: 24px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      width: 100%;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-elevated);
+      font-weight: 800;
+      color: var(--primary-hover);
+    }
+
+    tr:hover td { background: rgba(231, 53, 44, 0.05); }
+
+    /* Decision Helper Styling */
+    .decision-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.88rem;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    .decision-chip:hover { border-color: var(--primary); }
+    .decision-chip.selected {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    .pinout-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .svg-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      max-width: 460px;
+      height: auto;
+      display: block;
+    }
+
+    .pin-node { cursor: pointer; transition: 0.15s; }
+    .pin-node:hover { opacity: 0.85; stroke: #fff; stroke-width: 2px; }
+
+    .proto-bus {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+
+    .wire-anim {
+      height: 4px;
+      background: var(--primary);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .wire-pulse {
+      width: 30%;
+      height: 100%;
+      background: var(--accent);
+      position: absolute;
+      animation: packetMove 1.4s infinite linear;
+    }
+    @keyframes packetMove { from { right: -30%; } to { right: 100%; } }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: right;
+      padding: 12px 16px;
+      margin: 8px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .quiz-option:hover { border-color: var(--primary); }
+    .quiz-option.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--success); }
+    .quiz-option.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+      gap: 14px;
+    }
+
+    .badge-card {
+      text-align: center;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      opacity: 0.45;
+      transition: 0.3s;
+    }
+
+    .badge-card.unlocked {
+      opacity: 1;
+      border-style: solid;
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    textarea.mission-code {
+      width: 100%;
+      max-width: 100%;
+      min-height: 145px;
+      background: #090e1a;
+      color: #38bdf8;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.84rem;
+      margin-top: 8px;
+      resize: vertical;
+    }
+
+    select {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      max-width: 100%;
+    }
+
+    /* Toast Message Box */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      max-width: 440px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--primary);
+      box-shadow: var(--shadow);
+      padding: 12px 16px;
+      border-radius: 12px;
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      animation: fadeIn 0.2s ease;
+    }
+
+    footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 20px;
+      margin-top: auto;
+      width: 100%;
+    }
+
+    .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-credits strong { color: var(--text-main); }
+
+    .footer-actions {
+      max-width: 1400px;
+      margin: 12px auto 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .github-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .github-badge:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: rgba(231, 53, 44, 0.12);
+      box-shadow: 0 6px 18px rgba(231, 53, 44, 0.18);
+    }
+
+    .github-icon {
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .github-badge:hover .github-icon {
+      transform: scale(1.08);
+    }
+
+    .github-arrow {
+      font-size: 0.8rem;
+      color: var(--primary-hover);
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 960px) {
+      .pinout-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-top {
+        padding: 10px 14px;
+      }
+
+      .brand h1 {
+        font-size: 1.08rem;
+      }
+
+      .brand span {
+        font-size: 0.75rem;
+      }
+
+      .main-nav {
+        padding: 0 14px 10px;
+        gap: 6px;
+      }
+
+      .nav-tab {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+        flex: 1 1 auto;
+      }
+
+      main {
+        padding: 0 14px 40px;
+        margin: 16px auto;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .info-banner {
+        padding: 14px;
+      }
+
+      /* Transform Tables to Stacked Cards on Mobile (Eliminates Horizontal Scroll) */
+      .table-wrap {
+        border: none;
+        background: transparent;
+      }
+
+      .responsive-table,
+      .responsive-table thead,
+      .responsive-table tbody,
+      .responsive-table th,
+      .responsive-table td,
+      .responsive-table tr {
+        display: block;
+        width: 100%;
+      }
+
+      .responsive-table {
+        background: transparent;
+      }
+
+      .responsive-table thead {
+        display: none;
+      }
+
+      .responsive-table tr {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        margin-bottom: 14px;
+        padding: 8px 12px;
+        box-shadow: var(--shadow);
+      }
+
+      .responsive-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 9px 4px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        font-size: 0.85rem;
+      }
+
+      .responsive-table td:last-child {
+        border-bottom: none;
+      }
+
+      .responsive-table td::before {
+        content: attr(data-label);
+        font-weight: 800;
+        color: var(--primary-hover);
+        text-align: right;
+        flex: 0 0 38%;
+      }
+
+      .responsive-table td > * {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stat-pill {
+        font-size: 0.76rem;
+        padding: 4px 10px;
+      }
+
+      .nav-tab {
+        font-size: 0.78rem;
+        padding: 6px 8px;
+      }
+
+      .responsive-table td {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: right;
+        gap: 4px;
+      }
+
+      .responsive-table td::before {
+        flex: none;
+        width: 100%;
+      }
+    }
+    .home-bar {
+  max-width: 1400px;
+  width: 100%;
+  margin: 12px auto 0;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.home-link-btn {
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: var(--text-main);
+}
+
+.home-link-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary-hover);
+}
+
+@media (max-width: 768px) {
+  .home-bar {
+    padding: 0 14px;
+    margin-top: 10px;
+  }
+}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-logo">ESP32</div>
+      <div>
+        <h1>أكاديمية المعرفة | ESP32</h1>
+        <span>الدليل الشامل لشرائح ESP32 والفرق بينها وبين Arduino، خرائط المنافذ، والمشاريع</span>
+      </div>
+    </div>
+
+    <div class="gamification-bar">
+      <div class="stat-pill">🏆 النقاط: <span class="xp-val" id="xpDisplay">0</span> XP</div>
+      <div class="stat-pill">🎖️ الرتبة: <span class="rank-val" id="rankDisplay">متدرب ESP32</span></div>
+      <div class="stat-pill">✅ المهام: <span id="tasksDisplay">0/6</span></div>
+      <button class="btn btn-sm btn-primary" onclick="shareApp()">📤 مشاركة</button>
+      <button class="btn btn-sm" onclick="toggleTheme()" id="themeBtn">☀️ الوضع النهاري</button>
+      <button class="btn btn-sm" onclick="confirmResetProgress()" title="إعادة ضبط النقاط">🔄</button>
+    </div>
+  </div>
+
+  <nav class="main-nav">
+    <button class="nav-tab active" onclick="switchTab('boards', this)">1. عائلات وشرائح ESP32</button>
+    <button class="nav-tab" onclick="switchTab('comparison', this)">2. ESP32 مقابل Arduino ⚖️</button>
+    <button class="nav-tab" onclick="switchTab('pinouts', this)">3. خرائط المنافذ التفاعلية</button>
+    <button class="nav-tab" onclick="switchTab('protocols', this)">4. بروتوكولات الاتصال والمشاريع</button>
+    <button class="nav-tab" onclick="switchTab('guide', this)">5. دليل البرمجة والبيئات</button>
+    <button class="nav-tab" onclick="switchTab('challenges', this)">6. الاختبارات وتحديات الأعطال 🎯</button>
+  </nav>
+</header>
+<div class="home-bar">
+  <a
+    href="https://electronics.haythamzeidan.workers.dev/"
+    class="btn btn-sm home-link-btn"
+    rel="noopener noreferrer"
+  >
+    🏠 إلى الصفحة الرئيسية
+  </a>
+</div>
+<main>
+  <!-- SECTION 1: ESP32 OVERVIEW & BOARDS -->
+  <section id="boards" class="section active">
+    <div class="info-banner">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
+        <h3 style="font-size:1.15rem; color:var(--primary-hover);">💡 ما هو ESP32 ولماذا يُعد الخيار الأول لإنترنت الأشياء (IoT)؟</h3>
+        <span class="badge">Espressif Systems SoC</span>
+      </div>
+      <p style="font-size:0.94rem; color:var(--text-main); margin-bottom:10px;">
+        <strong>ESP32</strong> هو سلسلة من شرائح المتحكمات الدقيقة (Microcontrollers / SoC) من شركة <strong>Espressif Systems</strong>، تجمع على شريحة واحدة وحدة معالجة قوية (غالباً ثنائية النواة حتى <strong>240 MHz</strong>)، وذاكرة <strong>520 KB SRAM</strong>، واتصالاً لاسلكياً مدمجاً (<strong>Wi-Fi 2.4 GHz</strong> و<strong>Bluetooth</strong>) دون الحاجة لأي وحدات خارجية.
+      </p>
+      <div class="banner-features">
+        <div style="background:var(--bg-card); padding:10px; border-radius:10px; border:1px solid var(--border);">
+          <strong>🔋 توفير الطاقة وULP:</strong> يضم معالجاً مساعداً منخفض الطاقة جداً (ULP) وأوضاع نوم عميق (Deep Sleep) للمشاريع التي تعمل بالبطارية، ويشغّل نظام <strong>FreeRTOS</strong> خلف الكواليس.
+        </div>
+        <div style="background:var(--bg-card); padding:10px; border-radius:10px; border:1px solid var(--border);">
+          <strong>⚡ جهد تشغيل 3.3V:</strong> منافذ الإدخال والإخراج تعمل على <strong>3.3V</strong> وليس 5V؛ استخدم <em>Logic Level Converter</em> عند التوصيل بحساسات 5V القديمة.
+        </div>
+        <div style="background:var(--bg-card); padding:10px; border-radius:10px; border:1px solid var(--border);">
+          <strong>⚠️ تنبيه المنافذ (GPIO):</strong> قنوات <strong>ADC2</strong> تتعطل أو تتأثر عند تشغيل Wi-Fi، والمنافذ <strong>GPIO 6–11</strong> محجوزة لذاكرة Flash الداخلية ولا تُستخدم خارجياً.
+        </div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div>
+        <h2>عائلات ولوحات ESP32 والمواصفات الهندسية</h2>
+        <p>قارن بين شرائح Espressif المختلفة من حيث المعمارية، الذاكرة، والاتصال اللاسلكي</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary" onclick="filterBoards('all')">الكل (6)</button>
+        <button class="btn btn-sm" onclick="filterBoards('classic')">كلاسيكي وIoT</button>
+        <button class="btn btn-sm" onclick="filterBoards('ai_usb')">USB وAI (S3/S2)</button>
+        <button class="btn btn-sm" onclick="filterBoards('modern')">RISC-V (C3/C6)</button>
+      </div>
+    </div>
+
+    <div class="grid-3" id="boardsGrid"></div>
+
+    <div class="table-wrap">
+      <table class="responsive-table">
+        <thead>
+          <tr>
+            <th>اسم اللوحة / الشريحة</th>
+            <th>المعمارية</th>
+            <th>جهد GPIO</th>
+            <th>التردد</th>
+            <th>الذاكرة / PSRAM</th>
+            <th>الاتصال اللاسلكي</th>
+            <th>USB</th>
+            <th>أبرز استخدام</th>
+          </tr>
+        </thead>
+        <tbody id="boardsTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ESP32 VS ARDUINO UNO R3 -->
+  <section id="comparison" class="section">
+    <div class="section-header">
+      <div>
+        <h2>الفرق الجوهري بين ESP32 وArduino (مقارنة بـ Arduino Uno R3)</h2>
+        <p>فهم الفرق المفاهيمي والتقني واختيار اللوحة الأنسب لمشروعك القادم</p>
+      </div>
+      <span class="badge badge-pro">دليل المقارنة الشامل</span>
+    </div>
+
+    <div class="info-banner" style="border-right-color: var(--accent);">
+      <h3 style="font-size:1.1rem; color:var(--accent); margin-bottom:6px;">📌 تفريق مفاهيمي مهم قبل المقارنة:</h3>
+      <p style="font-size:0.94rem;">
+        <strong>ESP32</strong> هو <strong>شريحة / عائلة معالجات (SoC)</strong> من Espressif، بينما <strong>Arduino</strong> هو <strong>نظام بيئي متكامل (Ecosystem)</strong> يشمل لوحات تطوير (مثل Arduino Uno)، وبيئة برمجة (Arduino IDE)، ومكتبات واسعة تركز على السهولة وسرعة البدء. <strong>والميزة الرائعة:</strong> يمكنك برمجة شرائح ESP32 باستخدام بيئة ومكتبات Arduino نفسها!
+      </p>
+    </div>
+
+    <div class="table-wrap" style="margin-top:0; margin-bottom:24px;">
+      <table class="responsive-table">
+        <thead>
+          <tr>
+            <th>وجه المقارنة</th>
+            <th>ESP32 (لوحة تطوير قياسية)</th>
+            <th>Arduino Uno R3 (ATmega328P)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="وجه المقارنة"><strong>المعالج والسرعة</strong></td>
+            <td data-label="ESP32 (لوحة تطوير قياسية)"><strong>32-bit</strong> (ثنائي النواة غالباً) حتى <strong>240 MHz</strong></td>
+            <td data-label="Arduino Uno R3 (ATmega328P)"><strong>8-bit</strong> أحادي النواة بسرعة <strong>16 MHz</strong></td>
+          </tr>
+          <tr>
+            <td data-label="وجه المقارنة"><strong>الذاكرة (SRAM / Flash)</strong></td>
+            <td data-label="ESP32 (لوحة تطوير قياسية)">حوالي <strong>520 KB SRAM</strong> و<strong>4 MB+ Flash</strong> (تختلف حسب اللوحة)</td>
+            <td data-label="Arduino Uno R3 (ATmega328P)"><strong>2 KB SRAM</strong> و<strong>32 KB Flash</strong></td>
+          </tr>
+          <tr>
+            <td data-label="وجه المقارنة"><strong>الاتصال اللاسلكي</strong></td>
+            <td data-label="ESP32 (لوحة تطوير قياسية)"><strong>Wi-Fi (2.4 GHz) وBluetooth مدمجان</strong> على الشريحة</td>
+            <td data-label="Arduino Uno R3 (ATmega328P)">لا يوجد اتصال لاسلكي مدمج (يحتاج وحدات أو Shields خارجية)</td>
+          </tr>
+          <tr>
+            <td data-label="وجه المقارنة"><strong>جهد المنطق (Logic)</strong></td>
+            <td data-label="ESP32 (لوحة تطوير قياسية)"><strong>3.3V</strong> (غير متوافق مباشرة مع إشارات 5V العالية؛ يحتاج محول مستوى)</td>
+            <td data-label="Arduino Uno R3 (ATmega328P)"><strong>5V</strong> (مناسب جداً للمبتدئين وقطع 5V التقليدية)</td>
+          </tr>
+          <tr>
+            <td data-label="وجه المقارنة"><strong>دقة التناظري (ADC)</strong></td>
+            <td data-label="ESP32 (لوحة تطوير قياسية)">غالباً <strong>12-bit (0–4095)</strong> على قنوات متعددة</td>
+            <td data-label="Arduino Uno R3 (ATmega328P)"><strong>10-bit (0–1023)</strong> على 6 قنوات (A0–A5)</td>
+          </tr>
+          <tr>
+            <td data-label="وجه المقارنة"><strong>البرمجة والبيئات</strong></td>
+            <td data-label="ESP32 (لوحة تطوير قياسية)">Arduino IDE، ESP-IDF، MicroPython وغيرها + دعم FreeRTOS</td>
+            <td data-label="Arduino Uno R3 (ATmega328P)">Arduino IDE (C/C++) بشكل أساسي وبسيط جداً</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Side-by-Side Decision Cards -->
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="card" style="border-top: 4px solid var(--primary);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="color:var(--primary-hover);">🚀 متى تختار ESP32؟</h3>
+          <span class="badge">إنترنت الأشياء والأداء</span>
+        </div>
+        <ul style="padding-right:20px; display:flex; flex-direction:column; gap:8px; font-size:0.93rem;">
+          <li><strong>اتصال بالإنترنت أو تطبيق هاتف:</strong> مشاريع التحكم عن بُعد عبر Wi-Fi أو Bluetooth / BLE.</li>
+          <li><strong>الربط السحابي (Cloud / MQTT):</strong> إرسال قراءات الحساسات إلى خادم أو لوحة تحكم سحابية.</li>
+          <li><strong>استضافة صفحة تحكم محلية:</strong> تشغيل Web Server مدمج على الشريحة للتحكم من المتصفح.</li>
+          <li><strong>معالجة بيانات أو شاشات أسرع:</strong> ذاكرة 520 KB SRAM ومعالج ثنائي النواة 240 MHz.</li>
+          <li><strong>مشاريع البطارية الموفرة للطاقة:</strong> الاستفادة من وضع النوم العميق (Deep Sleep) والمعالج المساعد ULP.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-top: 4px solid var(--cyan);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="color:var(--cyan);">🎓 متى تختار Arduino Uno؟</h3>
+          <span class="badge badge-cyan">التعليم والتحكم المباشر</span>
+        </div>
+        <ul style="padding-right:20px; display:flex; flex-direction:column; gap:8px; font-size:0.93rem;">
+          <li><strong>مدخل تعليمي بسيط للمبتدئين:</strong> بنية واضحة ومباشرة لتعلم أساسيات البرمجة والإلكترونيات.</li>
+          <li><strong>تحكم إلكتروني مباشر بدون شبكات:</strong> تشغيل محركات، مرحّلات، وحساسات محلية دون تعقيد الشبكات.</li>
+          <li><strong>توافق فوري مع وحدات 5V:</strong> العمل مباشرة مع الحساسات والوحدات القديمة بجهد 5V دون الحاجة لـ Logic Level Converter.</li>
+          <li><strong>الالتزام بمنهج دراسي أو تدريبي:</strong> عندما يعتمد المنهج أو الدروع التعليمية (Shields) على لوحة Uno R3.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Interactive Project Advisor -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <div>
+          <h3>🧭 مساعد اختيار اللوحة التفاعلي</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted);">حدد متطلبات مشروعك وسنرشح لك اللوحة الأنسب فوراً:</p>
+        </div>
+        <button class="btn btn-sm" onclick="resetAdvisor()">مسح الاختيارات</button>
+      </div>
+
+      <div class="grid-3" id="advisorOptions" style="gap:10px; margin-bottom:16px;"></div>
+
+      <div id="advisorResult" style="background:var(--bg-elevated); border:1px solid var(--border); border-radius:12px; padding:16px;">
+        <strong>النتيجة المقترحة:</strong> اختر واحدة أو أكثر من مواصفات مشروعك أعلاه للحصول على التوصية الهندسية.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: PINOUTS -->
+  <section id="pinouts" class="section">
+    <div class="section-header">
+      <div>
+        <h2>خرائط المنافذ التفاعلية لـ ESP32</h2>
+        <p>انقر على أي كتلة منافذ لمعرفة جهد التشغيل (3.3V)، قيود ADC2 مع Wi-Fi، ومنافذ Flash المحجوزة</p>
+      </div>
+      <div>
+        <select id="pinoutBoardSelect" onchange="renderPinoutSVG()">
+          <option value="wroom32">ESP32 DevKitC (WROOM-32)</option>
+          <option value="s3">ESP32-S3 / Nano ESP32</option>
+          <option value="c3">ESP32-C3 / C6 Mini</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="pinout-layout">
+      <div class="svg-box" id="pinoutSvgContainer"></div>
+      <div class="card" id="pinDetailsCard">
+        <span class="badge">مستكشف منافذ ESP32</span>
+        <h3 style="margin:10px 0;" id="pinTitle">اختر منفذاً من الخريطة</h3>
+        <p id="pinDesc" style="color:var(--text-muted);">انقر على أي منفذ أو وحدة داخلية في الرسم لعرض الخصائص الكهربائية وملاحظات ESP32 ومثال الكود.</p>
+        <div id="pinSpecsBox" style="margin-top:14px; display:none;">
+          <div style="background:var(--bg-elevated); padding:10px; border-radius:10px; margin-bottom:10px; font-size:0.9rem;">
+            <strong>الخصائص الكهربائية:</strong> <span id="pinElec"></span>
+          </div>
+          <pre style="background:#090e1a; color:#38bdf8; padding:12px; border-radius:10px; font-size:0.85rem;" id="pinCode"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: PROTOCOLS & PROJECTS -->
+  <section id="protocols" class="section">
+    <div class="section-header">
+      <div>
+        <h2>مختبر بروتوكولات الاتصال ومشاريع ESP32</h2>
+        <p>استعرض آليات نقل البيانات ومشاريع Wi-Fi، ADC1، والنوم العميق Deep Sleep</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📡 المحاكي المرئي لبروتوكولات الاتصال (UART / I2C / SPI)</h3>
+      <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary" onclick="showProtocol('uart')">UART (Serial)</button>
+        <button class="btn btn-sm" onclick="showProtocol('i2c')">I2C (GPIO21/22)</button>
+        <button class="btn btn-sm" onclick="showProtocol('spi')">SPI (HSPI/VSPI)</button>
+      </div>
+      <div class="proto-bus" id="protocolDisplay"></div>
+    </div>
+
+    <h3 style="margin:26px 0 14px; font-size:1.3rem;">🛠️ مشاريع ESP32 متكاملة خطوة بخطوة</h3>
+    <div class="grid-3" id="projectsGrid"></div>
+
+    <div class="card" id="projectCodeViewer" style="margin-top:20px; display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h4 id="projectCodeTitle">كود المشروع</h4>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-sm btn-primary" onclick="copyProjectCode()">📋 نسخ الكود</button>
+          <button class="btn btn-sm" onclick="document.getElementById('projectCodeViewer').style.display='none'">إغلاق</button>
+        </div>
+      </div>
+      <p id="projectWiringInfo" style="color:var(--text-muted); font-size:0.88rem; margin:8px 0;"></p>
+      <pre id="projectCodeBlock" style="background:#090e1a; color:#38bdf8; padding:14px; border-radius:10px; font-size:0.84rem;"></pre>
+    </div>
+  </section>
+
+  <!-- SECTION 5: PROGRAMMING GUIDE & ENVIRONMENTS -->
+  <section id="guide" class="section">
+    <div class="section-header">
+      <div>
+        <h2>دليل البرمجة والبيئات على ESP32</h2>
+        <p>إعداد بيئة العمل، قواعد الجهد 3.3V، المنافذ المحجوزة، وبيئات التطوير المتاحة</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="card">
+        <h3>🚀 إعداد ESP32 في Arduino IDE 2.x</h3>
+        <ol style="padding-right:20px; margin-top:10px; display:flex; flex-direction:column; gap:8px;">
+          <li><strong>إضافة رابط الحزم:</strong> أضف رابط Espressif في Preferences ➔ Additional boards manager URLs.</li>
+          <li><strong>تثبيت حزمة ESP32:</strong> افتح Boards Manager وثبّت حزمة <code>esp32</code> من Espressif Systems.</li>
+          <li><strong>تنبيه جهد 3.3V:</strong> منافذ ESP32 تعمل على 3.3V؛ استخدم <strong>Logic Level Converter</strong> عند الربط بقطع 5V.</li>
+          <li><strong>اختيار اللوحة والمنفذ:</strong> اختر اللوحة المناسبة (مثل ESP32 Dev Module أو ESP32S3 Dev Module) ومنفذ <code>COM / ttyUSB</code>.</li>
+          <li><strong>المراقبة التسلسلية:</strong> اضبط Serial Monitor على سرعة <code>115200</code> baud لمشاهدة رسائل الإقلاع والـ Wi-Fi.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>🧩 هيكلية اتصال Wi-Fi والتحكم بالمنفذ</h3>
+        <pre style="background:#090e1a; color:#e2e8f0; padding:12px; border-radius:10px; font-size:0.84rem; margin-top:10px;">
+#include &lt;WiFi.h&gt;
+
+const char* ssid = "YOUR_WIFI";
+const char* pass = "YOUR_PASS";
+const int LED_PIN = 2;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(LED_PIN, OUTPUT);
+  WiFi.begin(ssid, pass);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println("\nIP: " + WiFi.localIP().toString());
+}
+
+void loop() {
+  digitalWrite(LED_PIN, !digitalRead(LED_PIN));
+  delay(1000);
+}</pre>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="badge badge-iot">تعدد المهام والأنظمة</span>
+        <h4 style="margin:10px 0 6px;">⚙️ نظام FreeRTOS والمعالج المساعد ULP</h4>
+        <p style="font-size:0.88rem; color:var(--text-muted);">
+          يشغّل ESP32 نظام التشغيل الفوري <strong>FreeRTOS</strong> خلف الكواليس لإدارة مهام Wi-Fi وتطبيقك بالتوازي على النواتين، بينما يراقب معالج <strong>ULP</strong> الحساسات بأقل استهلاك طاقة أثناء <strong>Deep Sleep</strong>.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge">تنبيهات العتاد الحرجة</span>
+        <h4 style="margin:10px 0 6px;">⚠️ تجنب GPIO 6–11 وقيود ADC2</h4>
+        <p style="font-size:0.88rem; color:var(--text-muted);">
+          المنافذ <strong>GPIO 6 إلى GPIO 11</strong> محجوزة في معظم وحدات ESP32 للاتصال بذاكرة <strong>Flash الداخلية</strong> واستخدامها يسبب انهيار النظام. كما أن قنوات <strong>ADC2</strong> تتوقف عند تفعيل Wi-Fi، لذا اعتمد على <strong>ADC1 (GPIO32–39)</strong>.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-pro">بيئات التطوير</span>
+        <h4 style="margin:10px 0 6px;">💻 Arduino IDE vs ESP-IDF vs MicroPython</h4>
+        <p style="font-size:0.88rem; color:var(--text-muted);">
+          <strong>Arduino IDE:</strong> أسرع مدخل بمكتبات جاهزة.<br>
+          <strong>ESP-IDF:</strong> إطار العمل الرسمي من Espressif لأقصى تحكم وأداء.<br>
+          <strong>MicroPython:</strong> مثالي للنماذج الأولية السريعة بلغة Python.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: QUIZZES & BUG MISSIONS -->
+  <section id="challenges" class="section">
+    <div class="section-header">
+      <div>
+        <h2>الاختبارات التفاعلية وتحديات أعطال ESP32</h2>
+        <p>اختبر فهمك لعتاد وبرمجة ESP32 والفرق بينه وبين Arduino واكسب النقاط والشارات</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <h3 style="margin-bottom:12px;">🏅 شارات الإنجاز المكتسبة</h3>
+      <div class="badges-grid" id="badgesGrid"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <h3>📝 الاختبارات التقييمية</h3>
+          <select id="quizCategorySelect" onchange="startQuiz()">
+            <option value="basics">1. عائلات وشرائح ESP32</option>
+            <option value="vs_arduino">2. ESP32 مقابل Arduino</option>
+            <option value="pins">3. المنافذ والجهد وFlash وADC</option>
+            <option value="code">4. Wi-Fi وبرمجة ESP32</option>
+          </select>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:12px;">🐞 تحديات إصلاح أعطال ESP32</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:12px;">عدّل الكود لتصحيح العطل ثم اضغط فحص الحل:</p>
+        <div id="missionsList" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Custom Toast Notification -->
+<div class="toast-box" id="toastBox">
+  <span id="toastText"></span>
+  <div style="display:flex; gap:8px;">
+    <button class="btn btn-sm btn-primary" id="toastConfirmBtn" style="display:none;">تأكيد</button>
+    <button class="btn btn-sm" id="toastCloseBtn" onclick="hideToast()">إغلاق</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-credits">
+      © 2026 <strong>أكاديمية المعرفة</strong> — الدليل التفاعلي الشامل لـ ESP32 و Arduino
+    </div>
+    <div>مبني لدعم تعلم شرائح <strong>Espressif ESP32</strong> وإنترنت الأشياء</div>
+  </div>
+  <div class="footer-actions">
+    <a
+      href="https://github.com/wazefapress"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="github-badge"
+      aria-label="حساب GitHub الخاص بالمطور هيثم زيدان"
+    >
+      <svg class="github-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+      </svg>
+      <span>@wazefapress</span>
+      <span class="github-arrow">↗</span>
+    </a>
+  </div>
+</footer>
+
+<script>
+  const defaultState = {
+    xp: 0,
+    completedMissions: [],
+    completedQuizzes: [],
+    badges: [],
+    theme: 'dark'
+  };
+  let appState = JSON.parse(localStorage.getItem('esp32AcademyState')) || defaultState;
+
+  let toastTimer = null;
+  function showToast(msg, withConfirm = false, onConfirm = null) {
+    const box = document.getElementById('toastBox');
+    const txt = document.getElementById('toastText');
+    const confirmBtn = document.getElementById('toastConfirmBtn');
+    txt.textContent = msg;
+    if (withConfirm && onConfirm) {
+      confirmBtn.style.display = 'inline-flex';
+      confirmBtn.onclick = () => {
+        hideToast();
+        onConfirm();
+      };
+    } else {
+      confirmBtn.style.display = 'none';
+    }
+    box.style.display = 'flex';
+    clearTimeout(toastTimer);
+    if (!withConfirm) {
+      toastTimer = setTimeout(hideToast, 3500);
+    }
+  }
+
+  function hideToast() {
+    document.getElementById('toastBox').style.display = 'none';
+  }
+
+  function saveState() {
+    localStorage.setItem('esp32AcademyState', JSON.stringify(appState));
+    updateGamificationUI();
+  }
+
+  function addXP(points, badgeId = null) {
+    appState.xp += points;
+    if (badgeId && !appState.badges.includes(badgeId)) {
+      appState.badges.push(badgeId);
+    }
+    saveState();
+    renderBadges();
+  }
+
+  function updateGamificationUI() {
+    document.getElementById('xpDisplay').textContent = appState.xp;
+    const totalTasks = Object.keys(quizzesDB).length + missionsDB.length;
+    const totalDone = appState.completedMissions.length + appState.completedQuizzes.length;
+    document.getElementById('tasksDisplay').textContent = `${totalDone}/${totalTasks}`;
+
+    let rank = 'متدرب ESP32';
+    if (appState.xp >= 450) rank = 'مهندس إنترنت أشياء IoT 🏆';
+    else if (appState.xp >= 220) rank = 'مطور أنظمة لاسلكية ⚡';
+    else if (appState.xp >= 80) rank = 'مستكشف ESP32 نشط 🔧';
+    document.getElementById('rankDisplay').textContent = rank;
+
+    document.documentElement.setAttribute('data-theme', appState.theme);
+    document.getElementById('themeBtn').textContent = appState.theme === 'dark' ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي';
+  }
+
+  function toggleTheme() {
+    appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+    saveState();
+  }
+
+  function confirmResetProgress() {
+    showToast('هل تريد إعادة ضبط جميع النقاط والشارات؟', true, () => {
+      appState = { ...defaultState, theme: appState.theme };
+      saveState();
+      renderBadges();
+      renderMissions();
+      startQuiz();
+      showToast('🔄 تم إعادة ضبط التقدم بنجاح.');
+    });
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  function shareApp() {
+    if (navigator.share) {
+      navigator.share({ title: 'أكاديمية المعرفة | ESP32', url: window.location.href }).catch(() => {});
+    } else {
+      const dummy = document.createElement('input');
+      document.body.appendChild(dummy);
+      dummy.value = window.location.href;
+      dummy.select();
+      document.execCommand('copy');
+      document.body.removeChild(dummy);
+      showToast('✅ تم نسخ رابط الأكاديمية!');
+    }
+  }
+
+  // BOARDS DATA
+  const boardsData = [
+    {
+      name: 'ESP32 الأصلي (WROOM-32)', cat: 'classic', badge: 'الأكثر انتشاراً',
+      arch: 'Xtensa LX6 (Dual-Core)', volt: '3.3V', clock: 'حتى 240 MHz', mem: '4 MB Flash / 520 KB SRAM',
+      wireless: 'Wi-Fi 2.4 GHz + BT Classic & BLE', usb: 'عبر جسر UART (CP2102/CH340)',
+      use: 'مشاريع IoT العامة، خوادم الويب المحلية، MQTT، والحساسات المتعددة.'
+    },
+    {
+      name: 'ESP32-S3 / Nano ESP32', cat: 'ai_usb', badge: 'USB OTG وEdge AI',
+      arch: 'Xtensa LX7 (Dual-Core + AI)', volt: '3.3V', clock: 'حتى 240 MHz', mem: '8-16 MB Flash + PSRAM',
+      wireless: 'Wi-Fi 2.4 GHz + Bluetooth 5 (LE)', usb: 'USB OTG Native مدمج',
+      use: 'دعم أفضل للشاشات والكاميرات والذكاء الاصطناعي الطرفي (Edge AI) ومحاكاة USB.'
+    },
+    {
+      name: 'ESP32-CAM (AI-Thinker)', cat: 'ai_usb', badge: 'كاميرا وبطاقة SD',
+      arch: 'Xtensa LX6 + PSRAM', volt: '3.3V (تغذية 5V)', clock: 'حتى 240 MHz', mem: '4 MB Flash + PSRAM',
+      wireless: 'Wi-Fi 2.4 GHz + BLE', usb: 'يحتاج محول USB-TTL خارجي',
+      use: 'بث الفيديو المباشر، مراقبة المنازل، والتقاط الصور على بطاقة microSD.'
+    },
+    {
+      name: 'ESP32-C3', cat: 'modern', badge: 'RISC-V اقتصادي',
+      arch: 'RISC-V 32-bit (Single-Core)', volt: '3.3V', clock: 'حتى 160 MHz', mem: '4 MB Flash / 400 KB SRAM',
+      wireless: 'Wi-Fi 2.4 GHz + Bluetooth 5 (LE)', usb: 'USB Serial/JTAG مدمج',
+      use: 'خيار اقتصادي منخفض التكلفة لـ Wi-Fi وBLE وعقد الاستشعار الصغيرة.'
+    },
+    {
+      name: 'ESP32-C6', cat: 'modern', badge: 'Wi-Fi 6 وMatter/Thread',
+      arch: 'RISC-V 32-bit HP + LP', volt: '3.3V', clock: 'حتى 160 MHz', mem: '4 MB Flash / 512 KB SRAM',
+      wireless: 'Wi-Fi 6 + BLE 5 + Thread / Zigbee', usb: 'USB Serial/JTAG مدمج',
+      use: 'بوابات Matter وThread وZigbee والأنظمة الذكية الحديثة.'
+    },
+    {
+      name: 'ESP32-S2', cat: 'ai_usb', badge: 'USB OTG بدون BT',
+      arch: 'Xtensa LX7 (Single-Core)', volt: '3.3V', clock: 'حتى 240 MHz', mem: '4 MB Flash + PSRAM',
+      wireless: 'Wi-Fi 2.4 GHz فقط (بدون Bluetooth)', usb: 'USB OTG Native مدمج',
+      use: 'الأجهزة الطرفية عبر USB وواجهات اللمس السعوي (Touch) المتعددة.'
+    }
+  ];
+
+  function renderBoards(filter = 'all') {
+    const grid = document.getElementById('boardsGrid');
+    const tbody = document.getElementById('boardsTableBody');
+    grid.innerHTML = '';
+    tbody.innerHTML = '';
+
+    boardsData.filter(b => filter === 'all' || b.cat === filter).forEach(b => {
+      const badgeClass = b.cat === 'ai_usb' ? 'badge-iot' : (b.cat === 'modern' ? 'badge-pro' : '');
+      grid.innerHTML += `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <span class="badge ${badgeClass}">${b.badge}</span>
+            <span style="font-size:0.8rem; color:var(--text-muted);">${b.volt} | ${b.clock}</span>
+          </div>
+          <h3 style="margin:10px 0 6px;">${b.name}</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">${b.use}</p>
+          <div style="font-size:0.82rem; background:var(--bg-elevated); padding:10px; border-radius:10px;">
+            <div><strong>المعمارية:</strong> ${b.arch}</div>
+            <div><strong>الاتصال:</strong> ${b.wireless}</div>
+          </div>
+        </div>
+      `;
+      tbody.innerHTML += `
+        <tr>
+          <td data-label="اسم اللوحة / الشريحة"><strong>${b.name}</strong></td>
+          <td data-label="المعمارية">${b.arch}</td>
+          <td data-label="جهد GPIO">${b.volt}</td>
+          <td data-label="التردد">${b.clock}</td>
+          <td data-label="الذاكرة / PSRAM">${b.mem}</td>
+          <td data-label="الاتصال اللاسلكي">${b.wireless}</td>
+          <td data-label="USB">${b.usb}</td>
+          <td data-label="أبرز استخدام">${b.use}</td>
+        </tr>
+      `;
+    });
+  }
+  function filterBoards(cat) { renderBoards(cat); }
+
+  // INTERACTIVE PROJECT ADVISOR (ESP32 vs Arduino Uno)
+  const advisorCriteria = [
+    { id: 'wifi', label: '🌐 اتصال Wi-Fi أو Bluetooth / تطبيق هاتف', target: 'esp32' },
+    { id: 'cloud', label: '☁️ الربط السحابي (MQTT) أو خادم ويب محلي', target: 'esp32' },
+    { id: 'battery', label: '🔋 عمل بالبطارية مع وضع Deep Sleep', target: 'esp32' },
+    { id: 'perf', label: '⚡ معالجة سريعة أو شاشات رسومية (240MHz)', target: 'esp32' },
+    { id: 'beginner', label: '🎓 مدخل تعليمي بسيط للمبتدئين أو منهج دراسي', target: 'uno' },
+    { id: 'v5', label: '🔌 توافق مباشر مع حساسات 5V بدون محول مستوى', target: 'uno' },
+    { id: 'offline', label: '⚙️ تحكم إلكتروني مباشر بدون الحاجة لأي شبكات', target: 'uno' }
+  ];
+  let selectedCriteria = [];
+
+  function renderAdvisor() {
+    const container = document.getElementById('advisorOptions');
+    container.innerHTML = advisorCriteria.map(c => {
+      const isSel = selectedCriteria.includes(c.id);
+      return `
+        <div class="decision-chip ${isSel ? 'selected' : ''}" onclick="toggleCriterion('${c.id}')">
+          <span>${c.label}</span>
+          <span>${isSel ? '✔️' : '➕'}</span>
+        </div>
+      `;
+    }).join('');
+    updateAdvisorRecommendation();
+  }
+
+  function toggleCriterion(id) {
+    if (selectedCriteria.includes(id)) {
+      selectedCriteria = selectedCriteria.filter(item => item !== id);
+    } else {
+      selectedCriteria.push(id);
+    }
+    renderAdvisor();
+  }
+
+  function resetAdvisor() {
+    selectedCriteria = [];
+    renderAdvisor();
+  }
+
+  function updateAdvisorRecommendation() {
+    const box = document.getElementById('advisorResult');
+    if (selectedCriteria.length === 0) {
+      box.innerHTML = '<strong>النتيجة المقترحة:</strong> اختر واحدة أو أكثر من مواصفات مشروعك أعلاه للحصول على التوصية الهندسية.';
+      return;
+    }
+    let espScore = 0;
+    let unoScore = 0;
+    selectedCriteria.forEach(id => {
+      const item = advisorCriteria.find(c => c.id === id);
+      if (item.target === 'esp32') espScore++;
+      else unoScore++;
+    });
+
+    if (espScore > 0 && unoScore === 0) {
+      box.innerHTML = `<span class="badge" style="margin-bottom:6px;">التوصية المثلى: ESP32</span>
+        <p style="font-size:0.93rem;">مشروعك يتطلب قدرات اتصال لاسلكي أو معالجة وتوفير طاقة يتفوق فيها <strong>ESP32</strong> بفضل Wi-Fi وBluetooth المدمجين وسرعة 240 MHz ووضع Deep Sleep.</p>`;
+    } else if (unoScore > 0 && espScore === 0) {
+      box.innerHTML = `<span class="badge badge-cyan" style="margin-bottom:6px;">التوصية المثلى: Arduino Uno R3</span>
+        <p style="font-size:0.93rem;">مشروعك يركز على البساطة التعليمية أو التوافق المباشر مع جهد <strong>5V</strong> دون شبكات، مما يجعل <strong>Arduino Uno R3</strong> الخيار الأسرع والأسهل.</p>`;
+    } else {
+      box.innerHTML = `<span class="badge badge-pro" style="margin-bottom:6px;">توصية هجينة: ESP32 مع محول مستوى (Level Converter)</span>
+        <p style="font-size:0.93rem;">بما أن مشروعك يحتاج ميزات لاسلكية أو سرعة عالية مع قطع 5V، نوصي باستخدام <strong>ESP32</strong> (وبرمجته عبر بيئة Arduino IDE السهلة) مع إضافة <strong>Logic Level Converter</strong> لحماية المنافذ من جهد 5V.</p>`;
+    }
+  }
+
+  // PINOUT EXPLORER
+  const pinDetailsDB = {
+    'GPIO2': { title: 'GPIO2 (Onboard LED / Strapping)', elec: '3.3V منطقي | PWM عبر ledc | ADC2_CH2', desc: 'متصل غالباً بمصباح LED المدمج على لوحات التطوير، وهو من أقطاب التمهيد (Strapping) — يُفضل إبقاؤه حراً أو منخفضاً عند الإقلاع.', code: 'pinMode(2, OUTPUT);\ndigitalWrite(2, HIGH); // 3.3V' },
+    'PWM': { title: 'PWM على ESP32 (LEDC Controller)', elec: '3.3V | دقة قابلة للضبط (مثلاً 8-bit: 0-255)', desc: 'في الإصدارات الحديثة من حزمة ESP32 لـ Arduino يمكن استخدام analogWrite(pin, val) مباشرة أو واجهة ledc للتحكم الدقيق بالتردد والدقة.', code: 'analogWrite(4, 128); // ~50% duty cycle at 3.3V' },
+    'ADC1': { title: 'مداخل ADC1 (مثل GPIO32-GPIO39)', elec: 'جهد أقصى 3.3V | دقة 12-bit (0-4095)', desc: 'مفضلة لقراءة الحساسات التماثلية لأنها تعمل بثبات حتى عند تشغيل Wi-Fi، بخلاف قنوات ADC2 التي تتأثر أو تتعطل عند تشغيل Wi-Fi.', code: 'int raw = analogRead(34); // 0..4095\nfloat v = raw * (3.3 / 4095.0);' },
+    'FLASH': { title: '⚠️ GPIO 6–11 (محجوزة لذاكرة Flash الداخلية)', elec: 'ممنوع التوصيل الخارجي — متصلة بشريحة SPI Flash', desc: 'في معظم وحدات ESP32 تكون المنافذ من GPIO6 إلى GPIO11 متصلة داخلياً بذاكرة الفلاش. استخدامها في توصيلات خارجية يؤدي إلى تعليق الشريحة أو إعادة تشغيلها فوراً.', code: '// تجنب استخدام GPIO 6, 7, 8, 9, 10, 11 تماماً\n// استخدم منافذ آمنة مثل GPIO 4, 16, 17, 18, 19, 21, 22, 23' },
+    'I2C': { title: 'منافذ I2C الافتراضية (SDA=21, SCL=22)', elec: '3.3V | مرونة تعيين المنافذ برمجياً', desc: 'تُستخدم مع شاشات OLED وحساسات BME280/MPU6050 مع مراعاة استخدام Logic Level Converter عند التوصيل بوحدات 5V.', code: '#include <Wire.h>\nWire.begin(21, 22);' },
+    'UART': { title: 'منفذ UART0 (TX0=1, RX0=3)', elec: '3.3V Serial | 115200 baud افتراضياً', desc: 'يُستخدم لرفع الكود والطباعة على Serial Monitor، بينما تتوفر منافذ Serial1 وSerial2 للأجهزة الخارجية.', code: 'Serial.begin(115200);\nSerial.println("ESP32 Ready");' },
+    'POWER': { title: 'التغذية والأرضي (3V3, VIN/5V, GND)', elec: 'منطق 3.3V | تيار Wi-Fi قد يبلغ ~240-500mA لحظياً', desc: 'منافذ ESP32 تعمل بجهد 3.3V. استخدم Logic Level Converter عند التوصيل مع حساسات 5V، واحرص على مصدر تغذية مستقر لتجنب Brownout.', code: '// 5V Sensor -> Logic Level Converter (5V to 3.3V) -> ESP32 GPIO' },
+    'SOC': { title: 'شريحة ESP32 System-on-Chip + ULP', elec: 'Dual-Core 240 MHz + Wi-Fi 2.4GHz + BLE + ULP', desc: 'تجمع المعالج والذاكرة ووحدة الراديو ومعالج ULP منخفض الطاقة داخل شريحة واحدة مع دعم Deep Sleep وFreeRTOS.', code: 'esp_sleep_enable_timer_wakeup(10 * 1000000ULL);\nesp_deep_sleep_start();' }
+  };
+
+  function showPinInfo(key) {
+    const info = pinDetailsDB[key];
+    if (!info) return;
+    document.getElementById('pinTitle').textContent = info.title;
+    document.getElementById('pinDesc').textContent = info.desc;
+    document.getElementById('pinElec').textContent = info.elec;
+    document.getElementById('pinCode').textContent = info.code;
+    document.getElementById('pinSpecsBox').style.display = 'block';
+  }
+
+  function renderPinoutSVG() {
+    const type = document.getElementById('pinoutBoardSelect').value;
+    const label = type === 'wroom32' ? 'ESP32-WROOM-32 (3.3V)' : (type === 's3' ? 'ESP32-S3 / NANO ESP32' : 'ESP32-C3 / C6 (RISC-V)');
+
+    document.getElementById('pinoutSvgContainer').innerHTML = `
+      <svg viewBox="0 0 460 290" preserveAspectRatio="xMidYMid meet">
+        <rect x="25" y="18" width="410" height="254" rx="16" fill="#1e293b" stroke="#e7352c" stroke-width="3"/>
+        <rect x="12" y="70" width="32" height="44" rx="4" fill="#cbd5e1"/>
+        <text x="16" y="96" fill="#0f172a" font-size="9" font-weight="bold">USB</text>
+        <text x="230" y="126" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">${label}</text>
+
+        <g class="pin-node" onclick="showPinInfo('GPIO2')">
+          <rect x="75" y="28" width="75" height="24" rx="5" fill="#10b981"/>
+          <text x="112" y="44" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">GPIO2 LED</text>
+        </g>
+        <g class="pin-node" onclick="showPinInfo('PWM')">
+          <rect x="160" y="28" width="75" height="24" rx="5" fill="#f59e0b"/>
+          <text x="197" y="44" fill="#111" font-size="10" font-weight="bold" text-anchor="middle">PWM / LEDC</text>
+        </g>
+        <g class="pin-node" onclick="showPinInfo('UART')">
+          <rect x="245" y="28" width="75" height="24" rx="5" fill="#3b82f6"/>
+          <text x="282" y="44" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">TX0 / RX0</text>
+        </g>
+        <g class="pin-node" onclick="showPinInfo('FLASH')">
+          <rect x="330" y="28" width="90" height="24" rx="5" fill="#dc2626"/>
+          <text x="375" y="44" fill="#fff" font-size="9.5" font-weight="bold" text-anchor="middle">⚠️ GPIO 6–11</text>
+        </g>
+
+        <g class="pin-node" onclick="showPinInfo('SOC')">
+          <rect x="145" y="148" width="170" height="38" rx="6" fill="#090e1a" stroke="#e7352c"/>
+          <text x="230" y="171" fill="#ff7b74" font-size="11" font-weight="bold" text-anchor="middle">ESP32 SoC + ULP (3.3V)</text>
+        </g>
+
+        <g class="pin-node" onclick="showPinInfo('POWER')">
+          <rect x="75" y="236" width="95" height="24" rx="5" fill="#ef4444"/>
+          <text x="122" y="252" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">3V3 / 5V / GND</text>
+        </g>
+        <g class="pin-node" onclick="showPinInfo('ADC1')">
+          <rect x="180" y="236" width="90" height="24" rx="5" fill="#8b5cf6"/>
+          <text x="225" y="252" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">ADC1 (32..39)</text>
+        </g>
+        <g class="pin-node" onclick="showPinInfo('I2C')">
+          <rect x="280" y="236" width="95" height="24" rx="5" fill="#06b6d4"/>
+          <text x="327" y="252" fill="#111" font-size="10" font-weight="bold" text-anchor="middle">I2C (21/22)</text>
+        </g>
+      </svg>
+    `;
+  }
+
+  // PROTOCOLS & PROJECTS
+  const protocolsDB = {
+    uart: {
+      title: 'UART على ESP32 (Serial / Serial1 / Serial2)',
+      wires: 'TX و RX بمستوى منطقي 3.3V + توحيد GND.',
+      speed: '115200 baud شائع جداً في رسائل ESP32.',
+      desc: 'يدعم ESP32 عدة منافذ UART ويمكن إعادة توجيه منافذ Serial1/Serial2 إلى أقطاب GPIO متاحة.'
+    },
+    i2c: {
+      title: 'I2C على ESP32 (Wire)',
+      wires: 'SDA (الافتراضي GPIO21 في WROOM-32) و SCL (الافتراضي GPIO22) + GND.',
+      speed: '100 kHz / 400 kHz.',
+      desc: 'يسمح بتحديد أقطاب SDA وSCL في Wire.begin(sda, scl) على معظم لوحات ESP32.'
+    },
+    spi: {
+      title: 'SPI على ESP32 (عالي السرعة)',
+      wires: 'SCLK, MOSI, MISO, CS بمستوى 3.3V.',
+      speed: 'حتى عشرات الميغاهرتز (حسب الشريحة والأسلاك).',
+      desc: 'مثالي للشاشات وبطاقات SD وقارئات RFID مثل RC522 (مع تجنب أقطاب Flash 6–11).'
+    }
+  };
+
+  function showProtocol(key) {
+    const p = protocolsDB[key];
+    document.getElementById('protocolDisplay').innerHTML = `
+      <h4 style="color:var(--primary-hover);">${p.title}</h4>
+      <p style="margin:8px 0; font-size:0.92rem;">${p.desc}</p>
+      <div style="background:var(--bg-card); padding:10px; border-radius:8px; font-size:0.86rem;">
+        <div><strong>الأسلاك:</strong> ${p.wires}</div>
+        <div><strong>السرعة:</strong> ${p.speed}</div>
+      </div>
+      <div class="wire-anim"><div class="wire-pulse"></div></div>
+    `;
+  }
+
+  const projectsDB = [
+    {
+      title: 'خادم ويب للتحكم بمصباح عبر Wi-Fi',
+      level: 'مبتدئ',
+      parts: 'ESP32 + مصباح/مرحّل 3.3V',
+      wiring: 'Relay/LED Signal ➔ GPIO2 | GND ➔ GND',
+      desc: 'إنشاء صفحة ويب محلية مستضافة على ESP32 لتشغيل وإطفاء مخرج رقمي عبر المتصفح.',
+      code: `#include <WiFi.h>\n#include <WebServer.h>\n\nconst char* ssid = "WIFI_NAME";\nconst char* password = "WIFI_PASSWORD";\nconst int pinOut = 2;\nWebServer server(80);\n\nvoid handleRoot() {\n  String html = "<h2>ESP32 Control</h2><a href='/on'>ON</a> | <a href='/off'>OFF</a>";\n  server.send(200, "text/html", html);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(pinOut, OUTPUT);\n  WiFi.begin(ssid, password);\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n  Serial.println(WiFi.localIP());\n  server.on("/", handleRoot);\n  server.on("/on", []() { digitalWrite(pinOut, HIGH); handleRoot(); });\n  server.on("/off", []() { digitalWrite(pinOut, LOW); handleRoot(); });\n  server.begin();\n}\n\nvoid loop() { server.handleClient(); }`
+    },
+    {
+      title: 'قراءة حساس تماثلي على ADC1 (12-bit)',
+      level: 'مبتدئ',
+      parts: 'ESP32 + مقياس جهد (Potentiometer)',
+      wiring: 'Wiper ➔ GPIO34 (ADC1) | الطرفان ➔ 3V3 و GND',
+      desc: 'قراءة الجهد التماثلي بدقة 12-bit (0–4095) على قناة ADC1 الآمنة مع Wi-Fi وطباعة النسبة.',
+      code: `const int potPin = 34; // قناة ADC1 تعمل بثبات حتى مع Wi-Fi\n\nvoid setup() {\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  int val = analogRead(potPin);\n  float pct = (val / 4095.0) * 100.0;\n  Serial.printf("Raw: %d | %.1f%%\\n", val, pct);\n  delay(500);\n}`
+    },
+    {
+      title: 'توفير طاقة البطارية عبر Deep Sleep',
+      level: 'متوسط',
+      parts: 'ESP32 + بطارية LiPo + حساس على GPIO34',
+      wiring: 'Sensor Out ➔ GPIO34 | تغذية 3.3V منظم',
+      desc: 'قراءة الحساس ثم إدخال ESP32 في وضع النوم العميق (Deep Sleep) لمدة 30 ثانية لتقليل الاستهلاك.',
+      code: `#define uS_TO_S_FACTOR 1000000ULL\n#define TIME_TO_SLEEP  30\n\nvoid setup() {\n  Serial.begin(115200);\n  int sensorVal = analogRead(34);\n  Serial.printf("Sensor Reading: %d\\n", sensorVal);\n  Serial.println("Entering Deep Sleep...");\n  esp_sleep_enable_timer_wakeup(TIME_TO_SLEEP * uS_TO_S_FACTOR);\n  esp_deep_sleep_start();\n}\n\nvoid loop() {}`
+    }
+  ];
+
+  function renderProjects() {
+    document.getElementById('projectsGrid').innerHTML = projectsDB.map((pr, idx) => `
+      <div class="card">
+        <span class="badge">${pr.level}</span>
+        <h4 style="margin:10px 0 6px;">${pr.title}</h4>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:10px;">${pr.desc}</p>
+        <div style="font-size:0.8rem; background:var(--bg-elevated); padding:8px; border-radius:8px; margin-bottom:12px;">
+          <strong>القطع:</strong> ${pr.parts}
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openProjectCode(${idx})">💻 عرض الكود والتوصيل</button>
+      </div>
+    `).join('');
+  }
+
+  function openProjectCode(idx) {
+    const pr = projectsDB[idx];
+    const viewer = document.getElementById('projectCodeViewer');
+    document.getElementById('projectCodeTitle').textContent = `كود مشروع: ${pr.title}`;
+    document.getElementById('projectWiringInfo').textContent = `التوصيل: ${pr.wiring}`;
+    document.getElementById('projectCodeBlock').textContent = pr.code;
+    viewer.style.display = 'block';
+    viewer.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function copyProjectCode() {
+    const text = document.getElementById('projectCodeBlock').textContent;
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('📋 تم نسخ كود المشروع!');
+  }
+
+  // BADGES, QUIZZES & MISSIONS
+  const badgesList = [
+    { id: 'first_quiz', icon: '🎓', title: 'خبير ESP32', desc: 'اجتياز اختبار تفاعلي' },
+    { id: 'bug_hunter', icon: '🐞', title: 'مُصحّح الأعطال', desc: 'إصلاح عطل برمجي بنجاح' },
+    { id: 'master_engineer', icon: '🏆', title: 'مهندس IoT', desc: 'الوصول إلى 220 نقطة XP' }
+  ];
+
+  function renderBadges() {
+    document.getElementById('badgesGrid').innerHTML = badgesList.map(b => {
+      const unlocked = appState.badges.includes(b.id) || (b.id === 'master_engineer' && appState.xp >= 220);
+      return `
+        <div class="badge-card ${unlocked ? 'unlocked' : ''}">
+          <div style="font-size:2rem;">${b.icon}</div>
+          <strong>${b.title}</strong>
+          <div style="font-size:0.78rem; color:var(--text-muted);">${b.desc}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const quizzesDB = {
+    basics: [
+      { q: 'ما الجهد المنطقي القياسي لمنافذ GPIO في شرائح ESP32؟', opts: ['5V', '3.3V', '12V'], ans: 1, exp: 'تعمل منافذ GPIO في ESP32 على جهد 3.3V.' },
+      { q: 'أي شريحة تدعم Wi-Fi 6 وبروتوكولات 802.15.4 مثل Thread وZigbee؟', opts: ['ESP32-C6', 'ESP32-S2', 'ESP32-WROOM-32'], ans: 0, exp: 'تتميز ESP32-C6 بدعم Wi-Fi 6 وBluetooth LE وThread/Zigbee/Matter.' }
+    ],
+    vs_arduino: [
+      { q: 'ما الفرق الأساسي بين مفهومي ESP32 وArduino؟', opts: ['ESP32 شريحة/عائلة معالجات، بينما Arduino نظام بيئي متكامل (لوحات + IDE + مكتبات)', 'لا يمكن برمجة ESP32 باستخدام Arduino IDE', 'Arduino Uno أسرع من ESP32'], ans: 0, exp: 'ESP32 عائلة معالجات SoC من Espressif، ويمكن برمجتها داخل بيئة Arduino IDE نفسها.' },
+      { q: 'ما القطعة المطلوبة عند توصيل حساس يعمل بـ 5V مع منفذ إدخال ESP32 (3.3V)؟', opts: ['محول مستوى منطقي (Logic Level Converter)', 'مكثف 1000uF على المنفذ', 'بطارية 9V'], ans: 0, exp: 'يُستخدم Logic Level Converter لخفض إشارة 5V إلى 3.3V بأمان.' }
+    ],
+    pins: [
+      { q: 'لماذا يُمنع استخدام المنافذ GPIO 6 إلى GPIO 11 في التوصيلات الخارجية؟', opts: ['لأنها محجوزة للاتصال بذاكرة Flash الداخلية', 'لأنها تعمل بجهد 12V', 'لأنها مخصصة للكاميرا فقط'], ans: 0, exp: 'GPIO 6–11 متصلة بذاكرة Flash الداخلية في معظم وحدات ESP32.' },
+      { q: 'لماذا يُفضل استخدام ADC1 (مثل GPIO34) عند تفعيل Wi-Fi؟', opts: ['لأن قنوات ADC2 تتأثر أو تتعطل عند تشغيل Wi-Fi', 'لأن ADC1 تعمل بجهد 5V', 'لأن ADC1 إخراج رقمي فقط'], ans: 0, exp: 'قنوات ADC2 تتعارض مع وحدة Wi-Fi على ESP32، بينما تعمل ADC1 بثبات.' }
+    ],
+    code: [
+      { q: 'ما المكتبة الأساسية لربط ESP32 بشبكة Wi-Fi في بيئة Arduino؟', opts: ['<ESP8266WiFi.h>', '<WiFi.h>', '<Ethernet.h>'], ans: 1, exp: 'تُستخدم مكتبة <WiFi.h> مع حزمة ESP32.' }
+    ]
+  };
+
+  let currentQuizIdx = 0;
+  function startQuiz() {
+    currentQuizIdx = 0;
+    renderQuizQuestion();
+  }
+
+  function renderQuizQuestion() {
+    const cat = document.getElementById('quizCategorySelect').value;
+    const questions = quizzesDB[cat];
+    const container = document.getElementById('quizContainer');
+
+    if (currentQuizIdx >= questions.length) {
+      if (!appState.completedQuizzes.includes(cat)) {
+        appState.completedQuizzes.push(cat);
+        addXP(80, 'first_quiz');
+      }
+      container.innerHTML = `<div style="text-align:center; padding:18px;"><h4>🎉 أحسنت! أكملت الاختبار</h4><button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="startQuiz()">إعادة</button></div>`;
+      return;
+    }
+
+    const qObj = questions[currentQuizIdx];
+    container.innerHTML = `
+      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:6px;">سؤال ${currentQuizIdx + 1} من ${questions.length}</div>
+      <h4 style="margin-bottom:10px;">${qObj.q}</h4>
+      <div>${qObj.opts.map((opt, idx) => `<button class="quiz-option" onclick="answerQuiz(${idx}, this)">${opt}</button>`).join('')}</div>
+      <div id="quizFeedback" style="margin-top:10px; font-size:0.9rem;"></div>
+    `;
+  }
+
+  function answerQuiz(selectedIdx, btnEl) {
+    const cat = document.getElementById('quizCategorySelect').value;
+    const qObj = quizzesDB[cat][currentQuizIdx];
+    const fb = document.getElementById('quizFeedback');
+    document.querySelectorAll('.quiz-option').forEach(b => b.disabled = true);
+
+    if (selectedIdx === qObj.ans) {
+      btnEl.classList.add('correct');
+      fb.innerHTML = `<span style="color:var(--success); font-weight:700;">✔️ صحيح! (+25 XP)</span> — ${qObj.exp}`;
+      addXP(25);
+    } else {
+      btnEl.classList.add('wrong');
+      document.querySelectorAll('.quiz-option')[qObj.ans].classList.add('correct');
+      fb.innerHTML = `<span style="color:var(--danger); font-weight:700;">❌ غير دقيق.</span> — ${qObj.exp}`;
+    }
+    fb.innerHTML += `<div style="margin-top:10px;"><button class="btn btn-primary btn-sm" onclick="currentQuizIdx++; renderQuizQuestion();">التالي ➔</button></div>`;
+  }
+
+  const missionsDB = [
+    {
+      id: 'e1', title: '1. تهيئة منفذ LED على GPIO2',
+      desc: 'أضف سطر pinMode(2, OUTPUT); داخل setup().',
+      hint: 'اكتب pinMode(2, OUTPUT); داخل void setup().',
+      code: `void setup() {\n  Serial.begin(115200);\n  // أضف السطر هنا\n}\n\nvoid loop() {\n  digitalWrite(2, HIGH);\n  delay(500);\n}`,
+      check: (code) => /pinMode\s*\(\s*2\s*,\s*OUTPUT\s*\)/.test(code)
+    },
+    {
+      id: 'e2', title: '2. تصحيح قسمة ADC بدقة 12-bit',
+      desc: 'غيّر المقام من 1023 (دقة Arduino Uno) إلى 4095 لحساب النسبة المئوية بدقة 12-bit على ESP32.',
+      hint: 'استبدل 1023 بـ 4095.',
+      code: `int raw = analogRead(34);\nfloat pct = (raw / 1023.0) * 100.0;`,
+      check: (code) => /4095(\.0)?/.test(code)
+    }
+  ];
+
+  function renderMissions() {
+    document.getElementById('missionsList').innerHTML = missionsDB.map((m, idx) => {
+      const done = appState.completedMissions.includes(m.id);
+      return `
+        <div style="background:var(--bg-elevated); padding:14px; border-radius:12px; border:1px solid ${done ? 'var(--success)' : 'var(--border)'};">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong>${m.title} ${done ? '✅' : ''}</strong>
+            <button class="btn btn-sm" onclick="showToast('💡 ${m.hint}')">💡 تلميح</button>
+          </div>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;">${m.desc}</p>
+          <textarea class="mission-code" id="missionArea_${idx}">${m.code}</textarea>
+          <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span id="missionStatus_${idx}" style="font-size:0.85rem; font-weight:700;"></span>
+            <button class="btn btn-sm btn-accent" onclick="checkMission(${idx})">✔️ فحص الحل</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function checkMission(idx) {
+    const m = missionsDB[idx];
+    const code = document.getElementById(`missionArea_${idx}`).value;
+    const st = document.getElementById(`missionStatus_${idx}`);
+    if (m.check(code)) {
+      st.style.color = 'var(--success)';
+      st.textContent = '🎉 ممتاز! تم إصلاح العطل (+100 XP)';
+      if (!appState.completedMissions.includes(m.id)) {
+        appState.completedMissions.push(m.id);
+        addXP(100, 'bug_hunter');
+      }
+    } else {
+      st.style.color = 'var(--danger)';
+      st.textContent = '❌ حاول مرة أخرى وراجع التلميح.';
+    }
+  }
+
+  window.onload = () => {
+    updateGamificationUI();
+    renderBoards();
+    renderAdvisor();
+    renderPinoutSVG();
+    showProtocol('uart');
+    renderProjects();
+    renderBadges();
+    startQuiz();
+    renderMissions();
+  };
+</script>
+</body>
+</html>

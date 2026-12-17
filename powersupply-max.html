@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- وسوم تحسين محركات البحث (SEO Meta Tags) -->
+  <title>حاسبة مصدر التغذية المناسب | دليل ومعادلات المحولات والبطاريات (V / A / Ah)</title>
+  <meta name="description" content="تطبيق ويب تعليمي وتفاعلي لحساب واختيار مصدر التغذية الكهربائي المناسب (محول AC/DC أو بطارية) للأجهزة الإلكترونية. احسب الفولت والأمبير والواط، مدة تشغيل البطارية (Runtime)، معدل التفريغ C-Rate، وتجميع الخلايا على التوالي والتوازي." />
+  <meta name="keywords" content="حاسبة مصدر التغذية, حاسبة البطاريات, حساب مدة تشغيل البطارية, معدل التفريغ C-Rate, اختيار محول كهرباء, حساب الأمبير والفولت, توصيل البطاريات توالي وتوازي, LiFePO4, Li-ion, Lead-Acid, هيثم زيدان" />
+  <meta name="author" content="هيثم زيدان - Haytham Zeidan" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="canonical" href="https://powersupply-max.haythamzeidan.workers.dev/" />
+
+  <!-- وسوم المشاركة الاجتماعية (Open Graph & Twitter Cards) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:site_name" content="إلكترونيات - هيثم زيدان" />
+  <meta property="og:title" content="حاسبة مصدر التغذية المناسب | حاسبة المحولات والبطاريات التفاعلية" />
+  <meta property="og:description" content="احسب الفولت والأمبير والقدرة المناسبة، ومدة تشغيل البطارية بالساعات والدقائق ومعدل التفريغ الآمن وتجميع الخلايا مع شرح هندسي مبسط." />
+  <meta property="og:url" content="https://powersupply-max.haythamzeidan.workers.dev/" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="حاسبة مصدر التغذية المناسب | دليل ومعادلات المحولات والبطاريات" />
+  <meta name="twitter:description" content="أداة تعليمية وحاسبة تفاعلية لتحديد مصدر التغذية المناسب (محول DC أو بطارية) وحساب هامش الأمان ومدة التشغيل." />
+
+  <!-- البيانات المنظمة لمحركات البحث (JSON-LD Schema.org: SoftwareApplication & FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "حاسبة مصدر التغذية المناسب",
+        "alternateName": "Suitable Power Supply & Battery Calculator",
+        "url": "https://powersupply-max.haythamzeidan.workers.dev/",
+        "inLanguage": "ar",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "description": "تطبيق ويب تعليمي وتفاعلي لحساب جهد وتيار وقدرة مصدر التغذية المناسب للأجهزة الإلكترونية مع مختبر لفحص المحولات وحاسبة البطاريات ومدة التشغيل وتجميع الخلايا.",
+        "author": {
+          "@type": "Person",
+          "name": "هيثم زيدان",
+          "url": "https://github.com/wazefapress"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "كيف أختار مصدر التغذية المناسب لجهاز يعمل على 12 فولت و 2 أمبير؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "يجب أن يطابق جهد المصدر جهد الجهاز تماماً (12V DC)، وأن يكون تيار المصدر مساوياً أو أكبر من تيار الجهاز مع هامش أمان 20% إلى 30%، أي يفضل استخدام محول 12V بقدرة 2.5A أو 3A."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "كيف أحسب مدة تشغيل الجهاز على البطارية؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "تُحسب مدة التشغيل بقسمة (سعة البطارية بالأمبير-ساعة Ah × نسبة التفريغ الآمنة DoD) على تيار الجهاز بالأمبير. نسبة التفريغ الآمنة هي 50% لبطاريات الرصاص و 80% لبطاريات الليثيوم."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "كيف أحسب أقصى تيار آمن للسحب من البطارية؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "يُحسب أقصى تيار تفريغ بضرب سعة البطارية (Ah) في معدل التفريغ (C-Rate): I_max = Capacity(Ah) × C-Rate."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- بيان تطبيق الويب التقدمي (Inline PWA Manifest) -->
+  <link rel="manifest" id="pwa-manifest" />
+
+  <!-- خط عربي حديث (Cairo & JetBrains Mono للمعادلات) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- مكتبة Tailwind CSS للتصميم المتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#152033',
+              950: '#090e1a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .ltr-num {
+      direction: ltr;
+      display: inline-block;
+      font-family: 'JetBrains Mono', 'Cairo', monospace;
+    }
+    .math-box {
+      direction: ltr;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    input[type="range"] {
+      accent-color: #0284c7;
+    }
+    .battery-range {
+      accent-color: #d97706;
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-sky-600 selection:text-white">
+
+  <!-- ==================== 1. الشريط العلوي (Header) ==================== -->
+  <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-lg border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- شعار وعنوان التطبيق -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-emerald-500 flex items-center justify-center shadow-md shadow-sky-500/20 shrink-0">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-snug">
+أكاديمية المعرفة | حاسبة مصدر التغذية المناسب
+          </h1>
+          <p class="text-xs text-slate-300 hidden sm:block">
+            الدليل التفاعلي لحساب المحولات الكهربائية (AC/DC) وأنظمة البطاريات
+          </p>
+        </div>
+      </div>
+
+      <!-- أزرار الإجراءات العلوية: مشاركة + تثبيت -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="shareBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-100 text-sm font-bold border border-slate-700 transition cursor-pointer shadow-sm"
+          title="مشاركة التطبيق"
+        >
+          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span>مشاركة</span>
+        </button>
+
+        <button
+          id="installBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-gradient-to-l from-sky-600 to-emerald-600 hover:from-sky-500 hover:to-emerald-500 active:scale-95 text-white text-sm font-bold shadow-md shadow-sky-950/40 transition cursor-pointer"
+          title="تثبيت التطبيق على جهازك"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>تثبيت</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==================== 2. شريط الصفحة الرئيسية مباشرة بعد الـ Header ==================== -->
+  <nav aria-label="التنقل الرئيسي" class="bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <a
+        href="https://electronics.haythamzeidan.workers.dev/"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 font-bold text-sm border border-sky-200 transition shadow-xs"
+      >
+        <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        <span>الصفحة الرئيسية</span>
+      </a>
+
+      <!-- روابط سريعة لأقسام الصفحة -->
+      <div class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold overflow-x-auto py-1">
+        <button type="button" onclick="switchMainTab('adapter')" class="px-3 py-1.5 rounded-lg text-sky-700 bg-sky-50/70 hover:bg-sky-100 transition whitespace-nowrap cursor-pointer">
+          🔌 المحولات (Adapter)
+        </button>
+        <button type="button" onclick="switchMainTab('battery')" class="px-3 py-1.5 rounded-lg text-amber-800 bg-amber-50/70 hover:bg-amber-100 transition whitespace-nowrap cursor-pointer">
+          🔋 البطاريات (Battery)
+        </button>
+        <button type="button" onclick="switchMainTab('all')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 transition whitespace-nowrap cursor-pointer">
+          📑 عرض الكل
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== 3. المحتوى الرئيسي (Main Content) ==================== -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+    <!-- بطاقة تمهيدية موجزة + نظام التبويب الرئيسي -->
+    <section class="bg-gradient-to-l from-slate-900 via-slate-850 to-slate-900 text-white rounded-2xl p-5 sm:p-7 shadow-lg border border-slate-800 space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-2 max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">
+            <span>⚡</span> هندسة الإلكترونيات وأنظمة الطاقة (DC & Batteries)
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">
+            اختر مصدر التغذية المثالي لجهازك: محول كهربائي أم بطارية؟
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            سواء كنت تشغّل جهازك عبر <strong class="text-sky-300">محول طاقة ثابت (AC/DC Adapter)</strong> أو عبر <strong class="text-amber-300">بطارية (ليثيوم أو رصاص)</strong>، توفر لك هذه الأداة المعادلات الدقيقة، وحساب هامش الأمان، ومدة التشغيل، وتجميع الخلايا.
+          </p>
+        </div>
+        <div class="flex flex-wrap sm:flex-nowrap gap-2 shrink-0">
+          <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-4 py-3 text-center flex-1 sm:flex-initial">
+            <div class="text-xs text-slate-400">المحول (Adapter)</div>
+            <div class="text-sm font-extrabold text-sky-400 mt-0.5">فولت ثابت + هامش أمبير</div>
+          </div>
+          <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-4 py-3 text-center flex-1 sm:flex-initial">
+            <div class="text-xs text-slate-400">البطارية (Battery)</div>
+            <div class="text-sm font-extrabold text-amber-400 mt-0.5">تذبذب جهد + Ah & C-Rate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- شريط التبويب الرئيسي للتنقل السلس -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-slate-800">
+        <button
+          id="tabBtnAdapter"
+          type="button"
+          onclick="switchMainTab('adapter')"
+          class="flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl font-extrabold text-sm sm:text-base transition cursor-pointer bg-sky-600 text-white shadow-md shadow-sky-950/50 border border-sky-400"
+        >
+          <span class="text-lg">🔌</span>
+          <span>1. حاسبة ومختبر المحول الكهربائي</span>
+        </button>
+
+        <button
+          id="tabBtnBattery"
+          type="button"
+          onclick="switchMainTab('battery')"
+          class="flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl font-extrabold text-sm sm:text-base transition cursor-pointer bg-slate-800/90 text-slate-300 hover:bg-slate-800 border border-slate-700"
+        >
+          <span class="text-lg">🔋</span>
+          <span>2. حاسبة ودليل البطاريات (جديد)</span>
+        </button>
+
+        <button
+          id="tabBtnAll"
+          type="button"
+          onclick="switchMainTab('all')"
+          class="flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl font-extrabold text-sm sm:text-base transition cursor-pointer bg-slate-800/90 text-slate-300 hover:bg-slate-800 border border-slate-700"
+        >
+          <span class="text-lg">📚</span>
+          <span>عرض الدليل الكامل معاً</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- القسم الأول (أ): حاسبة ومختبر المحول الكهربائي (Adapter / Power Supply)    -->
+    <!-- ========================================================================= -->
+    <div id="adapterWrapper" class="space-y-10">
+
+      <!-- حاسبة مواصفات المحول -->
+      <section id="calculator-section" class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="inline-block text-xs font-extrabold text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-md mb-1">القسم الأول: المحولات الكهربائية الثابتة (AC/DC)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center text-lg">🧮</span>
+              <span>حاسبة مواصفات مصدر التغذية (Adapter)</span>
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">أدخل بيانات الجهاز المكتوبة على ملصقه لحساب مواصفات المحول المثالي فوراً.</p>
+          </div>
+
+          <!-- أمثلة جاهزة سريعة -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-bold text-slate-500 ml-1">أمثلة سريعة:</span>
+            <button type="button" onclick="applyPreset(12, 2, 25)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-100 text-sky-800 hover:bg-sky-200 border border-sky-300 transition cursor-pointer">
+              مثال المحادثة (12V / 2A)
+            </button>
+            <button type="button" onclick="applyPreset(9, 1, 25)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">
+              راوتر (9V / 1A)
+            </button>
+            <button type="button" onclick="applyPreset(5, 1.5, 25)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">
+              مشاريع DC (5V / 1.5A)
+            </button>
+            <button type="button" onclick="applyPreset(19, 3.42, 20)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">
+              لابتوب (19V / 3.42A)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- عمود المدخلات -->
+          <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+            <h3 class="text-base font-extrabold text-slate-800 border-b border-slate-100 pb-3">
+              1. بيانات الجهاز المطلوب تشغيله
+            </h3>
+
+            <!-- إدخال الجهد (V) -->
+            <div>
+              <label for="deviceVoltage" class="flex items-center justify-between text-sm font-bold text-slate-700 mb-1.5">
+                <span>جهد تشغيل الجهاز (فولت - V DC)</span>
+                <span class="text-xs font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">V_device</span>
+              </label>
+              <div class="relative">
+                <input
+                  type="number"
+                  id="deviceVoltage"
+                  value="12"
+                  min="0.1"
+                  max="1000"
+                  step="0.1"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 px-4 py-3 text-lg font-extrabold text-slate-900 outline-none transition ltr-num text-right"
+                />
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">Volt (V)</span>
+              </div>
+            </div>
+
+            <!-- إدخال التيار (A) -->
+            <div>
+              <label for="deviceCurrent" class="flex items-center justify-between text-sm font-bold text-slate-700 mb-1.5">
+                <span>تيار سحب الجهاز (أمبير - A)</span>
+                <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">I_device</span>
+              </label>
+              <div class="relative">
+                <input
+                  type="number"
+                  id="deviceCurrent"
+                  value="2"
+                  min="0.01"
+                  max="500"
+                  step="0.05"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 px-4 py-3 text-lg font-extrabold text-slate-900 outline-none transition ltr-num text-right"
+                />
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">Ampere (A)</span>
+              </div>
+            </div>
+
+            <!-- إدخال هامش الأمان (%) -->
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="safetyMarginRange" class="text-sm font-bold text-slate-700">
+                  هامش الأمان الموصى به للتيار
+                </label>
+                <span id="safetyMarginBadge" class="px-2.5 py-0.5 rounded-lg bg-sky-600 text-white text-sm font-extrabold ltr-num">
+                  25%
+                </span>
+              </div>
+              <input
+                type="range"
+                id="safetyMarginRange"
+                min="0"
+                max="50"
+                step="5"
+                value="25"
+                class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer"
+              />
+              <div class="flex items-center justify-between text-xs text-slate-500">
+                <span>0% (حد أدنى)</span>
+                <span class="text-emerald-700 font-bold">20% – 30% (الموصى به)</span>
+                <span>50%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- عمود النتائج والمعادلات الحية -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-base font-extrabold text-slate-800">
+                  2. مواصفات المحول المطلوب
+                </h3>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  تحديث تلقائي فوري
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="rounded-xl p-4 bg-sky-50/70 border border-sky-200">
+                  <div class="text-xs font-bold text-sky-800 mb-1">الجهد المطلوب للمصدر (ثابت)</div>
+                  <div class="text-2xl sm:text-3xl font-black text-sky-900 ltr-num" id="resVoltage">12 V DC</div>
+                  <p class="text-xs text-sky-700 mt-1.5">يجب أن يطابق جهد الجهاز تماماً دون زيادة.</p>
+                </div>
+
+                <div class="rounded-xl p-4 bg-emerald-50/80 border border-emerald-200">
+                  <div class="text-xs font-bold text-emerald-800 mb-1">التيار الموصى به للمصدر (مع الأمان)</div>
+                  <div class="text-2xl sm:text-3xl font-black text-emerald-900 ltr-num" id="resRecCurrent">2.50 A</div>
+                  <p class="text-xs text-emerald-700 mt-1.5">
+                    الحد الأدنى: <strong id="resMinCurrent" class="ltr-num">2.00 A</strong> | المتوفر تجارياً: <strong id="resCommercialCurrent" class="ltr-num">2.5A أو 3A</strong>
+                  </p>
+                </div>
+
+                <div class="rounded-xl p-4 bg-slate-50 border border-slate-200">
+                  <div class="text-xs font-bold text-slate-600 mb-1">القدرة الاسمية للجهاز (P_device)</div>
+                  <div class="text-xl sm:text-2xl font-extrabold text-slate-900 ltr-num" id="resDevicePower">24.00 W</div>
+                  <p class="text-xs text-slate-500 mt-1">الاستهلاك الفعلي عند الحمل الكامل.</p>
+                </div>
+
+                <div class="rounded-xl p-4 bg-amber-50/70 border border-amber-200">
+                  <div class="text-xs font-bold text-amber-800 mb-1">القدرة الموصى بها للمصدر (P_supply)</div>
+                  <div class="text-xl sm:text-2xl font-extrabold text-amber-900 ltr-num" id="resSupplyPower">30.00 W</div>
+                  <p class="text-xs text-amber-700 mt-1">لتشغيل مريح دون سخونة المحول.</p>
+                </div>
+              </div>
+
+              <!-- الخطوات الحسابية الحية -->
+              <div class="bg-slate-900 text-slate-100 rounded-xl p-4 space-y-2.5">
+                <div class="text-xs font-bold text-sky-400 flex items-center gap-1.5">
+                  <span>📐</span>
+                  <span>التعويض المباشر في المعادلات الحسابية:</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                  <div class="bg-slate-800/90 rounded-lg p-3 border border-slate-700">
+                    <div class="text-slate-400 text-xs mb-1">معادلة تيار المصدر مع هامش الأمان:</div>
+                    <div id="eqCurrentLive" class="math-box text-emerald-300 font-bold">
+                      I_supply = 2A × 1.25 = 2.50A
+                    </div>
+                  </div>
+                  <div class="bg-slate-800/90 rounded-lg p-3 border border-slate-700">
+                    <div class="text-slate-400 text-xs mb-1">معادلة القدرة الكهربائية (الواط):</div>
+                    <div id="eqPowerLive" class="math-box text-amber-300 font-bold">
+                      P_device = 12V × 2A = 24.00W
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- مختبر توافق المحول -->
+      <section id="tester-section" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">🔌</span>
+              <span>مختبر الفحص: هل المحول الموجود لديك مناسب للجهاز أعلاه؟</span>
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              أدخل مواصفات أي محول متوفر لديك الآن (مثلاً 12V / 5A أو 15V / 2A أو 12V / 1A) لمعرفة النتيجة الهندسية الفورية.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="testAdapterPreset(12, 5)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200 transition cursor-pointer">
+              جرب: 12V / 5A
+            </button>
+            <button type="button" onclick="testAdapterPreset(15, 2)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-800 hover:bg-rose-100 border border-rose-200 transition cursor-pointer">
+              جرب: 15V / 2A
+            </button>
+            <button type="button" onclick="testAdapterPreset(12, 1)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 transition cursor-pointer">
+              جرب: 12V / 1A
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <div class="md:col-span-5 grid grid-cols-2 gap-3">
+            <div>
+              <label for="adapterVoltage" class="block text-xs font-bold text-slate-700 mb-1.5">
+                جهد المحول لديك (V)
+              </label>
+              <input
+                type="number"
+                id="adapterVoltage"
+                value="12"
+                min="0.1"
+                max="1000"
+                step="0.1"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-sky-500 px-3.5 py-2.5 text-base font-extrabold text-slate-900 outline-none ltr-num text-right"
+              />
+            </div>
+            <div>
+              <label for="adapterCurrent" class="block text-xs font-bold text-slate-700 mb-1.5">
+                تيار المحول لديك (A)
+              </label>
+              <input
+                type="number"
+                id="adapterCurrent"
+                value="5"
+                min="0.01"
+                max="500"
+                step="0.1"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-sky-500 px-3.5 py-2.5 text-base font-extrabold text-slate-900 outline-none ltr-num text-right"
+              />
+            </div>
+          </div>
+
+          <div class="md:col-span-7">
+            <div id="testerVerdictBox" class="rounded-xl p-4 sm:p-5 border-2 bg-emerald-50 border-emerald-300 text-emerald-950 transition-all">
+              <div class="flex items-start gap-3">
+                <div id="testerVerdictIcon" class="text-2xl shrink-0 mt-0.5">✅</div>
+                <div class="space-y-1">
+                  <h4 id="testerVerdictTitle" class="font-extrabold text-base sm:text-lg">
+                    مناسب وآمن تماماً للتشغيل!
+                  </h4>
+                  <p id="testerVerdictDesc" class="text-xs sm:text-sm leading-relaxed opacity-90">
+                    الجهد مطابق تماماً (12V)، وتيار المحول (5A) أكبر من احتياج الجهاز (2A). الجهاز سيسحب 2A فقط بأمان تام دون أي ضرر.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- الدليل التعليمي والقواعد الأساسية للمحولات -->
+      <section id="rules-section" class="space-y-5">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center text-lg">📘</span>
+            <span>القواعد والمعادلات الهندسية لاختيار المحول الكهربائي</span>
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            شرح مفصّل للعلاقة بين الجهد (V)، والتيار (I)، والقدرة (P)، والفرق بين حدود المصدر وحدود الجهاز.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- بطاقة 1: قاعدة الجهد -->
+          <article class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 card-hover space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-lg bg-sky-100 text-sky-800 font-extrabold text-xs">القاعدة الأولى</span>
+              <span class="math-box text-xs font-bold text-slate-500">V_supply = V_device</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">
+              1. قاعدة الجهد (الفولت - V): يجب أن يطابق جهد الجهاز بدقة
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              الجهد هو <strong>«الضغط» الكهربائي</strong> الذي يُدفع به التيار إلى الدائرة. لذلك يجب أن يساوي جهد مصدر التغذية جهد الجهاز المطلوب (<span class="ltr-num font-bold text-slate-800">12V DC</span> في مثالنا).
+            </p>
+            <ul class="space-y-2 text-sm text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+              <li class="flex items-start gap-2">
+                <span class="text-rose-600 font-bold">⚠️</span>
+                <span><strong>لماذا لا نزيد الجهد؟</strong> زيادة الفولت (مثلاً 15V أو 19V لجهاز 12V) قد تتسبب في تلف منظمات الجهد (Regulators)، أو انفجار المكثفات، أو احتراق المكونات الحساسة — إلا إذا نصّت ورقة البيانات (Datasheet) صراحةً على وجود نطاق جهد مسموح به مثل <span class="ltr-num font-semibold">12V–24V</span>.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-amber-600 font-bold">⚡</span>
+                <span><strong>ماذا لو كان الجهد أقل؟</strong> قد لا يقلع الجهاز أصلاً، أو يعمل بشكل غير مستقر، أو يعيد التشغيل باستمرار.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- بطاقة 2: قاعدة التيار -->
+          <article class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 card-hover space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold text-xs">القاعدة الثانية</span>
+              <span class="math-box text-xs font-bold text-slate-500">I_supply ≥ I_device</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">
+              2. قاعدة التيار (الأمبير - I): يجب أن يكون أكبر أو يساوي تيار الجهاز
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              التيار هو كمية الشحنة المارة. <strong>الجهاز هو الذي «يسحب» التيار الذي يحتاجه</strong> بناءً على مقاومته وحمله الفعلي، وليس المصدر هو الذي يفرض التيار عليه.
+            </p>
+            <div class="bg-slate-900 text-white p-3.5 rounded-xl space-y-1.5">
+              <div class="text-xs text-slate-400">معادلة حساب تيار المصدر مع هامش أمان (20% – 30%):</div>
+              <div class="math-box text-sm text-emerald-300 font-bold">
+                I_supply_min = I_device × (1 + Safety_Margin)
+              </div>
+              <div class="math-box text-xs text-slate-300">
+                مثال: 2A × 1.25 = 2.5A (يفضّل 2.5A أو 3A)
+              </div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs sm:text-sm text-emerald-900">
+              <strong>💡 سؤال شائع: هل يضر استخدام مصدر 12V / 5A لجهاز 12V / 2A؟</strong><br />
+              لا يضر إطلاقاً من حيث التيار؛ لأن الجهاز سيسحب <strong>2A</strong> فقط طالما الفولت ثابت عند <strong>12V</strong>.
+            </div>
+          </article>
+
+          <!-- بطاقة 3: حساب القدرة -->
+          <article class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 card-hover space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-800 font-extrabold text-xs">القاعدة الثالثة</span>
+              <span class="math-box text-xs font-bold text-slate-500">P = V × I</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">
+              3. حساب القدرة الكهربائية (الواط - P)
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              تُحسب القدرة الكهربائية بضرب الجهد في التيار، وهي المعيار الأهم لمقارنة قدرة المحولات وحجمها وكفاءتها الحرارية.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                <div class="text-xs font-bold text-slate-500">القدرة الاسمية للجهاز</div>
+                <div class="math-box text-sm font-bold text-slate-900 mt-1">P = 12V × 2A = 24W</div>
+              </div>
+              <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
+                <div class="text-xs font-bold text-amber-800">القدرة الموصى بها للمصدر</div>
+                <div class="math-box text-sm font-bold text-amber-950 mt-1">P = 12V × 2.5A = 30W</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- بطاقة 4: الفرق بين أقصى جهد وأقصى تيار -->
+          <article class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 card-hover space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-lg bg-purple-100 text-purple-800 font-extrabold text-xs">توضيح هندسي دقيق</span>
+              <span class="text-xs font-bold text-slate-500">المصدر vs الجهاز</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">
+              4. «أقصى جهد وأقصى تيار» بين المصدر والجهاز
+            </h3>
+            <div class="space-y-2.5 text-sm text-slate-700">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <strong class="text-slate-900 block mb-1">أولاً: من جهة مصدر التغذية (Power Supply):</strong>
+                <span class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  أقصى جهد للمصدر يجب ألا يتجاوز <strong>12V</strong>، أما أقصى تيار للمصدر (مثل 2A أو 3A أو 5A) فهو أقصى ما يستطيع المحول تزويده دون أن يسخن أو يفصل.
+                </span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <strong class="text-slate-900 block mb-1">ثانياً: من جهة الجهاز نفسه (Device Limits):</strong>
+                <span class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  لا توجد معادلة عامة تحسب أقصى جهد يتحمله الجهاز من رقمي <span class="ltr-num">12V / 2A</span> وحدهما؛ لأن التحمل يعتمد على تصميم الدائرة الداخلية (منظمات الجهد، المكثفات، ترانزستورات القدرة). أما أقصى تيار فيكون عند الحمل الكامل (<span class="ltr-num">2A</span>)، وقد يرتفع لحظياً عند بدء التشغيل (<strong>Inrush Current</strong>) أو عند حدوث قصر (<strong>Short Circuit</strong>)، وهنا تبرز أهمية وجود حماية ضد الحمل الزائد (<strong>OCP</strong>).
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- تنبيه قطبية القابس -->
+      <section id="polarity-section" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-rose-200 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800">
+              <span>⚠️</span> تنبيه عملي حاسم قبل التوصيل
+            </span>
+            <h2 class="text-xl font-extrabold text-slate-900">
+              تحقق من قطبية القابس (Polarity) قبل توصيل الكهرباء!
+            </h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              حتى لو تطابق الفولت (<span class="ltr-num font-bold">12V</span>) وكان الأمبير كافياً (<span class="ltr-num font-bold">2.5A</span>)، فإن <strong>عكس القطبية</strong> بين الطرف الموجب (<span class="ltr-num font-bold">+</span>) والسالب (<span class="ltr-num font-bold">-</span>) قد يحرق الأجهزة غير المحمية ضد عكس القطب فوراً.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 shrink-0">
+            <div class="text-center space-y-1.5">
+              <svg class="w-36 h-12 mx-auto" viewBox="0 0 160 50" aria-label="المركز موجب Center Positive">
+                <circle cx="24" cy="25" r="14" fill="none" stroke="#334155" stroke-width="2.5" />
+                <text x="24" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#334155">-</text>
+                <line x1="38" y1="25" x2="64" y2="25" stroke="#334155" stroke-width="2.5" />
+                <path d="M 88 11 A 14 14 0 1 0 88 39" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" />
+                <circle cx="80" cy="25" r="5" fill="#e11d48" />
+                <line x1="85" y1="25" x2="122" y2="25" stroke="#e11d48" stroke-width="2.5" />
+                <circle cx="136" cy="25" r="14" fill="none" stroke="#e11d48" stroke-width="2.5" />
+                <text x="136" y="31" text-anchor="middle" font-size="18" font-weight="bold" fill="#e11d48">+</text>
+              </svg>
+              <div class="text-xs font-extrabold text-emerald-700">المركز موجب (الأكثر شيوعاً)</div>
+              <div class="text-[11px] text-slate-500">Center Positive (+)</div>
+            </div>
+
+            <div class="hidden sm:block w-px h-14 bg-slate-200"></div>
+
+            <div class="text-center space-y-1.5">
+              <svg class="w-36 h-12 mx-auto" viewBox="0 0 160 50" aria-label="المركز سالب Center Negative">
+                <circle cx="24" cy="25" r="14" fill="none" stroke="#e11d48" stroke-width="2.5" />
+                <text x="24" y="31" text-anchor="middle" font-size="18" font-weight="bold" fill="#e11d48">+</text>
+                <line x1="38" y1="25" x2="64" y2="25" stroke="#e11d48" stroke-width="2.5" />
+                <path d="M 88 11 A 14 14 0 1 0 88 39" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" />
+                <circle cx="80" cy="25" r="5" fill="#334155" />
+                <line x1="85" y1="25" x2="122" y2="25" stroke="#334155" stroke-width="2.5" />
+                <circle cx="136" cy="25" r="14" fill="none" stroke="#334155" stroke-width="2.5" />
+                <text x="136" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#334155">-</text>
+              </svg>
+              <div class="text-xs font-extrabold text-amber-700">المركز سالب (أقل شيوعاً)</div>
+              <div class="text-[11px] text-slate-500">Center Negative (-)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- فاصل بصري في حالة عرض الكل                                               -->
+    <!-- ========================================================================= -->
+    <div id="sectionsDivider" class="hidden border-t-2 border-dashed border-slate-300 my-6"></div>
+
+    <!-- ========================================================================= -->
+    <!-- القسم الثاني (ب): حاسبة ودليل البطاريات (Battery Calculator & Guide)      -->
+    <!-- ========================================================================= -->
+    <div id="batteryWrapper" class="hidden space-y-10">
+
+      <!-- 1. حاسبة البطارية التفاعلية (وقت التشغيل، معدل التفريغ، ونطاق الجهد) -->
+      <section id="battery-calculator-section" class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="inline-block text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-md mb-1">القسم الثاني: أنظمة البطاريات (Battery Power)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-lg">🔋</span>
+              <span>حاسبة تشغيل الجهاز على بطارية (Runtime & C-Rate)</span>
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              احسب مدة التشغيل بالساعات والدقائق، وأقصى تيار تفريغ آمن، وتحقق من توافق جهد البطارية مع جهازك.
+            </p>
+          </div>
+
+          <!-- أمثلة سريعة للبطاريات -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-bold text-slate-500 ml-1">أمثلة البطاريات:</span>
+            <button type="button" onclick="applyBatteryPreset(12, 2, 'lead', 10, 'Ah', 1)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 border border-amber-300 transition cursor-pointer">
+              رصاص 12V / 10Ah
+            </button>
+            <button type="button" onclick="applyBatteryPreset(12, 2, 'lifepo4', 10, 'Ah', 1)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">
+              LiFePO4 12.8V / 10Ah
+            </button>
+            <button type="button" onclick="applyBatteryPreset(12, 2, 'liion', 2000, 'mAh', 1)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">
+              خلية صغيرة 2000mAh
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- عمود مدخلات البطارية والجهاز -->
+          <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+            <h3 class="text-base font-extrabold text-slate-800 border-b border-slate-100 pb-3">
+              1. مواصفات الجهاز والبطارية
+            </h3>
+
+            <!-- جهد وتيار الجهاز -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="batDeviceVoltage" class="block text-xs font-bold text-slate-700 mb-1">
+                  جهد الجهاز (V)
+                </label>
+                <input
+                  type="number"
+                  id="batDeviceVoltage"
+                  value="12"
+                  min="0.1"
+                  max="500"
+                  step="0.1"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 px-3.5 py-2.5 text-base font-extrabold text-slate-900 outline-none ltr-num text-right"
+                />
+              </div>
+              <div>
+                <label for="batDeviceCurrent" class="block text-xs font-bold text-slate-700 mb-1">
+                  تيار الجهاز (A)
+                </label>
+                <input
+                  type="number"
+                  id="batDeviceCurrent"
+                  value="2"
+                  min="0.01"
+                  max="500"
+                  step="0.05"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 px-3.5 py-2.5 text-base font-extrabold text-slate-900 outline-none ltr-num text-right"
+                />
+              </div>
+            </div>
+
+            <!-- نوع البطارية الكيميائي -->
+            <div>
+              <label for="batteryChemistry" class="block text-xs font-bold text-slate-700 mb-1.5">
+                نوع البطارية الكيميائي (يضبط الجهد ونسبة التفريغ DoD تلقائياً)
+              </label>
+              <select
+                id="batteryChemistry"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 px-3.5 py-2.5 text-sm font-bold text-slate-900 outline-none cursor-pointer"
+              >
+                <option value="lead" selected>رصاص حمضية (Lead-Acid / AGM / Gel - 12V)</option>
+                <option value="lifepo4">فوسفات حديد الليثيوم (LiFePO4 4S - 12.8V)</option>
+                <option value="liion">ليثيوم أيون (Li-ion 3S - 11.1V)</option>
+                <option value="custom">بطارية مخصصة (إدخال يدوي للجهد)</option>
+              </select>
+            </div>
+
+            <!-- حقول الجهد المخصص تظهر فقط عند اختيار "مخصص" -->
+            <div id="customVoltageBox" class="hidden grid-cols-3 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <div>
+                <label for="customVNom" class="block text-[11px] font-bold text-slate-600 mb-1">الاسمي (V)</label>
+                <input type="number" id="customVNom" value="12" step="0.1" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-bold ltr-num text-right" />
+              </div>
+              <div>
+                <label for="customVFull" class="block text-[11px] font-bold text-slate-600 mb-1">ممتلئة (V)</label>
+                <input type="number" id="customVFull" value="13.8" step="0.1" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-bold ltr-num text-right" />
+              </div>
+              <div>
+                <label for="customVMin" class="block text-[11px] font-bold text-slate-600 mb-1">فارغة (V)</label>
+                <input type="number" id="customVMin" value="10.5" step="0.1" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-bold ltr-num text-right" />
+              </div>
+            </div>
+
+            <!-- سعة البطارية ووحدة القياس -->
+            <div>
+              <label for="batteryCapacity" class="block text-xs font-bold text-slate-700 mb-1.5">
+                سعة البطارية (Capacity)
+              </label>
+              <div class="flex gap-2">
+                <input
+                  type="number"
+                  id="batteryCapacity"
+                  value="10"
+                  min="0.1"
+                  max="1000000"
+                  step="0.5"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 px-3.5 py-2.5 text-base font-extrabold text-slate-900 outline-none ltr-num text-right"
+                />
+                <select
+                  id="batteryCapacityUnit"
+                  aria-label="وحدة السعة"
+                  class="rounded-xl border border-slate-300 bg-slate-100 px-3 py-2.5 text-sm font-extrabold text-slate-800 outline-none cursor-pointer ltr-num"
+                >
+                  <option value="Ah" selected>Ah</option>
+                  <option value="mAh">mAh</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- معدل التفريغ (C-Rate) -->
+            <div>
+              <label for="batteryCRate" class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
+                <span>معدل التفريغ الآمن للبطارية (C-Rate)</span>
+                <span class="text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">I_max = Ah × C</span>
+              </label>
+              <div class="grid grid-cols-5 gap-1.5">
+                <input
+                  type="number"
+                  id="batteryCRate"
+                  value="1"
+                  min="0.05"
+                  max="100"
+                  step="0.05"
+                  class="col-span-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 px-3 py-2 text-sm font-extrabold text-slate-900 outline-none ltr-num text-right"
+                />
+                <button type="button" onclick="setCRate(0.5)" class="rounded-lg bg-slate-100 hover:bg-amber-100 text-xs font-bold text-slate-700 border border-slate-200 cursor-pointer ltr-num">0.5C</button>
+                <button type="button" onclick="setCRate(1)" class="rounded-lg bg-slate-100 hover:bg-amber-100 text-xs font-bold text-slate-700 border border-slate-200 cursor-pointer ltr-num">1C</button>
+                <button type="button" onclick="setCRate(2)" class="rounded-lg bg-slate-100 hover:bg-amber-100 text-xs font-bold text-slate-700 border border-slate-200 cursor-pointer ltr-num">2C</button>
+              </div>
+            </div>
+
+            <!-- نسبة التفريغ الآمنة (DoD%) -->
+            <div class="bg-amber-50/60 rounded-xl p-3.5 border border-amber-200/80 space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="batteryDoDRange" class="text-xs font-bold text-slate-700">
+                  نسبة التفريغ المسموحة (DoD%) لحماية البطارية
+                </label>
+                <span id="batteryDoDBadge" class="px-2.5 py-0.5 rounded-lg bg-amber-600 text-white text-xs font-extrabold ltr-num">
+                  50%
+                </span>
+              </div>
+              <input
+                type="range"
+                id="batteryDoDRange"
+                min="20"
+                max="100"
+                step="5"
+                value="50"
+                class="w-full h-2 bg-amber-200 rounded-lg cursor-pointer battery-range"
+              />
+              <div class="flex items-center justify-between text-[11px] text-slate-600">
+                <span>50% (موصى به للرصاص)</span>
+                <span>80% (موصى به لليثيوم)</span>
+                <span>100%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- عمود نتائج حسابات البطارية -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-base font-extrabold text-slate-800">
+                  2. نتائج الأداء ومدة التشغيل والأمان
+                </h3>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                  تحليل فوري للبطارية
+                </span>
+              </div>
+
+              <!-- بطاقات النتائج الأربع -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- وقت التشغيل المتوقع -->
+                <div class="rounded-xl p-4 bg-emerald-50/80 border border-emerald-200">
+                  <div class="text-xs font-bold text-emerald-800 mb-1">مدة التشغيل المتوقعة (Runtime)</div>
+                  <div class="text-2xl sm:text-3xl font-black text-emerald-950" id="resBatRuntime">2.50 ساعة</div>
+                  <p class="text-xs text-emerald-800 mt-1.5">
+                    أي ما يعادل: <strong id="resBatRuntimeDetailed">ساعتان و 30 دقيقة</strong>
+                  </p>
+                </div>
+
+                <!-- أقصى تيار تفريغ آمن -->
+                <div id="resBatMaxCurrentCard" class="rounded-xl p-4 bg-sky-50/80 border border-sky-200">
+                  <div class="text-xs font-bold text-sky-900 mb-1">أقصى تيار آمن للسحب (I_max)</div>
+                  <div class="text-2xl sm:text-3xl font-black text-sky-950 ltr-num" id="resBatMaxCurrent">10.00 A</div>
+                  <p class="text-xs font-bold mt-1.5 text-emerald-700" id="resBatCurrentStatus">
+                    ✅ مريح جداً (حمل الجهاز 20% فقط من قدرة البطارية)
+                  </p>
+                </div>
+
+                <!-- نطاق جهد البطارية الفعلي -->
+                <div class="rounded-xl p-4 bg-amber-50/70 border border-amber-200">
+                  <div class="text-xs font-bold text-amber-900 mb-1">نطاق جهد البطارية (ممتلئة ← فارغة)</div>
+                  <div class="text-lg sm:text-xl font-black text-amber-950 ltr-num" id="resBatVoltageRange">13.8V ← 12.0V ← 10.5V</div>
+                  <p class="text-xs text-amber-800 mt-1">الاسمي: <strong id="resBatNomV" class="ltr-num">12.0V</strong></p>
+                </div>
+
+                <!-- قيمة الفيوز الموصى به -->
+                <div class="rounded-xl p-4 bg-rose-50/70 border border-rose-200">
+                  <div class="text-xs font-bold text-rose-900 mb-1">قيمة الفيوز (Fuse) على القطب الموجب</div>
+                  <div class="text-xl sm:text-2xl font-black text-rose-950 ltr-num" id="resBatFuse">3 A</div>
+                  <p class="text-xs text-rose-800 mt-1">لحماية الأسلاك والجهاز من تيار القصر الهائل.</p>
+                </div>
+              </div>
+
+              <!-- توصية ذكية حول منظم الجهد (DC-DC Buck-Boost Converter) -->
+              <div id="batRegulatorAlert" class="rounded-xl p-4 border-2 bg-sky-50 border-sky-200 text-sky-950">
+                <div class="flex items-start gap-3">
+                  <span id="batRegulatorIcon" class="text-xl shrink-0 mt-0.5">💡</span>
+                  <div class="space-y-1">
+                    <h4 id="batRegulatorTitle" class="text-sm font-extrabold">
+                      تقييم استقرار الجهد ومنظم (DC-DC Buck-Boost Converter)
+                    </h4>
+                    <p id="batRegulatorDesc" class="text-xs sm:text-sm leading-relaxed">
+                      يتراوح جهد بطارية الرصاص بين 10.5V و 13.8V. معظم أجهزة 12V تعمل مباشرة دون مشاكل، لكن للأجهزة الحساسة جداً يُنصح بإضافة منظم جهد (Buck-Boost) لتثبيت الخرج عند 12V.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- التعويض المباشر في معادلات البطارية -->
+              <div class="bg-slate-900 text-slate-100 rounded-xl p-4 space-y-2.5">
+                <div class="text-xs font-bold text-amber-400 flex items-center gap-1.5">
+                  <span>📐</span>
+                  <span>التعويض المباشر في معادلات البطارية:</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                  <div class="bg-slate-800/90 rounded-lg p-3 border border-slate-700">
+                    <div class="text-slate-400 text-xs mb-1">معادلة وقت التشغيل (Runtime):</div>
+                    <div id="eqBatRuntimeLive" class="math-box text-emerald-300 font-bold">
+                      Time = (10Ah × 0.50) / 2A = 2.50h
+                    </div>
+                  </div>
+                  <div class="bg-slate-800/90 rounded-lg p-3 border border-slate-700">
+                    <div class="text-slate-400 text-xs mb-1">معادلة أقصى تيار تفريغ (C-Rate):</div>
+                    <div id="eqBatMaxILive" class="math-box text-amber-300 font-bold">
+                      I_max = 10Ah × 1C = 10.00A
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. حاسبة تجميع الخلايا (التوصيل على التوالي Series والتوازي Parallel) -->
+      <section id="battery-pack-section" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-lg">🔗</span>
+              <span>حاسبة تجميع الخلايا (التوصيل على التوالي Series والتوازي Parallel)</span>
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              إذا كنت تبني حزمة بطاريات من خلايا مفردة (مثل خلايا الليثيوم 3.7V أو فوسفات الحديد 3.2V)، احسب الجهد والسعة الكلية للحزمة.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="applyPackPreset(3.7, 2.5, 3, 4)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-purple-50 text-purple-800 hover:bg-purple-100 border border-purple-200 transition cursor-pointer ltr-num">
+              3S4P Li-ion (11.1V / 10Ah)
+            </button>
+            <button type="button" onclick="applyPackPreset(3.2, 6, 4, 2)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-purple-50 text-purple-800 hover:bg-purple-100 border border-purple-200 transition cursor-pointer ltr-num">
+              4S2P LiFePO4 (12.8V / 12Ah)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <!-- مدخلات الخلية وعددها -->
+          <div class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label for="cellVoltage" class="block text-xs font-bold text-slate-700 mb-1">جهد الخلية (V)</label>
+              <input type="number" id="cellVoltage" value="3.7" min="0.5" max="50" step="0.1" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-extrabold text-slate-900 ltr-num text-right" />
+            </div>
+            <div>
+              <label for="cellCapacity" class="block text-xs font-bold text-slate-700 mb-1">سعة الخلية (Ah)</label>
+              <input type="number" id="cellCapacity" value="2.5" min="0.1" max="500" step="0.1" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-extrabold text-slate-900 ltr-num text-right" />
+            </div>
+            <div>
+              <label for="seriesCount" class="block text-xs font-bold text-sky-800 mb-1">توالي (Series - S)</label>
+              <input type="number" id="seriesCount" value="3" min="1" max="100" step="1" class="w-full rounded-xl border border-sky-300 bg-sky-50/50 px-3 py-2.5 text-sm font-extrabold text-sky-950 ltr-num text-right" />
+            </div>
+            <div>
+              <label for="parallelCount" class="block text-xs font-bold text-emerald-800 mb-1">توازي (Parallel - P)</label>
+              <input type="number" id="parallelCount" value="4" min="1" max="100" step="1" class="w-full rounded-xl border border-emerald-300 bg-emerald-50/50 px-3 py-2.5 text-sm font-extrabold text-emerald-950 ltr-num text-right" />
+            </div>
+          </div>
+
+          <!-- نتائج الحزمة -->
+          <div class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="rounded-xl p-3 bg-sky-50 border border-sky-200 text-center">
+              <div class="text-[11px] font-bold text-sky-800">الجهد الكلي (V_total)</div>
+              <div id="packTotalVoltage" class="text-lg font-black text-sky-950 mt-0.5 ltr-num">11.1 V</div>
+            </div>
+            <div class="rounded-xl p-3 bg-emerald-50 border border-emerald-200 text-center">
+              <div class="text-[11px] font-bold text-emerald-800">السعة الكلية (Ah_total)</div>
+              <div id="packTotalCapacity" class="text-lg font-black text-emerald-950 mt-0.5 ltr-num">10.0 Ah</div>
+            </div>
+            <div class="rounded-xl p-3 bg-amber-50 border border-amber-200 text-center">
+              <div class="text-[11px] font-bold text-amber-800">الطاقة الكلية (Wh)</div>
+              <div id="packTotalWh" class="text-lg font-black text-amber-950 mt-0.5 ltr-num">111 Wh</div>
+            </div>
+            <div class="rounded-xl p-3 bg-purple-50 border border-purple-200 text-center">
+              <div class="text-[11px] font-bold text-purple-800">إجمالي الخلايا</div>
+              <div id="packTotalCells" class="text-lg font-black text-purple-950 mt-0.5 ltr-num">12 خلية</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. جدول مقارنة أنواع البطاريات الشائعة لنظام 12V -->
+      <section class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 space-y-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-lg">📊</span>
+            <span>مقارنة أنواع البطاريات الشائعة لنظام 12V</span>
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            على عكس المحول الثابت، يتغير جهد البطارية حسب نسبة الشحن ونوعها الكيميائي كما يوضح الجدول التالي:
+          </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-right border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="p-3.5 font-extrabold">نوع البطارية</th>
+                <th class="p-3.5 font-extrabold">الجهد الاسمي</th>
+                <th class="p-3.5 font-extrabold">ممتلئة بالكامل (100%)</th>
+                <th class="p-3.5 font-extrabold">فارغة (الحد الأدنى)</th>
+                <th class="p-3.5 font-extrabold">الملاءمة لجهاز 12V حساس</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-bold text-slate-900">رصاص حمضية (Lead-Acid / AGM)</td>
+                <td class="p-3.5 font-bold ltr-num text-slate-800">12V</td>
+                <td class="p-3.5 font-extrabold ltr-num text-emerald-700">12.7V – 13.8V</td>
+                <td class="p-3.5 font-bold ltr-num text-rose-700">10.5V</td>
+                <td class="p-3.5 text-slate-700">ممتازة ومناسبة مباشرة لمعظم أجهزة 12V.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-bold text-slate-900">فوسفات حديد الليثيوم (LiFePO4 - 4S)</td>
+                <td class="p-3.5 font-bold ltr-num text-slate-800">12.8V</td>
+                <td class="p-3.5 font-extrabold ltr-num text-amber-700">14.4V – 14.6V</td>
+                <td class="p-3.5 font-bold ltr-num text-rose-700">10.0V</td>
+                <td class="p-3.5 text-slate-700">مناسبة جداً، لكن تأكد أن الجهاز يتحمل حتى <span class="ltr-num font-bold">14.6V</span>.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-bold text-slate-900">ليثيوم أيون (Li-ion - 3S)</td>
+                <td class="p-3.5 font-bold ltr-num text-slate-800">11.1V</td>
+                <td class="p-3.5 font-extrabold ltr-num text-emerald-700">12.6V</td>
+                <td class="p-3.5 font-bold ltr-num text-rose-700">9.0V</td>
+                <td class="p-3.5 text-slate-700">جهدها ينخفض تدريجياً إلى <span class="ltr-num font-bold">9V</span>؛ قد يفصل الجهاز مبكراً قبل نفاد البطارية.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 text-xs sm:text-sm text-sky-950 leading-relaxed">
+          <strong>💡 الخلاصة الهندسية لتثبيت الجهد:</strong> إذا كان جهازك لا يتحمل تذبذب الجهد (بين <span class="ltr-num font-bold">10V</span> و <span class="ltr-num font-bold">14.6V</span>)، يجب وضع <strong>منظم جهد (DC-DC Buck-Boost Converter)</strong> يثبت الخرج عند <span class="ltr-num font-bold">12V</span> بالضبط مهما تغير شحن البطارية.
+        </div>
+      </section>
+
+      <!-- 4. الدليل التعليمي الكامل للبطاريات (4 بطاقات) -->
+      <section class="space-y-5">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-lg">📖</span>
+            <span>القواعد والمعادلات الهندسية لتشغيل الأجهزة على البطاريات</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- قاعدة 1: تغير الجهد ومنظم Buck-Boost -->
+          <article class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 card-hover space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-800 font-extrabold text-xs">قاعدة الجهد في البطاريات</span>
+              <span class="text-xs font-bold text-slate-500">Full vs Nominal vs Cut-off</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">
+              1. مستويات الجهد الثلاثة في البطارية
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              جهد البطارية <strong>ليس ثابتاً</strong>، بل يتناقص تدريجياً مع الاستهلاك عبر ثلاثة مستويات:
+            </p>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+              <li>• <strong>الجهد الاسمي (Nominal Voltage):</strong> الرقم المرجعي المكتوب على البطارية (مثل 12V).</li>
+              <li>• <strong>جهد الشحن الكامل (Full Charge):</strong> يكون أعلى من الجهد الاسمي (مثل 13.8V أو 14.6V).</li>
+              <li>• <strong>جهد التفريغ (Cut-off Voltage):</strong> أقل جهد تصل إليه البطارية قبل أن تفصل دائرة الحماية أو تتلف البطارية.</li>
+            </ul>
+          </article>
+
+          <!-- قاعدة 2: التيار ومعدل التفريغ C-Rate -->
+          <article class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 card-hover space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-lg bg-sky-100 text-sky-800 font-extrabold text-xs">قاعدة معدل التفريغ</span>
+              <span class="math-box text-xs font-bold text-slate-500">I_max = Ah × C-Rate</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">
+              2. قاعدة التيار ومعدل التفريغ (C-Rate)
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              السعة المكتوبة على البطارية (<span class="ltr-num font-bold">Ah</span>) تعبر عن كمية الطاقة المخزنة، بينما يُحسب أقصى تيار آمن للسحب لحظياً بمعامل معدل التفريغ (<span class="ltr-num font-bold">C</span>):
+            </p>
+            <div class="bg-slate-900 text-white p-3.5 rounded-xl space-y-1.5">
+              <div class="math-box text-sm text-amber-300 font-bold">I_max_battery = Capacity (Ah) × C-Rate</div>
+              <div class="text-xs text-slate-300 leading-relaxed">
+                • بطارية <strong>2Ah (2000mAh)</strong> بمعدل <strong>1C</strong> تعطي بحد أقصى <span class="ltr-num">2 × 1 = 2A</span> (تعمل على الحافة وقد تسخن).<br />
+                • بطارية <strong>7Ah</strong> بمعدل <strong>1C</strong> تعطي بحد أقصى <span class="ltr-num">7 × 1 = 7A</span> (تشغّل جهاز الـ 2A بكل أريحية).
+              </div>
+            </div>
+          </article>
+
+          <!-- قاعدة 3: معادلة مدة التشغيل Runtime -->
+          <article class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 card-hover space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold text-xs">معادلة زمن التشغيل</span>
+              <span class="math-box text-xs font-bold text-slate-500">Runtime (Hours)</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">
+              3. معادلة حساب مدة تشغيل الجهاز (Runtime)
+            </h3>
+            <div class="bg-slate-900 text-white p-3.5 rounded-xl space-y-1.5">
+              <div class="text-xs text-slate-400">مع مراعاة عمق التفريغ الآمن (DoD) للحفاظ على عمر البطارية:</div>
+              <div class="math-box text-xs sm:text-sm text-emerald-300 font-bold">
+                Runtime (h) = [Capacity (Ah) × DoD] / I_device (A)
+              </div>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-700 space-y-1.5 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+              <div>• <strong>بطاريات الرصاص (Gel/AGM):</strong> نستخدم <strong>50%</strong> فقط (<span class="ltr-num">0.50</span>) كي لا تتلف سريعاً ← لبطارية <span class="ltr-num">10Ah</span> وجهاز <span class="ltr-num">2A</span>: <span class="ltr-num font-bold">(10 × 0.50) ÷ 2 = 2.5 ساعة</span>.</div>
+              <div>• <strong>بطاريات الليثيوم (LiFePO4 / Li-ion):</strong> نستخدم <strong>80% – 90%</strong> (<span class="ltr-num">0.80</span>) ← لبطارية <span class="ltr-num">10Ah</span> وجهاز <span class="ltr-num">2A</span>: <span class="ltr-num font-bold">(10 × 0.80) ÷ 2 = 4 ساعات</span>.</div>
+            </div>
+          </article>
+
+          <!-- قاعدة 4: توصيل البطاريات توالي وتوازي -->
+          <article class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 card-hover space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-lg bg-purple-100 text-purple-800 font-extrabold text-xs">تجميع الخلايا</span>
+              <span class="text-xs font-bold text-slate-500">Series vs Parallel</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">
+              4. معادلة توصيل البطاريات (توالي أم توازي؟)
+            </h3>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-950">
+                <strong class="block mb-1">التوصيل على التوالي (Series - S):</strong>
+                يجمع <strong>الفولت</strong> ويثبت <strong>الأمبير-ساعة</strong>:
+                <div class="math-box font-bold mt-1 text-sky-900">V_total = V₁ + V₂ + ...</div>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950">
+                <strong class="block mb-1">التوصيل على التوازي (Parallel - P):</strong>
+                يثبت <strong>الفولت</strong> ويجمع <strong>الأمبير-ساعة</strong> (يزيد وقت التشغيل وأقصى تيار):
+                <div class="math-box font-bold mt-1 text-emerald-900">Ah_total = Ah₁ + Ah₂ + ...</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. شروط الأمان الثلاثة الضرورية عند التشغيل بالبطارية -->
+      <section class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-rose-200 space-y-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 mb-1.5">
+            <span>🛡️</span> السلامة الكهربائية للبطاريات
+          </span>
+          <h2 class="text-xl font-extrabold text-slate-900">
+            3 شروط أمان ضرورية عند التشغيل بالبطارية
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl p-4 bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center font-bold">1</span>
+              <span>دائرة حماية (BMS)</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              ضرورية جداً في بطاريات الليثيوم لمنع <strong>التفريغ الزائد</strong> (الذي يتلف البطارية نهائياً)، ومنع الشحن الزائد، والحماية من القصر الكهربائي.
+            </p>
+          </div>
+
+          <div class="rounded-xl p-4 bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center font-bold">2</span>
+              <span>فيوز (Fuse) على القطب الموجب</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              البطارية قادرة على تفريغ تيار هائل في جزء من الثانية عند حدوث تماس (Short Circuit)، لذا ضع فيوز بقيمة أعلى بقليل من تيار الجهاز (مثلاً <strong>3A</strong> لجهاز يستهلك 2A).
+            </p>
+          </div>
+
+          <div class="rounded-xl p-4 bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center font-bold">3</span>
+              <span>الشحن أثناء التشغيل</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              شاحن البطارية يرفع الجهد إلى <span class="ltr-num font-bold">13.8V – 14.6V</span>، فتأكد أن جهازك يتحمل هذا الارتفاع إذا كان متصلاً بالبطارية أثناء عملية الشحن.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- ==================== 4. التذييل وحقوق التطوير والتصميم (Footer) ==================== -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+      
+      <div class="text-center sm:text-right space-y-1">
+        <p class="text-sm font-bold text-white">
+          حاسبة مصدر التغذية المناسب &copy; <span id="currentYear">2026</span>
+        </p>
+        <p class="text-xs text-slate-400">
+          جميع الحقوق محفوظة — تطوير وتصميم: <span class="text-sky-400 font-bold">هيثم زيدان (Haytham Zeidan)</span>
+        </p>
+      </div>
+
+      <a
+        href="https://github.com/wazefapress"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 hover:border-sky-500/50 text-white text-sm font-bold shadow-sm transition"
+        aria-label="حساب المطور على GitHub"
+      >
+        <svg class="w-5 h-5 text-slate-300 group-hover:text-white transition" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+        </svg>
+        <span>تطوير وتصميم: GitHub</span>
+        <svg class="w-3.5 h-3.5 text-sky-400 group-hover:-translate-x-0.5 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+        </svg>
+      </a>
+
+    </div>
+  </footer>
+
+  <!-- ==================== نافذة إرشادات التثبيت (Install Modal) ==================== -->
+  <div id="installModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+          <span>📲</span>
+          <span>تثبيت التطبيق على جهازك</span>
+        </h3>
+        <button type="button" id="closeInstallModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer" aria-label="إغلاق">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        يمكنك إضافة <strong>«حاسبة مصدر التغذية المناسب»</strong> إلى الشاشة الرئيسية لهاتفك أو حاسوبك للوصول السريع في أي وقت:
+      </p>
+      <div class="space-y-2.5 text-xs sm:text-sm text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200">
+        <div><strong>• على أندرويد (Chrome):</strong> اضغط على قائمة المتصفح (<span class="font-bold">⋮</span>) ثم اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«الإضافة إلى الشاشة الرئيسية»</strong>.</div>
+        <div><strong>• على آيفون / آيباد (Safari):</strong> اضغط على زر المشاركة (<span class="font-bold">⍗</span>) أسفل الشاشة ثم اختر <strong>«إضافة إلى الصفحة الرئيسية»</strong>.</div>
+        <div><strong>• على الكمبيوتر (Chrome / Edge):</strong> اضغط على أيقونة التثبيت في شريط العنوان أعلى المتصفح.</div>
+      </div>
+      <div class="flex justify-end">
+        <button type="button" id="confirmInstallModal" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold cursor-pointer">
+          حسناً، فهمت
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== إشعار عائم (Toast Notification) ==================== -->
+  <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-bold shadow-xl border border-slate-700">
+    <span class="text-emerald-400">✔</span>
+    <span id="toastMessage">تم نسخ رابط التطبيق بنجاح!</span>
+  </div>
+
+  <!-- ==================== المنطق البرمجي والتفاعلي (JavaScript) ==================== -->
+  <script>
+    // 1. تحديث السنة الحالية تلقائياً
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // 2. إنشاء Manifest ديناميكي لدعم التثبيت PWA
+    (function setupManifest() {
+      try {
+        const manifestData = {
+          name: "حاسبة مصدر التغذية المناسب",
+          short_name: "حاسبة التغذية",
+          description: "حاسبة تعليمية وتفاعلية لاختيار مصدر التغذية الكهربائي المناسب (محول DC أو بطارية)",
+          start_url: window.location.href,
+          display: "standalone",
+          background_color: "#0f172a",
+          theme_color: "#0f172a",
+          icons: [
+            {
+              src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230284c7'/%3E%3Cpath d='M55 15L22 56h26l-5 29 35-41H52z' fill='%23ffffff'/%3E%3C/svg%3E",
+              sizes: "192x192",
+              type: "image/svg+xml"
+            }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+        const manifestURL = URL.createObjectURL(blob);
+        document.getElementById('pwa-manifest').setAttribute('href', manifestURL);
+      } catch (e) {}
+    })();
+
+    // 3. نظام التبويب الرئيسي (المحول / البطارية / الكل)
+    window.switchMainTab = function(mode) {
+      const adapterWrapper = document.getElementById('adapterWrapper');
+      const batteryWrapper = document.getElementById('batteryWrapper');
+      const divider = document.getElementById('sectionsDivider');
+
+      const btnAdapter = document.getElementById('tabBtnAdapter');
+      const btnBattery = document.getElementById('tabBtnBattery');
+      const btnAll = document.getElementById('tabBtnAll');
+
+      const inactiveClass = "flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl font-extrabold text-sm sm:text-base transition cursor-pointer bg-slate-800/90 text-slate-300 hover:bg-slate-800 border border-slate-700";
+
+      btnAdapter.className = inactiveClass;
+      btnBattery.className = inactiveClass;
+      btnAll.className = inactiveClass;
+
+      if (mode === 'adapter') {
+        adapterWrapper.classList.remove('hidden');
+        batteryWrapper.classList.add('hidden');
+        divider.classList.add('hidden');
+        btnAdapter.className = "flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl font-extrabold text-sm sm:text-base transition cursor-pointer bg-sky-600 text-white shadow-md shadow-sky-950/50 border border-sky-400";
+      } else if (mode === 'battery') {
+        adapterWrapper.classList.add('hidden');
+        batteryWrapper.classList.remove('hidden');
+        divider.classList.add('hidden');
+        btnBattery.className = "flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl font-extrabold text-sm sm:text-base transition cursor-pointer bg-amber-600 text-white shadow-md shadow-amber-950/50 border border-amber-400";
+      } else {
+        adapterWrapper.classList.remove('hidden');
+        batteryWrapper.classList.remove('hidden');
+        divider.classList.remove('hidden');
+        btnAll.className = "flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl font-extrabold text-sm sm:text-base transition cursor-pointer bg-emerald-600 text-white shadow-md shadow-emerald-950/50 border border-emerald-400";
+      }
+    };
+
+    // ==================== 4. منطق حاسبة ومختبر المحول (Adapter) ====================
+    const deviceVoltageEl = document.getElementById('deviceVoltage');
+    const deviceCurrentEl = document.getElementById('deviceCurrent');
+    const safetyMarginRangeEl = document.getElementById('safetyMarginRange');
+    const safetyMarginBadgeEl = document.getElementById('safetyMarginBadge');
+
+    const resVoltageEl = document.getElementById('resVoltage');
+    const resRecCurrentEl = document.getElementById('resRecCurrent');
+    const resMinCurrentEl = document.getElementById('resMinCurrent');
+    const resCommercialCurrentEl = document.getElementById('resCommercialCurrent');
+    const resDevicePowerEl = document.getElementById('resDevicePower');
+    const resSupplyPowerEl = document.getElementById('resSupplyPower');
+
+    const eqCurrentLiveEl = document.getElementById('eqCurrentLive');
+    const eqPowerLiveEl = document.getElementById('eqPowerLive');
+
+    const adapterVoltageEl = document.getElementById('adapterVoltage');
+    const adapterCurrentEl = document.getElementById('adapterCurrent');
+    const testerVerdictBoxEl = document.getElementById('testerVerdictBox');
+    const testerVerdictIconEl = document.getElementById('testerVerdictIcon');
+    const testerVerdictTitleEl = document.getElementById('testerVerdictTitle');
+    const testerVerdictDescEl = document.getElementById('testerVerdictDesc');
+
+    const standardRatings = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30];
+
+    function suggestCommercialAdapters(recCurrent) {
+      const matches = standardRatings.filter(r => r >= recCurrent - 0.01);
+      if (matches.length === 0) return `${Math.ceil(recCurrent)}A أو أعلى`;
+      if (matches.length === 1) return `${matches[0]}A`;
+      return `${matches[0]}A أو ${matches[1]}A`;
+    }
+
+    function updateCalculations() {
+      const vDev = Math.max(0, parseFloat(deviceVoltageEl.value) || 0);
+      const iDev = Math.max(0, parseFloat(deviceCurrentEl.value) || 0);
+      const marginPct = parseFloat(safetyMarginRangeEl.value) || 0;
+      const multiplier = 1 + (marginPct / 100);
+
+      safetyMarginBadgeEl.textContent = `${marginPct}%`;
+
+      const iRec = iDev * multiplier;
+      const pDev = vDev * iDev;
+      const pSup = vDev * iRec;
+
+      resVoltageEl.textContent = `${vDev} V DC`;
+      resRecCurrentEl.textContent = `${iRec.toFixed(2)} A`;
+      resMinCurrentEl.textContent = `${iDev.toFixed(2)} A`;
+      resCommercialCurrentEl.textContent = suggestCommercialAdapters(iRec);
+      resDevicePowerEl.textContent = `${pDev.toFixed(2)} W`;
+      resSupplyPowerEl.textContent = `${pSup.toFixed(2)} W`;
+
+      eqCurrentLiveEl.textContent = `I_supply = ${iDev}A × ${multiplier.toFixed(2)} = ${iRec.toFixed(2)}A`;
+      eqPowerLiveEl.textContent = `P_device = ${vDev}V × ${iDev}A = ${pDev.toFixed(2)}W`;
+
+      evaluateAdapter();
+    }
+
+    function evaluateAdapter() {
+      const vDev = Math.max(0, parseFloat(deviceVoltageEl.value) || 0);
+      const iDev = Math.max(0, parseFloat(deviceCurrentEl.value) || 0);
+      const marginPct = parseFloat(safetyMarginRangeEl.value) || 0;
+      const iRec = iDev * (1 + marginPct / 100);
+
+      const vAdp = Math.max(0, parseFloat(adapterVoltageEl.value) || 0);
+      const iAdp = Math.max(0, parseFloat(adapterCurrentEl.value) || 0);
+
+      if (vDev <= 0 || iDev <= 0 || vAdp <= 0 || iAdp <= 0) {
+        testerVerdictBoxEl.className = "rounded-xl p-4 sm:p-5 border-2 bg-slate-50 border-slate-300 text-slate-800 transition-all";
+        testerVerdictIconEl.textContent = "ℹ️";
+        testerVerdictTitleEl.textContent = "أدخل قيماً صحيحة أكبر من الصفر";
+        testerVerdictDescEl.textContent = "يرجى إدخال قيم الفولت والأمبير للجهاز والمحول لإجراء الفحص.";
+        return;
+      }
+
+      const vDiff = vAdp - vDev;
+      const tolerance = vDev * 0.05;
+
+      if (vDiff > tolerance) {
+        testerVerdictBoxEl.className = "rounded-xl p-4 sm:p-5 border-2 bg-rose-50 border-rose-300 text-rose-950 transition-all";
+        testerVerdictIconEl.textContent = "🚨";
+        testerVerdictTitleEl.textContent = `خطر تلف الجهاز! الجهد مرتفع (${vAdp}V بدلاً من ${vDev}V)`;
+        testerVerdictDescEl.textContent = `زيادة الفولت بمقدار +${vDiff.toFixed(1)}V قد تحرق منظمات الجهد أو المكثفات داخل الجهاز (ما لم يذكر دليل الجهاز صراحةً أنه يدعم نطاق جهد واسع يشمل ${vAdp}V).`;
+        return;
+      }
+
+      if (vDiff < -tolerance) {
+        testerVerdictBoxEl.className = "rounded-xl p-4 sm:p-5 border-2 bg-amber-50 border-amber-300 text-amber-950 transition-all";
+        testerVerdictIconEl.textContent = "⚠️";
+        testerVerdictTitleEl.textContent = `غير مناسب: الجهد منخفض (${vAdp}V أقل من ${vDev}V)`;
+        testerVerdictDescEl.textContent = `الجهد أقل من المطلوب بمقدار ${Math.abs(vDiff).toFixed(1)}V؛ قد لا يعمل الجهاز إطلاقاً أو يعاني من عدم استقرار وإعادة تشغيل متكررة.`;
+        return;
+      }
+
+      if (iAdp < iDev) {
+        testerVerdictBoxEl.className = "rounded-xl p-4 sm:p-5 border-2 bg-rose-50 border-rose-300 text-rose-950 transition-all";
+        testerVerdictIconEl.textContent = "🔥";
+        testerVerdictTitleEl.textContent = `غير كافٍ: تيار المحول (${iAdp}A) أقل من احتياج الجهاز (${iDev}A)`;
+        testerVerdictDescEl.textContent = `الجهد مطابق (${vAdp}V)، لكن المحول سيتعرض لحمل زائد (Overload)، مما يسبب سخونته الشديدة أو انخفاض جهده أو تلفه.`;
+      } else if (iAdp < iRec) {
+        testerVerdictBoxEl.className = "rounded-xl p-4 sm:p-5 border-2 bg-amber-50 border-amber-300 text-amber-950 transition-all";
+        testerVerdictIconEl.textContent = "⚡";
+        testerVerdictTitleEl.textContent = `يعمل، لكن بهامش أمان أقل من الموصى به (${iRec.toFixed(2)}A)`;
+        testerVerdictDescEl.textContent = `الجهد مطابق (${vAdp}V) والتيار (${iAdp}A) يغطي الحد الأدنى (${iDev}A)، لكن يُفضّل محول بقدرة ${suggestCommercialAdapters(iRec)} لتجنب ارتفاع حرارة المحول عند التشغيل الطويل.`;
+      } else {
+        testerVerdictBoxEl.className = "rounded-xl p-4 sm:p-5 border-2 bg-emerald-50 border-emerald-300 text-emerald-950 transition-all";
+        testerVerdictIconEl.textContent = "✅";
+        testerVerdictTitleEl.textContent = "مناسب ومثالي للتشغيل الآمن!";
+        testerVerdictDescEl.textContent = `الجهد مطابق تماماً (${vAdp}V)، وتيار المحول (${iAdp}A) يغطي احتياج الجهاز (${iDev}A) مع هامش أمان ممتاز. الجهاز سيسحب ${iDev}A فقط بأمان تام.`;
+      }
+    }
+
+    window.applyPreset = function(v, i, margin) {
+      deviceVoltageEl.value = v;
+      deviceCurrentEl.value = i;
+      safetyMarginRangeEl.value = margin;
+      updateCalculations();
+    };
+
+    window.testAdapterPreset = function(v, i) {
+      adapterVoltageEl.value = v;
+      adapterCurrentEl.value = i;
+      evaluateAdapter();
+    };
+
+    [deviceVoltageEl, deviceCurrentEl, safetyMarginRangeEl].forEach(el => el.addEventListener('input', updateCalculations));
+    [adapterVoltageEl, adapterCurrentEl].forEach(el => el.addEventListener('input', evaluateAdapter));
+
+    // ==================== 5. منطق حاسبة البطاريات وتجميع الخلايا ====================
+    const batDeviceVoltageEl = document.getElementById('batDeviceVoltage');
+    const batDeviceCurrentEl = document.getElementById('batDeviceCurrent');
+    const batteryChemistryEl = document.getElementById('batteryChemistry');
+    const customVoltageBoxEl = document.getElementById('customVoltageBox');
+    const customVNomEl = document.getElementById('customVNom');
+    const customVFullEl = document.getElementById('customVFull');
+    const customVMinEl = document.getElementById('customVMin');
+    const batteryCapacityEl = document.getElementById('batteryCapacity');
+    const batteryCapacityUnitEl = document.getElementById('batteryCapacityUnit');
+    const batteryCRateEl = document.getElementById('batteryCRate');
+    const batteryDoDRangeEl = document.getElementById('batteryDoDRange');
+    const batteryDoDBadgeEl = document.getElementById('batteryDoDBadge');
+
+    const resBatRuntimeEl = document.getElementById('resBatRuntime');
+    const resBatRuntimeDetailedEl = document.getElementById('resBatRuntimeDetailed');
+    const resBatMaxCurrentCardEl = document.getElementById('resBatMaxCurrentCard');
+    const resBatMaxCurrentEl = document.getElementById('resBatMaxCurrent');
+    const resBatCurrentStatusEl = document.getElementById('resBatCurrentStatus');
+    const resBatVoltageRangeEl = document.getElementById('resBatVoltageRange');
+    const resBatNomVEl = document.getElementById('resBatNomV');
+    const resBatFuseEl = document.getElementById('resBatFuse');
+
+    const batRegulatorAlertEl = document.getElementById('batRegulatorAlert');
+    const batRegulatorIconEl = document.getElementById('batRegulatorIcon');
+    const batRegulatorTitleEl = document.getElementById('batRegulatorTitle');
+    const batRegulatorDescEl = document.getElementById('batRegulatorDesc');
+
+    const eqBatRuntimeLiveEl = document.getElementById('eqBatRuntimeLive');
+    const eqBatMaxILiveEl = document.getElementById('eqBatMaxILive');
+
+    const chemistryProfiles = {
+      lead: { nom: 12.0, full: 13.8, min: 10.5, defaultDoD: 50, name: "بطارية الرصاص (Lead-Acid/AGM)" },
+      lifepo4: { nom: 12.8, full: 14.6, min: 10.0, defaultDoD: 80, name: "فوسفات حديد الليثيوم (LiFePO4 4S)" },
+      liion: { nom: 11.1, full: 12.6, min: 9.0, defaultDoD: 80, name: "ليثيوم أيون (Li-ion 3S)" }
+    };
+
+    const standardFuses = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 7.5, 10, 15, 20, 25, 30, 40, 50];
+
+    function suggestFuse(deviceCurrent) {
+      const target = deviceCurrent * 1.35;
+      const found = standardFuses.find(f => f >= target);
+      return found ? `${found} A` : `${Math.ceil(target)} A`;
+    }
+
+    function formatHoursToArabic(hours) {
+      if (!isFinite(hours) || hours <= 0) return "0 دقيقة";
+      const totalMinutes = Math.round(hours * 60);
+      const h = Math.floor(totalMinutes / 60);
+      const m = totalMinutes % 60;
+      if (h === 0) return `${m} دقيقة`;
+      if (m === 0) return `${h} ساعة بالضبط`;
+      return `${h} ساعة و ${m} دقيقة`;
+    }
+
+    batteryChemistryEl.addEventListener('change', () => {
+      const chem = batteryChemistryEl.value;
+      if (chem === 'custom') {
+        customVoltageBoxEl.classList.remove('hidden');
+        customVoltageBoxEl.classList.add('grid');
+      } else {
+        customVoltageBoxEl.classList.add('hidden');
+        customVoltageBoxEl.classList.remove('grid');
+        batteryDoDRangeEl.value = chemistryProfiles[chem].defaultDoD;
+      }
+      updateBatteryCalculations();
+    });
+
+    window.setCRate = function(val) {
+      batteryCRateEl.value = val;
+      updateBatteryCalculations();
+    };
+
+    window.applyBatteryPreset = function(vDev, iDev, chem, cap, unit, cRate) {
+      batDeviceVoltageEl.value = vDev;
+      batDeviceCurrentEl.value = iDev;
+      batteryChemistryEl.value = chem;
+      batteryCapacityEl.value = cap;
+      batteryCapacityUnitEl.value = unit;
+      batteryCRateEl.value = cRate;
+      if (chem !== 'custom') {
+        customVoltageBoxEl.classList.add('hidden');
+        customVoltageBoxEl.classList.remove('grid');
+        batteryDoDRangeEl.value = chemistryProfiles[chem].defaultDoD;
+      }
+      updateBatteryCalculations();
+    };
+
+    function updateBatteryCalculations() {
+      const vDev = Math.max(0.1, parseFloat(batDeviceVoltageEl.value) || 0);
+      const iDev = Math.max(0.01, parseFloat(batDeviceCurrentEl.value) || 0);
+      const rawCap = Math.max(0, parseFloat(batteryCapacityEl.value) || 0);
+      const unit = batteryCapacityUnitEl.value;
+      const capAh = unit === 'mAh' ? rawCap / 1000 : rawCap;
+      const cRate = Math.max(0.01, parseFloat(batteryCRateEl.value) || 0);
+      const dodPct = parseFloat(batteryDoDRangeEl.value) || 50;
+      const dodRatio = dodPct / 100;
+
+      batteryDoDBadgeEl.textContent = `${dodPct}%`;
+
+      // حساب مدة التشغيل وأقصى تيار تفريغ
+      const runtimeHours = (capAh * dodRatio) / iDev;
+      const maxCurrentA = capAh * cRate;
+
+      resBatRuntimeEl.textContent = `${runtimeHours.toFixed(2)} ساعة`;
+      resBatRuntimeDetailedEl.textContent = formatHoursToArabic(runtimeHours);
+      resBatMaxCurrentEl.textContent = `${maxCurrentA.toFixed(2)} A`;
+      resBatFuseEl.textContent = suggestFuse(iDev);
+
+      // تقييم تيار التفريغ مقارنة بتيار الجهاز
+      if (maxCurrentA < iDev) {
+        resBatMaxCurrentCardEl.className = "rounded-xl p-4 bg-rose-50 border border-rose-300";
+        resBatCurrentStatusEl.className = "text-xs font-extrabold mt-1.5 text-rose-700";
+        resBatCurrentStatusEl.textContent = `🚨 خطر! تيار الجهاز (${iDev}A) يتجاوز قدرة تفريغ البطارية (${maxCurrentA.toFixed(2)}A)`;
+      } else if (maxCurrentA <= iDev * 1.25) {
+        resBatMaxCurrentCardEl.className = "rounded-xl p-4 bg-amber-50 border border-amber-300";
+        resBatCurrentStatusEl.className = "text-xs font-extrabold mt-1.5 text-amber-800";
+        resBatCurrentStatusEl.textContent = `⚠️ تعمل على الحافة (${((iDev / maxCurrentA) * 100).toFixed(0)}% من أقصى تيار) وقد تسخن البطارية`;
+      } else {
+        resBatMaxCurrentCardEl.className = "rounded-xl p-4 bg-sky-50/80 border border-sky-200";
+        resBatCurrentStatusEl.className = "text-xs font-bold mt-1.5 text-emerald-700";
+        resBatCurrentStatusEl.textContent = `✅ مريح جداً (حمل الجهاز ${((iDev / maxCurrentA) * 100).toFixed(0)}% فقط من قدرة البطارية)`;
+      }
+
+      // نطاق الجهد وتوصية منظم DC-DC Buck-Boost
+      const chem = batteryChemistryEl.value;
+      let vNom, vFull, vMin;
+      if (chem === 'custom') {
+        vNom = parseFloat(customVNomEl.value) || 12;
+        vFull = parseFloat(customVFullEl.value) || 13.8;
+        vMin = parseFloat(customVMinEl.value) || 10.5;
+      } else {
+        vNom = chemistryProfiles[chem].nom;
+        vFull = chemistryProfiles[chem].full;
+        vMin = chemistryProfiles[chem].min;
+      }
+
+      resBatVoltageRangeEl.textContent = `${vFull}V ← ${vNom}V ← ${vMin}V`;
+      resBatNomVEl.textContent = `${vNom} V`;
+
+      const highDiff = vFull - vDev;
+      const lowDiff = vDev - vMin;
+
+      if (Math.abs(vNom - vDev) > vDev * 0.25) {
+        batRegulatorAlertEl.className = "rounded-xl p-4 border-2 bg-rose-50 border-rose-300 text-rose-950";
+        batRegulatorIconEl.textContent = "🚨";
+        batRegulatorTitleEl.textContent = `عدم توافق كبير في الجهد (${vNom}V مقابل جهاز ${vDev}V)`;
+        batRegulatorDescEl.textContent = `الجهد الاسمي للبطارية (${vNom}V) يختلف كثيراً عن جهد الجهاز (${vDev}V). يلزم استخدام محول خافض أو رافع للجهد (DC-DC Converter) بقدرة كافية لتشغيل الجهاز بأمان.`;
+      } else if (highDiff > vDev * 0.15 || lowDiff > vDev * 0.18) {
+        batRegulatorAlertEl.className = "rounded-xl p-4 border-2 bg-amber-50 border-amber-300 text-amber-950";
+        batRegulatorIconEl.textContent = "⚡";
+        batRegulatorTitleEl.textContent = `توصية: استخدم منظم جهد (DC-DC Buck-Boost Converter) للأجهزة الحساسة`;
+        batRegulatorDescEl.textContent = `جهد البطارية يتغير بين ${vFull}V (ممتلئة) و ${vMin}V (فارغة). إذا كان جهازك حساساً لارتفاع الفولت أو يفصل عند انخفاضه (مثل Li-ion 3S عند 9V)، أضف منظم Buck-Boost لتثبيت الخرج عند ${vDev}V.`;
+      } else {
+        batRegulatorAlertEl.className = "rounded-xl p-4 border-2 bg-emerald-50 border-emerald-200 text-emerald-950";
+        batRegulatorIconEl.textContent = "✅";
+        batRegulatorTitleEl.textContent = `نطاق الجهد متوافق بشكل ممتاز مع جهاز ${vDev}V`;
+        batRegulatorDescEl.textContent = `يتراوح جهد البطارية بين ${vMin}V و ${vFull}V وهو نطاق مثالي لمعظم أجهزة ${vDev}V. تذكّر وضع فيوز ${suggestFuse(iDev)} على القطب الموجب.`;
+      }
+
+      eqBatRuntimeLiveEl.textContent = `Time = (${capAh.toFixed(2)}Ah × ${dodRatio.toFixed(2)}) / ${iDev}A = ${runtimeHours.toFixed(2)}h`;
+      eqBatMaxILiveEl.textContent = `I_max = ${capAh.toFixed(2)}Ah × ${cRate}C = ${maxCurrentA.toFixed(2)}A`;
+    }
+
+    [
+      batDeviceVoltageEl, batDeviceCurrentEl, customVNomEl, customVFullEl, customVMinEl,
+      batteryCapacityEl, batteryCapacityUnitEl, batteryCRateEl, batteryDoDRangeEl
+    ].forEach(el => el.addEventListener('input', updateBatteryCalculations));
+
+    // حاسبة تجميع الخلايا (Series / Parallel)
+    const cellVoltageEl = document.getElementById('cellVoltage');
+    const cellCapacityEl = document.getElementById('cellCapacity');
+    const seriesCountEl = document.getElementById('seriesCount');
+    const parallelCountEl = document.getElementById('parallelCount');
+
+    const packTotalVoltageEl = document.getElementById('packTotalVoltage');
+    const packTotalCapacityEl = document.getElementById('packTotalCapacity');
+    const packTotalWhEl = document.getElementById('packTotalWh');
+    const packTotalCellsEl = document.getElementById('packTotalCells');
+
+    function updatePackCalculations() {
+      const vCell = Math.max(0.1, parseFloat(cellVoltageEl.value) || 0);
+      const ahCell = Math.max(0.01, parseFloat(cellCapacityEl.value) || 0);
+      const s = Math.max(1, Math.round(parseFloat(seriesCountEl.value) || 1));
+      const p = Math.max(1, Math.round(parseFloat(parallelCountEl.value) || 1));
+
+      const vTotal = vCell * s;
+      const ahTotal = ahCell * p;
+      const whTotal = vTotal * ahTotal;
+      const totalCells = s * p;
+
+      packTotalVoltageEl.textContent = `${vTotal.toFixed(1)} V`;
+      packTotalCapacityEl.textContent = `${ahTotal.toFixed(1)} Ah`;
+      packTotalWhEl.textContent = `${whTotal.toFixed(0)} Wh`;
+      packTotalCellsEl.textContent = `${totalCells} خلية`;
+    }
+
+    window.applyPackPreset = function(v, ah, s, p) {
+      cellVoltageEl.value = v;
+      cellCapacityEl.value = ah;
+      seriesCountEl.value = s;
+      parallelCountEl.value = p;
+      updatePackCalculations();
+    };
+
+    [cellVoltageEl, cellCapacityEl, seriesCountEl, parallelCountEl].forEach(el => el.addEventListener('input', updatePackCalculations));
+
+    // ==================== 6. نظام الإشعارات (Toast) ====================
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    // ==================== 7. زر المشاركة (Share Button) ====================
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      const shareData = {
+        title: 'حاسبة مصدر التغذية المناسب',
+        text: 'أداة تعليمية وحاسبة تفاعلية لحساب واختيار مصدر التغذية المناسب (محول DC أو بطارية) للأجهزة الإلكترونية.',
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = window.location.href;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('تم نسخ رابط التطبيق بنجاح! يمكنك مشاركته الآن.');
+      } catch (e) {
+        showToast('رابط التطبيق: ' + window.location.href);
+      }
+    });
+
+    // ==================== 8. زر التثبيت (Install App Button) ====================
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('installBtn');
+    const installModal = document.getElementById('installModal');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          showToast('جاري تثبيت التطبيق على جهازك...');
+        }
+        deferredPrompt = null;
+      } else {
+        installModal.classList.remove('hidden');
+        installModal.classList.add('flex');
+      }
+    });
+
+    function closeModal() {
+      installModal.classList.add('hidden');
+      installModal.classList.remove('flex');
+    }
+
+    document.getElementById('closeInstallModal').addEventListener('click', closeModal);
+    document.getElementById('confirmInstallModal').addEventListener('click', closeModal);
+    installModal.addEventListener('click', (e) => {
+      if (e.target === installModal) closeModal();
+    });
+
+    // تشغيل الحسابات الابتدائية عند تحميل الصفحة
+    updateCalculations();
+    updateBatteryCalculations();
+    updatePackCalculations();
+  </script>
+</body>
+</html>
