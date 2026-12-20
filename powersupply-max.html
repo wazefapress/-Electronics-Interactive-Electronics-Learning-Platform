@@ -270,7 +270,7 @@
           class="flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl font-extrabold text-sm sm:text-base transition cursor-pointer bg-slate-800/90 text-slate-300 hover:bg-slate-800 border border-slate-700"
         >
           <span class="text-lg">🔋</span>
-          <span>2. حاسبة ودليل البطاريات (جديد)</span>
+          <span>2. حاسبة ودليل البطاريات </span>
         </button>
 
         <button
@@ -306,7 +306,7 @@
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-xs font-bold text-slate-500 ml-1">أمثلة سريعة:</span>
             <button type="button" onclick="applyPreset(12, 2, 25)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-100 text-sky-800 hover:bg-sky-200 border border-sky-300 transition cursor-pointer">
-              مثال المحادثة (12V / 2A)
+              مثال  (12V / 2A)
             </button>
             <button type="button" onclick="applyPreset(9, 1, 25)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">
               راوتر (9V / 1A)
@@ -666,6 +666,7 @@
               حتى لو تطابق الفولت (<span class="ltr-num font-bold">12V</span>) وكان الأمبير كافياً (<span class="ltr-num font-bold">2.5A</span>)، فإن <strong>عكس القطبية</strong> بين الطرف الموجب (<span class="ltr-num font-bold">+</span>) والسالب (<span class="ltr-num font-bold">-</span>) قد يحرق الأجهزة غير المحمية ضد عكس القطب فوراً.
             </p>
           </div>
+          
 
           <div class="flex flex-wrap sm:flex-nowrap items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 shrink-0">
             <div class="text-center space-y-1.5">
@@ -702,7 +703,76 @@
           </div>
         </div>
       </section>
+<!-- تنبيه قطبية البطارية -->
+<section id="battery-polarity-section" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-rose-200 space-y-5">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <!-- النص التنبيهي -->
+    <div class="space-y-1.5 max-w-2xl">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800">
+        <span>⚠️</span> تنبيه عملي حاسم قبل تركيب البطارية
+      </span>
+      <h2 class="text-xl font-extrabold text-slate-900">
+        تحقق من قطبية البطارية (Polarity) قبل التوصيل!
+      </h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        حتى لو تطابق جهد البطارية (<span class="ltr-num font-bold">12V</span>) وكانت سعتها مناسبة، فإن <strong>عكس الأقطاب</strong> بين الطرف الموجب (<span class="ltr-num font-bold">+</span>) والسالب (<span class="ltr-num font-bold">-</span>) قد يؤدي إلى تلف الدوائر الكهربائية فوراً أو خطر حدوث قصر كهربائي (شورت) وتلف البطارية.
+      </p>
+      <!-- مفتاح الألوان السريع -->
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span> أحمر = موجب (+)
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 border border-slate-300 text-xs font-bold text-slate-700">
+          <span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span> أسود = سالب (-)
+        </span>
+      </div>
+    </div>
 
+    <!-- رسم SVG توضيحي لأقطاب البطارية -->
+    <div class="shrink-0 flex justify-center">
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 w-full max-w-[260px]">
+        <svg viewBox="0 0 220 130" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم توضيحي للقطب الموجب والسالب للبطارية">
+          <!-- الأسلاك / الملاقط العلوية -->
+          <!-- سلك موجب أحمر -->
+          <path d="M58 10 C58 24, 62 28, 62 40" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="62" cy="40" r="6" fill="#fda4af" stroke="#e11d48" stroke-width="2"/>
+          <!-- سلك سالب أسود -->
+          <path d="M162 10 C162 24, 158 28, 158 40" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="158" cy="40" r="6" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+
+          <!-- أقطاب البطارية (Terminals) -->
+          <!-- القطب الموجب (+) -->
+          <rect x="46" y="34" width="32" height="14" rx="3" fill="#e11d48"/>
+          <!-- القطب السالب (-) -->
+          <rect x="142" y="34" width="32" height="14" rx="3" fill="#1e293b"/>
+
+          <!-- جسم البطارية -->
+          <rect x="24" y="48" width="172" height="72" rx="10" fill="#1e293b"/>
+          <rect x="24" y="48" width="172" height="14" rx="5" fill="#334155"/>
+
+          <!-- علامة الموجب (+) داخل الجسم -->
+          <circle cx="62" cy="86" r="16" fill="#e11d48"/>
+          <path d="M55 86H69M62 79V93" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+
+          <!-- علامة 12V في المنتصف -->
+          <rect x="90" y="74" width="40" height="24" rx="4" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+          <text x="110" y="90" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="bold" font-family="sans-serif">12V</text>
+
+          <!-- علامة السالب (-) داخل الجسم -->
+          <circle cx="158" cy="86" r="16" fill="#475569"/>
+          <path d="M151 86H165" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+
+          <!-- تسميات الأقطاب -->
+          <text x="62" y="25" text-anchor="middle" fill="#e11d48" font-size="11" font-weight="bold" font-family="sans-serif">موجب (+)</text>
+          <text x="158" y="25" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold" font-family="sans-serif">سالب (-)</text>
+        </svg>
+        <p class="text-[11px] font-bold text-center text-slate-500 mt-2">
+          تأكد من تطابق الألوان والعلامات قبل الإحكام
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
     </div>
 
     <!-- ========================================================================= -->
