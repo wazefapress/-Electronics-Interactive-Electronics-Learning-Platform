@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية صيانة اللوحات الصناعية والأجهزة المنزلية | المنصة الهندسية الشاملة</title>
+
+    <!-- وسوم تحسين محركات البحث الأساسية -->
+    <meta name="description" content="منصة تعليمية تفاعلية متكاملة لتعلم صيانة اللوحات الصناعية والأجهزة المنزلية (غسالات، ثلاجات، مكيفات إنفرتر، أفران) عبر 5 وحدات تدريبية، 4 أدوات هندسية، و4 مختبرات محاكاة.">
+    <meta name="keywords" content="صيانة اللوحات الإلكترونية, لوحات الغسالات, مكيف إنفرتر, IPM, IGBT, SMPS, LNK304, TNY264, VIPer22A, لمبة السيري, Capacitive Dropper">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0284c7">
+
+    <!-- Bootstrap Icons & Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- ربط ملف Manifest ديناميكي لدعم التثبيت كتطبيق ويب تقدمي (PWA) -->
+    <link id="pwa-manifest" rel="manifest" href="">
+    <script>
+        (function() {
+            const manifestObj = {
+                name: "أكاديمية صيانة اللوحات الصناعية والأجهزة المنزلية",
+                short_name: "صيانة اللوحات",
+                description: "المنهاج الهندسي الشامل لصيانة اللوحات الصناعية والأجهزة المنزلية",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#020617",
+                theme_color: "#0284c7",
+                dir: "rtl",
+                lang: "ar",
+                icons: [
+                    { src: "https://placehold.co/192x192/0284c7/ffffff?text=PCB", sizes: "192x192", type: "image/png" },
+                    { src: "https://placehold.co/512x512/0284c7/ffffff?text=PCB", sizes: "512x512", type: "image/png" }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+            document.getElementById('pwa-manifest').setAttribute('href', URL.createObjectURL(blob));
+        })();
+    </script>
+
+    <!-- تحميل خط Tajawal العربي العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'] },
+                    colors: {
+                        brand: { 50: '#f0f9ff', 100: '#e0f2fe', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1' },
+                        tech: { 800: '#1e293b', 900: '#0f172a', 950: '#020617' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        .dark ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #334155; }
+        ::-webkit-scrollbar-thumb:hover { background: #0ea5e9; }
+
+        .support-section {
+            background: linear-gradient(to left, #eff6ff, #eef2ff, #f8fafc);
+            border-top: 1px solid #e2e8f0;
+        }
+        .dark .support-section {
+            background: linear-gradient(to left, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.8));
+            border-top: 1px solid #1e293b;
+        }
+        .support-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(191, 219, 254, 0.8);
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.05);
+        }
+        .dark .support-card {
+            background-color: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+        }
+        .support-heart-icon {
+            width: 48px; height: 48px; border-radius: 1rem;
+            background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+            color: #ffffff; display: flex; align-items: center; justify-content: center;
+            font-size: 1.25rem; flex-shrink: 0; box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+        }
+        .btn-patreon {
+            background: linear-gradient(to left, #ff424d, #e63946);
+            color: #ffffff !important; border: none; border-radius: 1rem;
+            padding: 0.85rem 1.5rem; font-weight: 700; display: inline-flex;
+            align-items: center; gap: 0.75rem; text-decoration: none;
+            box-shadow: 0 8px 20px -4px rgba(225, 29, 72, 0.3); transition: all 0.2s ease; flex-shrink: 0;
+        }
+        .btn-patreon:hover {
+            background: linear-gradient(to left, #e63946, #d62839);
+            transform: translateY(-2px); box-shadow: 0 12px 24px -4px rgba(225, 29, 72, 0.4);
+        }
+
+        /* تأثيرات محاكي لمبة السيري */
+        @keyframes bulb-pulse-bright {
+            0%, 100% { box-shadow: 0 0 45px 16px rgba(250, 204, 21, 0.85), inset 0 0 22px #fef9c3; background: radial-gradient(circle, #fef9c3, #facc15); }
+            50% { box-shadow: 0 0 65px 22px rgba(250, 204, 21, 0.95), inset 0 0 28px #ffffff; background: radial-gradient(circle, #ffffff, #fde047); }
+        }
+        @keyframes bulb-flash-ok {
+            0% { box-shadow: 0 0 45px 16px rgba(250, 204, 21, 0.9); background: radial-gradient(circle, #fef08a, #facc15); }
+            35% { box-shadow: 0 0 25px 8px rgba(250, 204, 21, 0.45); background: radial-gradient(circle, #fef08a, #eab308); }
+            100% { box-shadow: none; background: #1e293b; }
+        }
+        @keyframes bulb-dim {
+            0%, 100% { box-shadow: 0 0 22px 6px rgba(245, 158, 11, 0.45), inset 0 0 12px #fcd34d; background: radial-gradient(circle, #fcd34d, #d97706); }
+            50% { box-shadow: 0 0 30px 10px rgba(245, 158, 11, 0.55), inset 0 0 16px #fde68a; background: radial-gradient(circle, #fde68a, #b45309); }
+        }
+        .bulb-short { animation: bulb-pulse-bright 0.9s infinite ease-in-out; border-color: #fef08a !important; }
+        .bulb-ok { animation: bulb-flash-ok 1.8s forwards ease-out; border-color: #34d399 !important; }
+        .bulb-dim { animation: bulb-dim 1.4s infinite ease-in-out; border-color: #fbbf24 !important; }
+        .bulb-open { background: #1e293b; border-color: #475569; box-shadow: none; }
+
+        /* تنسيقات الطباعة للشهادة وقائمة التحقق */
+        @media print {
+            body * { visibility: hidden; }
+            .printable-active, .printable-active * { visibility: visible; }
+            .printable-active {
+                position: fixed; left: 0; top: 0; width: 100%; min-height: 100%;
+                background: #ffffff !important; color: #0f172a !important;
+                padding: 2rem; border: 6px double #0284c7 !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-tech-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-500 selection:text-white transition-colors duration-300">
+
+    <!-- حاوية الإشعارات المخصصة (Toast) -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
+
+    <!-- نافذة تعليمات التثبيت -->
+    <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm no-print">
+        <div class="bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-lg shadow-md">📲</span>
+                    <div>
+                        <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">تثبيت التطبيق على جهازك</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">يعمل كبرنامج مستقل داخل الورشة</p>
+                    </div>
+                </div>
+                <button onclick="closeInstallModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white">✕</button>
+            </div>
+            <div class="py-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <p class="font-bold text-slate-900 dark:text-white mb-1">🤖 أندرويد (Chrome / Edge):</p>
+                    <p class="text-xs">اضغط على القائمة <strong>(⋮)</strong> بالأعلى ثم اختر <strong>"تثبيت التطبيق"</strong>.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <p class="font-bold text-slate-900 dark:text-white mb-1">🍎 آيفون وآيباد (Safari):</p>
+                    <p class="text-xs">اضغط على زر المشاركة <strong>(Share)</strong> ثم <strong>"إضافة إلى الصفحة الرئيسية"</strong>.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <p class="font-bold text-slate-900 dark:text-white mb-1">💻 الحاسوب (Chrome / Edge):</p>
+                    <p class="text-xs">انقر على أيقونة التثبيت في شريط العنوان لتشغيله كبرنامج سطح مكتب.</p>
+                </div>
+            </div>
+            <button onclick="closeInstallModal()" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition">فهمت، إغلاق</button>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي الموحد -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-tech-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-3 sm:px-6 py-3 no-print">
+        <div class="max-w-7xl mx-auto flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-3">
+            <div class="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-600 hover:text-white transition shrink-0" aria-label="فتح القائمة">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-bold shadow-md shrink-0 mt-0.5 sm:mt-0">
+                        <i class="fa-solid fa-microchip"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <h1 class="text-xs sm:text-base lg:text-lg font-extrabold text-slate-900 dark:text-white leading-snug break-words">
+أكاديمية المعرفة | صيانة اللوحات الصناعية والأجهزة المنزلية
+                        </h1>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium hidden md:block">المنهاج الهندسي التفاعلي • غسالات • ثلاجات • مكيفات إنفرتر • أفران</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button onclick="shareApp()" class="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm font-bold transition">
+                    <i class="fa-solid fa-share-nodes text-sky-600 dark:text-sky-400"></i>
+                    <span class="hidden sm:inline">مشاركة</span>
+                </button>
+                <button onclick="installApp()" class="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl bg-gradient-to-l from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold transition shadow-md">
+                    <i class="fa-solid fa-download"></i>
+                    <span class="hidden md:inline">تثبيت</span>
+                </button>
+                <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:bg-sky-600 hover:text-white border border-slate-200/80 dark:border-slate-700 transition" title="تبديل المظهر">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+<div class="container">
+        <a href="https://electronics.haythamzeidan.workers.dev/" class="btn btn-sm btn-outline-info back-home-link d-inline-flex align-items-center gap-2 fw-semibold">
+            <i class="bi bi-arrow-right-circle-fill fs-6"></i>
+            <span>العودة إلى الصفحة الرئيسية</span>
+        </a>
+    </div>
+    <div class="flex min-h-screen">
+        <!-- الغطاء الخلفي للقائمة الجانبية على الهواتف -->
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden lg:hidden no-print" onclick="closeMobileMenu()"></div>
+
+        <!-- الشريط الجانبي للتنقل وتتبع التقدم -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 lg:top-[65px] right-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-65px)] w-80 bg-white dark:bg-tech-900 border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between transform translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-xl lg:shadow-none no-print">
+            <div class="p-4 overflow-y-auto flex-1 space-y-5">
+                <!-- رأس القائمة للهواتف -->
+                <div class="flex lg:hidden items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                    <span class="font-extrabold text-base">القائمة الرئيسية</span>
+                    <button onclick="closeMobileMenu()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>
+                </div>
+
+                <!-- بطاقة نسبة الإنجاز -->
+                <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/80">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400">نسبة إنجاز المنهاج</span>
+                        <span id="progress-percentage" class="text-sm font-extrabold text-sky-600 dark:text-sky-400">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-sky-500 to-indigo-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <p id="progress-text" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2">أكمل الوحدات الـ 5 والاختبار للحصول على الشهادة.</p>
+                </div>
+
+                <!-- 1. الوحدات التدريبية -->
+                <div>
+                    <p class="px-3 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">📚 الوحدات التدريبية (5 وحدات)</p>
+                    <nav id="nav-units-list" class="space-y-1"></nav>
+                </div>
+
+                <!-- 2. الأدوات والحاسبات الهندسية -->
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <p class="px-3 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">🧰 الأدوات والحاسبات الهندسية</p>
+                    <nav id="nav-tools-list" class="space-y-1"></nav>
+                </div>
+
+                <!-- 3. المختبرات التفاعلية -->
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <p class="px-3 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">🔬 المختبرات التفاعلية (4 مختبرات)</p>
+                    <nav id="nav-labs-list" class="space-y-1"></nav>
+                </div>
+
+                <!-- 4. التقييم والشهادة -->
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+                    <button onclick="navigateTo('quiz')" id="nav-btn-quiz" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 transition">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-500 text-white flex items-center justify-center text-xs">✓</span>
+                        <span>الاختبار الشامل (10 أسئلة)</span>
+                    </button>
+                    <button onclick="navigateTo('certificate')" id="nav-btn-certificate" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-indigo-700 dark:text-indigo-400 bg-indigo-50/70 dark:bg-indigo-500/10 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition">
+                        <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs">🎓</span>
+                        <span>شهادة الإتمام وملخص الإنجاز</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- تذييل الشريط الجانبي -->
+            <div class="p-3 border-t border-slate-100 dark:border-slate-800 text-center">
+                <button onclick="resetProgress()" class="text-xs text-slate-400 hover:text-rose-500 transition">إعادة تعيين سجل التقدم بالكامل</button>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-10 max-w-6xl mx-auto">
+
+            <!-- حاوية عرض الوحدات التدريبية (تُملأ ديناميكياً) -->
+            <div id="dynamic-unit-container"></div>
+
+            <!-- ================= الأدوات والحاسبات الهندسية ================= -->
+            <!-- أداة 01: حاسبة دائرة الخفض بالمكثف -->
+            <section id="section-tool-capcalc" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 text-xs font-bold">أداة هندسية 01</span>
+                    <h2 class="text-2xl font-extrabold mt-2">حاسبة دائرة الخفض بالمكثف (Capacitive Dropper Calculator)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">احسب الممانعة السعوية <span class="font-mono font-bold">X<sub>c</sub></span> والتيار الأقصى المتاح للوحة بناءً على سعة مكثف <span class="font-mono">X2</span> وتردد الشبكة.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <div>
+                                <label class="text-xs font-bold block mb-1.5">سعة مكثف الخفض X2 (µF)</label>
+                                <select id="calc-cap-uf" onchange="calculateCapDropper()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 font-bold text-sm">
+                                    <option value="0.22">0.22 µF</option>
+                                    <option value="0.47">0.47 µF</option>
+                                    <option value="0.68">0.68 µF</option>
+                                    <option value="1.0" selected>1.0 µF (الأكثر شيوعاً في الغسالات)</option>
+                                    <option value="1.5">1.5 µF</option>
+                                    <option value="2.2">2.2 µF</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="text-xs font-bold block mb-1.5">جهد الشبكة (V AC)</label>
+                                    <input type="number" id="calc-ac-v" value="220" min="100" max="250" oninput="calculateCapDropper()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 font-bold text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold block mb-1.5">تردد الشبكة (Hz)</label>
+                                    <select id="calc-ac-hz" onchange="calculateCapDropper()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 font-bold text-sm">
+                                        <option value="50" selected>50 Hz</option>
+                                        <option value="60">60 Hz</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold block mb-1.5">جهد الزينر المطلوب (V DC)</label>
+                                <select id="calc-zener-v" onchange="calculateCapDropper()" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 font-bold text-sm">
+                                    <option value="5.1">5.1V</option>
+                                    <option value="12" selected>12.0V</option>
+                                    <option value="24">24.0V</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="cap-calc-results" class="bg-slate-900 text-white p-6 rounded-2xl flex flex-col justify-between space-y-4"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- أداة 02: مرجع شرائح الباور وجهود الفحص -->
+            <section id="section-tool-ics" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400 text-xs font-bold">أداة هندسية 02</span>
+                    <h2 class="text-2xl font-extrabold mt-2">مرجع شرائح التقطيع (LNK / TNY / VIPer / TOP) وجهود الفحص القياسية</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">مرجع سريع لأشهر شرائح الباور في الغسالات والمكيفات والأفران وأماكن انتشارها وأعطالها.</p>
+                    <div id="power-ics-table" class="overflow-x-auto"></div>
+                </div>
+            </section>
+
+            <!-- أداة 03: قائمة التحقق السريعة للورشة -->
+            <section id="section-tool-checklist" class="course-section hidden space-y-6">
+                <div id="checklist-printable-area" class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold no-print">أداة هندسية 03</span>
+                            <h2 class="text-2xl font-extrabold mt-2">قائمة التحقق السريعة للورشة (Workshop Checklist)</h2>
+                            <p id="checklist-counter" class="text-xs text-slate-500 dark:text-slate-400 mt-1">تم تأشير 0 من 16 بنداً</p>
+                        </div>
+                        <div class="flex gap-2 no-print">
+                            <button onclick="clearChecklist()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">تفريغ الكل</button>
+                            <button onclick="printSection('checklist-printable-area')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition flex items-center gap-2">
+                                <i class="fa-solid fa-print"></i> <span>طباعة القائمة</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="checklist-groups-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </section>
+
+            <!-- أداة 04: مفكرة قياسات الورشة وتوليد التقرير -->
+            <section id="section-tool-benchlog" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400 text-xs font-bold">أداة هندسية 04</span>
+                    <h2 class="text-2xl font-extrabold mt-2">مفكرة قياسات الورشة وتقرير الصيانة (Bench Log)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">سجّل بيانات الجهاز والقياسات قبل وبعد الصيانة، ثم ولّد تقريراً جاهزاً للنسخ أو الحفظ في أرشيفك المحلي.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+                        <input type="text" id="log-model" placeholder="موديل الجهاز (مثل: LG Inverter AC)" class="px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        <input type="text" id="log-board" placeholder="رقم اللوحة (مثل: EBR805395)" class="px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        <input type="text" id="log-symptom" placeholder="الشكوى (مثل: اللوحة ميتة تماماً)" class="px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <span class="text-[11px] text-slate-400 block mb-1">جهد المكثف (310V/395V)</span>
+                            <input type="text" id="log-v-bulk" value="310V DC" class="w-full bg-transparent font-mono font-bold text-sm focus:outline-none">
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <span class="text-[11px] text-slate-400 block mb-1">جهود التحكم (5V/12V)</span>
+                            <input type="text" id="log-v-ctrl" value="5.0V / 12.1V" class="w-full bg-transparent font-mono font-bold text-sm focus:outline-none">
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <span class="text-[11px] text-slate-400 block mb-1">فحص IPM (U/V/W)</span>
+                            <input type="text" id="log-v-ipm" value="متماثل ~0.45V" class="w-full bg-transparent font-mono font-bold text-sm focus:outline-none">
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <span class="text-[11px] text-slate-400 block mb-1">حساسات NTC</span>
+                            <input type="text" id="log-v-ntc" value="10kΩ @ 25°C" class="w-full bg-transparent font-mono font-bold text-sm focus:outline-none">
+                        </div>
+                    </div>
+
+                    <textarea id="log-actions" rows="3" placeholder="الإجراءات المنفذة وقطع الغيار المستبدلة (مثل: استبدال شريحة LNK304 ومقاومة فيوزية 22Ω / 2W واختبارها عبر لمبة السيري)..." class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm mb-4"></textarea>
+
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="generateBenchReport()" class="px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition">توليد ونسخ التقرير الفني 📋</button>
+                        <button onclick="saveBenchLogEntry()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">حفظ في سجل الورشة 💾</button>
+                    </div>
+
+                    <div id="saved-logs-container" class="mt-6 space-y-2"></div>
+                </div>
+            </section>
+
+            <!-- ================= المختبرات التفاعلية (4 مختبرات) ================= -->
+            <!-- مختبر 01: محاكي لمبة السيري -->
+            <section id="section-lab-lamp" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 text-xs font-bold">مختبر 01</span>
+                    <h2 class="text-2xl font-extrabold mt-2">محاكي لمبة السيري التفاعلي (Series Test Lamp Simulator)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">اختر حالة اللوحة لمشاهدة استجابة لمبة الاختبار (60W–100W) على التوالي، وقراءة السحب والتشخيص الهندسي الفوري.</p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="space-y-3 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <p class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-2">اختر حالة اللوحة المتصلة:</p>
+                            <button onclick="setLampSim('ok')" class="w-full p-3.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 font-bold text-sm text-right transition flex items-center justify-between">
+                                <span>🟢 لوحة سليمة (Normal)</span><span><i class="fa-solid fa-check-circle"></i></span>
+                            </button>
+                            <button onclick="setLampSim('short')" class="w-full p-3.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/40 text-rose-700 dark:text-rose-300 font-bold text-sm text-right transition flex items-center justify-between">
+                                <span>🔴 قصر صريح (قنطرة / شريحة باور)</span><span><i class="fa-solid fa-bolt"></i></span>
+                            </button>
+                            <button onclick="setLampSim('open')" class="w-full p-3.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 hover:bg-slate-300/70 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 font-bold text-sm text-right transition flex items-center justify-between">
+                                <span>⚪ انقطاع (فيوز / مقاومة فيوزية)</span><span><i class="fa-solid fa-circle-minus"></i></span>
+                            </button>
+                            <button onclick="setLampSim('dim')" class="w-full p-3.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 text-amber-700 dark:text-amber-300 font-bold text-sm text-right transition flex items-center justify-between">
+                                <span>🟠 قصر خفيف / حمل عالٍ</span><span><i class="fa-solid fa-triangle-exclamation"></i></span>
+                            </button>
+                        </div>
+
+                        <div class="lg:col-span-2 bg-slate-900 rounded-2xl p-6 text-white flex flex-col items-center justify-between gap-6 border border-slate-800">
+                            <div class="flex flex-col items-center">
+                                <div id="sim-bulb-circle" class="w-28 h-28 rounded-full border-4 border-slate-600 bg-slate-800 flex items-center justify-center transition-all duration-300">
+                                    <span class="text-5xl">💡</span>
+                                </div>
+                                <div class="w-12 h-6 bg-slate-600 rounded-b-xl -mt-1 border-t-2 border-slate-800"></div>
+                                <span id="sim-lamp-current" class="mt-3 font-mono text-sm font-bold text-sky-400">السحب: 0.00 A | الحالة: جاهز</span>
+                            </div>
+                            <div id="sim-lamp-diag" class="w-full p-4 rounded-2xl bg-slate-800/90 border border-slate-700 text-sm text-slate-200 leading-relaxed text-center">
+                                اضغط على إحدى حالات اللوحة لبدء المحاكاة.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- مختبر 02: أداة الفحص الافتراضية لوحدة IPM -->
+            <section id="section-lab-ipm" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400 text-xs font-bold">مختبر 02</span>
+                            <h2 class="text-2xl font-extrabold mt-2">أداة الفحص الافتراضية لوحدة IPM (Diode Mode Tester)</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">اختر حالة الوحدة الافتراضية، ثم انقر على أزواج القياس لرؤية قراءة الملتيميتر الرقمي.</p>
+                        </div>
+                        <select id="ipm-fault-mode" onchange="updateIpmSim()" class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                            <option value="healthy">وحدة سليمة بالكامل (Healthy)</option>
+                            <option value="short_up">قصر ذراع علوي (U–P Short)</option>
+                            <option value="short_vn">قصر ذراع سفلي (V–N Short)</option>
+                            <option value="short_uv">قصر بين طورين (U–V Short)</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- شاشة الملتيميتر -->
+                        <div class="bg-slate-900 rounded-3xl p-6 text-white border-2 border-slate-700 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                                    <span>DIGITAL MULTIMETER • DIODE</span>
+                                    <span id="ipm-pair-badge" class="font-mono text-sky-400">+U / -P</span>
+                                </div>
+                                <div class="bg-emerald-950/80 border border-emerald-500/40 rounded-2xl p-6 text-center mb-4">
+                                    <span id="ipm-dmm-val" class="font-mono text-4xl font-extrabold text-emerald-400 tracking-wider">0.450 V</span>
+                                </div>
+                            </div>
+                            <div id="ipm-dmm-diag" class="p-4 rounded-2xl bg-slate-800 text-xs text-slate-300 leading-relaxed">
+                                اختر أي زوج قياس من الأزرار المجاورة لمشاهدة قراءة الهبوط وتشخيص الذراع.
+                            </div>
+                        </div>
+
+                        <!-- أزرار أزواج القياس -->
+                        <div class="grid grid-cols-2 gap-2.5" id="ipm-pairs-grid">
+                            <!-- populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- مختبر 03: تتبع مسار الباور بالملتيميتر -->
+            <section id="section-lab-powerseq" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold">مختبر 03</span>
+                            <h2 class="text-2xl font-extrabold mt-2">مختبر تتبع مسار الباور بالملتيميتر (Power Sequence Lab)</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">اختر سيناريو العطل، ثم انقر على نقاط القياس (TP1 – TP5) لقراءة الجهد وتحديد المرحلة المعطوبة.</p>
+                        </div>
+                        <select id="power-scenario-select" onchange="resetPowerProbe()" class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                            <option value="healthy">الحالة 0: لوحة سليمة بالكامل (للمقارنة)</option>
+                            <option value="lnk_short">الحالة 1: شريحة LNK مقصورة ومقاومة فيوزية محترقة</option>
+                            <option value="feedback_fault">الحالة 2: عطل تغذية راجعة (TL431 / PC817)</option>
+                            <option value="x2_dry">الحالة 3: جفاف مكثف الخفض X2</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="bg-slate-900 rounded-3xl p-6 text-white flex flex-col justify-between border-2 border-slate-700">
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                                    <span>DIGITAL MULTIMETER</span>
+                                    <span id="probe-gnd-ref" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">المرجع: ---</span>
+                                </div>
+                                <div class="bg-emerald-950/80 border border-emerald-500/40 rounded-2xl p-5 text-center mb-4">
+                                    <span id="multimeter-display" class="font-mono text-3xl sm:text-4xl font-extrabold text-emerald-400 tracking-wider">--- V</span>
+                                    <span id="multimeter-point-name" class="block text-xs text-emerald-200/80 mt-2">اختر نقطة فحص من المخطط</span>
+                                </div>
+                            </div>
+                            <div id="power-probe-hint" class="p-4 rounded-2xl bg-slate-800 text-xs text-slate-300 leading-relaxed">
+                                انقر على أي نقطة قياس (TP1 – TP5) لقراءة الجهد الفعلي.
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3" id="power-test-points"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- مختبر 04: مشخّص الأعطال السريع -->
+            <section id="section-lab-faults" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 text-xs font-bold">مختبر 04</span>
+                            <h2 class="text-2xl font-extrabold mt-2">مشخّص الأعطال السريع للوحات الصناعية والمنزلية</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">ابحث بالعرض للوصول الفوري لنقاط الفحص الأولى والأسباب الجذرية.</p>
+                        </div>
+                        <input type="text" id="fault-search" oninput="filterFaults()" placeholder="ابحث مثل: IPM أو مكيف أو ريلاي..." class="w-full md:w-72 px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    </div>
+                    <div id="faults-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </section>
+
+            <!-- ================= الاختبار التقييمي الشامل (10 أسئلة) ================= -->
+            <section id="section-quiz" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold">التقييم النهائي الشامل</span>
+                            <h2 class="text-2xl font-extrabold mt-2">اختبار الكفاءة الهندسية (10 أسئلة)</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">يتطلب اجتياز الاختبار تحقيق نسبة 75% فأكثر لتفعيل شهادة الإتمام الرسمية.</p>
+                        </div>
+                        <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 transition self-start">إعادة الاختبار</button>
+                    </div>
+                    <div id="quiz-container" class="space-y-5"></div>
+                    <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div id="quiz-result-box" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-sm"></div>
+                        <button onclick="submitQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-lg transition mr-auto">تصحيح الاختبار وعرض النتيجة</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= صفحة شهادة الإتمام ================= -->
+            <section id="section-certificate" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-400 text-xs font-bold">التوثيق والشهادة</span>
+                    <h2 class="text-2xl font-extrabold mt-2">شهادة إتمام مسار صيانة اللوحات الصناعية والأجهزة المنزلية</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">أدخل اسمك الكامل كما ترغب أن يظهر في الشهادة، ثم اطبعها أو احفظها بصيغة PDF.</p>
+
+                    <div class="flex flex-col sm:flex-row gap-3 mb-6 no-print">
+                        <input type="text" id="cert-student-name" placeholder="اكتب اسمك الكامل هنا..." oninput="updateCertificatePreview()" class="flex-1 px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
+                        <button onclick="printSection('certificate-printable')" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-print"></i>
+                            <span>طباعة الشهادة / حفظ PDF</span>
+                        </button>
+                    </div>
+
+                    <div id="certificate-printable" class="rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-slate-50 via-white to-sky-50 dark:from-slate-900 dark:via-tech-900 dark:to-slate-900 border-4 border-double border-sky-600/60 text-center space-y-5">
+                        <div class="text-4xl">🎓</div>
+                        <p class="text-xs font-extrabold uppercase tracking-widest text-sky-600 dark:text-sky-400">أكاديمية المعرفة — هندسة الإلكترونيات التطبيقية</p>
+                        <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">شهادة إتمام وتأهيل مهني</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">تشهد الأكاديمية بأن المتدرب / المهندس:</p>
+                        <p id="cert-name-display" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-sky-400 border-b-2 border-slate-300 dark:border-slate-700 inline-block px-8 pb-2">المتدرب المتميز</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                            قد أتم بنجاح متطلبات المنهاج التفاعلي الشامل في <strong>صيانة اللوحات الصناعية والأجهزة المنزلية</strong>، بما في ذلك دوائر الجهد العالي، التغذية المفتاحية (SMPS)، قيادة الأحمال، تقنية الإنفرتر (IPM/IGBT)، ومنهجية التشخيص دون مخطط.
+                        </p>
+                        <div class="pt-4 flex flex-wrap items-center justify-around gap-4 text-xs text-slate-500 dark:text-slate-400">
+                            <div>حالة الإنجاز: <strong id="cert-status-badge" class="text-emerald-600">قيد الاستكمال</strong></div>
+                            <div>التاريخ: <strong id="cert-date-display"></strong></div>
+                            <div>الاعتماد: <strong>أكاديمية المعرفة 2026</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم الدعم / Patreon -->
+            <section class="support-section py-4 mt-10 rounded-3xl px-4 no-print">
+                <div class="max-w-5xl mx-auto">
+                    <div class="support-card p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-right gap-3.5">
+                            <div class="support-heart-icon"><i class="fa-solid fa-heart"></i></div>
+                            <div>
+                                <p class="font-bold text-slate-800 dark:text-slate-100 mb-0 leading-relaxed text-sm sm:text-base">
+                                    إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد من المحتوى المجاني:
+                                </p>
+                            </div>
+                        </div>
+                        <a href="https://www.patreon.com/" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                            <i class="fa-brands fa-patreon text-lg"></i>
+                            <span>ادعم المحتوى على Patreon</span>
+                            <i class="fa-solid fa-arrow-up-left-from-square text-xs opacity-75"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- تذييل التطبيق -->
+            <footer class="mt-8 pt-6 pb-6 border-t border-slate-200 dark:border-slate-800 no-print">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-5">
+                    <div class="flex items-center gap-3.5 text-center md:text-right">
+                        <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <div>
+                            <p class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">جميع الحقوق محفوظة © 2026 — أكاديمية المعرفة</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">المنهاج التدريبي التفاعلي المفتوح لتأهيل مهندسي وفنيي صيانة اللوحات الصناعية والأجهزة المنزلية.</p>
+                        </div>
+                    </div>
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-sky-600 text-white font-bold text-sm transition shadow-md shrink-0">
+                        <i class="fa-brands fa-github text-lg"></i>
+                        <span>تابعنا على GitHub</span>
+                    </a>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. قاعدة البيانات المركزية (APP_DATA)
+        // =========================================================================
+        const APP_DATA = {
+            units: [
+                {
+                    id: 'unit1', num: '01', shortTitle: 'السلامة ومنطقة الجهد العالي',
+                    badge: 'الوحدة التدريبية الأولى',
+                    title: 'السلامة ومنطقة الجهد العالي (Primary / Hot Side)',
+                    subtitle: 'حماية الفني والدائرة بلمبة السيري، وتشريح عناصر الدخل والحماية حتى الوصول إلى 310V DC.',
+                    gradient: 'from-sky-600 to-indigo-700',
+                    blocks: [
+                        {
+                            heading: '1.1 قاعدة الأمان الذهبية: لمبة السيري (Series Test Lamp)',
+                            cards: [
+                                { title: '💡 لماذا نستخدمها؟', color: 'amber', text: 'يُمنع توصيل لوحة مصلحة أو مشكوك فيها مباشرة بالكهرباء (220V). اربط لمبة تنجستن عادية (60W–100W) على التوالي مع أحد طرفي الكهرباء قبل اللوحة لحماية القطع الجديدة من الانفجار.' },
+                                { title: '🔴 إضاءة قوية مستمرة', color: 'rose', text: 'تعني وجود قصر صريح (Short Circuit) في دائرة الدخل مثل قنطرة التوحيد، شريحة الباور، أو المكثف الرئيسي.' },
+                                { title: '🟢 وميض سريع ثم انطفاء', color: 'emerald', text: 'اللوحة سليمة مبدئياً؛ الوميض اللحظي ناتج عن شحن المكثف الرئيسي ثم استقر السحب.' }
+                            ]
+                        },
+                        {
+                            heading: '1.2 تشريح منطقة الدخل والحماية بالترتيب',
+                            cards: [
+                                { title: '1. الفيوز / المقاومة الفيوزية', color: 'sky', text: 'القطع الفوري عند سحب تيار زائد. المقاومة الفيوزية (10Ω–47Ω / 1W–2W) شائعة جداً في لوحات الغسالات والمكيفات.' },
+                                { title: '2. الفاريستور (MOV)', color: 'rose', text: 'على التوازي مع الدخل؛ يتحول لقصر عند ارتفاع الجهد المفاجئ (فوق 275V–300V) لحرق الفيوز وحماية اللوحة.' },
+                                { title: '3. مقاومة NTC وفلتر EMI', color: 'purple', text: 'NTC تحد من تيار الاندفاع اللحظي عند التشغيل، وفلتر EMI (مكثف X وملف مزدوج) يمنع الضوضاء الكهرومغناطيسية.' },
+                                { title: '4. قنطرة التوحيد والمكثف الرئيسي', color: 'amber', text: 'بعد التوحيد والتنعيم يصبح الجهد تقريباً 310V DC. تحذير: يحتفظ بالشحنة بعد الفصل؛ فرّغه دائماً بمقاومة 1kΩ–10kΩ / 2W.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 01 والانتقال للثانية', nextId: 'unit2', labLabel: 'جرّب محاكي لمبة السيري ←', labId: 'lab-lamp' }
+                },
+                {
+                    id: 'unit2', num: '02', shortTitle: 'دوائر التغذية (SMPS / X2)',
+                    badge: 'الوحدة التدريبية الثانية',
+                    title: 'دوائر التغذية: الخفض بالمكثف و SMPS',
+                    subtitle: 'خفض الجهد العالي (310V DC) إلى جهود التحكم المنخفضة (5V, 12V, 15V, 24V) وتشخيص أشهر أعطال التغذية.',
+                    gradient: 'from-amber-500 to-orange-600',
+                    blocks: [
+                        {
+                            heading: '2.1 دائرة الخفض بالمكثف (Capacitive Dropper)',
+                            cards: [
+                                { title: 'المكونات الأساسية', color: 'sky', text: 'مكثف الخفض X2 (غالباً 0.47µF إلى 2.2µF بجهد 275V AC)، مقاومة التفريغ (470kΩ–1MΩ)، دايود زينر للتثبيت، ومكثف تنعيم.' },
+                                { title: '⚠️ تحذير عدم العزل', color: 'rose', text: 'هذه الدائرة غير معزولة كهربائياً عن شبكة 220V! أي جزء تلمسه في اللوحة قد يكون عليه جهد صعق مباشر.' },
+                                { title: 'العطل الأشهر (90%)', color: 'amber', text: 'فقدان مكثف الخفض X2 لجزء من سعته بمرور الوقت مما يسبب موت اللوحة أو فصلها عند تشغيل الريلاي. يجب فكه وقياسه بمقياس السعة (µF).' }
+                            ]
+                        },
+                        {
+                            heading: '2.2 دوائر التغذية المفتاحية (SMPS)',
+                            cards: [
+                                { title: 'أشهر شرائح التقطيع المدمجة', color: 'emerald', text: 'LNK304/306 (غسالات Bosch/Whirlpool)، TNY264/276 (مكيفات)، VIPer12A/22A (ميكروويف وأفران)، و TOP224/245 (لوحات صناعية).' },
+                                { title: 'التغذية الراجعة (Feedback)', color: 'sky', text: 'يقوم المرجع TL431 مع العازل الضوئي Optocoupler (PC817) بنقل إشارة تنظيم الجهد من الجانب البارد للساخن.' },
+                                { title: 'الفحص السريع', color: 'rose', text: 'قِس بين Drain و Source؛ القصر الصريح (0.000) يعني تلف الشريحة واحتراق المقاومة الفيوزية المجاورة غالباً.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 02 والانتقال للثالثة', nextId: 'unit3', labLabel: 'حاسبة الخفض بالمكثف ←', labId: 'tool-capcalc' }
+                },
+                {
+                    id: 'unit3', num: '03', shortTitle: 'دوائر قيادة الأحمال',
+                    badge: 'الوحدة التدريبية الثالثة',
+                    title: 'دوائر قيادة الأحمال (Load Drivers)',
+                    subtitle: 'مقارنة عملية بين Relay و TRIAC و SSR، ودور مصفوفة ULN2003 والعازل الضوئي MOC3021 وشبكة RC Snubber.',
+                    gradient: 'from-emerald-600 to-teal-700',
+                    blocks: [
+                        {
+                            heading: '3.1 مقارنة عملية بين Relay و TRIAC و SSR',
+                            cards: [
+                                { title: 'Relay (المرحل الكهروميكانيكي)', color: 'sky', text: 'عزل جلفاني كامل عبر ملف ومفتاح (COM/NO/NC)، يُقاد غالباً بمصفوفة ULN2003 ذات دايودات الحماية المدمجة. أعطاله: التصاق أو كربنة التلامس أو قطع الملف.' },
+                                { title: 'TRIAC (ثنائي الاتجاه للـ AC)', color: 'amber', text: 'يُقدح ضوئياً عبر MOC3021/MOC3041 لحماية المعالج. أعطاله: قصر T1–T2 (يبقى الحمل شغالاً دائماً) أو انهيار بسبب dV/dt بدون شبكة RC Snubber.' },
+                                { title: 'SSR (المرحل شبه الموصل)', color: 'purple', text: 'عزل ضوئي وتبديل إلكتروني مدمج دون أجزاء متحركة. يُفحص LED الدخل بالدايود، والخرج بحمل تجريبي آمن مع التحقق من التبريد والمعجون الحراري.' }
+                            ]
+                        },
+                        {
+                            heading: '3.2 قاعدة الفحص والاستبدال',
+                            cards: [
+                                { title: 'الحمل يعمل باستمرار', color: 'rose', text: 'افحص قصر T1–T2 في التراياك أو التصاق نقاط NO في الريلاي بدون تغذية.' },
+                                { title: 'الحمل لا يعمل أبداً', color: 'emerald', text: 'تتبع الأمر من MCU → ULN2003/MOC → الحمل، وتأكد من وجود تغذية COM للريلاي.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 03 والانتقال للرابعة', nextId: 'unit4', labLabel: 'مشخّص الأعطال السريع ←', labId: 'lab-faults' }
+                },
+                {
+                    id: 'unit4', num: '04', shortTitle: 'تقنية الإنفرتر (IPM / IGBT)',
+                    badge: 'الوحدة التدريبية الرابعة',
+                    title: 'تقنية الإنفرتر (IPM / IGBT / PFC / Shunt)',
+                    subtitle: 'تشخيص أذرع القدرة الثلاثية، فحص ملفات الضاغط وعزله الأرضي، ودائرة PFC ومقاومات الشنت.',
+                    gradient: 'from-purple-600 to-violet-700',
+                    blocks: [
+                        {
+                            heading: '4.1 أطراف القدرة وفحص IPM في وضع الدايود',
+                            cards: [
+                                { title: 'الأطراف الرئيسية', color: 'sky', text: 'P (الموجب العالي)، N (السالب عبر الشنت)، و U, V, W (مخارج الطور الثلاثة المتجهة للضاغط/المحرك).' },
+                                { title: 'قاعدة التماثل الذهبية', color: 'emerald', text: 'القياس الأمامي للذراع العلوي (أحمر على U/V/W وأسود على P) والسفلي (أحمر على N وأسود على U/V/W) يجب أن يعطي ~0.3V–0.6V متماثلاً للأطوار الثلاثة.' },
+                                { title: 'القياس العكسي وعزل الأطوار', color: 'amber', text: 'القياس العكسي وبين أي طورين (U مع V أو W) يجب أن يعطي OL (مفتوح). أي قصر يعني تلف الوحدة.' }
+                            ]
+                        },
+                        {
+                            heading: '4.2 فحوصات ما قبل تركيب IPM جديد',
+                            cards: [
+                                { title: 'ملفات الضاغط والعزل (Megger)', color: 'rose', text: 'افصل أسلاك الضاغط وقِس تماثل مقاومات (U–V, V–W, U–W)، وافحص العزل نحو الجسم المعدني (يفضّل Megger عند 500V DC).' },
+                                { title: 'دائرة PFC ومكثفات التنعيم', color: 'sky', text: 'ترفع دائرة PFC الجهد إلى ~385V–400V DC تحت الحمل. افحص الملف، مفتاح التقطيع، الدايود السريع، وسلاسل مقاومات التحسس ومكثفات التنعيم.' },
+                                { title: 'مقاومات الشنت وإشارة FO', color: 'purple', text: 'قِس مقاومات الشنت منخفضة القيمة (mΩ/Ω) وتحقق من لحامها، ومن تغذية الدرايفر 15V ومسار الحماية FO.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 04 والانتقال للخامسة', nextId: 'unit5', labLabel: 'مختبر فحص IPM ←', labId: 'lab-ipm' }
+                },
+                {
+                    id: 'unit5', num: '05', shortTitle: 'الحساسات والتشخيص دون مخطط',
+                    badge: 'الوحدة التدريبية الخامسة',
+                    title: 'الحساسات، التواصل بين اللوحات، والتشخيص دون مخطط',
+                    subtitle: 'فحص NTC والضغط والسرعة، خطوط التواصل المعزولة، ومنهجية تقسيم اللوحة إلى 5 جزر وظيفية.',
+                    gradient: 'from-cyan-600 to-blue-800',
+                    blocks: [
+                        {
+                            heading: '5.1 دوائر الحساسات والتواصل',
+                            cards: [
+                                { title: 'حساسات الحرارة (NTC)', color: 'sky', text: 'تقل مقاومتها بارتفاع الحرارة وتشكل مقسّم جهد إلى مدخل ADC. اختبر بحساس مرجعي سليم؛ إذا استمر الخطأ افحص مكثف الترشيح ومقاومة السحب (Pull-up).' },
+                                { title: 'الضغط والسرعة (Hall / Tach)', color: 'amber', text: 'تحقق من نظافة تغذية 5V و GND قبل الحكم على تلف الحساس أو المحرك.' },
+                                { title: 'التواصل بين اللوحات', color: 'emerald', text: 'في المكيفات المنفصلة، افحص استمرارية الكابل وتغذية اللوحة الخارجية أولاً، ثم افحص العوازل الضوئية (Optocouplers) ونبضات الإرسال/الاستقبال.' }
+                            ]
+                        },
+                        {
+                            heading: '5.2 منهجية التشخيص دون مخطط (No-Schematic Playbook)',
+                            cards: [
+                                { title: '1. التصوير والتقسيم', color: 'purple', text: 'صوّر اللوحة من الوجهين قبل الفك، ثم قسّمها إلى 5 جزر: مدخل/حماية → تغذية → تحكم MCU → حساسات/تواصل → قيادة أحمال.' },
+                                { title: '2. المرجع الأرضي والـ Datasheet', color: 'rose', text: 'ميّز بين Hot GND و Cold GND، واستعن بـ Datasheet للشرائح الرئيسية مع الفحص المقارن بين القنوات المتماثلة.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 05 والانتقال للاختبار الشامل', nextId: 'quiz', labLabel: 'قائمة التحقق للورشة ←', labId: 'tool-checklist' }
+                }
+            ],
+
+            toolsMeta: [
+                { id: 'tool-capcalc', icon: '🧮', title: '01. حاسبة الخفض بالمكثف' },
+                { id: 'tool-ics', icon: '📊', title: '02. مرجع شرائح الباور' },
+                { id: 'tool-checklist', icon: '☑️', title: '03. قائمة التحقق للورشة' },
+                { id: 'tool-benchlog', icon: '📝', title: '04. مفكرة وتقرير الورشة' }
+            ],
+
+            labsMeta: [
+                { id: 'lab-lamp', icon: '💡', title: '01. محاكي لمبة السيري' },
+                { id: 'lab-ipm', icon: '🔬', title: '02. فحص IPM (وضع الدايود)' },
+                { id: 'lab-powerseq', icon: '⚡', title: '03. تتبع الباور بالملتيميتر' },
+                { id: 'lab-faults', icon: '🛠️', title: '04. مشخّص الأعطال السريع' }
+            ],
+
+            powerICs: [
+                { family: 'LNK304 / LNK306', topology: 'Buck (غالباً غير معزول)', devices: 'غسالات Whirlpool / Bosch / Electrolux', drainPin: '5', fault: 'قصر D–S واحتراق مقاومة فيوزية 22Ω–47Ω' },
+                { family: 'TNY264 / TNY268 / TNY276', topology: 'Flyback معزول', devices: 'المكيفات والغسالات الحديثة', drainPin: '4 أو 5', fault: 'قصر داخلي، أو تذبذب بسبب جفاف مكثف BP' },
+                { family: 'VIPer12A / VIPer22A', topology: 'Flyback معزول', devices: 'الأفران، الميكروويف، شاشات العرض', drainPin: '5–8', fault: 'انفجار الشريحة وارتفاع مقاومة التغذية الراجعة' },
+                { family: 'TOP224 / TOP245', topology: 'Flyback قدرة متوسطة/عالية', devices: 'اللوحات الصناعية ومزودات الطاقة', drainPin: '5', fault: 'توقف الإقلاع بسبب مكثف Control أو Optocoupler' }
+            ],
+
+            checklistGroups: [
+                {
+                    title: '1. السلامة والفحص البصري',
+                    items: [
+                        { id: 'c1', text: 'تصوير اللوحة من الوجهين وتوثيق أرقام الشرائح قبل الفك.' },
+                        { id: 'c2', text: 'تفريغ المكثفات الرئيسية (310V–400V DC) بمقاومة تفريغ مناسبة.' },
+                        { id: 'c3', text: 'فحص بصري للانتفاخ، التفحم، الكربون الموصل، تسرب الإلكتروليت، أو تشقق اللحام.' },
+                        { id: 'c4', text: 'تجهيز لمبة السيري (60W–100W) للتشغيل الأولي؛ وتجنب لمس الدوائر غير المعزولة.' }
+                    ]
+                },
+                {
+                    title: '2. الدخل والتغذية (SMPS / PFC / Bulk)',
+                    items: [
+                        { id: 'c5', text: 'فحص الفيوز / المقاومة الفيوزية والـ MOV (التأكد من عدم وجود قصر على MOV).' },
+                        { id: 'c6', text: 'فحص قنطرة التوحيد والمكثف الرئيسي (السعة، ESR، ومقاومات الموازنة).' },
+                        { id: 'c7', text: 'فحص شريحة التقطيع (Drain–Source)، دايود الخرج، ودائرة TL431 + PC817.' },
+                        { id: 'c8', text: 'في لوحات PFC: التحقق من الملف، مفتاح التقطيع، الدايود السريع، ومقاومات التحسس.' }
+                    ]
+                },
+                {
+                    title: '3. الإنفرتر والضاغط (IPM / IGBT / Shunt)',
+                    items: [
+                        { id: 'c9', text: 'فصل أسلاك الضاغط/المحرك عن أطراف U, V, W قبل القياس البارد.' },
+                        { id: 'c10', text: 'فحص أذرع IPM/IGBT في وضع الدايود (P/N مع U, V, W) ومقارنة تماثل الأطوار.' },
+                        { id: 'c11', text: 'قياس مقاومة ملفات الضاغط (U-V, V-W, U-W) وفحص العزل الأرضي (يفضّل Megger).' },
+                        { id: 'c12', text: 'التحقق من مقاومات الشنت (mΩ/Ω)، سلامة اللحام، إشارة FO، وتغذية الدرايفر 15V.' }
+                    ]
+                },
+                {
+                    title: '4. القيادة، الحساسات، والتواصل',
+                    items: [
+                        { id: 'c13', text: 'فحص Relay (الملف، التلامس، ULN2003) و TRIAC (T1–T2، Snubber، MOC).' },
+                        { id: 'c14', text: 'اختبار حساسات NTC والضغط/السرعة بمرجع معروف وفحص مكثف الترشيح.' },
+                        { id: 'c15', text: 'فحص كابل الربط وتغذية اللوحة الأخرى قبل الحكم على عطل التواصل.' },
+                        { id: 'c16', text: 'التحقق من استقرار الجهود وعدم ظهور أعطال تحت حمل تدريجي قبل التسليم.' }
+                    ]
+                }
+            ],
+
+            powerScenarios: {
+                healthy: {
+                    hint: 'اللوحة سليمة: الجهد يصل 310V DC على المكثف الرئيسي، وجهود الخرج 5V و 12V مستقرة.',
+                    points: [
+                        { id: 'TP1', name: 'الفيوز / المقاومة الفيوزية', ref: 'AC Mains', val: '220.0 V AC', status: 'ok', note: 'سليم والتيار يصل للقنطرة.' },
+                        { id: 'TP2', name: 'المكثف الرئيسي (450V)', ref: 'Hot GND', val: '310.0 V DC', status: 'ok', note: 'جهد التوحيد والتنعيم طبيعي.' },
+                        { id: 'TP3', name: 'رجل Drain في شريحة الباور', ref: 'Hot GND', val: '309.5 V DC', status: 'ok', note: 'الملف الابتدائي للمحول موصل.' },
+                        { id: 'TP4', name: 'مخرج تغذية الريلاي (12V)', ref: 'Cold GND', val: '12.10 V DC', status: 'ok', note: 'مستقر وجاهز لقيادة المرحلات.' },
+                        { id: 'TP5', name: 'تغذية المعالج (5V MCU)', ref: 'Cold GND', val: '5.02 V DC', status: 'ok', note: 'تغذية المتحكم سليمة تماماً.' }
+                    ]
+                },
+                lnk_short: {
+                    hint: 'عطل شائع: شريحة LNK مقصورة داخلياً مما أحرق المقاومة الفيوزية على الدخل فانقطع الجهد تماماً.',
+                    points: [
+                        { id: 'TP1', name: 'بعد المقاومة الفيوزية', ref: 'AC Mains', val: '0.00 V AC', status: 'fault', note: 'مفتوحة! احترقت بسبب قصر شريحة التقطيع.' },
+                        { id: 'TP2', name: 'المكثف الرئيسي (450V)', ref: 'Hot GND', val: '0.00 V DC', status: 'warn', note: 'لا يصل إليه جهد بسبب قطع الدخل.' },
+                        { id: 'TP3', name: 'رجل Drain–Source', ref: 'Hot GND', val: '0.000 Ω (قصر)', status: 'fault', note: 'شريحة LNK تالفة ومقصورة داخلياً.' },
+                        { id: 'TP4', name: 'مخرج 12V', ref: 'Cold GND', val: '0.00 V DC', status: 'warn', note: 'متوقف.' },
+                        { id: 'TP5', name: 'تغذية 5V MCU', ref: 'Cold GND', val: '0.00 V DC', status: 'warn', note: 'متوقف.' }
+                    ]
+                },
+                feedback_fault: {
+                    hint: 'عطل تغذية راجعة: الدخل والتقطيع يعملان، لكن خللاً في TL431 أو PC817 يجعل جهود الخرج ترتعش أو تنخفض.',
+                    points: [
+                        { id: 'TP1', name: 'الفيوز / المقاومة الفيوزية', ref: 'AC Mains', val: '220.0 V AC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP2', name: 'المكثف الرئيسي (450V)', ref: 'Hot GND', val: '311.0 V DC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP3', name: 'رجل Drain في شريحة الباور', ref: 'Hot GND', val: 'متذبذب', status: 'warn', note: 'الشريحة تحاول الإقلاع وتدخل في Hiccup.' },
+                        { id: 'TP4', name: 'مخرج 12V', ref: 'Cold GND', val: '6.5V ↔ 9.8V', status: 'fault', note: 'عدم استقرار بسبب تسريب في PC817 أو خلل TL431.' },
+                        { id: 'TP5', name: 'تغذية 5V MCU', ref: 'Cold GND', val: '2.8V ↔ 4.1V', status: 'fault', note: 'جهد منخفض يمنع استقرار المعالج.' }
+                    ]
+                },
+                x2_dry: {
+                    hint: 'جفاف مكثف الخفض X2: اللوحة تعطي ضوءاً خافتاً وتفصل بمجرد تشغيل الريلاي.',
+                    points: [
+                        { id: 'TP1', name: 'مدخل 220V قبل X2', ref: 'N / L', val: '220.0 V AC', status: 'ok', note: 'سليم.' },
+                        { id: 'TP2', name: 'سعة مكثف X2 (مفكوك)', ref: 'LCR Meter', val: '0.28 µF (بدل 1µF)', status: 'fault', note: 'فقد المكثف أكثر من 70% من سعته!' },
+                        { id: 'TP3', name: 'جهد الزينر (بدون حمل)', ref: 'Logic GND', val: '11.4 V DC', status: 'warn', note: 'يبدو مقبولاً بدون حمل فقط.' },
+                        { id: 'TP4', name: 'جهد 12V عند تشغيل الريلاي', ref: 'Logic GND', val: '4.2 V DC', status: 'fault', note: 'ينهار الجهد تحت الحمل بسبب ضعف التيار.' },
+                        { id: 'TP5', name: 'تغذية 5V MCU', ref: 'Logic GND', val: '3.1 V (يرتعش)', status: 'fault', note: 'تعيد اللوحة التشغيل باستمرار.' }
+                    ]
+                }
+            },
+
+            faults: [
+                { code: 'No Power', name: 'اللوحة ميتة تماماً (لا يوجد عرض أو صوت)', severity: 'شائع جداً', causes: 'تلف شريحة التقطيع LNK/TNY/VIPer واحتراق المقاومة الفيوزية، أو تلف MOV والفيوز.', steps: ['افحص الفيوز والمقاومة الفيوزية و MOV.', 'قِس Drain–Source في شريحة الباور.', 'اختبر بعد الإصلاح عبر لمبة السيري.'] },
+                { code: 'Hiccup / Reset', name: 'اللوحة ترعش أو تعيد التشغيل باستمرار', severity: 'عالي', causes: 'جفاف مكثفات الخرج في SMPS، أو فقدان سعة مكثف الخفض X2، أو خلل PC817/TL431.', steps: ['افحص سعة مكثف X2 إن وجد.', 'راقب استقرار 5V/12V تحت الحمل.', 'افحص مكثفات التنعيم في الجانب البارد.'] },
+                { code: 'Load Off / On', name: 'الحمل لا يعمل أو يعمل باستمرار (مضخة/سخان/صمام)', severity: 'متوسط', causes: 'التصاق نقاط تلامس الريلاي، تلف ULN2003، أو قصر داخلي بين T1–T2 في التراياك.', steps: ['قِس مقاومة ملف الريلاي وأمر ULN2003.', 'افحص T1–T2 في التراياك والعازل MOC3021.', 'تحقق من سلامة الحمل نفسه.'] },
+                { code: 'IPM / Inverter', name: 'فصل الحماية أو قفز القاطع في المكيف الإنفرتر', severity: 'حرج', causes: 'قصر في وحدة IPM/IGBT غالباً بسبب تسريب عزل الضاغط أو تلف دائرة PFC/Shunt.', steps: ['افصل الضاغط وقِس تماثل أذرع IPM (P/N مع U/V/W).', 'افحص ملفات الضاغط وعزلها بـ Megger.', 'تحقق من مقاومات الشنت وإشارة FO.'] },
+                { code: 'Comm Error', name: 'خطأ تواصل (Communication Error) في المكيفات', severity: 'متوسط', causes: 'تلف عازل ضوئي (Optocoupler)، كابل ربط تالف، أو غياب تغذية اللوحة الخارجية.', steps: ['افحص الكابل وتغذية اللوحة الخارجية أولاً.', 'تحقق من سلامة العوازل الضوئية على خط الإشارة S.'] },
+                { code: 'Sensor Error', name: 'رمز خطأ حساس حرارة ثابت رغم تغييره', severity: 'منخفض', causes: 'قصر أو تسريب مكثف الترشيح على مدخل ADC أو انقطاع مقاومة السحب (Pull-up).', steps: ['جرب حساساً مرجعياً سليماً معروفاً.', 'افحص مقاومة السحب ومكثف الترشيح الموازي على اللوحة.'] }
+            ],
+
+            quiz: [
+                { q: '1. عند توصيل لوحة إلكترونية عبر لمبة السيري (60W–100W)، ماذا تعني الإضاءة القوية المستمرة؟', options: ['اللوحة سليمة ومستعدة للتشغيل الكامل', 'يوجد قصر صريح (Short Circuit) في دائرة الدخل', 'الفيوز أو المقاومة الفيوزية مقطوعة', 'حساس الحرارة NTC تالف'], answer: 1, explanation: 'الإضاءة القوية المستمرة تعني مرور التيار مباشرة عبر قصر لتصبح اللمبة هي الحمل الوحيد.' },
+                { q: '2. ما قيمة الجهد المستمر التقريبية على المكثف الرئيسي بعد قنطرة التوحيد (220V AC) بدون PFC؟', options: ['110V DC', '220V DC', '310V DC', '450V DC'], answer: 2, explanation: '220 × √2 ≈ 310V DC.' },
+                { q: '3. في دائرة الخفض بالمكثف (Capacitive Dropper)، ما السبب الأشهر (90%) لموت اللوحة أو فصلها عند تشغيل الريلاي؟', options: ['انخفاض سعة مكثف الخفض X2 بمرور الوقت', 'احتراق ملف PFC', 'تلف شريحة ULN2003', 'تغير قيمة مقاومة الشنت'], answer: 0, explanation: 'فقدان سعة مكثف X2 يضعف التيار المتاح للوحة تحت الحمل.' },
+                { q: '4. لماذا يُعد فحص دائرة الخفض بالمكثف أخطر من فحص SMPS معزولة بالمحول؟', options: ['لأنها تعمل بجهد 380V دائماً', 'لأنها غير معزولة كهربائياً عن شبكة 220V وقد تحمل جهد صعق مباشر', 'لأنها تستخدم مكثفات كيميائية كبيرة', 'لا يوجد فرق في الأمان'], answer: 1, explanation: 'عدم وجود محول عزل يعني اتصال الجانب المنخفض مباشرة بشبكة 220V.' },
+                { q: '5. أي زوج من العناصر ينقل إشارة التغذية الراجعة لتثبيت جهد الخرج في دوائر SMPS المعزولة؟', options: ['MOV و NTC', 'TRIAC و MOC3021', 'TL431 و Optocoupler (PC817)', 'IGBT و Shunt'], answer: 2, explanation: 'TL431 يراقب جهد الخرج ويرسل إشارة التنظيم ضوئياً عبر PC817.' },
+                { q: '6. إذا بقي صمام الماء أو السخان يعمل باستمرار حتى مع إيقاف أمر التشغيل من المعالج، ما العطل الأرجح؟', options: ['فتح في ملف الريلاي', 'قصر داخلي بين T1 و T2 في التراياك أو التصاق نقاط الريلاي', 'جفاف مكثف التنعيم', 'انقطاع حساس NTC'], answer: 1, explanation: 'التحام نقاط التلامس أو قصر التراياك يبقي الحمل موصولاً مباشرة بالـ AC.' },
+                { q: '7. عند فحص الذراع العلوي لوحدة IPM في وضع الدايود (أحمر على U/V/W وأسود على P)، ما القراءة السليمة؟', options: ['قصر 0.000V', 'هبوط دايود واحد (~0.3V–0.6V) متماثل للأطوار الثلاثة', 'مقاومة صفرية بين U و V', 'جهد 310V مستمر'], answer: 1, explanation: 'بسبب دايود الحماية الحر المدمج مع كل IGBT.' },
+                { q: '8. ما الإجراء الإلزامي قبل تركيب وحدة IPM جديدة على لوحة مكيف إنفرتر؟', options: ['توصيل 220V مباشرة', 'فحص تماثل ملفات الضاغط وعزله الأرضي (يفضّل Megger)', 'إزالة مقاومات الشنت', 'تغيير حساس الحرارة فقط'], answer: 1, explanation: 'تسريب عزل الضاغط يحرق وحدة IPM الجديدة خلال ثوانٍ.' },
+                { q: '9. أين تُوضع مقاومات الشنت (Shunt Resistors) في لوحات الإنفرتر وما وظيفتها؟', options: ['على مدخل 220V لتقليل الضوضاء', 'في مسار العودة N/GND لقياس التيار وحماية الدائرة من Over-Current', 'بالتوازي مع حساس NTC', 'على أطراف الريلاي'], answer: 1, explanation: 'تحوّل التيار المار في الذراع السفلي إلى جهد صغير تقرأه دائرة الحماية.' },
+                { q: '10. عند استمرار خطأ حساس الحرارة رغم تركيب حساس NTC جديد وسليم، ماذا تفحص على اللوحة؟', options: ['قنطرة التوحيد', 'مكثف الترشيح الموازي ومقاومة السحب (Pull-up) لمدخل ADC', 'ملف PFC', 'شريحة ULN2003'], answer: 1, explanation: 'أي تسريب في مكثف الترشيح أو انقطاع مقاومة السحب يشوّه قراءة مقسّم الجهد.' }
+            ]
+        };
+
+        // =========================================================================
+        // 2. إدارة الحالة والتنقل
+        // =========================================================================
+        let state = {
+            currentSection: 'unit1',
+            completedUnits: JSON.parse(localStorage.getItem('indpcb_units') || '[]'),
+            quizPassed: JSON.parse(localStorage.getItem('indpcb_quiz') || 'false'),
+            darkMode: localStorage.getItem('indpcb_dark') === 'true',
+            checklist: JSON.parse(localStorage.getItem('indpcb_checklist') || '{}'),
+            benchLogs: JSON.parse(localStorage.getItem('indpcb_logs') || '[]')
+        };
+
+        function initApp() {
+            if (state.darkMode) document.documentElement.classList.add('dark');
+            renderNavigation();
+            updateProgressUI();
+            navigateTo(state.currentSection);
+
+            calculateCapDropper();
+            renderPowerICsTable();
+            renderChecklist();
+            renderSavedLogs();
+            updateIpmSim();
+            resetPowerProbe();
+            renderFaults(APP_DATA.faults);
+            renderQuiz();
+            updateCertificatePreview();
+        }
+
+        function toggleTheme() {
+            state.darkMode = !state.darkMode;
+            localStorage.setItem('indpcb_dark', state.darkMode);
+            document.documentElement.classList.toggle('dark', state.darkMode);
+        }
+
+        function renderNavigation() {
+            document.getElementById('nav-units-list').innerHTML = APP_DATA.units.map(u => {
+                const done = state.completedUnits.includes(u.id);
+                const active = state.currentSection === u.id;
+                return `
+                    <button onclick="navigateTo('${u.id}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-right text-xs sm:text-sm transition ${
+                        active ? 'bg-sky-600 text-white font-bold shadow-md' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium'
+                    }">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-extrabold shrink-0 ${
+                                active ? 'bg-white/20 text-white' : done ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
+                            }">${done ? '✓' : u.num}</span>
+                            <span class="truncate">${u.shortTitle}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('nav-tools-list').innerHTML = APP_DATA.toolsMeta.map(t => {
+                const active = state.currentSection === t.id;
+                return `
+                    <button onclick="navigateTo('${t.id}')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-right text-xs font-bold transition ${
+                        active ? 'bg-sky-600 text-white shadow' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }">
+                        <span>${t.icon}</span><span class="truncate">${t.title}</span>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('nav-labs-list').innerHTML = APP_DATA.labsMeta.map(l => {
+                const active = state.currentSection === l.id;
+                return `
+                    <button onclick="navigateTo('${l.id}')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-right text-xs font-bold transition ${
+                        active ? 'bg-indigo-600 text-white shadow' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }">
+                        <span>${l.icon}</span><span class="truncate">${l.title}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function navigateTo(sectionId) {
+            state.currentSection = sectionId;
+            document.querySelectorAll('.course-section').forEach(sec => sec.classList.add('hidden'));
+            const unitContainer = document.getElementById('dynamic-unit-container');
+            const unitObj = APP_DATA.units.find(u => u.id === sectionId);
+            if (unitObj) {
+                unitContainer.classList.remove('hidden');
+                renderUnitContent(unitObj);
+            } else {
+                unitContainer.classList.add('hidden');
+                const target = document.getElementById('section-' + sectionId);
+                if (target) target.classList.remove('hidden');
+            }
+            renderNavigation();
+            closeMobileMenu();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (sectionId === 'certificate') updateCertificatePreview();
+        }
+
+        function renderUnitContent(u) {
+            const colorMap = {
+                rose: 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200/70 dark:border-rose-800/50 text-rose-700 dark:text-rose-400',
+                amber: 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-200/70 dark:border-amber-800/50 text-amber-700 dark:text-amber-400',
+                sky: 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-200/70 dark:border-sky-800/50 text-sky-700 dark:text-sky-400',
+                emerald: 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200/70 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-400',
+                purple: 'bg-purple-50/70 dark:bg-purple-950/30 border-purple-200/70 dark:border-purple-800/50 text-purple-700 dark:text-purple-400'
+            };
+            const isDone = state.completedUnits.includes(u.id);
+            document.getElementById('dynamic-unit-container').innerHTML = `
+                <div class="space-y-7">
+                    <div class="bg-gradient-to-l ${u.gradient} rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold">${u.badge}</span>
+                            ${isDone ? '<span class="px-3 py-1 rounded-full bg-emerald-400/30 text-white text-xs font-bold">✓ مكتملة</span>' : ''}
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">${u.title}</h2>
+                        <p class="text-white/90 text-sm sm:text-base max-w-3xl leading-relaxed">${u.subtitle}</p>
+                    </div>
+                    ${u.blocks.map(b => `
+                        <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                            <h3 class="text-lg sm:text-xl font-bold mb-4 text-slate-900 dark:text-white">${b.heading}</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-${Math.min(b.cards.length, 3)} gap-4">
+                                ${b.cards.map(c => {
+                                    const style = colorMap[c.color] || colorMap.sky;
+                                    const titleColor = style.split(' ').slice(-2).join(' ');
+                                    const boxStyle = style.split(' ').slice(0, -2).join(' ');
+                                    return `
+                                        <div class="p-4 rounded-2xl border ${boxStyle}">
+                                            <h4 class="font-bold text-sm sm:text-base mb-2 ${titleColor}">${c.title}</h4>
+                                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${c.text}</p>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                        <button onclick="navigateTo('${u.nextAction.labId}')" class="px-5 py-3 rounded-2xl bg-slate-200/80 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-sm hover:bg-sky-100 dark:hover:bg-slate-700 transition">
+                            ${u.nextAction.labLabel}
+                        </button>
+                        <button onclick="completeUnit('${u.id}', '${u.nextAction.nextId}')" class="px-6 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm shadow-lg transition flex items-center gap-2">
+                            <span>${u.nextAction.label}</span><span>←</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function completeUnit(unitId, nextId) {
+            if (!state.completedUnits.includes(unitId)) {
+                state.completedUnits.push(unitId);
+                localStorage.setItem('indpcb_units', JSON.stringify(state.completedUnits));
+                showToast('أحسنت! تم تسجيل إتمام الوحدة بنجاح 🎉', 'success');
+            }
+            updateProgressUI();
+            if (nextId) navigateTo(nextId);
+        }
+
+        function updateProgressUI() {
+            const total = APP_DATA.units.length + 1; // 5 وحدات + الاختبار
+            const done = state.completedUnits.length + (state.quizPassed ? 1 : 0);
+            const pct = Math.min(100, Math.round((done / total) * 100));
+            document.getElementById('progress-percentage').textContent = pct + '%';
+            document.getElementById('progress-bar').style.width = pct + '%';
+            document.getElementById('progress-text').textContent = `أنجزت ${state.completedUnits.length}/5 وحدات | الاختبار: ${state.quizPassed ? 'ناجح ✓' : 'قيد الإنجاز'}`;
+        }
+
+        function resetProgress() {
+            state.completedUnits = [];
+            state.quizPassed = false;
+            localStorage.removeItem('indpcb_units');
+            localStorage.removeItem('indpcb_quiz');
+            updateProgressUI();
+            navigateTo('unit1');
+            resetQuiz();
+            showToast('تمت إعادة تعيين سجل التقدم بالكامل.', 'info');
+        }
+
+        // =========================================================================
+        // 3. الأدوات والحاسبات الهندسية
+        // =========================================================================
+        function calculateCapDropper() {
+            const uf = parseFloat(document.getElementById('calc-cap-uf').value) || 1.0;
+            const vac = parseFloat(document.getElementById('calc-ac-v').value) || 220;
+            const hz = parseFloat(document.getElementById('calc-ac-hz').value) || 50;
+            const vz = parseFloat(document.getElementById('calc-zener-v').value) || 12;
+
+            const cFarad = uf * 1e-6;
+            const xc = 1 / (2 * Math.PI * hz * cFarad);
+            const iMaxMa = ((vac / xc) * 1000).toFixed(1);
+            const pZenerW = ((vz * (iMaxMa / 1000))).toFixed(2);
+
+            document.getElementById('cap-calc-results').innerHTML = `
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-slate-800"><span class="text-[11px] text-slate-400 block">الممانعة السعوية Xc</span><span class="text-xl font-extrabold text-sky-400">${Math.round(xc)} Ω</span></div>
+                    <div class="p-3.5 rounded-xl bg-slate-800"><span class="text-[11px] text-slate-400 block">التيار الأقصى المتاح</span><span class="text-xl font-extrabold text-emerald-400">~${iMaxMa} mA</span></div>
+                    <div class="p-3.5 rounded-xl bg-slate-800"><span class="text-[11px] text-slate-400 block">القدرة على الزينر</span><span class="text-xl font-extrabold text-amber-400">~${pZenerW} W</span></div>
+                    <div class="p-3.5 rounded-xl bg-slate-800"><span class="text-[11px] text-slate-400 block">مكثف الأمان المطلوب</span><span class="text-sm font-extrabold text-rose-400">X2 / ≥275V AC</span></div>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed bg-slate-800/80 p-3.5 rounded-xl">
+                    💡 <strong>تذكير عملي:</strong> استخدم زينر بقدرة لا تقل عن <strong>1W</strong> (أو ضعف القدرة المحسوبة)، ومقاومة تفريغ <strong>470kΩ–1MΩ</strong> على التوازي مع مكثف X2.
+                </p>
+            `;
+        }
+
+        function renderPowerICsTable() {
+            document.getElementById('power-ics-table').innerHTML = `
+                <table class="w-full text-sm text-right border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                            <th class="p-3.5 rounded-r-xl font-bold">عائلة الشريحة</th>
+                            <th class="p-3.5 font-bold">التصميم</th>
+                            <th class="p-3.5 font-bold">أشهر الأجهزة</th>
+                            <th class="p-3.5 font-bold">رجل Drain</th>
+                            <th class="p-3.5 rounded-l-xl font-bold">العطل الأشهر</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                        ${APP_DATA.powerICs.map(r => `
+                            <tr>
+                                <td class="p-3.5 font-mono font-bold text-sky-600 dark:text-sky-400">${r.family}</td>
+                                <td class="p-3.5 text-slate-600 dark:text-slate-300">${r.topology}</td>
+                                <td class="p-3.5 text-slate-600 dark:text-slate-300 text-xs">${r.devices}</td>
+                                <td class="p-3.5 font-mono font-bold text-amber-600 dark:text-amber-400">${r.drainPin}</td>
+                                <td class="p-3.5 text-rose-500 text-xs font-bold">${r.fault}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function renderChecklist() {
+            const total = APP_DATA.checklistGroups.reduce((a, g) => a + g.items.length, 0);
+            const checked = Object.values(state.checklist).filter(Boolean).length;
+            document.getElementById('checklist-counter').textContent = `تم تأشير ${checked} من ${total} بنداً`;
+            document.getElementById('checklist-groups-container').innerHTML = APP_DATA.checklistGroups.map(g => `
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+                    <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-700 pb-2">${g.title}</h3>
+                    <div class="space-y-2.5">
+                        ${g.items.map(it => {
+                            const isChk = !!state.checklist[it.id];
+                            return `
+                                <label class="flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm">
+                                    <input type="checkbox" ${isChk ? 'checked' : ''} onchange="toggleCheckItem('${it.id}')" class="mt-1 w-4 h-4 accent-emerald-500 rounded shrink-0">
+                                    <span class="${isChk ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-200'}">${it.text}</span>
+                                </label>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCheckItem(id) {
+            state.checklist[id] = !state.checklist[id];
+            localStorage.setItem('indpcb_checklist', JSON.stringify(state.checklist));
+            renderChecklist();
+        }
+
+        function clearChecklist() {
+            state.checklist = {};
+            localStorage.setItem('indpcb_checklist', JSON.stringify(state.checklist));
+            renderChecklist();
+            showToast('تم تفريغ قائمة التحقق.', 'info');
+        }
+
+        function buildBenchReportText() {
+            const m = document.getElementById('log-model').value || 'غير محدد';
+            const b = document.getElementById('log-board').value || 'غير محدد';
+            const s = document.getElementById('log-symptom').value || 'غير محدد';
+            const vb = document.getElementById('log-v-bulk').value;
+            const vc = document.getElementById('log-v-ctrl').value;
+            const vi = document.getElementById('log-v-ipm').value;
+            const vn = document.getElementById('log-v-ntc').value;
+            const a = document.getElementById('log-actions').value || 'تم الفحص والإصلاح.';
+            return `📋 تقرير صيانة لوحة صناعية / منزلية
+• الموديل: ${m}
+• رقم اللوحة: ${b}
+• الشكوى: ${s}
+• القياسات: Bulk=${vb} | Control=${vc} | IPM=${vi} | NTC=${vn}
+• الإجراءات: ${a}`;
+        }
+
+        function generateBenchReport() {
+            copyLinkFallback(buildBenchReportText());
+            showToast('تم توليد التقرير الفني ونسخه للحافظة 📋', 'success');
+        }
+
+        function saveBenchLogEntry() {
+            state.benchLogs.unshift({
+                date: new Date().toLocaleDateString('ar-EG'),
+                model: document.getElementById('log-model').value || 'لوحة إلكترونية',
+                text: buildBenchReportText()
+            });
+            localStorage.setItem('indpcb_logs', JSON.stringify(state.benchLogs));
+            renderSavedLogs();
+            showToast('تم حفظ السجل في أرشيف الورشة 💾', 'success');
+        }
+
+        function renderSavedLogs() {
+            const box = document.getElementById('saved-logs-container');
+            if (!state.benchLogs.length) { box.innerHTML = ''; return; }
+            box.innerHTML = `<h4 class="text-xs font-bold text-slate-400 pt-3">السجلات المحفوظة (${state.benchLogs.length}):</h4>` +
+                state.benchLogs.slice(0, 5).map((l, idx) => `
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+                        <div class="text-xs"><strong class="text-sky-600 dark:text-sky-400">${l.model}</strong> <span class="text-slate-400">(${l.date})</span></div>
+                        <button onclick="copyLinkFallback(state.benchLogs[${idx}].text); showToast('تم نسخ السجل', 'info')" class="px-3 py-1 rounded-xl bg-sky-600 text-white text-xs font-bold">نسخ</button>
+                    </div>
+                `).join('');
+        }
+
+        // =========================================================================
+        // 4. المختبرات التفاعلية
+        // =========================================================================
+        function setLampSim(mode) {
+            const bulb = document.getElementById('sim-bulb-circle');
+            const cur = document.getElementById('sim-lamp-current');
+            const diag = document.getElementById('sim-lamp-diag');
+            bulb.className = 'w-28 h-28 rounded-full border-4 flex items-center justify-center transition-all duration-300';
+            void bulb.offsetWidth;
+            if (mode === 'ok') {
+                bulb.classList.add('bulb-ok');
+                cur.textContent = 'السحب: وميض 0.4A → 0.04A مستقر';
+                diag.innerHTML = '<strong class="text-emerald-400">🟢 لوحة سليمة مبدئياً:</strong> وميض سريع لشحن المكثف الرئيسي ثم انطفاء اللمبة.';
+            } else if (mode === 'short') {
+                bulb.classList.add('bulb-short');
+                cur.textContent = 'السحب: مرتفع جداً (قصر كامل)';
+                diag.innerHTML = '<strong class="text-rose-400">🔴 قصر صريح:</strong> إضاءة قوية مستمرة. افحص قنطرة التوحيد، شريحة LNK/TNY، والمكثف الرئيسي!';
+            } else if (mode === 'open') {
+                bulb.classList.add('bulb-open');
+                cur.textContent = 'السحب: 0.00 A (دائرة مفتوحة)';
+                diag.innerHTML = '<strong class="text-slate-300">⚪ انقطاع في الدخل:</strong> لا تضيء إطلاقاً. افحص الفيوز أو المقاومة الفيوزية أو كابل الكهرباء.';
+            } else {
+                bulb.classList.add('bulb-dim');
+                cur.textContent = 'السحب: متوسط غير طبيعي (~0.2A)';
+                diag.innerHTML = '<strong class="text-amber-400">🟠 قصر خفيف / حمل عالٍ:</strong> إضاءة خافتة مستمرة قد تدل على تسريب في مكثف أو حمل متصل باللوحة.';
+            }
+        }
+
+        const IPM_PAIRS = [
+            { r: 'U', b: 'P', label: 'U → P (علوي أمامي)' }, { r: 'P', b: 'U', label: 'P → U (علوي عكسي)' },
+            { r: 'V', b: 'P', label: 'V → P (علوي أمامي)' }, { r: 'P', b: 'V', label: 'P → V (علوي عكسي)' },
+            { r: 'N', b: 'V', label: 'N → V (سفلي أمامي)' }, { r: 'V', b: 'N', label: 'V → N (سفلي عكسي)' },
+            { r: 'U', b: 'N', label: 'U → N (سفلي عكسي)' }, { r: 'U', b: 'V', label: 'U → V (بين طورين)' }
+        ];
+        let activeIpmPair = IPM_PAIRS[0];
+
+        function updateIpmSim() {
+            const mode = document.getElementById('ipm-fault-mode').value;
+            document.getElementById('ipm-pairs-grid').innerHTML = IPM_PAIRS.map((p, i) => {
+                const isAct = p.r === activeIpmPair.r && p.b === activeIpmPair.b;
+                return `<button onclick="selectIpmPair(${i})" class="p-3 rounded-xl font-mono text-xs font-bold border transition text-center ${
+                    isAct ? 'bg-sky-600 text-white border-sky-400 shadow' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-sky-500'
+                }">${p.label}</button>`;
+            }).join('');
+
+            const p = activeIpmPair;
+            let val = 'OL', cls = 'text-sky-400', msg = 'حالة سليمة: مفتوح (لا يوجد توصيل).';
+            if ((['U','V','W'].includes(p.r) && p.b === 'P') || (p.r === 'N' && ['U','V','W'].includes(p.b))) {
+                val = '0.450 V'; cls = 'text-emerald-400'; msg = 'حالة سليمة: هبوط جهد دايود حماية واحد (~0.3V–0.6V).';
+            }
+            if (mode === 'short_up' && ((p.r === 'U' && p.b === 'P') || (p.r === 'P' && p.b === 'U'))) {
+                val = '0.000 V'; cls = 'text-rose-400'; msg = '⚠️ قصر صريح في الذراع العلوي للطور U (IGBT U–P تالف)!';
+            } else if (mode === 'short_vn' && ((p.r === 'V' && p.b === 'N') || (p.r === 'N' && p.b === 'V'))) {
+                val = '0.000 V'; cls = 'text-rose-400'; msg = '⚠️ قصر صريح في الذراع السفلي للطور V (IGBT V–N تالف)!';
+            } else if (mode === 'short_uv' && p.r === 'U' && p.b === 'V') {
+                val = '0.002 V'; cls = 'text-rose-400'; msg = '⚠️ قصر داخلي بين الطورين U و V! يجب استبدال وحدة IPM.';
+            }
+            document.getElementById('ipm-pair-badge').textContent = `+${p.r} / -${p.b}`;
+            const valEl = document.getElementById('ipm-dmm-val');
+            valEl.textContent = val;
+            valEl.className = `font-mono text-4xl font-extrabold tracking-wider ${cls}`;
+            document.getElementById('ipm-dmm-diag').textContent = msg;
+        }
+        function selectIpmPair(i) { activeIpmPair = IPM_PAIRS[i]; updateIpmSim(); }
+
+        function resetPowerProbe() {
+            const scKey = document.getElementById('power-scenario-select').value;
+            const sc = APP_DATA.powerScenarios[scKey];
+            document.getElementById('multimeter-display').textContent = '--- V';
+            document.getElementById('multimeter-point-name').textContent = 'اختر نقطة قياس';
+            document.getElementById('probe-gnd-ref').textContent = 'المرجع: ---';
+            document.getElementById('power-probe-hint').innerHTML = 'انقر على نقاط الفحص (TP1 – TP5) لقراءة الجهد الفعلي.';
+            document.getElementById('power-test-points').innerHTML = sc.points.map((p, idx) => `
+                <button onclick="measurePowerPoint(${idx})" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-right transition flex items-center justify-between gap-3">
+                    <div>
+                        <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-sky-400 font-mono text-xs font-extrabold">${p.id}</span>
+                        <h4 class="font-bold text-sm mt-1 text-slate-900 dark:text-white">${p.name}</h4>
+                        <span class="text-[11px] text-slate-400">مرجع الأرضي: ${p.ref}</span>
+                    </div>
+                    <span class="text-lg">📍</span>
+                </button>
+            `).join('');
+        }
+
+        function measurePowerPoint(idx) {
+            const sc = APP_DATA.powerScenarios[document.getElementById('power-scenario-select').value];
+            const p = sc.points[idx];
+            const disp = document.getElementById('multimeter-display');
+            disp.textContent = p.val;
+            disp.className = `font-mono text-2xl sm:text-3xl font-extrabold tracking-wider ${p.status === 'fault' ? 'text-rose-400' : p.status === 'warn' ? 'text-amber-400' : 'text-emerald-400'}`;
+            document.getElementById('multimeter-point-name').textContent = `${p.id}: ${p.name}`;
+            document.getElementById('probe-gnd-ref').textContent = `المرجع: ${p.ref}`;
+            document.getElementById('power-probe-hint').innerHTML = `<strong class="text-sky-400 block mb-1">${p.id}:</strong>${p.note}<hr class="my-2 border-slate-700"><span class="text-emerald-300">${sc.hint}</span>`;
+        }
+
+        function filterFaults() {
+            const q = (document.getElementById('fault-search')?.value || '').trim().toLowerCase();
+            renderFaults(APP_DATA.faults.filter(f => f.code.toLowerCase().includes(q) || f.name.toLowerCase().includes(q) || f.causes.toLowerCase().includes(q)));
+        }
+
+        function renderFaults(list) {
+            document.getElementById('faults-grid').innerHTML = list.map(f => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-rose-500 text-white font-mono font-bold text-xs">${f.code}</span>
+                        <span class="text-xs text-slate-400">الأولوية: ${f.severity}</span>
+                    </div>
+                    <h4 class="font-bold text-sm mb-1">${f.name}</h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 mb-2"><strong>السبب:</strong> ${f.causes}</p>
+                    <ul class="text-xs text-slate-500 dark:text-slate-400 list-disc list-inside space-y-1">${f.steps.map(s => `<li>${s}</li>`).join('')}</ul>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 5. الاختبار التقييمي والشهادة
+        // =========================================================================
+        function renderQuiz() {
+            document.getElementById('quiz-container').innerHTML = APP_DATA.quiz.map((item, qIdx) => `
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                    <h4 class="font-bold text-sm sm:text-base mb-3">${item.q}</h4>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-sky-500 transition">
+                                <input type="radio" name="quiz-q-${qIdx}" value="${oIdx}" class="w-4 h-4 accent-sky-600">
+                                <span class="text-xs sm:text-sm">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="q-feedback-${qIdx}" class="hidden mt-3 p-3 rounded-xl text-xs"></div>
+                </div>
+            `).join('');
+        }
+
+        function submitQuiz() {
+            let score = 0, answered = 0;
+            APP_DATA.quiz.forEach((item, qIdx) => {
+                const sel = document.querySelector(`input[name="quiz-q-${qIdx}"]:checked`);
+                const fb = document.getElementById(`q-feedback-${qIdx}`);
+                fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-300', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+                if (sel) {
+                    answered++;
+                    if (parseInt(sel.value) === item.answer) {
+                        score++;
+                        fb.classList.add('bg-emerald-100', 'text-emerald-800', 'dark:bg-emerald-950/60', 'dark:text-emerald-300');
+                        fb.innerHTML = `<strong>✓ إجابة صحيحة!</strong> ${item.explanation}`;
+                    } else {
+                        fb.classList.add('bg-rose-100', 'text-rose-800', 'dark:bg-rose-950/60', 'dark:text-rose-300');
+                        fb.innerHTML = `<strong>✗ خطأ.</strong> الصحيح: <em>${item.options[item.answer]}</em> — ${item.explanation}`;
+                    }
+                }
+            });
+            if (answered < APP_DATA.quiz.length) {
+                showToast('يرجى الإجابة على جميع الأسئلة الـ 10 أولاً.', 'warning');
+                return;
+            }
+            const pct = Math.round((score / APP_DATA.quiz.length) * 100);
+            const res = document.getElementById('quiz-result-box');
+            res.classList.remove('hidden');
+            res.innerHTML = `النتيجة: ${score} من ${APP_DATA.quiz.length} (${pct}%) — ${pct >= 75 ? 'ممتاز! اجتزت الاختبار بنجاح 🏆' : 'راجع الوحدات وأعد المحاولة.'}`;
+            if (pct >= 75) {
+                state.quizPassed = true;
+                localStorage.setItem('indpcb_quiz', 'true');
+                updateProgressUI();
+                updateCertificatePreview();
+                showToast('مبارك! تم تفعيل شهادة الإتمام بنجاح 🎓', 'success');
+            }
+        }
+
+        function resetQuiz() {
+            renderQuiz();
+            document.getElementById('quiz-result-box').classList.add('hidden');
+        }
+
+        function updateCertificatePreview() {
+            const nameInput = document.getElementById('cert-student-name')?.value.trim();
+            document.getElementById('cert-name-display').textContent = nameInput || 'المتدرب المتميز';
+            document.getElementById('cert-date-display').textContent = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+            const badge = document.getElementById('cert-status-badge');
+            if (state.quizPassed && state.completedUnits.length >= 5) {
+                badge.textContent = 'معتمد ومكتمل 100% ✓';
+                badge.className = 'text-emerald-600 font-extrabold';
+            } else {
+                badge.textContent = `مكتمل (${state.completedUnits.length}/5 وحدات | الاختبار: ${state.quizPassed ? 'ناجح' : 'مطلوب'})`;
+                badge.className = 'text-amber-600 font-bold';
+            }
+        }
+
+        function printSection(elementId) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.classList.add('printable-active');
+            window.print();
+            setTimeout(() => el.classList.remove('printable-active'), 500);
+        }
+
+        // =========================================================================
+        // 6. المشاركة والتثبيت والإشعارات
+        // =========================================================================
+        let deferredInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+
+        async function shareApp() {
+            const data = { title: 'أكاديمية صيانة اللوحات الصناعية والأجهزة المنزلية', text: 'منصة تفاعلية شاملة لصيانة اللوحات (5 وحدات + 4 أدوات + 4 مختبرات).', url: window.location.href };
+            if (navigator.share) { try { await navigator.share(data); } catch (e) {} }
+            else { copyLinkFallback(data.url); showToast('تم نسخ رابط المنصة إلى الحافظة 📋', 'success'); }
+        }
+
+        function copyLinkFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        async function installApp() {
+            if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; }
+            else { document.getElementById('install-modal').classList.remove('hidden'); document.getElementById('install-modal').classList.add('flex'); }
+        }
+        function closeInstallModal() { document.getElementById('install-modal').classList.add('hidden'); document.getElementById('install-modal').classList.remove('flex'); }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.remove('translate-x-full');
+            document.getElementById('sidebar-backdrop').classList.remove('hidden');
+        });
+        function closeMobileMenu() {
+            document.getElementById('sidebar').classList.add('translate-x-full');
+            document.getElementById('sidebar-backdrop').classList.add('hidden');
+        }
+
+        function showToast(msg, type = 'info') {
+            const c = document.getElementById('toast-container');
+            const t = document.createElement('div');
+            const colors = { success: 'bg-emerald-600 text-white', warning: 'bg-amber-500 text-white', info: 'bg-slate-800 text-white' };
+            t.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-bold transition-all duration-300`;
+            t.textContent = msg; c.appendChild(t);
+            setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 3200);
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
