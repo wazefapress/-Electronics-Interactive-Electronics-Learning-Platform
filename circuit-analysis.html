@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية المعرفة | تحليل الدوائر الإلكترونية والكهربائية  | المنصة الهندسية الشاملة</title>
+
+    <!-- وسوم تحسين محركات البحث الأساسية (SEO Meta Tags) -->
+    <meta name="description" content="منصة تعليمية تفاعلية متكاملة لتعلم تحليل الدوائر الإلكترونية والكهربائية (قانون أوم، كيرشوف، تحليل العقد والمشابك، ثيفنين ونورتون، RC/RL/RLC، التيار المتردد AC، الدايود والترانزستور، ومضخمات العمليات Op-Amp) عبر 9 وحدات تدريبية، 4 أدوات هندسية، و5 مختبرات محاكاة.">
+    <meta name="keywords" content="تحليل الدوائر الكهربائية, تحليل الدوائر الإلكترونية, قانون أوم, قوانين كيرشوف, Nodal Analysis, Mesh Analysis, ثيفنين, نورتون, دوائر RC, التيار المتردد AC, الممانعة Impedance, الدايود, الترانزستور, Op-Amp, قنطرة ويتستون">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="هيثم زيدان - أكاديمية المعرفة | تحليل الدوائر الإلكترونية والكهربائية">
+    <meta name="theme-color" content="#0284c7">
+
+    <!-- Bootstrap Icons & Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- بيانات منظمة لمحركات البحث (JSON-LD Schema.org Course) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "المنهاج الهندسي الشامل لتحليل الدوائر الإلكترونية والكهربائية ",
+      "description": "دورة تدريبية عملية ونظرية شاملة في تحليل الدوائر الكهربائية والإلكترونية عبر 9 وحدات تدريبية وأدوات هندسية ومختبرات محاكاة.",
+      "inLanguage": "ar",
+      "provider": {
+        "@type": "Organization",
+        "name": "أكاديمية المعرفة | تحليل الدوائر الإلكترونية والكهربائية"
+      },
+      "educationalLevel": "Beginner to Professional",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online"
+      }
+    }
+    </script>
+
+    <!-- ربط ملف Manifest ديناميكي لدعم التثبيت كتطبيق ويب تقدمي (PWA) -->
+    <link id="pwa-manifest" rel="manifest" href="">
+    <script>
+        (function() {
+            const manifestObj = {
+                name: "أكاديمية المعرفة | تحليل الدوائر الإلكترونية والكهربائية ",
+                short_name: "تحليل الدوائر",
+                description: "المنهاج الهندسي الشامل لتحليل الدوائر الإلكترونية والكهربائية",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#020617",
+                theme_color: "#0284c7",
+                dir: "rtl",
+                lang: "ar",
+                icons: [
+                    { src: "https://placehold.co/192x192/0284c7/ffffff?text=EE", sizes: "192x192", type: "image/png" },
+                    { src: "https://placehold.co/512x512/0284c7/ffffff?text=EE", sizes: "512x512", type: "image/png" }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+            document.getElementById('pwa-manifest').setAttribute('href', URL.createObjectURL(blob));
+
+            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+                const swCode = `
+                    const CACHE_NAME = 'circuits-academy-v2';
+                    self.addEventListener('install', e => self.skipWaiting());
+                    self.addEventListener('activate', e => e.waitUntil(clients.claim()));
+                    self.addEventListener('fetch', e => {
+                        if (e.request.method !== 'GET') return;
+                        e.respondWith(
+                            caches.open(CACHE_NAME).then(cache =>
+                                fetch(e.request).then(res => {
+                                    if (res && res.status === 200) cache.put(e.request, res.clone());
+                                    return res;
+                                }).catch(() => cache.match(e.request))
+                            )
+                        );
+                    });
+                `;
+                try {
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+                } catch (err) {}
+            }
+        })();
+    </script>
+
+    <!-- تحميل خط Tajawal العربي العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'] },
+                    colors: {
+                        brand: { 50: '#f0f9ff', 100: '#e0f2fe', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1' },
+                        tech: { 800: '#1e293b', 900: '#0f172a', 950: '#020617' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        .dark ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #334155; }
+        ::-webkit-scrollbar-thumb:hover { background: #0ea5e9; }
+
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(14, 165, 233, 0.4); }
+            50% { border-color: rgba(14, 165, 233, 1); }
+        }
+        .active-stage { animation: pulse-border 2s infinite; }
+
+        .support-section {
+            background: linear-gradient(to left, #eff6ff, #eef2ff, #f8fafc);
+            border-top: 1px solid #e2e8f0;
+        }
+        .dark .support-section {
+            background: linear-gradient(to left, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.8));
+            border-top: 1px solid #1e293b;
+        }
+        .support-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(191, 219, 254, 0.8);
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.05);
+        }
+        .dark .support-card {
+            background-color: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+        }
+        .support-heart-icon {
+            width: 48px; height: 48px; border-radius: 1rem;
+            background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+            color: #ffffff; display: flex; align-items: center; justify-content: center;
+            font-size: 1.25rem; flex-shrink: 0; box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+        }
+        .btn-patreon {
+            background: linear-gradient(to left, #ff424d, #e63946);
+            color: #ffffff !important; border: none; border-radius: 1rem;
+            padding: 0.85rem 1.5rem; font-weight: 700; display: inline-flex;
+            align-items: center; gap: 0.75rem; text-decoration: none;
+            box-shadow: 0 8px 20px -4px rgba(225, 29, 72, 0.3); transition: all 0.2s ease; flex-shrink: 0;
+        }
+        .btn-patreon:hover {
+            background: linear-gradient(to left, #e63946, #d62839);
+            transform: translateY(-2px); box-shadow: 0 12px 24px -4px rgba(225, 29, 72, 0.4);
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-printable, #certificate-printable * { visibility: visible; }
+            #certificate-printable {
+                position: fixed; left: 0; top: 0; width: 100%; height: 100%;
+                background: #ffffff !important; color: #0f172a !important;
+                padding: 2rem; border: 8px double #0284c7 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-tech-950 dark:text-slate-100 font-sans antialiased selection:bg-sky-500 selection:text-white transition-colors duration-300">
+
+    <!-- حاوية الإشعارات المخصصة -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+    <!-- نافذة تعليمات التثبيت -->
+    <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-lg shadow-md">📲</span>
+                    <div>
+                        <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">تثبيت التطبيق على جهازك</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">يعمل دون إنترنت داخل المختبر كبرنامج مستقل</p>
+                    </div>
+                </div>
+                <button onclick="closeInstallModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white">✕</button>
+            </div>
+            <div class="py-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <p class="font-bold text-slate-900 dark:text-white mb-1">🤖 أندرويد (Chrome / Edge):</p>
+                    <p class="text-xs">اضغط على القائمة <strong>(⋮)</strong> بالأعلى ثم اختر <strong>"تثبيت التطبيق"</strong>.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <p class="font-bold text-slate-900 dark:text-white mb-1">🍎 آيفون وآيباد (Safari):</p>
+                    <p class="text-xs">اضغط على زر المشاركة <strong>(Share)</strong> ثم <strong>"إضافة إلى الصفحة الرئيسية"</strong>.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                    <p class="font-bold text-slate-900 dark:text-white mb-1">💻 الحاسوب (Chrome / Edge):</p>
+                    <p class="text-xs">انقر على أيقونة التثبيت في شريط العنوان لتشغيله كبرنامج سطح مكتب.</p>
+                </div>
+            </div>
+            <button onclick="closeInstallModal()" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition">فهمت، إغلاق</button>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي الموحد -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-tech-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-600 hover:text-white transition shrink-0" aria-label="فتح القائمة">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-bold shadow-md shrink-0">⚡</span>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight truncate">أكاديمية المعرفة | تحليل الدوائر </h1>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium truncate">تحليل الدوائر الإلكترونية والكهربائية</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="shareApp()" class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm font-bold transition">
+                    <i class="fa-solid fa-share-nodes text-sky-600 dark:text-sky-400"></i>
+                    <span class="hidden sm:inline">مشاركة</span>
+                </button>
+                <button onclick="installApp()" class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-l from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold transition shadow-md">
+                    <i class="fa-solid fa-download"></i>
+                    <span class="hidden md:inline">تثبيت</span>
+                </button>
+                <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:bg-sky-600 hover:text-white border border-slate-200/80 dark:border-slate-700 transition" title="تبديل المظهر">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- رابط العودة للصفحة الرئيسية -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-3">
+        <a href="https://electronics.haythamzeidan.workers.dev/" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-sky-500/40 bg-sky-50/70 dark:bg-sky-950/30 text-sky-700 dark:text-sky-400 hover:bg-sky-600 hover:text-white text-xs font-bold transition">
+            <i class="bi bi-arrow-right-circle-fill text-sm"></i>
+            <span>العودة إلى الصفحة الرئيسية</span>
+        </a>
+    </div>
+
+    <div class="flex min-h-screen">
+        <!-- الغطاء الخلفي للقائمة الجانبية على الهواتف -->
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden lg:hidden" onclick="closeMobileMenu()"></div>
+
+        <!-- الشريط الجانبي للتنقل وتتبع التقدم -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 lg:top-[65px] right-0 z-50 lg:z-30 h-screen lg:h-[calc(100vh-65px)] w-80 bg-white dark:bg-tech-900 border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between transform translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-xl lg:shadow-none">
+            <div class="p-4 overflow-y-auto flex-1 space-y-5">
+                <div class="flex lg:hidden items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                    <span class="font-extrabold text-base">القائمة الرئيسية</span>
+                    <button onclick="closeMobileMenu()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>
+                </div>
+
+                <!-- بطاقة نسبة الإنجاز -->
+                <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/80">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400">نسبة إنجاز المنهاج الشامل</span>
+                        <span id="progress-percentage" class="text-sm font-extrabold text-sky-600 dark:text-sky-400">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-sky-500 to-indigo-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <p id="progress-text" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2">أكمل الوحدات الـ 9 والحالات والاختبار للحصول على الشهادة.</p>
+                </div>
+
+                <!-- 1. الوحدات التدريبية (9 وحدات) -->
+                <div>
+                    <p class="px-3 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">📚 الوحدات التدريبية (9 وحدات)</p>
+                    <nav id="nav-units-list" class="space-y-1"></nav>
+                </div>
+
+                <!-- 2. الأدوات والحاسبات الهندسية -->
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <p class="px-3 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">🧰 الأدوات والحاسبات الهندسية</p>
+                    <nav id="nav-tools-list" class="space-y-1"></nav>
+                </div>
+
+                <!-- 3. المختبرات التفاعلية (5 مختبرات) -->
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <p class="px-3 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">🔬 المختبرات التفاعلية (5 مختبرات)</p>
+                    <nav id="nav-labs-list" class="space-y-1"></nav>
+                </div>
+
+                <!-- 4. التقييم والشهادة -->
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+                    <button onclick="navigateTo('quiz')" id="nav-btn-quiz" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 transition">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-500 text-white flex items-center justify-center text-xs">✓</span>
+                        <span>الاختبار الشامل (12 سؤالاً)</span>
+                    </button>
+                    <button onclick="navigateTo('certificate')" id="nav-btn-certificate" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-indigo-700 dark:text-indigo-400 bg-indigo-50/70 dark:bg-indigo-500/10 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition">
+                        <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs">🎓</span>
+                        <span>شهادة الإتمام وملخص الإنجاز</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-3 border-t border-slate-100 dark:border-slate-800 text-center">
+                <button onclick="resetProgress()" class="text-xs text-slate-400 hover:text-rose-500 transition">إعادة تعيين سجل التقدم بالكامل</button>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-10 max-w-6xl mx-auto">
+
+            <!-- حاوية عرض الوحدات التدريبية (ديناميكية) -->
+            <div id="dynamic-unit-container"></div>
+
+            <!-- ================= قسم الأدوات والحاسبات الهندسية ================= -->
+            <!-- الأداة 01: حاسبة قانون أوم والقدرة ومجزئ الجهد والمقاومات -->
+            <section id="section-tool-ohmcalc" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 text-xs font-bold">أداة هندسية 01</span>
+                    <h2 class="text-2xl font-extrabold mt-2">حاسبة قانون أوم، القدرة، مجزئ الجهد والمقاومات (T/P)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">احسب فوراً التيار والقدرة وجهد الخرج لمجزئ الجهد والمقاومة المكافئة على التوالي والتوازي مع عرض القوانين المستخدمة.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <h3 class="text-sm font-extrabold text-sky-600 dark:text-sky-400">مدخلات الدائرة (DC Circuit Inputs)</h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="text-xs font-bold block mb-1">جهد المصدر Vin (V)</label>
+                                    <input type="number" id="calc-vin" value="12" step="0.1" oninput="calculateOhmHelper()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 font-bold text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold block mb-1">المقاومة الأولى R1 (Ω)</label>
+                                    <input type="number" id="calc-r1" value="1000" min="0.1" oninput="calculateOhmHelper()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 font-bold text-sm">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="text-xs font-bold block mb-1">المقاومة الثانية R2 (Ω)</label>
+                                    <input type="number" id="calc-r2" value="2000" min="0.1" oninput="calculateOhmHelper()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 font-bold text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold block mb-1">طريقة الربط (لقانون أوم)</label>
+                                    <select id="calc-conn" onchange="calculateOhmHelper()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 font-bold text-xs">
+                                        <option value="series">توالي (Series)</option>
+                                        <option value="parallel">توازي (Parallel)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-mono">
+                                I = V / R &nbsp;|&nbsp; P = V × I &nbsp;|&nbsp; Vout = Vin × R2/(R1+R2)
+                            </div>
+                        </div>
+
+                        <div id="ohm-calc-results" class="bg-slate-900 text-white p-6 rounded-2xl flex flex-col justify-between space-y-4"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الأداة 02: مرجع المكونات والرموز وقيم الممانعة/التسامح -->
+            <section id="section-tool-ref" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400 text-xs font-bold">أداة هندسية 02</span>
+                    <h2 class="text-2xl font-extrabold mt-2">مرجع المكونات، الممانعات (Impedance)، وأشهر المعادلات</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">دليل سريع لقوانين وممانعات المقاومة R والملف L والمكثف C في دوائر التيار المستمر DC والمتردد AC.</p>
+                    <div id="ref-impedance-table" class="overflow-x-auto"></div>
+                </div>
+            </section>
+
+            <!-- الأداة 03: قاموس أكواد ألوان المقاومات وقراءة المكثفات السيراميكية -->
+            <section id="section-tool-codes" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400 text-xs font-bold">أداة هندسية 03</span>
+                    <h2 class="text-2xl font-extrabold mt-2">حاسبة ألوان المقاومات (4-Band) وقراءة المكثفات السيراميكية</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">اختر ألوان النطاقات الأربعة للمقاومة لاستخراج قيمتها ونسبة التسامح فوراً، أو ابحث عن كود المكثف السيراميكي (مثل 104).</p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-4">
+                            <h3 class="font-bold text-sm text-sky-600 dark:text-sky-400">🎨 حاسبة ألوان المقاومات (4 ألوان)</h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                <div><label class="text-[11px] font-bold block mb-1">النطاق 1</label><select id="rb-1" onchange="calcResistorColor()" class="w-full p-2 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs font-bold"></select></div>
+                                <div><label class="text-[11px] font-bold block mb-1">النطاق 2</label><select id="rb-2" onchange="calcResistorColor()" class="w-full p-2 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs font-bold"></select></div>
+                                <div><label class="text-[11px] font-bold block mb-1">المضاعف</label><select id="rb-mult" onchange="calcResistorColor()" class="w-full p-2 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs font-bold"></select></div>
+                                <div><label class="text-[11px] font-bold block mb-1">التسامح</label><select id="rb-tol" onchange="calcResistorColor()" class="w-full p-2 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs font-bold"></select></div>
+                            </div>
+                            <div id="resistor-visual" class="h-14 rounded-2xl bg-amber-100 dark:bg-amber-950/40 border-2 border-amber-300/70 flex items-center justify-center gap-4 px-6"></div>
+                            <div class="p-3 rounded-xl bg-slate-900 text-white text-center font-mono text-lg font-extrabold" id="resistor-result">1.0 kΩ ±5%</div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-bold text-sm text-purple-600 dark:text-purple-400">🔎 قاموس المكثفات السيراميكية</h3>
+                                <input type="text" id="cap-search-input" oninput="renderCapCodes()" placeholder="ابحث: 104 أو 103 أو 472..." class="w-40 px-3 py-1.5 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-xs">
+                            </div>
+                            <div id="cap-codes-grid" class="grid grid-cols-2 gap-2.5"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الأداة 04: مفكرة المختبر وتوليد التقرير الهندسي -->
+            <section id="section-tool-lablog" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold">أداة هندسية 04</span>
+                    <h2 class="text-2xl font-extrabold mt-2">مفكرة المختبر وتوليد التقرير الهندسي للقياسات</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">قارن بين القيم المحسوبة نظرياً والمقاسة عملياً بالملتيميتر، واحسب نسبة الخطأ المئوية، ثم انسخ التقرير أو احفظه في أرشيفك.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+                        <input type="text" id="log-exp" placeholder="اسم الدائرة / التجربة (مثل: مجزئ الجهد DC)" class="px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        <input type="number" id="log-theo" value="8.0" step="0.01" oninput="updateLogError()" placeholder="القيمة النظرية المحسوبة" class="px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        <input type="number" id="log-meas" value="7.92" step="0.01" oninput="updateLogError()" placeholder="القيمة المقاسة عملياً" class="px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800 mb-4 flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-600 dark:text-slate-300">نسبة الخطأ المئوية المحسوبة تلقائياً:</span>
+                        <span id="log-error-pct" class="font-mono font-extrabold text-sky-600 dark:text-sky-400 text-lg">1.00%</span>
+                    </div>
+
+                    <textarea id="log-notes" rows="3" placeholder="ملاحظات المختبر والإجراءات (مثل: تم قياس الجهد عبر مقاومة 2kΩ بنسبة تسامح 5%)..." class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm mb-4"></textarea>
+
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="generateLabReport()" class="px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition">توليد ونسخ التقرير الهندسي 📋</button>
+                        <button onclick="saveLabLogEntry()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">حفظ في سجل المختبر 💾</button>
+                    </div>
+
+                    <div id="saved-logs-container" class="mt-6 space-y-2"></div>
+                </div>
+            </section>
+
+            <!-- ================= قسم المختبرات التفاعلية (5 مختبرات) ================= -->
+            <!-- المختبر 01: محاكي RC/AC وموجات الأوسيلوسكوب -->
+            <section id="section-lab-scope" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 text-xs font-bold">مختبر 01</span>
+                            <h2 class="text-2xl font-extrabold mt-2">محاكي دوائر RC/AC وراسم الإشارة (Oscilloscope)</h2>
+                        </div>
+                        <div class="flex bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl shrink-0">
+                            <button onclick="switchScopeMode('rc')" id="scope-btn-rc" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow transition">🔋 شحن وتفريغ RC</button>
+                            <button onclick="switchScopeMode('ac')" id="scope-btn-ac" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition">〰️ موجة AC / الممانعة</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div id="controls-rc" class="space-y-4 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1"><span>المقاومة R (kΩ)</span><span id="rc-r-val" class="text-sky-600 dark:text-sky-400">10 kΩ</span></div>
+                                <input type="range" id="rc-r-slider" min="1" max="100" value="10" class="w-full accent-sky-600" oninput="updateScopeSimulation()">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1"><span>السعة C (µF)</span><span id="rc-c-val" class="text-emerald-600 dark:text-emerald-400">100 µF</span></div>
+                                <input type="range" id="rc-c-slider" min="10" max="500" step="10" value="100" class="w-full accent-emerald-600" oninput="updateScopeSimulation()">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5 pt-2">
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[10px] text-slate-400 block">ثابت الزمن τ = R×C</span>
+                                    <span id="stat-tau" class="text-sm font-extrabold text-amber-500 font-mono">1.00 s</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[10px] text-slate-400 block">الشحن الكامل 5τ</span>
+                                    <span id="stat-5tau" class="text-sm font-extrabold text-emerald-500 font-mono">5.00 s</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="controls-ac" class="hidden space-y-4 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1"><span>التردد f (Hz)</span><span id="ac-f-val" class="text-sky-500">50 Hz</span></div>
+                                <input type="range" id="ac-f-slider" min="10" max="200" step="5" value="50" class="w-full accent-sky-500" oninput="updateScopeSimulation()">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1"><span>الجهد الأعظم Vp (V)</span><span id="ac-vp-val" class="text-amber-500">12 V</span></div>
+                                <input type="range" id="ac-vp-slider" min="5" max="30" value="12" class="w-full accent-amber-500" oninput="updateScopeSimulation()">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5 pt-2">
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[10px] text-slate-400 block">القيمة الفعالة Vrms</span>
+                                    <span id="stat-vrms" class="text-sm font-extrabold text-emerald-500 font-mono">8.49 V</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700">
+                                    <span class="text-[10px] text-slate-400 block">الزمن الدوري T</span>
+                                    <span id="stat-period" class="text-sm font-extrabold text-sky-500 font-mono">20.0 ms</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-2 bg-slate-900 rounded-2xl p-4 flex flex-col justify-between border border-slate-800">
+                            <div class="flex items-center justify-between mb-2 px-2">
+                                <span id="scope-header-title" class="text-xs font-bold text-sky-400">منحنى شحن المكثف Vc(t) = Vs(1 - e^(-t/τ))</span>
+                                <span class="text-[11px] text-slate-400 font-mono">CH1</span>
+                            </div>
+                            <div class="relative w-full h-72 sm:h-80"><canvas id="scopeCanvas" class="w-full h-full rounded-xl"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- المختبر 02: المخطط الصندوقي التفاعلي لنظام إلكتروني -->
+            <section id="section-lab-diagram" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400 text-xs font-bold">مختبر 02</span>
+                    <h2 class="text-2xl font-extrabold mt-2">المخطط الصندوقي التفاعلي لنظام إلكتروني متكامل</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">انقر على أي مرحلة لاستعراض دورها الهندسي، أهم المعادلات، وأشهر الأخطاء الشائعة.</p>
+
+                    <div class="bg-slate-900 rounded-3xl p-6 mb-6 overflow-x-auto">
+                        <div class="min-w-[680px] flex flex-col gap-6">
+                            <div class="grid grid-cols-5 gap-3 items-center text-center">
+                                <button onclick="selectStage('source')" id="stage-btn-source" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-sky-500/50 text-white transition"><div class="text-2xl mb-1">🔌</div><div class="font-bold text-sm">1. مصدر الطاقة</div><div class="text-[11px] text-amber-400">AC / DC Source</div></button>
+                                <div class="text-amber-400 font-bold text-xl">←</div>
+                                <button onclick="selectStage('rectifier')" id="stage-btn-rectifier" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 text-white transition"><div class="text-2xl mb-1">🔁</div><div class="font-bold text-sm">2. التقويم والتنعيم</div><div class="text-[11px] text-emerald-400">Bridge & Filter</div></button>
+                                <div class="text-emerald-400 font-bold text-xl">←</div>
+                                <button onclick="selectStage('regulator')" id="stage-btn-regulator" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 text-white transition"><div class="text-2xl mb-1">🎛️</div><div class="font-bold text-sm">3. منظم الجهد</div><div class="text-[11px] text-sky-400">Zener / Linear</div></button>
+                            </div>
+                            <div class="grid grid-cols-5 gap-3 items-center text-center pt-2 border-t border-slate-800">
+                                <button onclick="selectStage('load')" id="stage-btn-load" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 text-white transition"><div class="text-2xl mb-1">📊</div><div class="font-bold text-sm">6. الحمل والمراقبة</div><div class="text-[11px] text-teal-400">Load & Scope</div></button>
+                                <div class="text-teal-400 font-bold text-xl">→</div>
+                                <button onclick="selectStage('amp')" id="stage-btn-amp" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 text-white transition"><div class="text-2xl mb-1">📈</div><div class="font-bold text-sm">5. مرحلة التضخيم</div><div class="text-[11px] text-purple-400">Op-Amp / BJT</div></button>
+                                <div class="text-purple-400 font-bold text-xl">→</div>
+                                <button onclick="selectStage('analysis')" id="stage-btn-analysis" class="stage-card p-4 rounded-2xl bg-slate-800 border-2 border-slate-700 text-white transition"><div class="text-2xl mb-1">🧠</div><div class="font-bold text-sm">4. التحليل والإشارة</div><div class="text-[11px] text-amber-300">RC / Filters</div></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="stage-details-panel" class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"></div>
+                </div>
+            </section>
+
+            <!-- المختبر 03: تتبع الجهود والتيارات بالملتيميتر -->
+            <section id="section-lab-nodeseq" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold">مختبر 03</span>
+                            <h2 class="text-2xl font-extrabold mt-2">مختبر تتبع الجهود والعُقد بالملتيميتر (Node Voltage Lab)</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">اختر حالة الدائرة، ثم انقر على نقاط القياس (TP1 إلى TP6) لقراءة الجهد الفعلي واكتشاف العطل.</p>
+                        </div>
+                        <select id="node-scenario-select" onchange="resetNodeProbe()" class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                            <option value="healthy">الحالة 0: دائرة DC سليمة بالكامل</option>
+                            <option value="open_r1">الحالة 1: مقاومة R1 مفتوحة (Open Circuit)</option>
+                            <option value="short_r2">الحالة 2: قصر على المقاومة R2 (Short Circuit)</option>
+                            <option value="bad_divider">الحالة 3: قيمة R2 تغيرت (خلل مجزئ الجهد)</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="bg-slate-900 rounded-3xl p-6 text-white flex flex-col justify-between border-2 border-slate-700">
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                                    <span>DIGITAL MULTIMETER</span>
+                                    <span id="probe-gnd-ref" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">المرجع: GND</span>
+                                </div>
+                                <div class="bg-emerald-950/80 border border-emerald-500/40 rounded-2xl p-5 text-center mb-4">
+                                    <span id="multimeter-display" class="font-mono text-3xl sm:text-4xl font-extrabold text-emerald-400 tracking-wider">0.00 V</span>
+                                    <span id="multimeter-point-name" class="block text-xs text-emerald-200/80 mt-2">اختر نقطة فحص</span>
+                                </div>
+                            </div>
+                            <div id="node-probe-hint" class="p-4 rounded-2xl bg-slate-800 text-xs text-slate-300 leading-relaxed">
+                                انقر على أي نقطة قياس (TP1 – TP6) لقراءة الجهد الفعلي بالنسبة للأرضي.
+                            </div>
+                        </div>
+                        <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3" id="node-test-points"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- المختبر 04: قنطرة ويتستون (Wheatstone Bridge Lab) -->
+            <section id="section-lab-bridge" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400 text-xs font-bold">مختبر 04</span>
+                    <h2 class="text-2xl font-extrabold mt-2">مختبر قنطرة ويتستون المتوازنة (Wheatstone Bridge)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">عدّل قيمة المقاومة المتغيرة R3 لتحقيق شرط الاتزان <strong>R1/R2 = R3/Rx</strong> وجعل فرق الجهد بين العقدتين (Vb - Va) يساوي صفراً!</p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="space-y-4 bg-slate-50 dark:bg-slate-800/60 p-5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1"><span>R1 (ثابتة)</span><span class="font-mono">100 Ω</span></div>
+                                <input type="range" id="br-r1" min="50" max="500" step="50" value="100" oninput="updateBridgeLab()" class="w-full accent-sky-600">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1"><span>R2 (ثابتة)</span><span class="font-mono" id="br-r2-lbl">200 Ω</span></div>
+                                <input type="range" id="br-r2" min="50" max="500" step="50" value="200" oninput="updateBridgeLab()" class="w-full accent-sky-600">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1"><span>Rx (المجهولة)</span><span class="font-mono" id="br-rx-lbl">400 Ω</span></div>
+                                <input type="range" id="br-rx" min="100" max="800" step="50" value="400" oninput="updateBridgeLab()" class="w-full accent-rose-500">
+                            </div>
+                            <div class="pt-2 border-t border-slate-200 dark:border-slate-700">
+                                <div class="flex justify-between text-xs font-bold mb-1"><span class="text-emerald-600 dark:text-emerald-400">R3 (المتغيرة للموازنة)</span><span class="font-mono font-extrabold text-emerald-500" id="br-r3-lbl">150 Ω</span></div>
+                                <input type="range" id="br-r3" min="50" max="1000" step="10" value="150" oninput="updateBridgeLab()" class="w-full accent-emerald-500">
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-2 bg-slate-900 rounded-2xl p-6 text-white flex flex-col justify-between space-y-4">
+                            <div class="grid grid-cols-3 gap-3 text-center">
+                                <div class="p-3 rounded-xl bg-slate-800"><span class="text-[11px] text-slate-400 block">جهد العقدة Va</span><span id="br-va" class="font-mono font-bold text-sky-400 text-lg">0.00 V</span></div>
+                                <div class="p-3 rounded-xl bg-slate-800"><span class="text-[11px] text-slate-400 block">جهد العقدة Vb</span><span id="br-vb" class="font-mono font-bold text-amber-400 text-lg">0.00 V</span></div>
+                                <div class="p-3 rounded-xl bg-slate-800"><span class="text-[11px] text-slate-400 block">فرق الجهد Vab</span><span id="br-vab" class="font-mono font-bold text-rose-400 text-lg">0.00 V</span></div>
+                            </div>
+                            <div id="br-status-box" class="p-4 rounded-2xl bg-slate-800 text-center text-sm font-bold"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- المختبر 05: حالات عملية تفاعلية + دليل البحث السريع -->
+            <section id="section-lab-cases" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 text-xs font-bold">مختبر 05</span>
+                    <h2 class="text-2xl font-extrabold mt-2">مسائل وحالات تحليل دوائر تفاعلية (Guided Case Studies)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">تدرب على حل وتحليل 5 حالات واقعية متدرجة الصعوبة في الدوائر الكهربائية والإلكترونية.</p>
+                    <div id="workshop-cases-container" class="space-y-5"></div>
+                </div>
+
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl font-extrabold">دليل البحث السريع في أعطال وأخطاء الدوائر الشائعة</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">ابحث بالعرض للوصول الفوري لخطوات الفحص</p>
+                        </div>
+                        <input type="text" id="fault-search" oninput="filterFaults()" placeholder="ابحث مثل: قصر أو مفتوحة أو تشبع..." class="w-full md:w-72 px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    </div>
+                    <div id="faults-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </section>
+
+            <!-- ================= الاختبار التقييمي الشامل (12 سؤالاً) ================= -->
+            <section id="section-quiz" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold">التقييم النهائي الشامل</span>
+                            <h2 class="text-2xl font-extrabold mt-2">اختبار الكفاءة الهندسية في تحليل الدوائر (12 سؤالاً)</h2>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">يتطلب اجتياز الاختبار تحقيق نسبة 75% فأكثر لتفعيل شهادة الإتمام الرسمية.</p>
+                        </div>
+                        <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 transition self-start">إعادة الاختبار</button>
+                    </div>
+                    <div id="quiz-container" class="space-y-5"></div>
+                    <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div id="quiz-result-box" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-sm"></div>
+                        <button onclick="submitQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-lg transition mr-auto">تصحيح الاختبار وعرض النتيجة</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= صفحة شهادة الإتمام ================= -->
+            <section id="section-certificate" class="course-section hidden space-y-6">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-400 text-xs font-bold">التوثيق والشهادة</span>
+                    <h2 class="text-2xl font-extrabold mt-2">شهادة إتمام المنهاج الهندسي لتحليل الدوائر الإلكترونية والكهربائية</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">أدخل اسمك الكامل كما ترغب أن يظهر في الشهادة، ثم اطبعها أو احفظها بصيغة PDF.</p>
+
+                    <div class="flex flex-col sm:flex-row gap-3 mb-6">
+                        <input type="text" id="cert-student-name" placeholder="اكتب اسمك الكامل هنا..." oninput="updateCertificatePreview()" class="flex-1 px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
+                        <button onclick="window.print()" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-print"></i>
+                            <span>طباعة الشهادة / حفظ PDF</span>
+                        </button>
+                    </div>
+
+                    <div id="certificate-printable" class="rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-slate-50 via-white to-sky-50 dark:from-slate-900 dark:via-tech-900 dark:to-slate-900 border-4 border-double border-sky-600/60 text-center space-y-5">
+                        <div class="text-4xl">🎓</div>
+                        <p class="text-xs font-extrabold uppercase tracking-widest text-sky-600 dark:text-sky-400">أكاديمية المعرفة | تحليل الدوائر الإلكترونية والكهربائية</p>
+                        <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">شهادة إتمام وتأهيل هندسي</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">تشهد الأكاديمية المعرفة | بأن المتدرب / المهندس:</p>
+                        <p id="cert-name-display" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-sky-400 border-b-2 border-slate-300 dark:border-slate-700 inline-block px-8 pb-2">المتدرب المتميز</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                            قد أتم بنجاح متطلبات المنهاج التفاعلي الشامل في <strong>تحليل الدوائر الإلكترونية والكهربائية</strong>، بما في ذلك قانون أوم، قوانين كيرشوف، نظريات الشبكات، دوائر RC/RL/RLC، أشباه الموصلات، ومضخمات العمليات Op-Amp.
+                        </p>
+                        <div class="pt-4 flex flex-wrap items-center justify-around gap-4 text-xs text-slate-500 dark:text-slate-400">
+                            <div>حالة الإنجاز: <strong id="cert-status-badge" class="text-emerald-600">قيد الاستكمال</strong></div>
+                            <div>التاريخ: <strong id="cert-date-display"></strong></div>
+<div>تطوير وإشراف: <strong></strong></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم الدعم / Patreon -->
+            <section class="support-section py-4 mt-10 rounded-3xl px-4">
+                <div class="max-w-5xl mx-auto">
+                    <div class="support-card p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-right gap-3.5">
+                            <div class="support-heart-icon"><i class="fa-solid fa-heart"></i></div>
+                            <div>
+                                <p class="font-bold text-slate-800 dark:text-slate-100 mb-0 leading-relaxed text-sm sm:text-base">
+                                    إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد من المحتوى المجاني:
+                                </p>
+                            </div>
+                        </div>
+                        <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                            <i class="fa-brands fa-patreon text-lg"></i>
+                            <span>ادعم المحتوى على Patreon</span>
+                            <i class="fa-solid fa-arrow-up-left-from-square text-xs opacity-75"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- تذييل التطبيق -->
+            <footer class="mt-8 pt-6 pb-6 border-t border-slate-200 dark:border-slate-800">
+                <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-5">
+                    <div class="flex items-center gap-3.5 text-center md:text-right">
+                        <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 items-center justify-center text-xl shrink-0">⚡</div>
+                        <div>
+                            <p class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">جميع الحقوق محفوظة © 2026 — تصميم وتطوير هيثم زيدان</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                المنهاج التدريبي التفاعلي المفتوح لتحليل الدوائر الإلكترونية والكهربائية.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-sky-600 text-white font-bold text-sm transition shadow-md shrink-0">
+                        <i class="fa-brands fa-github text-lg"></i>
+                        <span>تابعني على GitHub</span>
+                    </a>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. قاعدة البيانات المركزية (APP_DATA)
+        // =========================================================================
+        const APP_DATA = {
+            units: [
+                {
+                    id: 'unit1', num: '01', shortTitle: 'أساسيات الكهرباء والكميات',
+                    badge: 'الوحدة التدريبية الأولى',
+                    title: 'أساسيات الكهرباء والكميات الفيزيائية',
+                    subtitle: 'الجهد، التيار، المقاومة، القدرة، الشحنة الكهربائية، وبروتوكولات السلامة في المختبر.',
+                    gradient: 'from-sky-600 to-indigo-700',
+                    blocks: [
+                        {
+                            heading: '1.1 الكميات الكهربائية الأساسية',
+                            cards: [
+                                { title: '⚡ الجهد الكهربائي (Voltage - V)', color: 'sky', text: 'هو الطاقة اللازمة لنقل وحدة الشحنة الكهربائية بين نقطتين، ويُقاس بالفولت (V = W / Q). يُربط الفولتميتر دائماً على التوازي.' },
+                                { title: '🌊 التيار الكهربائي (Current - I)', color: 'emerald', text: 'هو معدل تدفق الشحنة الكهربائية عبر المقطع العرضي للموصل (I = dQ / dt)، ويُقاس بالأمبير (A). يُربط الأميتر دائماً على التوالي.' },
+                                { title: '🛑 المقاومة والقدرة (R & P)', color: 'amber', text: 'المقاومة تعيق مرور التيار وتُقاس بالأوم (Ω). أما القدرة الكهربائية فهي معدل استهلاك أو توليد الطاقة (P = V × I) وتُقاس بالواط (W).' }
+                            ]
+                        },
+                        {
+                            heading: '1.2 السلامة المهنية في مختبر الإلكترونيات',
+                            cards: [
+                                { title: '🛡️ حماية الملتيميتر والدائرة', color: 'rose', text: 'لا تقس المقاومة (Ω) في دائرة موصولة بالكهرباء، وتأكد من وضع مجس التيار في المنفذ الصحيح (mA/10A) قبل القياس.' },
+                                { title: '🔌 الأرضي المشترك (GND)', color: 'slate', text: 'تُقاس معظم الجهود في الدوائر بالنسبة لنقطة مرجعية تسمى الأرضي (0V Reference Node).' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 01 والانتقال للثانية', nextId: 'unit2', labLabel: 'حاسبة قانون أوم والقدرة ←', labId: 'tool-ohmcalc' }
+                },
+                {
+                    id: 'unit2', num: '02', shortTitle: 'قانون أوم وتوصيل المقاومات',
+                    badge: 'الوحدة التدريبية الثانية',
+                    title: 'قانون أوم وتوصيل المقاومات ومجزئات الجهد والتيار',
+                    subtitle: 'فهم التوصيل على التوالي والتوازي والمختلط، واستخدام قاعدتي Voltage Divider و Current Divider.',
+                    gradient: 'from-amber-500 to-orange-600',
+                    blocks: [
+                        {
+                            heading: '2.1 قانون أوم وتكافؤ المقاومات',
+                            cards: [
+                                { title: 'قانون أوم (Ohm\'s Law)', color: 'sky', text: 'العلاقة الخطية الأساسية بين الجهد والتيار والمقاومة: V = I × R، ومنها I = V / R و R = V / I.' },
+                                { title: 'التوصيل على التوالي (Series)', color: 'amber', text: 'يمر نفس التيار في جميع المقاومات، وتُجمع المقاومات مباشرة: Req = R1 + R2 + ... + Rn.' },
+                                { title: 'التوصيل على التوازي (Parallel)', color: 'emerald', text: 'يكون الجهد ثابتاً على جميع الفروع، ومقلوب المقاومة المكافئة يساوي مجموع المقلوبات: 1/Req = 1/R1 + 1/R2.' }
+                            ]
+                        },
+                        {
+                            heading: '2.2 مجزئ الجهد ومجزئ التيار',
+                            cards: [
+                                { title: 'مجزئ الجهد (Voltage Divider)', color: 'purple', text: 'في دائرة توالي: Vout = Vin × [R2 / (R1 + R2)]. يُستخدم كثيراً لخفض جهد الحساسات وتغذية مداخل Op-Amp.' },
+                                { title: 'مجزئ التيار (Current Divider)', color: 'sky', text: 'في فرعين على التوازي: I1 = Itotal × [R2 / (R1 + R2)]. يمر التيار الأكبر في الفرع ذي المقاومة الأصغر.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 02 والانتقال للثالثة', nextId: 'unit3', labLabel: 'مختبر تتبع الجهود والعُقد ←', labId: 'lab-nodeseq' }
+                },
+                {
+                    id: 'unit3', num: '03', shortTitle: 'قوانين كيرشوف (KCL & KVL)',
+                    badge: 'الوحدة التدريبية الثالثة',
+                    title: 'قوانين كيرشوف للتيار والجهد (KCL & KVL)',
+                    subtitle: 'الأساس الرياضي لتحليل أي شبكة كهربائية عبر حفظ الشحنة (العقد) وحفظ الطاقة (المسارات المغلقة).',
+                    gradient: 'from-emerald-600 to-teal-700',
+                    blocks: [
+                        {
+                            heading: '3.1 قانون كيرشوف للتيار والجهد',
+                            cards: [
+                                { title: 'قانون كيرشوف للتيار (KCL)', color: 'sky', text: 'المجموع الجبري للتيارات الداخلة إلى أي عقدة يساوي المجموع الجبري للتيارات الخارجة منها: Σ I_in = Σ I_out.' },
+                                { title: 'قانون كيرشوف للجهد (KVL)', color: 'emerald', text: 'المجموع الجبري لجميع فروق الجهد حول أي مسار مغلق (Loop) في الدائرة يساوي صفراً: Σ V = 0.' },
+                                { title: 'قواعد الإشارات', color: 'amber', text: 'عند تتبع المسار باتجاه عقارب الساعة، يُؤخذ هبوط الجهد عبر المقاومة (+I×R) عند الدخول من الطرف الموجب للتيار.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 03 والانتقال للرابعة', nextId: 'unit4', labLabel: 'مختبر قنطرة ويتستون ←', labId: 'lab-bridge' }
+                },
+                {
+                    id: 'unit4', num: '04', shortTitle: 'التحليل العقدي والمشبكي',
+                    badge: 'الوحدة التدريبية الرابعة',
+                    title: 'طرق التحليل المنهجي (Nodal & Mesh Analysis)',
+                    subtitle: 'تحويل الدوائر المعقدة إلى معادلات خطية منظمة باستخدام جهود العقد وتيارات المشابك.',
+                    gradient: 'from-purple-600 to-violet-700',
+                    blocks: [
+                        {
+                            heading: '4.1 مقارنة التحليل العقدي والمشبكي',
+                            cards: [
+                                { title: 'تحليل العقد (Nodal Analysis)', color: 'sky', text: 'يعتمد على قانون KCL. نختار عقدة مرجعية (GND = 0V) ثم نكتب معادلة التيارات عند كل عقدة غير مرجعية لاستخراج جهود العقد.' },
+                                { title: 'تحليل المشابك (Mesh Analysis)', color: 'purple', text: 'يعتمد على قانون KVL. نفرض تياراً حلقياً في كل مشبك مغلق (Mesh) في الدوائر المستوية ثم نحل المعادلات آنياً.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 04 والانتقال للخامسة', nextId: 'unit5', labLabel: 'حالات تحليل الدوائر ←', labId: 'lab-cases' }
+                },
+                {
+                    id: 'unit5', num: '05', shortTitle: 'نظريات الشبكات الكهربائية',
+                    badge: 'الوحدة التدريبية الخامسة',
+                    title: 'نظريات الشبكات (Superposition, Thevenin, Norton)',
+                    subtitle: 'تبسيط الشبكات الخطية إلى مصدر مكافئ واحد ومقاومة مكافئة لحساب أثر أي حمل بسهولة.',
+                    gradient: 'from-slate-800 to-slate-900',
+                    blocks: [
+                        {
+                            heading: '5.1 أهم نظريات التبسيط',
+                            cards: [
+                                { title: 'نظرية التراكب (Superposition)', color: 'sky', text: 'في الدوائر الخطية متعددة المصادر، نُبقي مصدراً واحداً فعالاً (مصادر الجهد الأخرى = Short، ومصادر التيار = Open) ثم نجمع النتائج.' },
+                                { title: 'ثيفنين ونورتون (Thevenin & Norton)', color: 'amber', text: 'أي شبكة خطية ذات طرفين تكافئ مصدر جهد Vth على التوالي مع Rth (ثيفنين)، أو مصدر تيار In على التوازي مع Rn (نورتون).' },
+                                { title: 'نقل القدرة الأعظم (Max Power Transfer)', color: 'emerald', text: 'ينتقل أقصى قدر من القدرة إلى الحمل عندما تتساوى مقاومته مع مقاومة ثيفنين: RL = Rth.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 05 والانتقال للسادسة', nextId: 'unit6', labLabel: 'مرجع المعادلات والممانعات ←', labId: 'tool-ref' }
+                },
+                {
+                    id: 'unit6', num: '06', shortTitle: 'المكثفات والملفات والعابرات',
+                    badge: 'الوحدة التدريبية السادسة',
+                    title: 'المكثفات والملفات والاستجابة العابرة (RC & RL)',
+                    subtitle: 'تخزين الطاقة في المجال الكهربائي والمغناطيسي وحساب ثابت الزمن τ.',
+                    gradient: 'from-cyan-600 to-blue-800',
+                    blocks: [
+                        {
+                            heading: '6.1 دوائر RC و RL العابرة',
+                            cards: [
+                                { title: 'ثابت الزمن لدائرة RC', color: 'sky', text: 'τ = R × C. يصل المكثف إلى ~63.2% من جهد المصدر بعد مرور 1τ، وإلى الاستقرار الكامل بعد 5τ.' },
+                                { title: 'ثابت الزمن لدائرة RL', color: 'amber', text: 'τ = L / R. يعاكس الملف التغير المفاجئ في التيار ويخزن الطاقة على شكل مجال مغناطيسي: E = ½LI².' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 06 والانتقال للسابعة', nextId: 'unit7', labLabel: 'محاكي RC وراسم الإشارة ←', labId: 'lab-scope' }
+                },
+                {
+                    id: 'unit7', num: '07', shortTitle: 'تحليل AC والرنين RLC',
+                    badge: 'الوحدة التدريبية السابعة',
+                    title: 'تحليل التيار المتردد AC، الممانعة Z، والرنين RLC',
+                    subtitle: 'الموجات الجيبية، القيمة الفعالة RMS، المفاعلة الحثية والسعوية، وتردد الرنين.',
+                    gradient: 'from-fuchsia-600 to-purple-800',
+                    blocks: [
+                        {
+                            heading: '7.1 أساسيات التيار المتردد والممانعة',
+                            cards: [
+                                { title: 'القيمة الفعالة (RMS)', color: 'sky', text: 'للموجة الجيبية: Vrms = Vp / √2 ≈ 0.707 × Vp. هي القيمة المكافئة للتيار المستمر في توليد الحرارة.' },
+                                { title: 'المفاعلة والممانعة (XL, XC, Z)', color: 'purple', text: 'XL = 2πfL و XC = 1/(2πfC). في دائرة RLC توالي: Z = √(R² + (XL - XC)²).' },
+                                { title: 'الرنين (Resonance)', color: 'emerald', text: 'يحدث عند XL = XC حيث تصبح الممانعة أقل ما يمكن (Z = R)، ويكون تردد الرنين fr = 1 / (2π√LC).' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 07 والانتقال للثامنة', nextId: 'unit8', labLabel: 'مختبر موجة AC ←', labId: 'lab-scope' }
+                },
+                {
+                    id: 'unit8', num: '08', shortTitle: 'أشباه الموصلات والترانزستور',
+                    badge: 'الوحدة التدريبية الثامنة',
+                    title: 'الدايود، الزينر، وترانزستورات BJT و MOSFET',
+                    subtitle: 'دوائر التقويم والتثبيت، والانحياز المستمر (DC Bias) للترانزستور كمفتاح ومضخم.',
+                    gradient: 'from-indigo-600 to-slate-800',
+                    blocks: [
+                        {
+                            heading: '8.1 العناصر شبه الموصلة الأساسية',
+                            cards: [
+                                { title: 'الدايود والزينر (Diode & Zener)', color: 'sky', text: 'يسمح الدايود بمرور التيار في اتجاه واحد (هبوط ~0.7V للسيليكون). يعمل الزينر في الانحياز العكسي لتثبيت الجهد.' },
+                                { title: 'ترانزستور BJT', color: 'amber', text: 'يُتحكم به بالتيار (IC = β × IB). يعمل في منطقة القطع (OFF)، التشبع (ON)، أو المنطقة الفعالة للتضخيم.' },
+                                { title: 'ترانزستور MOSFET', color: 'emerald', text: 'يُتحكم به بالجهد عبر البوابة (VGS) ذات الممانعة العالية جداً، مما يجعله مثالياً في دوائر القدرة والتبديل السريع.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 08 والانتقال للتاسعة', nextId: 'unit9', labLabel: 'المخطط الصندوقي التفاعلي ←', labId: 'lab-diagram' }
+                },
+                {
+                    id: 'unit9', num: '09', shortTitle: 'مضخمات العمليات Op-Amp',
+                    badge: 'الوحدة التدريبية التاسعة',
+                    title: 'مضخمات العمليات (Op-Amp) وتكامل الأنظمة',
+                    subtitle: 'تحليل المضخم العاكس وغير العاكس، الجامع، المقارن، ومقدمة في المرشحات النشطة.',
+                    gradient: 'from-teal-600 to-emerald-800',
+                    blocks: [
+                        {
+                            heading: '9.1 الدوائر الأساسية لمضخم العمليات المثالي',
+                            cards: [
+                                { title: 'المضخم العاكس (Inverting Amp)', color: 'sky', text: 'كسب الجهد: Av = -Rf / Rin. يعكس طور الإشارة بمقدار 180 درجة.' },
+                                { title: 'المضخم غير العاكس (Non-Inverting)', color: 'emerald', text: 'كسب الجهد: Av = 1 + (Rf / Rin). يحافظ على طور الإشارة ويتميز بممانعة دخل عالية.' },
+                                { title: 'المقارن والمرشحات النشطة', color: 'purple', text: 'بدون تغذية عكسية يعمل Op-Amp كمقارن جهد (Comparator)، ومع شبكات RC يكوّن مرشحات Low-Pass / High-Pass.' }
+                            ]
+                        }
+                    ],
+                    nextAction: { label: 'إتمام الوحدة 09 والانتقال للاختبار الشامل', nextId: 'quiz', labLabel: 'مفكرة وتقرير المختبر ←', labId: 'tool-lablog' }
+                }
+            ],
+
+            toolsMeta: [
+                { id: 'tool-ohmcalc', icon: '🧮', title: 'حاسبة أوم والقدرة ومجزئ الجهد' },
+                { id: 'tool-ref', icon: '📊', title: 'مرجع الممانعات والمعادلات' },
+                { id: 'tool-codes', icon: '🎨', title: 'ألوان المقاومات والمكثفات' },
+                { id: 'tool-lablog', icon: '📝', title: 'مفكرة وتقرير المختبر' }
+            ],
+
+            labsMeta: [
+                { id: 'lab-scope', icon: '〰️', title: '01. محاكي RC/AC والأوسيلوسكوب' },
+                { id: 'lab-diagram', icon: '🔌', title: '02. المخطط الصندوقي التفاعلي' },
+                { id: 'lab-nodeseq', icon: '⚡', title: '03. تتبع الجهود والعُقد' },
+                { id: 'lab-bridge', icon: '⚖️', title: '04. قنطرة ويتستون المتوازنة' },
+                { id: 'lab-cases', icon: '🛠️', title: '05. حالات عملية والمشخّص' }
+            ],
+
+            impedanceRef: [
+                { comp: 'المقاومة (Resistor - R)', dc: 'R (تعيق التيار وتبدد القدرة)', ac: 'Z = R (الطور: 0°)', eq: 'P = I²R = V²/R' },
+                { comp: 'المكثف (Capacitor - C)', dc: 'دائرة مفتوحة (Open Circuit)', ac: 'Xc = 1 / (2πfC) (-90°)', eq: 'I = C (dV/dt) | E = ½CV²' },
+                { comp: 'الملف (Inductor - L)', dc: 'دائرة قصر (Short Circuit)', ac: 'XL = 2πfL (+90°)', eq: 'V = L (dI/dt) | E = ½LI²' },
+                { comp: 'دائرة RLC توالي', dc: 'يعتمد على C (مفتوحة)', ac: 'Z = √(R² + (XL - Xc)²)', eq: 'fr = 1 / (2π√LC)' }
+            ],
+
+            capCodes: [
+                { code: '102', nf: '1 nF', pf: '1000 pF', uf: '0.001 µF' },
+                { code: '103', nf: '10 nF', pf: '10,000 pF', uf: '0.01 µF' },
+                { code: '104', nf: '100 nF', pf: '100,000 pF', uf: '0.1 µF' },
+                { code: '223', nf: '22 nF', pf: '22,000 pF', uf: '0.022 µF' },
+                { code: '472', nf: '4.7 nF', pf: '4700 pF', uf: '0.0047 µF' },
+                { code: '474', nf: '470 nF', pf: '470,000 pF', uf: '0.47 µF' }
+            ],
+
+            nodeScenarios: {
+                healthy: {
+                    hint: 'الدائرة سليمة: جهد المصدر 12V يتوزع عبر R1 (1kΩ) و R2 (2kΩ) بنسبة 4V و 8V.',
+                    points: [
+                        { id: 'TP1', name: 'مصدر الجهد (Vin)', val: '12.00 V', status: 'ok', note: 'تغذية DC مستقرة.' },
+                        { id: 'TP2', name: 'بعد مقاومة الحماية', val: '11.98 V', status: 'ok', note: 'هبوط طبيعي بسيط جداً.' },
+                        { id: 'TP3', name: 'عقدة مجزئ الجهد (Vout)', val: '8.00 V', status: 'ok', note: 'مطابق تماماً لـ Vin×R2/(R1+R2).' },
+                        { id: 'TP4', name: 'خرج منظم الزينر', val: '5.10 V', status: 'ok', note: 'تثبيت مثالي.' },
+                        { id: 'TP5', name: 'مدخل المضخم Op-Amp', val: '5.08 V', status: 'ok', note: 'تغذية إشارة نظيفة.' },
+                        { id: 'TP6', name: 'نقطة الأرضي (GND)', val: '0.00 V', status: 'ok', note: 'مرجع سليم.' }
+                    ]
+                },
+                open_r1: {
+                    hint: 'التشخيص: انقطاع في R1 (Open Circuit) يمنع وصول التيار إلى عقدة مجزئ الجهد Vout.',
+                    points: [
+                        { id: 'TP1', name: 'مصدر الجهد (Vin)', val: '12.00 V', status: 'ok', note: 'المصدر يعمل بشكل سليم.' },
+                        { id: 'TP2', name: 'بعد مقاومة الحماية', val: '12.00 V', status: 'ok', note: 'سليم.' },
+                        { id: 'TP3', name: 'عقدة مجزئ الجهد (Vout)', val: '0.00 V', status: 'fault', note: 'عطل! جهد 0V بسبب تلف R1 المفتوح.' },
+                        { id: 'TP4', name: 'خرج منظم الزينر', val: '0.00 V', status: 'warn', note: 'بانتظار تغذية TP3.' },
+                        { id: 'TP5', name: 'مدخل المضخم Op-Amp', val: '0.00 V', status: 'warn', note: 'لا توجد إشارة.' },
+                        { id: 'TP6', name: 'نقطة الأرضي (GND)', val: '0.00 V', status: 'ok', note: 'سليم.' }
+                    ]
+                },
+                short_r2: {
+                    hint: 'التشخيص: وجود قصر صريح على R2 يسحب عقدة Vout مباشرة إلى الصفر ويرفع التيار.',
+                    points: [
+                        { id: 'TP1', name: 'مصدر الجهد (Vin)', val: '11.40 V', status: 'warn', note: 'هبوط طفيف بسبب ارتفاع التيار.' },
+                        { id: 'TP2', name: 'بعد مقاومة الحماية', val: '11.35 V', status: 'warn', note: 'تيار عالٍ.' },
+                        { id: 'TP3', name: 'عقدة مجزئ الجهد (Vout)', val: '0.02 V', status: 'fault', note: 'عطل! قصر (Short) على R2.' },
+                        { id: 'TP4', name: 'خرج منظم الزينر', val: '0.00 V', status: 'warn', note: 'متوقف.' },
+                        { id: 'TP5', name: 'مدخل المضخم Op-Amp', val: '0.00 V', status: 'warn', note: 'متوقف.' },
+                        { id: 'TP6', name: 'نقطة الأرضي (GND)', val: '0.00 V', status: 'ok', note: 'سليم.' }
+                    ]
+                },
+                bad_divider: {
+                    hint: 'التشخيص: انخفاض قيمة R2 أدى لهبوط جهد مجزئ الجهد من 8V إلى 4.2V.',
+                    points: [
+                        { id: 'TP1', name: 'مصدر الجهد (Vin)', val: '12.00 V', status: 'ok', note: 'سليم.' },
+                        { id: 'TP2', name: 'بعد مقاومة الحماية', val: '11.98 V', status: 'ok', note: 'سليم.' },
+                        { id: 'TP3', name: 'عقدة مجزئ الجهد (Vout)', val: '4.20 V', status: 'fault', note: 'عطل! أقل بكثير من القيمة المحسوبة 8V.' },
+                        { id: 'TP4', name: 'خرج منظم الزينر', val: '4.18 V', status: 'warn', note: 'أقل من جهد الزينر (5.1V).' },
+                        { id: 'TP5', name: 'مدخل المضخم Op-Amp', val: '4.15 V', status: 'warn', note: 'انخفاض الكسب/الجهد.' },
+                        { id: 'TP6', name: 'نقطة الأرضي (GND)', val: '0.00 V', status: 'ok', note: 'سليم.' }
+                    ]
+                }
+            },
+
+            workshopCases: [
+                {
+                    id: 'c1', title: 'الحالة 01: حساب جهد خرج مجزئ جهد DC',
+                    scenario: 'لديك مصدر 12V متصل بمقاومتين على التوالي R1 = 1kΩ و R2 = 3kΩ.',
+                    question: 'ما قيمة الجهد عبر المقاومة R2؟',
+                    options: ['3V', '6V', '9V'], correct: 2,
+                    explanation: 'باستخدام قانون مجزئ الجهد: Vout = 12 × [3k / (1k + 3k)] = 12 × 0.75 = 9V.'
+                },
+                {
+                    id: 'c2', title: 'الحالة 02: ثابت الزمن في دائرة شحن RC',
+                    scenario: 'تم توصيل مقاومة 20kΩ على التوالي مع مكثف 50µF ومصدر DC.',
+                    question: 'كم يبلغ ثابت الزمن τ؟',
+                    options: ['0.1 ثانية', '1.0 ثانية', '10 ثوانٍ'], correct: 1,
+                    explanation: 'ثابت الزمن τ = R × C = (20,000 Ω) × (0.00005 F) = 1.0 ثانية.'
+                },
+                {
+                    id: 'c3', title: 'الحالة 03: قنطرة ويتستون متوازنة',
+                    scenario: 'في قنطرة ويتستون، كانت R1 = 100Ω و R2 = 200Ω و R3 = 150Ω.',
+                    question: 'ما قيمة Rx اللازمة لتحقيق الاتزان التام؟',
+                    options: ['75Ω', '300Ω', '450Ω'], correct: 1,
+                    explanation: 'شرط الاتزان: Rx = R3 × (R2 / R1) = 150 × (200 / 100) = 300Ω.'
+                },
+                {
+                    id: 'c4', title: 'الحالة 04: كسب مضخم عمليات عاكس',
+                    scenario: 'مضخم عمليات عاكس (Inverting Op-Amp) بمقاومة دخل Rin = 1kΩ ومقاومة تغذية عكسية Rf = 10kΩ.',
+                    question: 'ما قيمة كسب الجهد Av؟',
+                    options: ['+11', '-10', '+10'], correct: 1,
+                    explanation: 'قانون المضخم العاكس: Av = -Rf / Rin = -10k / 1k = -10.'
+                },
+                {
+                    id: 'c5', title: 'الحالة 05: الرنين في دوائر التيار المتردد',
+                    scenario: 'دائرة RLC على التوالي وصلت إلى تردد الرنين fr.',
+                    question: 'ماذا تكون الممانعة الكلية Z عند الرنين؟',
+                    options: ['تساوي صفراً', 'أكبر ما يمكن', 'أقل ما يمكن وتساوي قيمة المقاومة R فقط'], correct: 2,
+                    explanation: 'عند الرنين تتساوى XL مع Xc وتلغي إحداهما الأخرى، فتصبح Z = R.'
+                }
+            ],
+
+            faults: [
+                { code: 'Open Circuit', name: 'دائرة مفتوحة (انقطاع مسار)', category: 'dc', severity: 'عالي', causes: 'احتراق مقاومة أو تلف لحام أو انقطاع مسار نحاسي.', steps: ['استخدم وضع البازر/المقاومة لفحص الاستمرارية.', 'قس الجهد قبل وبعد العنصر المشبوه.'] },
+                { code: 'Short Circuit', name: 'دائرة قصر (تلامس أرضي)', category: 'dc', severity: 'حرج', causes: 'تلف مكثف سيراميكي MLCC أو دايود أو ترانزستور.', steps: ['افصل التغذية وقس المقاومة للأرضي.', 'استخدم حقن جهد منخفض لتحديد العنصر الساخن.'] },
+                { code: 'Op-Amp Saturation', name: 'تشبع خرج مضخم العمليات', category: 'analog', severity: 'متوسط', causes: 'كسب مرتفع جداً أو انقطاع مسار التغذية العكسية Rf.', steps: ['تحقق من قيم Rf و Rin.', 'افحص تساوي جهدي المدخلين (+ و -).'] },
+                { code: 'Voltage Drop', name: 'هبوط غير طبيعي في الجهد', category: 'power', severity: 'شائع', causes: 'زيادة حمل التيار أو ارتفاع مقاومة التلامس.', steps: ['قس التيار المسحوب بالملتيميتر.', 'تحقق من جهد المصدر تحت الحمل.'] }
+            ],
+
+            quiz: [
+                { q: '1. حسب قانون أوم، إذا كان الجهد 24V والمقاومة 8Ω، فكم يبلغ التيار؟', options: ['2A', '3A', '4A', '16A'], answer: 1, explanation: 'I = V / R = 24 / 8 = 3A.' },
+                { q: '2. ينص قانون كيرشوف للتيار (KCL) على أن مجموع التيارات الداخلة لعقدة يساوي:', options: ['الصفر دائماً', 'مجموع التيارات الخارجة منها', 'نصف التيار الكلي', 'جهد العقدة'], answer: 1, explanation: 'يمثل KCL مبدأ حفظ الشحنة الكهربائية.' },
+                { q: '3. عند توصيل مقاومتين 100Ω على التوازي، تكون المقاومة المكافئة:', options: ['200Ω', '100Ω', '50Ω', '25Ω'], answer: 2, explanation: '100 / 2 = 50Ω.' },
+                { q: '4. ما شرط نقل القدرة الأعظم (Maximum Power Transfer) للحمل RL؟', options: ['RL = 0', 'RL = Rth', 'RL = 2 × Rth', 'RL = ∞'], answer: 1, explanation: 'يتحقق نقل أقصى قدرة عند تساوي مقاومة الحمل مع مقاومة ثيفنين.' },
+                { q: '5. بعد كم ثابت زمني (τ) يُعتبر المكثف مشحوناً بالكامل تقريباً في دائرة RC؟', options: ['1τ', '2τ', '3τ', '5τ'], answer: 3, explanation: 'بعد 5τ يصل شحن المكثف إلى أكثر من 99.3%.' },
+                { q: '6. في دوائر التيار المستمر (DC Steady State)، يُعامل المكثف كـ:', options: ['دائرة قصر', 'دائرة مفتوحة', 'مقاومة 1Ω', 'مصدر تيار'], answer: 1, explanation: 'لأن تردد التيار المستمر f = 0، فتصبح Xc = ∞.' },
+                { q: '7. ما العلاقة بين القيمة الفعالة Vrms والقيمة العظمى Vp للموجة الجيبية؟', options: ['Vrms = Vp × √2', 'Vrms = Vp / √2', 'Vrms = 2 × Vp', 'Vrms = Vp'], answer: 1, explanation: 'Vrms ≈ 0.707 × Vp.' },
+                { q: '8. تزداد المفاعلة الحثية (XL) للملف عندما:', options: ['يقل التردد', 'يزداد التردد', 'تقل المقاومة', 'يزداد الجهد'], answer: 1, explanation: 'XL = 2πfL، العلاقة طردية مع التردد.' },
+                { q: '9. أي نوع دايود يُستخدم خصيصاً لتثبيت الجهد في الانحياز العكسي؟', options: ['LED', 'دايود زينر (Zener)', 'دايود شوتكي', 'فوتودايود'], answer: 1, explanation: 'يعمل الزينر في منطقة الانهيار العكسي بثبات.' },
+                { q: '10. يُتحكم في تيار المخرج لترانزستور MOSFET بواسطة:', options: ['تيار القاعدة', 'جهد البوابة VGS', 'التردد فقط', 'درجة الحرارة'], answer: 1, explanation: 'MOSFET عنصر تحكمه بالجهد بممانعة دخل عالية.' },
+                { q: '11. ما قانون كسب الجهد للمضخم غير العاكس (Non-Inverting Op-Amp)؟', options: ['-Rf / Rin', '1 + (Rf / Rin)', 'Rf × Rin', 'Rin / Rf'], answer: 1, explanation: 'Av = 1 + Rf/Rin ويحافظ على الطور.' },
+                { q: '12. تتحقق حالة الاتزان في قنطرة ويتستون عندما يكون فرق الجهد Vab يساوي:', options: ['نصف جهد المصدر', 'جهد المصدر كاملاً', 'صفراً (0V)', '1V'], answer: 2, explanation: 'عند الاتزان تتساوى جهود العقدتين فيكون Vab = 0V.' }
+            ]
+        };
+
+        // =========================================================================
+        // 2. إدارة الحالة والتنقل
+        // =========================================================================
+        let state = {
+            currentSection: 'unit1',
+            completedUnits: JSON.parse(localStorage.getItem('circuits_v2_units') || '[]'),
+            completedCases: JSON.parse(localStorage.getItem('circuits_v2_cases') || '[]'),
+            quizPassed: JSON.parse(localStorage.getItem('circuits_v2_quiz') || 'false'),
+            darkMode: localStorage.getItem('circuits_dark_mode') === 'true',
+            labLogs: JSON.parse(localStorage.getItem('circuits_v2_logs') || '[]')
+        };
+
+        function initApp() {
+            if (state.darkMode) document.documentElement.classList.add('dark');
+            renderNavigation();
+            updateProgressUI();
+            navigateTo(state.currentSection);
+
+            calculateOhmHelper();
+            renderRefTable();
+            initResistorSelects();
+            calcResistorColor();
+            renderCapCodes();
+            updateLogError();
+            renderSavedLogs();
+            selectStage('source');
+            resetNodeProbe();
+            updateBridgeLab();
+            renderWorkshopCases();
+            renderFaults(APP_DATA.faults);
+            renderQuiz();
+            updateCertificatePreview();
+        }
+
+        function toggleTheme() {
+            state.darkMode = !state.darkMode;
+            localStorage.setItem('circuits_dark_mode', state.darkMode);
+            document.documentElement.classList.toggle('dark', state.darkMode);
+            if (state.currentSection === 'lab-scope') updateScopeSimulation();
+        }
+
+        function renderNavigation() {
+            document.getElementById('nav-units-list').innerHTML = APP_DATA.units.map(u => {
+                const done = state.completedUnits.includes(u.id);
+                const active = state.currentSection === u.id;
+                return `<button onclick="navigateTo('${u.id}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-right text-xs sm:text-sm transition ${active ? 'bg-sky-600 text-white font-bold shadow-md' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium'}"><div class="flex items-center gap-2.5 min-w-0"><span class="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-extrabold shrink-0 ${active ? 'bg-white/20 text-white' : done ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${done ? '✓' : u.num}</span><span class="truncate">${u.shortTitle}</span></div></button>`;
+            }).join('');
+
+            document.getElementById('nav-tools-list').innerHTML = APP_DATA.toolsMeta.map(t => {
+                const active = state.currentSection === t.id;
+                return `<button onclick="navigateTo('${t.id}')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-right text-xs font-bold transition ${active ? 'bg-sky-600 text-white shadow' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}"><span>${t.icon}</span><span class="truncate">${t.title}</span></button>`;
+            }).join('');
+
+            document.getElementById('nav-labs-list').innerHTML = APP_DATA.labsMeta.map(l => {
+                const active = state.currentSection === l.id;
+                return `<button onclick="navigateTo('${l.id}')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-right text-xs font-bold transition ${active ? 'bg-indigo-600 text-white shadow' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}"><span>${l.icon}</span><span class="truncate">${l.title}</span></button>`;
+            }).join('');
+        }
+
+        function navigateTo(sectionId) {
+            state.currentSection = sectionId;
+            document.querySelectorAll('.course-section').forEach(sec => sec.classList.add('hidden'));
+            const unitContainer = document.getElementById('dynamic-unit-container');
+            const unitObj = APP_DATA.units.find(u => u.id === sectionId);
+            if (unitObj) {
+                unitContainer.classList.remove('hidden');
+                renderUnitContent(unitObj);
+            } else {
+                unitContainer.classList.add('hidden');
+                const target = document.getElementById('section-' + sectionId);
+                if (target) target.classList.remove('hidden');
+            }
+            renderNavigation();
+            closeMobileMenu();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (sectionId === 'lab-scope') setTimeout(updateScopeSimulation, 50);
+            if (sectionId === 'certificate') updateCertificatePreview();
+        }
+
+        function renderUnitContent(u) {
+            const colorMap = {
+                rose: 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200/70 dark:border-rose-800/50 text-rose-700 dark:text-rose-400',
+                amber: 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-200/70 dark:border-amber-800/50 text-amber-700 dark:text-amber-400',
+                sky: 'bg-sky-50/70 dark:bg-sky-950/30 border-sky-200/70 dark:border-sky-800/50 text-sky-700 dark:text-sky-400',
+                emerald: 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200/70 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-400',
+                purple: 'bg-purple-50/70 dark:bg-purple-950/30 border-purple-200/70 dark:border-purple-800/50 text-purple-700 dark:text-purple-400',
+                slate: 'bg-slate-100/70 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200'
+            };
+            const isDone = state.completedUnits.includes(u.id);
+            document.getElementById('dynamic-unit-container').innerHTML = `
+                <div class="space-y-7">
+                    <div class="bg-gradient-to-l ${u.gradient} rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold">${u.badge}</span>
+                            ${isDone ? '<span class="px-3 py-1 rounded-full bg-emerald-400/30 text-white text-xs font-bold">✓ مكتملة</span>' : ''}
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">${u.title}</h2>
+                        <p class="text-white/90 text-sm sm:text-base max-w-3xl leading-relaxed">${u.subtitle}</p>
+                    </div>
+                    ${u.blocks.map(b => `
+                        <div class="bg-white dark:bg-tech-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                            <h3 class="text-lg sm:text-xl font-bold mb-4">${b.heading}</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-${Math.min(b.cards.length, 3)} gap-4">
+                                ${b.cards.map(c => {
+                                    const style = colorMap[c.color] || colorMap.sky;
+                                    const titleColor = style.split(' ').slice(-2).join(' ');
+                                    const boxStyle = style.split(' ').slice(0, -2).join(' ');
+                                    return `<div class="p-4 rounded-2xl border ${boxStyle}"><h4 class="font-bold text-sm sm:text-base mb-2 ${titleColor}">${c.title}</h4><p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${c.text}</p></div>`;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                        <button onclick="navigateTo('${u.nextAction.labId}')" class="px-5 py-3 rounded-2xl bg-slate-200/80 dark:bg-slate-800 font-bold text-xs sm:text-sm hover:bg-sky-100 dark:hover:bg-slate-700 transition">${u.nextAction.labLabel}</button>
+                        <button onclick="completeUnit('${u.id}', '${u.nextAction.nextId}')" class="px-6 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm shadow-lg transition"><span>${u.nextAction.label}</span> ←</button>
+                    </div>
+                </div>`;
+        }
+
+        function completeUnit(unitId, nextId) {
+            if (!state.completedUnits.includes(unitId)) {
+                state.completedUnits.push(unitId);
+                localStorage.setItem('circuits_v2_units', JSON.stringify(state.completedUnits));
+                showToast('أحسنت! تم تسجيل إتمام الوحدة بنجاح 🎉', 'success');
+            }
+            updateProgressUI();
+            if (nextId) navigateTo(nextId);
+        }
+
+        function updateProgressUI() {
+            const total = APP_DATA.units.length + 2;
+            const casesDone = state.completedCases.length >= 3 ? 1 : 0;
+            const done = state.completedUnits.length + casesDone + (state.quizPassed ? 1 : 0);
+            const pct = Math.min(100, Math.round((done / total) * 100));
+            document.getElementById('progress-percentage').textContent = pct + '%';
+            document.getElementById('progress-bar').style.width = pct + '%';
+            document.getElementById('progress-text').textContent = `أنجزت ${state.completedUnits.length}/9 وحدات | ${state.completedCases.length}/5 حالات | الاختبار: ${state.quizPassed ? 'ناجح ✓' : 'قيد الإنجاز'}`;
+        }
+
+        function resetProgress() {
+            state.completedUnits = []; state.completedCases = []; state.quizPassed = false;
+            localStorage.removeItem('circuits_v2_units'); localStorage.removeItem('circuits_v2_cases'); localStorage.removeItem('circuits_v2_quiz');
+            updateProgressUI(); navigateTo('unit1'); renderWorkshopCases(); resetQuiz();
+            showToast('تمت إعادة تعيين سجل التقدم بالكامل.', 'info');
+        }
+
+        // =========================================================================
+        // 3. منطق الأدوات الهندسية
+        // =========================================================================
+        function calculateOhmHelper() {
+            const vin = parseFloat(document.getElementById('calc-vin').value) || 0;
+            const r1 = Math.max(0.1, parseFloat(document.getElementById('calc-r1').value) || 1);
+            const r2 = Math.max(0.1, parseFloat(document.getElementById('calc-r2').value) || 1);
+            const conn = document.getElementById('calc-conn').value;
+
+            const req = conn === 'series' ? (r1 + r2) : (r1 * r2) / (r1 + r2);
+            const currMa = (vin / req) * 1000;
+            const powerW = (vin * vin) / req;
+            const vout = vin * (r2 / (r1 + r2));
+
+            document.getElementById('ohm-calc-results').innerHTML = `
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-slate-800"><span class="text-[11px] text-slate-400 block">المقاومة المكافئة Req</span><span class="text-xl font-extrabold text-sky-400">${req.toFixed(1)} Ω</span></div>
+                    <div class="p-3.5 rounded-xl bg-slate-800"><span class="text-[11px] text-slate-400 block">التيار الكلي I</span><span class="text-xl font-extrabold text-emerald-400">${currMa.toFixed(2)} mA</span></div>
+                    <div class="p-3.5 rounded-xl bg-slate-800"><span class="text-[11px] text-slate-400 block">القدرة الكلية P</span><span class="text-xl font-extrabold text-amber-400">${(powerW * 1000).toFixed(1)} mW</span></div>
+                    <div class="p-3.5 rounded-xl bg-slate-800"><span class="text-[11px] text-slate-400 block">خرج مجزئ الجهد Vout</span><span class="text-xl font-extrabold text-rose-400">${vout.toFixed(2)} V</span></div>
+                </div>
+                <p class="text-xs text-slate-300 bg-slate-800/80 p-3 rounded-xl">طريقة الربط الحالية: <strong>${conn === 'series' ? 'توالي (Series)' : 'توازي (Parallel)'}</strong> — جهد مجزئ الجهد محسوب باعتبار R2 متصلة بالأرضي.</p>
+            `;
+        }
+
+        function renderRefTable() {
+            document.getElementById('ref-impedance-table').innerHTML = `
+                <table class="w-full text-sm text-right border-collapse">
+                    <thead><tr class="bg-slate-100 dark:bg-slate-800"><th class="p-3.5 rounded-r-xl">العنصر / الدائرة</th><th class="p-3.5">السلوك في DC</th><th class="p-3.5">الممانعة في AC</th><th class="p-3.5 rounded-l-xl">معادلات أساسية</th></tr></thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                        ${APP_DATA.impedanceRef.map(r => `<tr><td class="p-3.5 font-bold text-sky-600 dark:text-sky-400">${r.comp}</td><td class="p-3.5 text-slate-600 dark:text-slate-300">${r.dc}</td><td class="p-3.5 font-mono font-bold text-emerald-600 dark:text-emerald-400">${r.ac}</td><td class="p-3.5 font-mono text-xs">${r.eq}</td></tr>`).join('')}
+                    </tbody>
+                </table>`;
+        }
+
+        const rColors = [
+            { name: 'أسود (0)', val: 0, hex: '#1e293b', mult: 1 },
+            { name: 'بني (1)', val: 1, hex: '#78350f', mult: 10 },
+            { name: 'أحمر (2)', val: 2, hex: '#dc2626', mult: 100 },
+            { name: 'برتقالي (3)', val: 3, hex: '#ea580c', mult: 1000 },
+            { name: 'أصفر (4)', val: 4, hex: '#eab308', mult: 10000 },
+            { name: 'أخضر (5)', val: 5, hex: '#16a34a', mult: 100000 },
+            { name: 'أزرق (6)', val: 6, hex: '#2563eb', mult: 1000000 },
+            { name: 'بنفسجي (7)', val: 7, hex: '#7c3aed', mult: 10000000 },
+            { name: 'رمادي (8)', val: 8, hex: '#64748b', mult: 100000000 },
+            { name: 'أبيض (9)', val: 9, hex: '#f8fafc', mult: 1000000000 }
+        ];
+        const rTols = [{ name: 'ذهبي (±5%)', label: '±5%', hex: '#d97706' }, { name: 'فضي (±10%)', label: '±10%', hex: '#94a3b8' }, { name: 'بني (±1%)', label: '±1%', hex: '#78350f' }];
+
+        function initResistorSelects() {
+            const fill = (id, arr, def) => {
+                document.getElementById(id).innerHTML = arr.map((c, i) => `<option value="${i}" ${i === def ? 'selected' : ''}>${c.name}</option>`).join('');
+            };
+            fill('rb-1', rColors, 1); fill('rb-2', rColors, 0); fill('rb-mult', rColors, 2); fill('rb-tol', rTols, 0);
+        }
+
+        function calcResistorColor() {
+            const c1 = rColors[document.getElementById('rb-1').value];
+            const c2 = rColors[document.getElementById('rb-2').value];
+            const cm = rColors[document.getElementById('rb-mult').value];
+            const ct = rTols[document.getElementById('rb-tol').value];
+            const ohms = (c1.val * 10 + c2.val) * cm.mult;
+            const formatted = ohms >= 1e6 ? (ohms / 1e6).toFixed(2) + ' MΩ' : ohms >= 1e3 ? (ohms / 1e3).toFixed(2) + ' kΩ' : ohms + ' Ω';
+            document.getElementById('resistor-result').textContent = `${formatted} ${ct.label}`;
+            document.getElementById('resistor-visual').innerHTML = `
+                <div class="w-4 h-full rounded" style="background:${c1.hex}"></div>
+                <div class="w-4 h-full rounded" style="background:${c2.hex}"></div>
+                <div class="w-4 h-full rounded" style="background:${cm.hex}"></div>
+                <div class="w-4 h-full rounded mr-6" style="background:${ct.hex}"></div>`;
+        }
+
+        function renderCapCodes() {
+            const q = (document.getElementById('cap-search-input')?.value || '').trim();
+            const list = APP_DATA.capCodes.filter(c => c.code.includes(q) || c.nf.includes(q));
+            document.getElementById('cap-codes-grid').innerHTML = list.map(c => `
+                <div class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 text-center">
+                    <span class="font-mono font-extrabold text-purple-600 dark:text-purple-400">${c.code}</span>
+                    <div class="text-xs font-bold mt-1">${c.nf} | ${c.uf}</div>
+                </div>`).join('');
+        }
+
+        function updateLogError() {
+            const t = parseFloat(document.getElementById('log-theo').value) || 0;
+            const m = parseFloat(document.getElementById('log-meas').value) || 0;
+            const err = t === 0 ? 0 : Math.abs((m - t) / t) * 100;
+            document.getElementById('log-error-pct').textContent = err.toFixed(2) + '%';
+        }
+
+        function buildLabReportText() {
+            return `📋 تقرير مختبر تحليل الدوائر\n• التجربة: ${document.getElementById('log-exp').value || 'تجربة عامة'}\n• القيمة النظرية: ${document.getElementById('log-theo').value}\n• القيمة المقاسة: ${document.getElementById('log-meas').value}\n• نسبة الخطأ: ${document.getElementById('log-error-pct').textContent}\n• ملاحظات: ${document.getElementById('log-notes').value || 'تم التحقق والقياس بالملتيميتر.'}`;
+        }
+
+        function generateLabReport() { copyLinkFallback(buildLabReportText()); showToast('تم توليد التقرير الهندسي ونسخه 📋', 'success'); }
+        function saveLabLogEntry() {
+            state.labLogs.unshift({ date: new Date().toLocaleDateString('ar-EG'), name: document.getElementById('log-exp').value || 'تجربة مختبر', text: buildLabReportText() });
+            localStorage.setItem('circuits_v2_logs', JSON.stringify(state.labLogs));
+            renderSavedLogs(); showToast('تم حفظ التقرير في أرشيف المختبر 💾', 'success');
+        }
+        function renderSavedLogs() {
+            const box = document.getElementById('saved-logs-container');
+            if (!state.labLogs.length) { box.innerHTML = ''; return; }
+            box.innerHTML = `<h4 class="text-xs font-bold text-slate-400 pt-3">التقارير المحفوظة (${state.labLogs.length}):</h4>` +
+                state.labLogs.slice(0, 5).map((l, i) => `<div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between"><span class="text-xs font-bold">${l.name} (${l.date})</span><button onclick="copyLinkFallback(state.labLogs[${i}].text); showToast('تم النسخ','info')" class="px-3 py-1 rounded-xl bg-sky-600 text-white text-xs font-bold">نسخ</button></div>`).join('');
+        }
+
+        // =========================================================================
+        // 4. منطق المختبرات الخمسة
+        // =========================================================================
+        let scopeMode = 'rc';
+        function switchScopeMode(mode) {
+            scopeMode = mode;
+            document.getElementById('scope-btn-rc').className = mode === 'rc' ? 'px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow transition' : 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+            document.getElementById('scope-btn-ac').className = mode === 'ac' ? 'px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow transition' : 'px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+            document.getElementById('controls-rc').classList.toggle('hidden', mode !== 'rc');
+            document.getElementById('controls-ac').classList.toggle('hidden', mode !== 'ac');
+            document.getElementById('scope-header-title').textContent = mode === 'rc' ? 'منحنى شحن المكثف Vc(t) = Vs(1 - e^(-t/τ))' : 'موجة التيار المتردد الجيبية v(t) = Vp·sin(2πft)';
+            updateScopeSimulation();
+        }
+
+        function updateScopeSimulation() {
+            const canvas = document.getElementById('scopeCanvas');
+            if (!canvas) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width * window.devicePixelRatio;
+            canvas.height = rect.height * window.devicePixelRatio;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            const w = rect.width, h = rect.height;
+            ctx.clearRect(0, 0, w, h);
+
+            // شبكة الأوسيلوسكوب
+            ctx.strokeStyle = 'rgba(51, 65, 85, 0.5)'; ctx.lineWidth = 1;
+            for (let x = 0; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+            for (let y = 0; y < h; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+            if (scopeMode === 'rc') {
+                const R = parseFloat(document.getElementById('rc-r-slider').value);
+                const C = parseFloat(document.getElementById('rc-c-slider').value);
+                document.getElementById('rc-r-val').textContent = R + ' kΩ';
+                document.getElementById('rc-c-val').textContent = C + ' µF';
+                const tau = (R * 1000) * (C * 1e-6);
+                document.getElementById('stat-tau').textContent = tau.toFixed(2) + ' s';
+                document.getElementById('stat-5tau').textContent = (5 * tau).toFixed(2) + ' s';
+
+                ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.beginPath();
+                for (let px = 0; px <= w; px++) {
+                    const t = (px / w) * (6 * tau);
+                    const vNorm = 1 - Math.exp(-t / tau);
+                    const py = h - 25 - vNorm * (h - 50);
+                    if (px === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+            } else {
+                const f = parseFloat(document.getElementById('ac-f-slider').value);
+                const vp = parseFloat(document.getElementById('ac-vp-slider').value);
+                document.getElementById('ac-f-val').textContent = f + ' Hz';
+                document.getElementById('ac-vp-val').textContent = vp + ' V';
+                document.getElementById('stat-vrms').textContent = (vp / Math.SQRT2).toFixed(2) + ' V';
+                document.getElementById('stat-period').textContent = (1000 / f).toFixed(1) + ' ms';
+
+                ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3; ctx.beginPath();
+                const cycles = (f / 25);
+                const amp = (vp / 35) * (h / 2 - 20);
+                for (let px = 0; px <= w; px++) {
+                    const angle = (px / w) * cycles * Math.PI * 2;
+                    const py = h / 2 - Math.sin(angle) * amp;
+                    if (px === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+            }
+        }
+
+        const stagesData = {
+            source: { title: '1. مصدر الطاقة (AC / DC Source)', eq: 'Vs = Vp·sin(ωt) | DC', desc: 'يوفر الطاقة الأولية للدائرة، سواء كان تياراً مستمراً ثابتاً أو متردداً جيبياً.' },
+            rectifier: { title: '2. التقويم والتنعيم (Bridge & Filter)', eq: 'Vdc ≈ 0.636·Vp', desc: 'تحويل التيار المتردد AC إلى مستمر نابض باستخدام قنطرة الدايود ثم تنعيمه بمكثف.' },
+            regulator: { title: '3. منظم الجهد (Zener / Linear)', eq: 'Vout = Vz', desc: 'تثبيت جهد الخرج عند قيمة دقيقة رغم تغيرات جهد الدخل أو تيار الحمل.' },
+            analysis: { title: '4. مرحلة التحليل والإشارة (RC / Filters)', eq: 'fc = 1 / (2πRC)', desc: 'معالجة وتمرير نطاقات تردد محددة باستخدام المقاومات والمكثفات.' },
+            amp: { title: '5. مرحلة التضخيم (Op-Amp / BJT)', eq: 'Av = 1 + Rf/Rin', desc: 'رفع سعة الإشارة الضعيفة لتصبح قادرة على قيادة الحمل أو القراءة الرقمية.' },
+            load: { title: '6. الحمل والمراقبة (Load & Scope)', eq: 'P = V² / RL', desc: 'المرحلة النهائية لقياس الجهد والتيار والقدرة المستهلكة ومراقبة شكل الموجة.' }
+        };
+
+        function selectStage(key) {
+            document.querySelectorAll('.stage-card').forEach(b => b.classList.remove('border-sky-400', 'bg-slate-700', 'active-stage'));
+            const btn = document.getElementById('stage-btn-' + key);
+            if (btn) btn.classList.add('border-sky-400', 'bg-slate-700', 'active-stage');
+            const d = stagesData[key];
+            document.getElementById('stage-details-panel').innerHTML = `<div class="space-y-2"><div class="flex flex-wrap justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-700"><h3 class="text-lg font-extrabold">${d.title}</h3><span class="px-3 py-1 rounded-xl bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 text-xs font-bold font-mono">${d.eq}</span></div><p class="text-sm text-slate-600 dark:text-slate-300">${d.desc}</p></div>`;
+        }
+
+        function resetNodeProbe() {
+            const sc = APP_DATA.nodeScenarios[document.getElementById('node-scenario-select').value];
+            document.getElementById('multimeter-display').textContent = '--- V';
+            document.getElementById('multimeter-point-name').textContent = 'اختر نقطة قياس';
+            document.getElementById('node-probe-hint').innerHTML = 'انقر على نقاط الفحص (TP1 – TP6) لتتبع الجهد واكتشاف الخلل.';
+            document.getElementById('node-test-points').innerHTML = sc.points.map((p, i) => `
+                <button onclick="measureNodePoint(${i})" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-right transition flex items-center justify-between">
+                    <div><span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-sky-400 font-mono text-xs font-extrabold">${p.id}</span><h4 class="font-bold text-sm mt-1">${p.name}</h4></div><span>📍</span>
+                </button>`).join('');
+        }
+
+        function measureNodePoint(i) {
+            const sc = APP_DATA.nodeScenarios[document.getElementById('node-scenario-select').value];
+            const p = sc.points[i];
+            const disp = document.getElementById('multimeter-display');
+            disp.textContent = p.val;
+            disp.className = `font-mono text-3xl font-extrabold ${p.status === 'fault' ? 'text-rose-400' : p.status === 'warn' ? 'text-amber-400' : 'text-emerald-400'}`;
+            document.getElementById('multimeter-point-name').textContent = `${p.id}: ${p.name}`;
+            document.getElementById('node-probe-hint').innerHTML = `<strong class="text-sky-400 block mb-1">${p.id}:</strong>${p.note}<hr class="my-2 border-slate-700"><span class="text-emerald-300">${sc.hint}</span>`;
+        }
+
+        function updateBridgeLab() {
+            const vin = 10;
+            const r1 = parseFloat(document.getElementById('br-r1').value);
+            const r2 = parseFloat(document.getElementById('br-r2').value);
+            const rx = parseFloat(document.getElementById('br-rx').value);
+            const r3 = parseFloat(document.getElementById('br-r3').value);
+            document.getElementById('br-r2-lbl').textContent = r2 + ' Ω';
+            document.getElementById('br-rx-lbl').textContent = rx + ' Ω';
+            document.getElementById('br-r3-lbl').textContent = r3 + ' Ω';
+
+            const va = vin * (r2 / (r1 + r2));
+            const vb = vin * (rx / (r3 + rx));
+            const vab = Math.abs(va - vb);
+            document.getElementById('br-va').textContent = va.toFixed(2) + ' V';
+            document.getElementById('br-vb').textContent = vb.toFixed(2) + ' V';
+            document.getElementById('br-vab').textContent = vab.toFixed(2) + ' V';
+
+            const st = document.getElementById('br-status-box');
+            if (vab < 0.08) {
+                st.innerHTML = '🏆 <span class="text-emerald-400">القنطرة متوازنة تماماً! (Balanced Bridge)</span>';
+            } else {
+                const targetR3 = (r1 * rx) / r2;
+                st.innerHTML = `⚠️ <span class="text-amber-400">القنطرة غير متوازنة.</span> تلميح: اضبط R3 نحو <strong>${targetR3.toFixed(0)} Ω</strong> للموازنة.`;
+            }
+        }
+
+        function renderWorkshopCases() {
+            document.getElementById('workshop-cases-container').innerHTML = APP_DATA.workshopCases.map((c, idx) => {
+                const solved = state.completedCases.includes(c.id);
+                return `<div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+                    <div class="flex items-center justify-between"><h3 class="font-extrabold text-base">${c.title}</h3>${solved ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 text-xs font-bold">✓ محلولة</span>' : ''}</div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${c.scenario}</p>
+                    <p class="text-xs font-bold text-sky-600 dark:text-sky-400">${c.question}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">${c.options.map((o, oi) => `<button onclick="checkWorkshopCase(${idx},${oi})" class="p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-xs font-bold transition">${o}</button>`).join('')}</div>
+                    <div id="case-fb-${idx}" class="hidden p-3 rounded-xl text-xs"></div>
+                </div>`;
+            }).join('');
+        }
+
+        function checkWorkshopCase(ci, oi) {
+            const c = APP_DATA.workshopCases[ci];
+            const fb = document.getElementById(`case-fb-${ci}`);
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+            if (oi === c.correct) {
+                fb.classList.add('bg-emerald-100', 'text-emerald-800');
+                fb.innerHTML = `<strong>✓ إجابة صحيحة!</strong> ${c.explanation}`;
+                if (!state.completedCases.includes(c.id)) {
+                    state.completedCases.push(c.id);
+                    localStorage.setItem('circuits_v2_cases', JSON.stringify(state.completedCases));
+                    updateProgressUI();
+                }
+            } else {
+                fb.classList.add('bg-rose-100', 'text-rose-800');
+                fb.innerHTML = '<strong>✗ حاول مرة أخرى.</strong> راجع القانون الهندسي المرتبط بالحالة.';
+            }
+        }
+
+        function filterFaults() {
+            const q = (document.getElementById('fault-search')?.value || '').trim().toLowerCase();
+            renderFaults(APP_DATA.faults.filter(f => f.code.toLowerCase().includes(q) || f.name.toLowerCase().includes(q) || f.causes.toLowerCase().includes(q)));
+        }
+        function renderFaults(list) {
+            document.getElementById('faults-grid').innerHTML = list.map(f => `<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="flex justify-between mb-2"><span class="px-2.5 py-1 rounded-lg bg-rose-500 text-white font-mono text-xs font-bold">${f.code}</span><span class="text-xs text-slate-400">${f.severity}</span></div><h4 class="font-bold text-sm mb-1">${f.name}</h4><p class="text-xs text-slate-600 dark:text-slate-300 mb-2">${f.causes}</p><ul class="text-xs text-slate-500 list-disc list-inside">${f.steps.map(s => `<li>${s}</li>`).join('')}</ul></div>`).join('');
+        }
+
+        // =========================================================================
+        // 5. الاختبار والشهادة
+        // =========================================================================
+        function renderQuiz() {
+            document.getElementById('quiz-container').innerHTML = APP_DATA.quiz.map((item, qi) => `
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                    <h4 class="font-bold text-sm sm:text-base mb-3">${item.q}</h4>
+                    <div class="space-y-2">${item.options.map((opt, oi) => `<label class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-tech-900 border border-slate-200 dark:border-slate-700 cursor-pointer"><input type="radio" name="quiz-q-${qi}" value="${oi}" class="w-4 h-4 accent-sky-600"><span class="text-xs sm:text-sm">${opt}</span></label>`).join('')}</div>
+                    <div id="q-feedback-${qi}" class="hidden mt-3 p-3 rounded-xl text-xs"></div>
+                </div>`).join('');
+        }
+
+        function submitQuiz() {
+            let score = 0, answered = 0;
+            APP_DATA.quiz.forEach((item, qi) => {
+                const sel = document.querySelector(`input[name="quiz-q-${qi}"]:checked`);
+                const fb = document.getElementById(`q-feedback-${qi}`);
+                fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+                if (sel) {
+                    answered++;
+                    if (parseInt(sel.value) === item.answer) {
+                        score++; fb.classList.add('bg-emerald-100', 'text-emerald-800');
+                        fb.innerHTML = `<strong>✓ صحيح!</strong> ${item.explanation}`;
+                    } else {
+                        fb.classList.add('bg-rose-100', 'text-rose-800');
+                        fb.innerHTML = `<strong>✗ خطأ.</strong> الصحيح: ${item.options[item.answer]} — ${item.explanation}`;
+                    }
+                }
+            });
+            if (answered < APP_DATA.quiz.length) { showToast('يرجى الإجابة على جميع الأسئلة الـ 12 أولاً.', 'warning'); return; }
+            const pct = Math.round((score / APP_DATA.quiz.length) * 100);
+            const res = document.getElementById('quiz-result-box');
+            res.classList.remove('hidden');
+            res.innerHTML = `النتيجة: ${score} / ${APP_DATA.quiz.length} (${pct}%) — ${pct >= 75 ? 'ناجح بتفوق 🏆' : 'أعد المحاولة بعد المراجعة.'}`;
+            if (pct >= 75) {
+                state.quizPassed = true; localStorage.setItem('circuits_v2_quiz', 'true');
+                updateProgressUI(); updateCertificatePreview();
+                showToast('مبارك! تم تفعيل شهادة الإتمام 🎓', 'success');
+            }
+        }
+        function resetQuiz() { renderQuiz(); document.getElementById('quiz-result-box').classList.add('hidden'); }
+
+        function updateCertificatePreview() {
+            const name = document.getElementById('cert-student-name')?.value.trim();
+            document.getElementById('cert-name-display').textContent = name || 'المتدرب المتميز';
+            document.getElementById('cert-date-display').textContent = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+            const badge = document.getElementById('cert-status-badge');
+            badge.textContent = (state.quizPassed && state.completedUnits.length >= 9) ? 'معتمد ومكتمل 100% ✓' : `مكتمل (${state.completedUnits.length}/9 وحدات | الاختبار: ${state.quizPassed ? 'ناجح' : 'مطلوب'})`;
+        }
+
+        // =========================================================================
+        // 6. المشاركة والتثبيت والإشعارات
+        // =========================================================================
+        let deferredInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+        async function shareApp() {
+            const data = { title: 'أكاديمية المعرفة | تحليل الدوائر الإلكترونية والكهربائية ', url: window.location.href };
+            if (navigator.share) { try { await navigator.share(data); } catch (e) {} }
+            else { copyLinkFallback(data.url); showToast('تم نسخ رابط المنصة 📋', 'success'); }
+        }
+        function copyLinkFallback(text) {
+            const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
+        }
+        async function installApp() {
+            if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; }
+            else { document.getElementById('install-modal').classList.remove('hidden'); document.getElementById('install-modal').classList.add('flex'); }
+        }
+        function closeInstallModal() { document.getElementById('install-modal').classList.add('hidden'); document.getElementById('install-modal').classList.remove('flex'); }
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.remove('translate-x-full');
+            document.getElementById('sidebar-backdrop').classList.remove('hidden');
+        });
+        function closeMobileMenu() {
+            document.getElementById('sidebar').classList.add('translate-x-full');
+            document.getElementById('sidebar-backdrop').classList.add('hidden');
+        }
+        function showToast(msg, type = 'info') {
+            const c = document.getElementById('toast-container');
+            const t = document.createElement('div');
+            const colors = { success: 'bg-emerald-600 text-white', warning: 'bg-amber-500 text-white', info: 'bg-slate-800 text-white' };
+            t.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-bold transition-all duration-300`;
+            t.textContent = msg; c.appendChild(t);
+            setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 3200);
+        }
+        window.addEventListener('resize', () => { if (state.currentSection === 'lab-scope') updateScopeSimulation(); });
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
